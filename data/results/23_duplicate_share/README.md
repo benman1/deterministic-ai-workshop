@@ -1,0 +1,5 @@
+Probe 23: the share of messages that repeat an earlier message once case, spacing and punctuation at the ends are ignored (`probe.py` writes the counts to `results.json`; the counter is `dupe_share.py`).
+Banking77 train: 5 of 10,003 messages repeat an earlier one (share 0.0005, Wilson 0.0002 to 0.0012); test: 1 of 3,080 (share 0.0003, Wilson 0.0001 to 0.0018); 10 of the 3,080 test messages also appear in train.
+Meridian: 0 of 1,200 messages repeat an earlier one (share 0.0000, Wilson 0.0000 to 0.0032), and 0 of the 200 in the test split alone (share 0.0000, Wilson 0.0000 to 0.0188); the share is stated as counted.
+Banking77 is crowd-written, not production logs, so its share is an example and not a prediction for your traffic; count your own file with `dupe_share.py FILE --column text`.
+Meridian is generated text, so its zero reflects the generator (its data README records a no-duplicate-texts check) and not real traffic, and the Wilson interval treats messages as independent, which is wrong for five generated variants of one scenario and makes the Meridian interval too narrow.
