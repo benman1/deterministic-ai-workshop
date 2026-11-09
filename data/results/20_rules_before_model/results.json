@@ -1,0 +1,49 @@
+{
+ "rules_written_by": "Claude Sonnet 5.5, one draft from training-split samples and word counts; groups kept if train precision >= 0.90",
+ "keep": [
+  "baggage_claim",
+  "out_of_scope",
+  "payment_dispute",
+  "visa_entry_question"
+ ],
+ "draft_all_routes_train": {
+  "n": 800,
+  "fired": 178,
+  "right": 151
+ },
+ "draft_all_routes_calibration": {
+  "n": 200,
+  "fired": 39,
+  "right": 33
+ },
+ "kept_routes_train": {
+  "n": 800,
+  "fired": 100,
+  "right": 96
+ },
+ "kept_routes_calibration": {
+  "n": 200,
+  "fired": 15,
+  "right": 15
+ },
+ "test": {
+  "n": 200,
+  "encoder_right": 194,
+  "rules_fired": 24,
+  "rules_right": 22,
+  "encoder_right_on_fired": 23,
+  "rules_then_encoder_right": 193,
+  "rule_errors": [
+   {
+    "id": "ref-s29-2",
+    "rule": "payment_dispute",
+    "gold": "refund_claim"
+   },
+   {
+    "id": "ref-s29-4",
+    "rule": "payment_dispute",
+    "gold": "refund_claim"
+   }
+  ]
+ }
+}
