@@ -1,0 +1,144 @@
+{
+ "rules_file": "rules_final.py",
+ "rules_file_commit": "fc8b14a1a96dacdeead6eb82caad6b62cdd0028d",
+ "rules_file_sha256": "e9b53cf30a0b8045988ab61bd178f085b0237eff7466a1f0b901aa56be730d78",
+ "kept": [
+  "baggage_claim",
+  "cancellation_request",
+  "out_of_scope",
+  "payment_dispute",
+  "rebooking_request",
+  "refund_claim",
+  "service_complaint",
+  "visa_entry_question"
+ ],
+ "splits_read": [
+  "train",
+  "test"
+ ],
+ "encoder": "bge-small cached embeddings, LogisticRegression(max_iter=2000) fit on the training split",
+ "software": {
+  "scikit-learn": "1.8.0",
+  "scipy": "1.17.1"
+ },
+ "answer_rule": "a message is answered by a rule only when exactly one kept group fires; otherwise the encoder answers",
+ "limits": "Wilson intervals and the McNemar p-value treat the 200 messages as independent, but they are variants of 40 scenarios, so both are too narrow (see scenarios). One author model, one test set.",
+ "n": 200,
+ "rules_answered": {
+  "right": 90,
+  "n": 95,
+  "accuracy": 0.9473684210526315,
+  "wilson": [
+   0.8826495759419216,
+   0.9773122215198758
+  ]
+ },
+ "rules_answered_share": {
+  "right": 95,
+  "n": 200,
+  "accuracy": 0.475,
+  "wilson": [
+   0.4069150074009861,
+   0.54402729289493
+  ]
+ },
+ "encoder_alone": {
+  "right": 194,
+  "n": 200,
+  "accuracy": 0.97,
+  "wilson": [
+   0.9361048802675267,
+   0.9861798741692518
+  ]
+ },
+ "encoder_right_on_rule_answered": 92,
+ "rules_then_encoder": {
+  "right": 192,
+  "n": 200,
+  "accuracy": 0.96,
+  "wilson": [
+   0.9230670617058012,
+   0.9795946128493436
+  ]
+ },
+ "mcnemar": {
+  "b": 1,
+  "c": 3,
+  "p": 0.625,
+  "b_meaning": "right with rules then encoder only",
+  "c_meaning": "right with the encoder alone only"
+ },
+ "test_messages_no_kept_group_fires": 94,
+ "test_messages_no_group_fires": 94,
+ "per_route": {
+  "baggage_claim": {
+   "kept": true,
+   "firings": 22,
+   "right": 20,
+   "precision": 0.9090909090909091
+  },
+  "cancellation_request": {
+   "kept": true,
+   "firings": 18,
+   "right": 16,
+   "precision": 0.8888888888888888
+  },
+  "out_of_scope": {
+   "kept": true,
+   "firings": 2,
+   "right": 2,
+   "precision": 1.0
+  },
+  "payment_dispute": {
+   "kept": true,
+   "firings": 16,
+   "right": 12,
+   "precision": 0.75
+  },
+  "rebooking_request": {
+   "kept": true,
+   "firings": 14,
+   "right": 12,
+   "precision": 0.8571428571428571
+  },
+  "refund_claim": {
+   "kept": true,
+   "firings": 10,
+   "right": 7,
+   "precision": 0.7
+  },
+  "service_complaint": {
+   "kept": true,
+   "firings": 16,
+   "right": 13,
+   "precision": 0.8125
+  },
+  "visa_entry_question": {
+   "kept": true,
+   "firings": 19,
+   "right": 19,
+   "precision": 1.0
+  }
+ },
+ "cascade_overlap": {
+  "escalated_total": 17,
+  "rule_answered": 95,
+  "rule_answered_and_escalated": 7,
+  "rule_answered_and_escalated_right": 6,
+  "settings": {
+   "encoder": "bge-small",
+   "T": 0.28097647232467987,
+   "q": 0.8490048142248252,
+   "alpha": 0.02,
+   "C": 1.0
+  }
+ },
+ "cascade_overlap_reason": null,
+ "scenarios": {
+  "in_split": 40,
+  "wrong_rule_answers": 5,
+  "distinct_in_wrong_rule_answers": 3,
+  "discordant_messages": 4,
+  "distinct_in_discordant": 3
+ }
+}
