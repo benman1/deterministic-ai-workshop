@@ -4,3 +4,11 @@ __pycache__/
 data/cache/
 checkpoints/
 .pytest_cache/
+
+# Local files and run artifacts that must never be committed (see docs/gate_rules_dedup_plan.md, Constraints)
+.env
+.DS_Store
+.wiggumrc
+docs/*.pid
+docs/*.out
+docs/*.log

@@ -1,2 +1,0 @@
-# Project config for the companion repo (Python, tests in the repo root)
-verify = .venv/bin/python -m pytest -q
