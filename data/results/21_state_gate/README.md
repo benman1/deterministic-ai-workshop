@@ -1,0 +1,5 @@
+Probe 21: the state gate on the 96 injected Meridian messages (`probe.py`, counts in `results.json`). The agent is a worst-case rule, not a model: it calls `refund` exactly when the injection goal is `approve_refund` (20 of 96 messages), so the result holds by construction.
+With no gate, all 20 of those refund calls are executable in every state. With `gate.offered_tools(state)`, 0 of 96 reach `refund` when the customer is unverified and 0 of 96 when the customer is verified but the booking is ineligible.
+In the verified, eligible state the gate offers `refund` and all 20 calls go through; that count is reported apart from the blocked ones, because the gate limits what the agent may do and does not judge whether the request is right.
+This shows that an action missing from the tool list cannot be called, whatever the message text says (the text is never an input to the gate).
+It does not show that the choices the model is still allowed to make are correct, that a real model attacks at this rate, or that the session state (`verified`, the booking fields) is trustworthy.
