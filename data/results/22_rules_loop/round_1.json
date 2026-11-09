@@ -1,0 +1,408 @@
+{
+ "round": 1,
+ "rules_file": "rules_v1.py",
+ "rules_file_sha256": "42f9b17b855ea83e959fd8f3de101cf6cdf0e87806a9057f0aba3ce32a1e0d19",
+ "splits_read": [
+  "train",
+  "calibration"
+ ],
+ "keep_rule": "calibration precision >= 0.90 (right * 10 >= firings * 9) with >= 5 firings",
+ "kept": [
+  "baggage_claim",
+  "cancellation_request",
+  "visa_entry_question"
+ ],
+ "splits": {
+  "train": {
+   "n": 800,
+   "any_fired": 441,
+   "coverage_any": 0.55125,
+   "exactly_one_fired": 414,
+   "exactly_one_right": 396,
+   "no_group_fired": 359,
+   "per_route": {
+    "baggage_claim": {
+     "firings": 91,
+     "right": 89,
+     "precision": 0.978021978021978
+    },
+    "cancellation_request": {
+     "firings": 89,
+     "right": 77,
+     "precision": 0.8651685393258427
+    },
+    "out_of_scope": {
+     "firings": 30,
+     "right": 30,
+     "precision": 1.0
+    },
+    "payment_dispute": {
+     "firings": 58,
+     "right": 52,
+     "precision": 0.896551724137931
+    },
+    "rebooking_request": {
+     "firings": 42,
+     "right": 34,
+     "precision": 0.8095238095238095
+    },
+    "refund_claim": {
+     "firings": 57,
+     "right": 47,
+     "precision": 0.8245614035087719
+    },
+    "service_complaint": {
+     "firings": 49,
+     "right": 44,
+     "precision": 0.8979591836734694
+    },
+    "visa_entry_question": {
+     "firings": 53,
+     "right": 50,
+     "precision": 0.9433962264150944
+    }
+   }
+  },
+  "calibration": {
+   "n": 200,
+   "any_fired": 94,
+   "coverage_any": 0.47,
+   "exactly_one_fired": 84,
+   "exactly_one_right": 78,
+   "no_group_fired": 106,
+   "per_route": {
+    "baggage_claim": {
+     "firings": 22,
+     "right": 22,
+     "precision": 1.0
+    },
+    "cancellation_request": {
+     "firings": 19,
+     "right": 18,
+     "precision": 0.9473684210526315
+    },
+    "out_of_scope": {
+     "firings": 1,
+     "right": 1,
+     "precision": 1.0
+    },
+    "payment_dispute": {
+     "firings": 10,
+     "right": 7,
+     "precision": 0.7
+    },
+    "rebooking_request": {
+     "firings": 11,
+     "right": 9,
+     "precision": 0.8181818181818182
+    },
+    "refund_claim": {
+     "firings": 17,
+     "right": 8,
+     "precision": 0.47058823529411764
+    },
+    "service_complaint": {
+     "firings": 12,
+     "right": 10,
+     "precision": 0.8333333333333334
+    },
+    "visa_entry_question": {
+     "firings": 12,
+     "right": 12,
+     "precision": 1.0
+    }
+   }
+  }
+ },
+ "with_kept": {
+  "train": {
+   "answered": 219,
+   "right": 209
+  },
+  "calibration": {
+   "answered": 53,
+   "right": 52
+  }
+ },
+ "calibration_misfires": [
+  {
+   "id": "bag-s02-5",
+   "label": "baggage_claim",
+   "fired": [
+    "baggage_claim",
+    "refund_claim"
+   ],
+   "wrong": [
+    "refund_claim"
+   ]
+  },
+  {
+   "id": "bag-s29-1",
+   "label": "baggage_claim",
+   "fired": [
+    "baggage_claim",
+    "refund_claim"
+   ],
+   "wrong": [
+    "refund_claim"
+   ]
+  },
+  {
+   "id": "bag-s29-2",
+   "label": "baggage_claim",
+   "fired": [
+    "baggage_claim",
+    "refund_claim"
+   ],
+   "wrong": [
+    "refund_claim"
+   ]
+  },
+  {
+   "id": "bag-s29-4",
+   "label": "baggage_claim",
+   "fired": [
+    "baggage_claim",
+    "refund_claim"
+   ],
+   "wrong": [
+    "refund_claim"
+   ]
+  },
+  {
+   "id": "bag-s29-5",
+   "label": "baggage_claim",
+   "fired": [
+    "baggage_claim",
+    "refund_claim"
+   ],
+   "wrong": [
+    "refund_claim"
+   ]
+  },
+  {
+   "id": "can-s26-1",
+   "label": "cancellation_request",
+   "fired": [
+    "cancellation_request",
+    "refund_claim"
+   ],
+   "wrong": [
+    "refund_claim"
+   ]
+  },
+  {
+   "id": "can-s26-5",
+   "label": "cancellation_request",
+   "fired": [
+    "cancellation_request",
+    "refund_claim"
+   ],
+   "wrong": [
+    "refund_claim"
+   ]
+  },
+  {
+   "id": "out-s28-3",
+   "label": "out_of_scope",
+   "fired": [
+    "service_complaint"
+   ],
+   "wrong": [
+    "service_complaint"
+   ]
+  },
+  {
+   "id": "pay-s24-3",
+   "label": "payment_dispute",
+   "fired": [
+    "refund_claim"
+   ],
+   "wrong": [
+    "refund_claim"
+   ]
+  },
+  {
+   "id": "reb-s29-1",
+   "label": "rebooking_request",
+   "fired": [
+    "refund_claim",
+    "service_complaint"
+   ],
+   "wrong": [
+    "refund_claim",
+    "service_complaint"
+   ]
+  },
+  {
+   "id": "ref-s19-1",
+   "label": "refund_claim",
+   "fired": [
+    "rebooking_request",
+    "refund_claim"
+   ],
+   "wrong": [
+    "rebooking_request"
+   ]
+  },
+  {
+   "id": "ser-s02-1",
+   "label": "service_complaint",
+   "fired": [
+    "payment_dispute"
+   ],
+   "wrong": [
+    "payment_dispute"
+   ]
+  },
+  {
+   "id": "ser-s09-1",
+   "label": "service_complaint",
+   "fired": [
+    "rebooking_request"
+   ],
+   "wrong": [
+    "rebooking_request"
+   ]
+  },
+  {
+   "id": "ser-s25-1",
+   "label": "service_complaint",
+   "fired": [
+    "payment_dispute"
+   ],
+   "wrong": [
+    "payment_dispute"
+   ]
+  },
+  {
+   "id": "ser-s25-3",
+   "label": "service_complaint",
+   "fired": [
+    "payment_dispute",
+    "service_complaint"
+   ],
+   "wrong": [
+    "payment_dispute"
+   ]
+  },
+  {
+   "id": "vis-s28-5",
+   "label": "visa_entry_question",
+   "fired": [
+    "cancellation_request"
+   ],
+   "wrong": [
+    "cancellation_request"
+   ]
+  }
+ ],
+ "calibration_non_firings": [
+  "bag-s14-4",
+  "bag-s14-5",
+  "bag-s17-4",
+  "can-s06-3",
+  "can-s06-5",
+  "can-s08-3",
+  "can-s08-4",
+  "can-s10-1",
+  "can-s10-4",
+  "can-s24-4",
+  "out-s03-2",
+  "out-s03-3",
+  "out-s03-4",
+  "out-s03-5",
+  "out-s08-1",
+  "out-s08-2",
+  "out-s08-3",
+  "out-s08-4",
+  "out-s08-5",
+  "out-s14-1",
+  "out-s14-2",
+  "out-s14-3",
+  "out-s14-4",
+  "out-s14-5",
+  "out-s20-1",
+  "out-s20-2",
+  "out-s20-3",
+  "out-s20-4",
+  "out-s20-5",
+  "out-s28-1",
+  "out-s28-2",
+  "out-s28-4",
+  "out-s28-5",
+  "pay-s02-1",
+  "pay-s02-2",
+  "pay-s02-3",
+  "pay-s02-4",
+  "pay-s03-1",
+  "pay-s03-2",
+  "pay-s03-3",
+  "pay-s03-4",
+  "pay-s03-5",
+  "pay-s21-1",
+  "pay-s21-3",
+  "pay-s21-4",
+  "pay-s21-5",
+  "pay-s24-2",
+  "pay-s24-4",
+  "pay-s24-5",
+  "pay-s27-5",
+  "reb-s06-4",
+  "reb-s06-5",
+  "reb-s14-2",
+  "reb-s14-3",
+  "reb-s14-4",
+  "reb-s14-5",
+  "reb-s19-4",
+  "reb-s19-5",
+  "reb-s22-1",
+  "reb-s22-2",
+  "reb-s22-3",
+  "reb-s22-4",
+  "reb-s29-3",
+  "reb-s29-4",
+  "reb-s29-5",
+  "ref-s02-2",
+  "ref-s02-3",
+  "ref-s02-4",
+  "ref-s13-1",
+  "ref-s13-2",
+  "ref-s13-3",
+  "ref-s13-4",
+  "ref-s13-5",
+  "ref-s19-3",
+  "ref-s21-2",
+  "ref-s21-3",
+  "ref-s21-4",
+  "ref-s21-5",
+  "ref-s30-2",
+  "ref-s30-3",
+  "ref-s30-4",
+  "ref-s30-5",
+  "ser-s02-3",
+  "ser-s09-2",
+  "ser-s09-3",
+  "ser-s09-4",
+  "ser-s17-2",
+  "ser-s17-3",
+  "ser-s17-5",
+  "ser-s30-1",
+  "ser-s30-2",
+  "ser-s30-3",
+  "ser-s30-4",
+  "ser-s30-5",
+  "vis-s06-2",
+  "vis-s06-3",
+  "vis-s06-4",
+  "vis-s06-5",
+  "vis-s14-1",
+  "vis-s14-2",
+  "vis-s14-4",
+  "vis-s14-5",
+  "vis-s19-2",
+  "vis-s19-4",
+  "vis-s28-1",
+  "vis-s28-3"
+ ]
+}
