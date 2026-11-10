@@ -15,6 +15,22 @@
       "wall_seconds": 433.8,
       "peak_rss_gb": 1.57,
       "machine_after": "load average 13.8, 18.9, 30.6; swap 2375.50M of 4096.00M"
+    },
+    {
+      "split": "test",
+      "rows": "0..557",
+      "scored": 426,
+      "skipped": 0,
+      "remaining": 0,
+      "model": "lytang/MiniCheck-RoBERTa-Large revision refs/pr/1 (weights commit b773ffe285110d560f3261ad1f0183f14a954d5f), 355,361,794 parameters, torch 2.2.2, 4 threads",
+      "chunk_tokens": 400,
+      "script_commit": "125a7ac3db",
+      "script_sha256": "d6fc16bd69aab17dcd751c07549e6a9b248ac3d62a31c13ce866f149b78ec504",
+      "data_sha256": "41084544be2303909cedd0fbea40f7322d5ac058d699179a6d80d43d76e5aba4",
+      "started": "2026-11-10 21:04:52",
+      "wall_seconds": 1908.9,
+      "peak_rss_gb": 1.45,
+      "machine_after": "load average 7.7, 8.5, 15.6; swap 2765.75M of 4096.00M"
     }
   ]
 }
