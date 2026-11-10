@@ -312,7 +312,10 @@ def bootstrap_interval(labels: Sequence[int], preds: Sequence[int], keys: Sequen
 def describe(rows: Sequence[dict], threshold: float, resamples: int, seed: int, with_intervals: bool) -> dict:
     labels = [r["label"] for r in rows]
     probs = [r["p_max"] for r in rows]
-    keys = [r.get("doc_key", str(r["row"])) for r in rows]
+    # An article is its AggreFact id (the BBC article id). The hash of the text is not the key: four test ids and
+    # seven validation ids carry two texts that differ by one character or by whitespace, and no text is shared
+    # by two ids, so the id is the one that keeps one article together.
+    keys = [str(r.get("id", r["row"])) for r in rows]
     out = {
         "n": len(rows),
         "n_supported": sum(y == 1 for y in labels),
@@ -348,7 +351,8 @@ def summarize(val: Sequence[dict], test: Sequence[dict], resamples: int = RESAMP
         "threshold_rule": "from 0.01 to 0.99 in steps of 0.01 the highest balanced accuracy on val, ties nearest 0.5; "
                           "supported means probability above the threshold",
         "bootstrap": {"resamples": resamples, "seed": seed, "level": 0.95, "method": "percentile; "
-                      "by_article resamples whole articles, by_row resamples rows within each class"},
+                      "by_article resamples whole articles (an article is its AggreFact id), "
+                      "by_row resamples rows within each class"},
         "val": describe(val, threshold, resamples, seed, with_intervals=False) | {"balanced_accuracy_at_chosen_threshold": val_ba},
         "test": describe(test, threshold, resamples, seed, with_intervals=True),
     }
