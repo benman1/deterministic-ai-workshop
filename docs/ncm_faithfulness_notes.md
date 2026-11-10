@@ -156,3 +156,66 @@ The projection was computed with `~/ncm-study/out/timing_check.py` (outside the 
 | Happy path | `ncm_summaries.jsonl`, `--expect 20` | 20 records, median 27.10 as the log printed, projection with the limit verdict | exit 0; 20 records, indices 0 to 19, median 27.10 (the log's `median seconds per summary: 27.10`), 20 `[k/20]` log lines, 20 file lines, 135.5 min, above the limit |
 | Edge: boundary and one record | the limit itself (24.00 s x 300 / 60), and the 1-record file from task 1.2 (document 11333) | exactly 120.0 min; one record handled without a traceback | 120.0 min; the first run **crashed with a `StatisticsError` traceback** on the one-record file (empty first half); fixed to skip the halves with fewer than 2 records, rerun exit 0 with 72.07 s and 360.4 min |
 | Failure: unusable input | missing file; a 1-record file when 20 are expected; a line that is not JSON | non-zero exit, one-line message, no projection | exit 1 each: `file not found: /nonexistent/x.jsonl`; `holds 1 records, expected 20; no projection from an incomplete run`; `bad.jsonl:1: not a record with index and seconds (JSONDecodeError ...)` |
+
+## 2.1 The faithfulness scorer (10 November 2026)
+
+**Chosen: MiniCheck-RoBERTa-Large** (`lytang/MiniCheck-RoBERTa-Large`), 355,361,794 parameters (counted by loading it here), MIT licence. It reads a document and one sentence and returns the probability that the document supports the sentence.
+
+### Pages read, all on 10 November 2026 between 14:00 and 14:10
+
+| Page | What it gave |
+|---|---|
+| `huggingface.co/lytang/MiniCheck-RoBERTa-Large` (card, API record: licence tag `mit`, not gated, commit `74c8919647`) | sentence-level input, label 1 = supported; fine-tuned from AlignScore's RoBERTa-large on 14K synthetic examples; the card's example probabilities |
+| `huggingface.co/lytang/MiniCheck-Flan-T5-Large` (card, API record: `mit`, not gated, commit `96eafd01ce`) | the same interface on Flan-T5-large; the card's example probabilities |
+| `huggingface.co/yzha/AlignScore` and `github.com/yuh-zha/AlignScore` README | AlignScore-large is RoBERTa-large, 355M parameters; MIT; it reports SummaC, TRUE and Spearman results, **no AggreFact-XSum figure**; PyTorch 1.12.1 recommended; spaCy needed; the checkpoint file is 4.9 GB |
+| `arxiv.org/html/2404.10774` (MiniCheck paper, EMNLP 2024; Tang, Laban, Durrett) | Table 2 (balanced accuracy on the LLM-AggreFact test split, threshold 0.5, no tuning), Table 7 (threshold tuned on the validation split), Table 11 (split sizes) |
+| `llm-aggrefact.github.io` (leaderboard, same authors) | MiniCheck-Flan-T5-L 0.8B: AggreFact-XSum 74.3 |
+| `github.com/Liyan06/AggreFact` README and `data/aggre_fact_sota.csv` | the open release of the AggreFact labels (see "What task 2.2 must do") |
+| `github.com/Liyan06/MiniCheck` README and `minicheck/inference.py` | how the authors run the model: documents are split into chunks (400 tokens for RoBERTa), each chunk is checked against the claim, and the maximum is taken |
+
+### The candidates, by the figure each source gives for AggreFact-XSum
+
+All balanced-accuracy figures below were **measured by the MiniCheck authors**, not here, on the 558-example AggreFact-XSum test split (49% unsupported, paper Table 11), and copied from the paper. Neither MiniCheck card prints a number: each shows a chart image. They are not figures from this study.
+
+| Scorer | Parameters | Licence | XSum, threshold 0.5 (Table 2) | XSum, threshold tuned on validation (Table 7) | Ran here |
+|---|---|---|---|---|---|
+| **MiniCheck-RoBERTa-Large** | 355.4M (counted here) | MIT | **70.8** | 70.2 | yes, below |
+| MiniCheck-Flan-T5-Large | 783.2M (counted here; the card says 0.8B, the paper 770M) | MIT | 74.3 | 74.8 | yes, below |
+| AlignScore-large | 355M (its README) | MIT | 71.4 | 69.6 | no, see below |
+
+**Why RoBERTa.** (1) 70.8 is 5.8 points above the 0.65 gate in task 2.3. With 558 examples the sampling error of one balanced accuracy is about 1.9 points (binomial formula with p = 0.7, 285 positives and 273 negatives; my calculation, not the authors'), so a 95% interval of roughly 67 to 75 would clear both the gate and the 0.55 line. (2) The gap to Flan-T5 (3.5 points) is about two standard errors of one figure; the paper gives no interval or paired test, so it is not shown to be real. (3) Flan-T5 is 5 to 28 times slower on the same input here, needs 3.4 GB resident against 1.5 GB, and pushed swap above 90%. (4) AlignScore's 71.4 is 0.6 points above RoBERTa's, well inside that error, and it needs its own package and a 4.9 GB checkpoint; MiniCheck-RoBERTa is a plain Hugging Face model. The MiniCheck authors also trained it for single sentences, which is how phase 4 scores (sentence by sentence). The leaderboard lists FactCG-DeBERTa-L (0.4B) with XSum 73.9; it is not among the plan's candidates and was not run.
+
+AlignScore was not installed or run: the choice does not depend on it, and its installation (old PyTorch, 4.9 GB file) cannot be judged on a machine with swap at 88 to 91%.
+
+### Probe on this machine
+
+`~/ncm-study/out/probe_scorers.py` (outside the repo) under `~/ncm-study/.venv` (torch 2.2.2, transformers 4.55.4). Both models load from the `model.safetensors` that Hugging Face's bot added on `refs/pr/1`, because transformers 4.55 refuses to read a `pytorch_model.bin` with torch below 2.6 (same trap as notebook 17). Both score the card's two example claims; the card prints the probabilities it expects.
+
+| | RoBERTa-Large | Flan-T5-Large |
+|---|---|---|
+| Parameters (counted) | 355,361,794 | 783,150,080 |
+| Load time | 9.0 s | 53.7 s |
+| p(supported), card claim 1 and 2 | 0.9582, 0.0313 | 0.9806, 0.0071 |
+| The card prints | 0.9582, 0.0313 | 0.9806, 0.0071 |
+| Milliseconds per example (5 inputs of 26 to 565 tokens; the first call includes warm-up) | 334 to 4006, about 7.6 ms per token on the three long inputs | 9379 to 20542 |
+| Maximum resident set (`/usr/bin/time -l`) | 1.54 GB | 3.39 GB |
+| Machine | load average 60 a few minutes before; swap 2.95 GB of 4 GB before | load average 32.6 before; swap 2.89 GB before, **3.74 GB (91%) right after** |
+
+Phase 2's limit is 6 GB at peak; both are under it. The swap rise after the Flan-T5 run may include other jobs (two `node` processes held 2.0 GB and 0.9 GB at 14:05 and the load average went to 110); I did not separate them. Timings are pessimistic because the machine was loaded.
+
+**Cost estimate for task 2.2 (an estimate from five timed calls, not a status):** the validation and test splits hold 777 + 558 = 1,335 examples of about 455 tokens (a 324-word article plus a claim). At 7.6 ms per token that is about 3.5 s per example, so about 77 minutes at the loads seen here, plus the cost of chunking. Run the test split (about 32 minutes) and the validation split (about 45 minutes) as separate steps, after a 20-example probe whose output is read first.
+
+### Acceptance check (task 2.1)
+
+| Check | Input | Expected | Actual |
+|---|---|---|---|
+| Happy path | the card's example, RoBERTa, two claims | the probabilities the card prints (0.9582, 0.0313) | 0.9582 and 0.0313, difference under 0.0001; the same holds for Flan-T5 (0.9806, 0.0071) |
+| Edge: input at the 512-token limit | the first 20 NCM article and summary pairs, one pass at `max_length=512` as in `run_checkers.py` of notebook 17 | the claim is still in the input | **it is not: 11 of the 20 inputs exceed 512 tokens, and truncation cuts the end of the text, which is the claim.** Document 0 is 512 article tokens plus 28 claim tokens (543); 0 of 28 claim tokens survive, and the same holds for documents 4, 5, 6 and 7. The RoBERTa probe score for document 0 (0.2568) was therefore computed with no claim and means nothing; the scores for documents 1 and 2, whose claims survived, are valid. Flan-T5 (limit 2048) saw every claim. Not a defect in a shipped file, because the probe is not the scorer; it is a requirement for task 2.2 |
+| Failure: unusable input | a model id that does not exist; the gated benchmark with this machine's login | non-zero exit, the id named | `OSError: lytang/MiniCheck-Does-Not-Exist is not a local folder and is not a valid model identifier` (a raw traceback of library internals; one-line wrapping is task 2.2's job). Gated benchmark: HTTP 403, "Access to dataset lytang/LLM-AggreFact is restricted and you are not in the authorized list" |
+
+### What task 2.2 must do, from these findings
+
+* **Data.** `lytang/LLM-AggreFact` on Hugging Face is gated (automatic approval) and this machine's login has no access, so its files return 403. I did not accept the dataset's terms for you. The same labels are open in the original release: `data/aggre_fact_sota.csv` of `github.com/Liyan06/AggreFact` (6.3 MB, no licence declared; read on 10 November 2026). Its rows with `origin == xsum` number 777 in `cut == val` and 558 in `cut == test`, with 49.3% and 48.9% labelled 0 (unsupported): the counts and the 49% in paper Table 11 for AggreFact-XSum, so it is the split the published figures are on. The summaries come from two models, BART (1,185 rows) and Pegasus (150), both fine-tuned on XSum; none is empty. Label 1 means factually consistent.
+* **Never truncate the claim.** Split the document into chunks that leave room for the claim (the authors use 400 tokens for RoBERTa), score each chunk against the claim and take the maximum, as `minicheck/inference.py` does. A test must show that a 600-token document with a 30-token claim keeps all 30 claim tokens.
+* **What gets validated** is the procedure the study uses (this chunking, the threshold chosen on `val`), not the authors' figure.
+* **Errors.** A failed download stops with the model id and the HTTP status only (phase 2 criterion).
