@@ -19,7 +19,7 @@ Asked by Ben on 10 November 2026: "can we create a notebook to test and compare,
 ### Float
 - The ELF-B XSum PyTorch checkpoint (`embedded-language-flows/ELF-B-xsum-torch` on Hugging Face, one 837 MB checkpoint at step 39800 plus `config.yml`; code on the `pytorch_elf` branch of `github.com/lillian039/ELF`) is a second non-autoregressive comparator. It is not on the critical path. File listing read on 10 November; not yet run.
 
-Start first: task 3.1, `qwen_generate.py` (phases 1 and 2 are done; 2.3 found the scorer usable, balanced accuracy 0.7043 on the 558 test examples, interval 0.6678 to 0.7401; the 1.3 projection caps NCM generation at 100 documents, see `docs/ncm_faithfulness_notes.md` sections 1.3, 2.2 and 2.3).
+Start first: task 3.2, the reference summaries as a control (phases 1 and 2 are done and 3.1 is done: both Qwen models summarized documents 0 to 19; 2.3 found the scorer usable, balanced accuracy 0.7043 on the 558 test examples, interval 0.6678 to 0.7401; the 1.3 projection caps NCM generation at 100 documents, see `docs/ncm_faithfulness_notes.md` sections 1.3, 2.2, 2.3 and 3.1).
 
 ## Constraints
 - In scope: XSum test documents; four systems (NCM as released, Qwen3-0.6B and Qwen3-1.7B with thinking off, and the human reference summary as a control); one validated scorer; ROUGE-L and seconds per summary reported beside faithfulness.
@@ -42,7 +42,7 @@ Written before any scoring run, following the academic-researcher reporting rule
 - Seed policy: NCM decoding in the released XSum config uses top_k 1, so the run is repeated once on 20 documents to check it is repeatable; Qwen runs are greedy. State the repeat result. Evidence so far: documents 0 to 2 came out word for word the same from two separate runs (`eval_shard.py` in 1.1 and `ncm_generate.py` in 1.2). The 20-document repeat is scheduled in task 3.3.
 
 ## Threats to validity
-- Internal: NCM is trained on XSum and Qwen is prompted zero-shot; Qwen's prompt was not tuned; Qwen may have seen XSum in pretraining; NCM decoding uses frequency and adjacency penalties that the Qwen runs do not have.
+- Internal: NCM is trained on XSum and Qwen is prompted zero-shot; Qwen's prompt was not tuned; Qwen may have seen XSum in pretraining; NCM decoding uses frequency and adjacency penalties that the Qwen runs do not have. Length (found by task 3.1): on the first 20 documents the median summary is 26.0 GPT-2 tokens for NCM, 37.5 for Qwen3-0.6B and 43.0 for Qwen3-1.7B, and 12 of the 40 Qwen summaries stop at the 48-token limit with the sentence unfinished; a longer summary has more room for an unsupported claim, so the results report length and the cut count beside the share.
 - Construct: the scorer is a proxy for human faithfulness judgments; it is validated on AggreFact-XSum, and its errors can differ by system (a scorer trained on older model outputs may under-detect newer error types). NCM summaries are often ungrammatical (18 of the first 20 on one AI reader's impression, task 1.3) while AggreFact-XSum holds fluent model summaries, so the validation does not test how the scorer treats broken grammar; it may mark a garbled sentence unsupported because it is garbled. The validation summaries are also one sentence each (1,334 of 1,335), so the "any sentence" rule of task 4.1 is untested for longer output. Task 4.3 says which kind each example is. The AggreFact-XSum summaries come from two models, BART (1,185 of 1,335 validation and test rows) and Pegasus (150), both fine-tuned on XSum (task 2.1).
 - Statistical: the sample is documents from one dataset; the interval covers sampling error over documents, not over scorers or prompts.
 - External: XSum is news with one-sentence summaries; results do not transfer to other tasks, languages or long outputs.
@@ -109,10 +109,11 @@ Serves: benefit 2
 
 ## Phase 3: Generate with the other systems
 Serves: benefit 1
-- [ ] 3.1 Write `qwen_generate.py`: Qwen3-0.6B and Qwen3-1.7B, thinking off, greedy, at most 48 new tokens, prompt "Summarize the article in one sentence.", reading the decoded article text saved by task 1.2. One flushed log line per summary.
+- [x] 3.1 Write `qwen_generate.py`: Qwen3-0.6B and Qwen3-1.7B, thinking off, greedy, at most 48 new tokens, prompt "Summarize the article in one sentence.", reading the decoded article text saved by task 1.2. One flushed log line per summary.
   Precondition: `python score_faithfulness.py decide --check` exits 0 (task 2.3's decision line is in the notes file and says USABLE); if it does not, stop.
   Acceptance: 20 summaries on the probe documents, median seconds printed, the first 5 printed for reading.
-  Files: `qwen_generate.py`, `data/results/26_ncm_faithfulness/qwen_summaries.jsonl`
+  Done 10 November 2026: 20 summaries per system on documents 0 to 19, written to `qwen_summaries.jsonl` (40 rows, one per (system, document), with `article_sha256` showing that every row read the text in `ncm_summaries.jsonl`). Qwen3-0.6B: median 14.34 s per summary, 5 of 20 cut at the 48-token limit, peak 3.44 GB resident. Qwen3-1.7B: median 33.01 s, 7 of 20 cut, peak 9.05 GB resident, swap at 89 to 91% (run it alone). 0 skipped, 0 empty, no think text; greedy decoding repeated word for word between a probe and the run; the two models agree on 0 of 20. The precondition is code: the script runs `require_usable_scorer` (new in `score_faithfulness.py`, shared with `decide --check`) before loading anything. Spot checks: happy path, `--resume` with nothing left (exit 0, no model loaded, file byte-identical), and failures (documents the NCM file lacks, notes without or with a stale decision line, existing output without `--resume`, `--end` with `--n`, unknown system), each exit 1 or 2 in one line. 52 new tests, 3 for `require_usable_scorer` failed before the change; six deliberate breaks each fail a test; 431 pass, `ruff` clean on the touched files. Facts carried forward (notes 3.1): the limit is 48 Qwen tokens against NCM's 48 GPT-2 tokens, and the Qwen summaries are longer (threats, internal); the scorer's sentence splitter cuts "Dr. Waleed ..." after "Dr." (document 16, both models), which task 4.1 must handle before scoring.
+  Files: `qwen_generate.py`, `test_qwen_generate.py`, `score_faithfulness.py`, `test_score_faithfulness.py`, `data/results/26_ncm_faithfulness/qwen_summaries.jsonl`, `docs/ncm_faithfulness_notes.md`
 - [ ] 3.2 Add the human reference summary as a control row on the same documents.
   Acceptance: the control file has the same indices as the other two.
   Files: `data/results/26_ncm_faithfulness/reference_summaries.jsonl`
@@ -129,10 +130,11 @@ Serves: benefit 1
 ## Phase 4: Score, test, write down
 Serves: benefits 1, 3
 - [ ] 4.1 Score every summary sentence by sentence against its article. A summary counts as unsupported if any sentence scores below the validated threshold.
+  Sentence rule, decided by task 3.1 on 10 November 2026 before any generated summary was scored: `split_units` cuts after an abbreviation ("Dr. Waleed Abdalati ..." becomes `Dr.` and the rest; both Qwen systems, document 16), and a fragment such as `Dr.` is not a claim. Before scoring, merge a piece that ends in a known abbreviation (Dr., Mr., Mrs., Ms., St., Jr., Sr., Prof., vs., etc., Gen., Lt., Col., Sgt., Rev., Hon., and a single capital letter followed by a period) into the next piece, with a test that fails on the old splitter; do not change `split_units` itself, because the validated scores were made with it. Task 4.2 counts multi-sentence summaries with the same rule. A summary that stopped at the 48-token limit is scored as it stands (`hit_token_limit` in `qwen_summaries.jsonl` marks it).
   Acceptance: `scores.jsonl` has one row per (system, document) with the sentence scores.
   Files: `data/results/26_ncm_faithfulness/scores.jsonl`
 - [ ] 4.2 Compute per system the unsupported share with a Wilson interval, and for each pair of systems an exact McNemar test on the documents scored for both. Add ROUGE-L and median seconds per summary.
-  Acceptance: `data/results/RESULTS_ncm_faithfulness.md` contains one table with these columns, the scorer's validation figure, the document count and the exact commit of each script; every number matches `scores.jsonl` (a test recomputes them). Also in the table or beside it, from task 2.3: the unsupported share at threshold 0.5 as a sensitivity column, and per system the number of summaries with more than one sentence (the scorer was validated on one-sentence summaries). The script calls `score_faithfulness.decide` and `require_decision_in_notes` first.
+  Acceptance: `data/results/RESULTS_ncm_faithfulness.md` contains one table with these columns, the scorer's validation figure, the document count and the exact commit of each script; every number matches `scores.jsonl` (a test recomputes them). Also in the table or beside it, from task 2.3: the unsupported share at threshold 0.5 as a sensitivity column, and per system the number of summaries with more than one sentence (the scorer was validated on one-sentence summaries). From task 3.1: per system the median summary length in GPT-2 tokens and the number of summaries cut at the 48-token limit (`hit_token_limit`; none for NCM or the reference, whose 48 is in GPT-2 tokens). The script calls `score_faithfulness.require_usable_scorer` first (it runs `decide` and `require_decision_in_notes`, and is what `qwen_generate.py` calls).
   Files: `data/results/RESULTS_ncm_faithfulness.md`, `test_ncm_faithfulness_summary.py`
 - [ ] 4.3 Read 20 summaries per system by eye and list three unsupported claims per system with the sentence and the article passage, so the table has examples. Label these as read by an AI model.
   Acceptance: the results file has an examples section with the passages quoted.
@@ -148,7 +150,7 @@ Serves: benefits 1, 3
 ### Acceptance Criteria
 **Happy Path** - Given the three score files, When the summary script runs, Then the table and the decision line are produced.
 **Edge Cases** - A system with fewer than 50 scored documents is reported with its count and excluded from the test.
-**Error States** - If the scorer was not validated (task 2.3), the script refuses to run: it exits 1 unless `decide --check` would exit 0.
+**Error States** - If the scorer was not validated (task 2.3), the script refuses to run: it exits 1 unless `decide --check` would exit 0 (`require_usable_scorer` is the same test).
 **Non-Functional** - `python -m pytest test_ncm_faithfulness_summary.py` passes and fails when a number in the results file is edited by hand.
 
 ## Open decisions
