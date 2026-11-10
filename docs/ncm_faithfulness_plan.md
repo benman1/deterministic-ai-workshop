@@ -19,7 +19,7 @@ Asked by Ben on 10 November 2026: "can we create a notebook to test and compare,
 ### Float
 - The ELF-B XSum PyTorch checkpoint (`embedded-language-flows/ELF-B-xsum-torch` on Hugging Face, one 837 MB checkpoint at step 39800 plus `config.yml`; code on the `pytorch_elf` branch of `github.com/lillian039/ELF`) is a second non-autoregressive comparator. It is not on the critical path. File listing read on 10 November; not yet run.
 
-Start first: task 1.3 (1.1 and 1.2 are done).
+Start first: task 2.1 (phase 1 is done; the 1.3 projection caps NCM generation at 100 documents, see `docs/ncm_faithfulness_notes.md` section 1.3).
 
 ## Constraints
 - In scope: XSum test documents; four systems (NCM as released, Qwen3-0.6B and Qwen3-1.7B with thinking off, and the human reference summary as a control); one validated scorer; ROUGE-L and seconds per summary reported beside faithfulness.
@@ -37,15 +37,15 @@ Written before any scoring run, following the academic-researcher reporting rule
 - Test: exact McNemar on paired documents, two-sided, Holm correction over H1 and H2. Report the difference in shares with a paired bootstrap 95% interval. Alpha 0.05.
 - Decision: H1 and H2 count as supported only if both corrected p-values are below 0.05 and the difference favors NCM. Anything else is written as "no difference found at n documents", with the interval.
 - Exclusions fixed now: documents where any system fails to produce a summary; empty summaries count as unsupported and are reported separately.
-- Sample: first N documents of the XSum test split in file order, N set by the probe timing (target 300). No document is chosen by looking at outputs.
-- Seed policy: NCM decoding in the released XSum config uses top_k 1, so the run is repeated once on 20 documents to check it is repeatable; Qwen runs are greedy. State the repeat result.
+- Sample: first N documents of the XSum test split in file order, N set by the probe timing (target 300). No document is chosen by looking at outputs. Set on 10 November 2026 by task 1.3: the 20-document median of 27.10 s projects 135.5 minutes for 300 documents, above the 120-minute limit, so N = 100.
+- Seed policy: NCM decoding in the released XSum config uses top_k 1, so the run is repeated once on 20 documents to check it is repeatable; Qwen runs are greedy. State the repeat result. Evidence so far: documents 0 to 2 came out word for word the same from two separate runs (`eval_shard.py` in 1.1 and `ncm_generate.py` in 1.2). The 20-document repeat is scheduled in task 3.3.
 
 ## Threats to validity
 - Internal: NCM is trained on XSum and Qwen is prompted zero-shot; Qwen's prompt was not tuned; Qwen may have seen XSum in pretraining; NCM decoding uses frequency and adjacency penalties that the Qwen runs do not have.
-- Construct: the scorer is a proxy for human faithfulness judgments; it is validated on AggreFact-XSum, and its errors can differ by system (a scorer trained on older model outputs may under-detect newer error types).
+- Construct: the scorer is a proxy for human faithfulness judgments; it is validated on AggreFact-XSum, and its errors can differ by system (a scorer trained on older model outputs may under-detect newer error types). NCM summaries are often ungrammatical (18 of the first 20 on one AI reader's impression, task 1.3) while AggreFact-XSum holds fluent model summaries, so the validation does not test how the scorer treats broken grammar; it may mark a garbled sentence unsupported because it is garbled. Task 4.3 says which kind each example is.
 - Statistical: the sample is documents from one dataset; the interval covers sampling error over documents, not over scorers or prompts.
 - External: XSum is news with one-sentence summaries; results do not transfer to other tasks, languages or long outputs.
-- Reproducibility: NCM is a preprint (arXiv 2610.14162) and the released code needed a three-line CPU patch; the repository commit, package versions and hardware are recorded in the notes file.
+- Reproducibility: NCM is a preprint (arXiv 2610.14162) and the released code needed a seven-line CPU patch (three `.cuda()`, two `map_location`, two `device`); the repository commit, package versions and hardware are recorded in the notes file.
 
 ## The shape of it
 ```mermaid
@@ -72,8 +72,9 @@ Serves: benefits 1, 2
   Done 10 November 2026: `--n 20` exit 0; 20 lines in `ncm_summaries.jsonl` (indices 0 to 19), 20 `[k/20]` lines in the log, `median seconds per summary: 27.10`, first 5 summaries printed, `skipped: 0`. The saved `article` text re-encodes to exactly the ids the model read for all 20, contains no reference summary, and documents 0 to 2 match `eval_shard.py` word for word. Edge: last document (11333) with `--batch-size 3` exit 0, `--resume` with nothing left exit 0; failure: missing checkpoint exit 1 naming the path with no traceback, range past the split exit 1 before the model loads. 41 tests in `test_ncm_generate.py`, full suite 304 passed, `ruff check` clean. Timings (9.6 s, 27.1 s, 72.1 s per summary on near-identical work) follow the machine's load and are in the notes file, section 1.2.
   Correction found while reading the data: each passage is 560 ids, the article padded to 512 and then the reference summary, so `len(item)` is always 560. "Article token count" is therefore the number of non-padding ids among the first 512 (`article_tokens`), with `truncated` true when the article fills all 512. The Qwen runs read the `article` field of this file.
   Files: `ncm_generate.py`, `test_ncm_generate.py`, `data/results/26_ncm_faithfulness/ncm_summaries.jsonl`, `docs/ncm_faithfulness_notes.md`
-- [ ] 1.3 Read the first outputs and the timing. If seconds per summary projects a 300-document run above 120 minutes, stop and record the projection in the notes file instead of continuing.
+- [x] 1.3 Read the first outputs and the timing. If seconds per summary projects a 300-document run above 120 minutes, stop and record the projection in the notes file instead of continuing.
   Acceptance: `docs/ncm_faithfulness_notes.md` states the measured seconds per summary, the 300-document projection and the swap figure at the time.
+  Done 10 November 2026: median 27.10 s per summary (mean 34.37) projects 135.5 minutes for 300 documents (mean: 171.9), above the 120-minute limit, so the rule triggers and the projection is recorded instead of scaling up; per task 3.3 the NCM run stops at 100 documents (45.2 minutes at the median). Swap 2903.5 of 4096 MB at the start of the 20-document run, 3711.75 of 5120 MB at its end, 3577.5 of 5120 MB when read. The wall time varied 4.4 times (15.2 to 67.4 s) on identical padded inputs and follows the machine's load, not article length; the first ten documents alone project 92 minutes. First outputs: 20 one-sentence summaries, none empty or skipped, 18 of 20 ungrammatical on one AI reader's impression; ROUGE-1/2/L on the 20 is 34.8/12.2/27.1 against the paper's 35.0/12.8/28.0 for the full test set, so no sign that the CPU patch degraded the output. Spot checks: happy path, boundary and one-record file (found and fixed a traceback in the throwaway projection script), and three unusable inputs (each exit 1 with a one-line message). Details in the notes file, section 1.3. Plan corrections made with it: N = 100, the seven-line patch, a construct threat for broken grammar, the seed-policy repeat scheduled in 3.3.
   Files: `docs/ncm_faithfulness_notes.md`
 
 ### Acceptance Criteria
@@ -109,7 +110,7 @@ Serves: benefit 1
   Acceptance: the control file has the same indices as the other two.
   Files: `data/results/26_ncm_faithfulness/reference_summaries.jsonl`
 - [ ] 3.3 Scale in steps: 20, then 100, then 300 documents, each only after the previous step's first outputs were read. Stop at 100 if the projection from 1.3 says 300 exceeds the limit.
-  Acceptance: each step's log shows the per-summary lines and the notes file has one line per step (documents, minutes, swap).
+  Acceptance: each step's log shows the per-summary lines and the notes file has one line per step (documents, minutes, swap). The NCM 20-document run is repeated once and the two files are compared word for word (seed policy); the notes state the result.
   Files: `docs/ncm_faithfulness_notes.md`
 
 ### Acceptance Criteria
