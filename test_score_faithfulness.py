@@ -390,6 +390,17 @@ def test_summarize_counts_empty_summaries_separately():
     assert out["test"]["empty_summaries"] == 1 and out["val"]["empty_summaries"] == 0
 
 
+def test_an_article_is_its_aggrefact_id_not_the_hash_of_its_text():
+    """Seven validation ids and four test ids carry two texts that differ by one character or by
+    whitespace. They are one article, so the bootstrap must resample them together."""
+    rows = make_scores(8, "test", 4)
+    for i, r in enumerate(rows):
+        r["id"] = f"article{i // 2}"            # 4 articles, two rows each
+        r["doc_key"] = f"text{i}"                # but every row has its own text hash
+    out = sf.describe(rows, 0.5, resamples=20, seed=1, with_intervals=True)
+    assert out["n_articles"] == 4
+
+
 def test_summarize_refuses_incomplete_files():
     val, test = make_scores(777, "val", 1), make_scores(557, "test", 2)
     with pytest.raises(sf.UserError) as e:
