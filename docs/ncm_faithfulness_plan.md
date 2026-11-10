@@ -11,23 +11,41 @@ Asked by Ben on 10 November 2026: "can we create a notebook to test and compare,
    Signal: a diff of `DETAILED-OUTLINE.md` heading 4.3 that quotes the results file.
 
 ## Critical path
-1. Environment and NCM on CPU (done once by hand on 10 November; the patch is three `.cuda()` calls) - unblocks everything.
+1. Environment and NCM on CPU (done in `~/ncm-study/` on 10 November; the patch is seven lines: three `.cuda()`, two `map_location`, two `device`) - unblocks everything.
 2. Scorer validated on AggreFact-XSum - unblocks any claim about faithfulness.
 3. Generation by the three systems on the same inputs, probe first - unblocks scoring.
 4. Scoring and statistics - unblocks the write-up.
 
 ### Float
-- A size-matched autoregressive model fine-tuned on XSum (GPT-2 small, 124M) needs a GPU; it can run on the Colab T4 after the CPU results exist.
-- The ELF-B XSum checkpoint (a flow model, JAX, released on Hugging Face) is a second non-autoregressive comparator. It is not on the critical path.
+- The ELF-B XSum PyTorch checkpoint (`embedded-language-flows/ELF-B-xsum-torch` on Hugging Face, one 837 MB checkpoint at step 39800 plus `config.yml`; code on the `pytorch_elf` branch of `github.com/lillian039/ELF`) is a second non-autoregressive comparator. It is not on the critical path. File listing read on 10 November; not yet run.
 
 Start first: task 1.1.
 
 ## Constraints
-- In scope: XSum test documents; three systems (NCM as released, Qwen3-0.6B with thinking off, the human reference summary as a control); one validated scorer; ROUGE-L and seconds per summary reported beside faithfulness.
+- In scope: XSum test documents; four systems (NCM as released, Qwen3-0.6B and Qwen3-1.7B with thinking off, and the human reference summary as a control); one validated scorer; ROUGE-L and seconds per summary reported beside faithfulness.
 - Out of scope: training NCM; Sudoku and ConstraintBench (separate plan); claims about hallucination in general.
 - Never do: print a credential or a command line; run anything on more than the probe size before the probe output has been read; compare systems on different input text; report a faithfulness number from a scorer that has not been validated here; claim "fewer hallucinations" from fewer sampling steps.
 - Machine rules: check `sysctl vm.swapusage` and `uptime` before each stage; the Mac has 16 GB and other runs share it. Stream one log line per summary, flushed.
-- Fairness, stated once so the notebook repeats it: NCM is a 88M-parameter model trained on XSum; Qwen3-0.6B is a general model prompted zero-shot with about seven times the parameters. A win or loss against Qwen says which cheap option to pick today. It does not say whether the NCM architecture hallucinates less. That question needs the size-matched autoregressive model in the float.
+- Fairness, stated once so the notebook repeats it: NCM is an 88M-parameter model trained on XSum; the Qwen3 models are general models prompted zero-shot with about 7 and 19 times the parameters. If NCM is more faithful and has higher ROUGE-L than both, that is the stronger statement the book wants: a smaller, task-trained, cheaper model beats larger transformers on this task. It still does not isolate the architecture from the task training, and the notebook says so. Qwen may have seen XSum in pretraining, which would favor Qwen.
+
+## Pre-registered hypotheses and decision rules
+Written before any scoring run, following the academic-researcher reporting rules (effect sizes with uncertainty, paired tests, correction for multiple comparisons, exclusions fixed in advance).
+- H1: NCM's unsupported-summary share is lower than Qwen3-0.6B's, on the same documents.
+- H2: the same against Qwen3-1.7B.
+- H3: NCM's ROUGE-L is at least as high as both.
+- Primary outcome: share of summaries with at least one sentence below the validated threshold. Secondary: ROUGE-L, median seconds per summary.
+- Test: exact McNemar on paired documents, two-sided, Holm correction over H1 and H2. Report the difference in shares with a paired bootstrap 95% interval. Alpha 0.05.
+- Decision: H1 and H2 count as supported only if both corrected p-values are below 0.05 and the difference favors NCM. Anything else is written as "no difference found at n documents", with the interval.
+- Exclusions fixed now: documents where any system fails to produce a summary; empty summaries count as unsupported and are reported separately.
+- Sample: first N documents of the XSum test split in file order, N set by the probe timing (target 300). No document is chosen by looking at outputs.
+- Seed policy: NCM decoding in the released XSum config uses top_k 1, so the run is repeated once on 20 documents to check it is repeatable; Qwen runs are greedy. State the repeat result.
+
+## Threats to validity
+- Internal: NCM is trained on XSum and Qwen is prompted zero-shot; Qwen's prompt was not tuned; Qwen may have seen XSum in pretraining; NCM decoding uses frequency and adjacency penalties that the Qwen runs do not have.
+- Construct: the scorer is a proxy for human faithfulness judgments; it is validated on AggreFact-XSum, and its errors can differ by system (a scorer trained on older model outputs may under-detect newer error types).
+- Statistical: the sample is documents from one dataset; the interval covers sampling error over documents, not over scorers or prompts.
+- External: XSum is news with one-sentence summaries; results do not transfer to other tasks, languages or long outputs.
+- Reproducibility: NCM is a preprint (arXiv 2610.14162) and the released code needed a three-line CPU patch; the repository commit, package versions and hardware are recorded in the notes file.
 
 ## The shape of it
 ```mermaid
@@ -45,8 +63,9 @@ Every system reads the same truncated article. The scorer is the one new compone
 
 ## Phase 1: Environment and the probe
 Serves: benefits 1, 2
-- [ ] 1.1 Create `~/ncm-study/` (outside every repo) with a venv, a clone of `https://github.com/HazyResearch/ncm`, the XSum checkpoint (`hf download hazyresearch/ncm-checkpoints --include "xsum/*"`) and the XSum data (`hazyresearch/ncm-datasets`, `xsum/*`). Replace `.cuda()`, `map_location="cuda"` and `device="cuda"` with CPU in `scripts/eval_shard.py`. Pin `numpy<2` with torch 2.2.2.
+- [x] 1.1 Create `~/ncm-study/` (outside every repo) with a venv, a clone of `https://github.com/HazyResearch/ncm`, the XSum checkpoint (`hf download hazyresearch/ncm-checkpoints --include "xsum/*"`) and the XSum data (`hazyresearch/ncm-datasets`, `xsum/*`). Replace `.cuda()`, `map_location="cuda"` and `device="cuda"` with CPU in `scripts/eval_shard.py`. Pin `numpy<2` with torch 2.2.2, and `transformers>=4.51,<4.58` with `huggingface_hub<1.0` (transformers 5 refuses torch below 2.6). Install with `uv pip install --python ~/ncm-study/.venv/bin/python`, never a bare `uv pip install` (it targets the active conda base).
   Acceptance: `python scripts/eval_shard.py ... --n 3 --bs 3` exits 0 and writes a pickle with 3 summaries (measured on 10 November: 107 s including model load).
+  Done 10 November 2026: exit 0, pickle with `idxs=[0,1,2]`, 3 hyps and 3 refs, 86.5 s wall including model load at load average 28 to 33; edge `--n 1 --bs 3` exit 0 with text identical to document 0; failure `--checkpoint-dir` missing exit 1 naming `.../does_not_exist/tokenizer.pt`, no pickle. Details, versions and commit `c70274273f` of the clone in `docs/ncm_faithfulness_notes.md`.
   Files: `~/ncm-study/` (not in a repo), `docs/ncm_faithfulness_notes.md`
 - [ ] 1.2 Write `ncm_generate.py` in the workshop repo that runs NCM on documents `i..j`, writes one JSON line per summary (index, article token count, summary, seconds) and prints a flushed line per document. Decode each article from the first 512 GPT-2 tokens with the same tokenizer and save the decoded text so the other systems read identical input.
   Acceptance: 20 documents produced, 20 lines in the log; the median seconds per summary is printed; the first 5 summaries are printed in the log for reading.
@@ -81,7 +100,7 @@ Serves: benefit 2
 
 ## Phase 3: Generate with the other systems
 Serves: benefit 1
-- [ ] 3.1 Write `qwen_generate.py`: Qwen3-0.6B, thinking off, greedy, at most 48 new tokens, prompt "Summarize the article in one sentence.", reading the decoded article text saved by task 1.2. One flushed log line per summary.
+- [ ] 3.1 Write `qwen_generate.py`: Qwen3-0.6B and Qwen3-1.7B, thinking off, greedy, at most 48 new tokens, prompt "Summarize the article in one sentence.", reading the decoded article text saved by task 1.2. One flushed log line per summary.
   Acceptance: 20 summaries on the probe documents, median seconds printed, the first 5 printed for reading.
   Files: `qwen_generate.py`, `data/results/26_ncm_faithfulness/qwen_summaries.jsonl`
 - [ ] 3.2 Add the human reference summary as a control row on the same documents.
@@ -112,6 +131,10 @@ Serves: benefits 1, 3
   Acceptance: the outline diff quotes the numbers from the results file.
   Files: `data/results/RESULTS_ncm_faithfulness.md`, `/Users/ben/Dropbox/projects/deterministic_ai/DETAILED-OUTLINE.md`
 
+- [ ] 4.5 Add the reproducibility record and the claim-evidence map to the results file: the commit of the NCM repo, torch, transformers and numpy versions, the machine (model, cores, RAM), wall-clock per stage, the dataset versions and the threshold; one table with each sentence of the outline edit, the number that supports it and whether it came from this study, the NCM paper (preprint) or a vendor model card.
+  Acceptance: every sentence added to the outline has a row in the claim-evidence map; the results file lists the items above.
+  Files: `data/results/RESULTS_ncm_faithfulness.md`
+
 ### Acceptance Criteria
 **Happy Path** - Given the three score files, When the summary script runs, Then the table and the decision line are produced.
 **Edge Cases** - A system with fewer than 50 scored documents is reported with its count and excluded from the test.
@@ -119,8 +142,8 @@ Serves: benefits 1, 3
 **Non-Functional** - `python -m pytest test_ncm_faithfulness_summary.py` passes and fails when a number in the results file is edited by hand.
 
 ## Open decisions
-- Size-matched autoregressive comparator: fine-tune GPT-2 small on XSum on the Colab T4 (about 124M parameters, hours of GPU time, needs Ben's Colab session) or accept that the paper's own 99M autoregressive baseline has no released checkpoint. Without it the study compares NCM with a larger, zero-shot model only.
-- Whether to add the ELF-B XSum checkpoint (flow model, JAX, 140M) as a second non-autoregressive comparator. About a day of setup for TPU-oriented code; not recommended before the first result.
+- Decided 10 November (Ben): no GPT-2 fine-tuning. The comparison is NCM against larger transformers (Qwen3-0.6B and 1.7B).
+- Whether to add the ELF-B XSum PyTorch checkpoint (a flow model, 837 MB) as a non-autoregressive comparator after the first result.
 
 ## How this reaches users
 The result enters the book through `DETAILED-OUTLINE.md` heading 4.3 and the companion repository's `RESULTS_ncm_faithfulness.md`. A notebook version (26) is built from the numbers this plan prints, as the working rules require, after the script has run.
