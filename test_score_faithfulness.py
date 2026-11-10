@@ -693,6 +693,36 @@ def test_main_decide_refuses_a_validation_file_that_is_not_json(tmp_path, capsys
     assert err.startswith("error:") and "Traceback" not in err
 
 
+def test_require_usable_scorer_returns_the_line_when_usable_and_present_in_the_notes(tmp_path):
+    """The precondition that qwen_generate and the phase 4 summary share: one call, the line back."""
+    v = write_validation(tmp_path)
+    line = sf.decision_line(sf.decide(validation_json()))
+    notes = tmp_path / "notes.md"
+    notes.write_text(f"## 2.3\n\n{line}\n", encoding="utf-8")
+    assert sf.require_usable_scorer(v, notes, {"val": 777, "test": 558}) == line
+
+
+def test_require_usable_scorer_stops_on_a_stop_verdict_even_if_the_notes_hold_the_line(tmp_path):
+    v = write_validation(tmp_path, ba=0.60, lo=0.52, hi=0.68)
+    notes = tmp_path / "notes.md"
+    notes.write_text(sf.decision_line(sf.decide(validation_json(ba=0.60, lo=0.52, hi=0.68))) + "\n", encoding="utf-8")
+    with pytest.raises(sf.UserError) as e:
+        sf.require_usable_scorer(v, notes, None)
+    assert "not usable" in str(e.value)
+
+
+def test_require_usable_scorer_refuses_notes_without_the_line_and_a_missing_validation_file(tmp_path):
+    v = write_validation(tmp_path)
+    notes = tmp_path / "notes.md"
+    notes.write_text("nothing here\n", encoding="utf-8")
+    with pytest.raises(sf.UserError) as e:
+        sf.require_usable_scorer(v, notes, None)
+    assert "Decision 2.3" in str(e.value)
+    with pytest.raises(sf.UserError) as e:
+        sf.require_usable_scorer(tmp_path / "nope.json", notes, None)
+    assert "summarize" in str(e.value)
+
+
 def test_the_committed_notes_hold_the_decision_for_the_committed_validation_file():
     """Phase 3 starts only when this passes: task 2.3's line is in the notes and matches scorer_validation.json."""
     validation = sf.RESULTS / "scorer_validation.json"
