@@ -19,7 +19,7 @@ Asked by Ben on 10 November 2026: "can we create a notebook to test and compare,
 ### Float
 - The ELF-B XSum PyTorch checkpoint (`embedded-language-flows/ELF-B-xsum-torch` on Hugging Face, one 837 MB checkpoint at step 39800 plus `config.yml`; code on the `pytorch_elf` branch of `github.com/lillian039/ELF`) is a second non-autoregressive comparator. It is not on the critical path. File listing read on 10 November; not yet run.
 
-Start first: task 2.1 (phase 1 is done; the 1.3 projection caps NCM generation at 100 documents, see `docs/ncm_faithfulness_notes.md` section 1.3).
+Start first: task 2.2 (phase 1 is done and 2.1 chose MiniCheck-RoBERTa-Large; the 1.3 projection caps NCM generation at 100 documents, see `docs/ncm_faithfulness_notes.md` sections 1.3 and 2.1).
 
 ## Constraints
 - In scope: XSum test documents; four systems (NCM as released, Qwen3-0.6B and Qwen3-1.7B with thinking off, and the human reference summary as a control); one validated scorer; ROUGE-L and seconds per summary reported beside faithfulness.
@@ -42,7 +42,7 @@ Written before any scoring run, following the academic-researcher reporting rule
 
 ## Threats to validity
 - Internal: NCM is trained on XSum and Qwen is prompted zero-shot; Qwen's prompt was not tuned; Qwen may have seen XSum in pretraining; NCM decoding uses frequency and adjacency penalties that the Qwen runs do not have.
-- Construct: the scorer is a proxy for human faithfulness judgments; it is validated on AggreFact-XSum, and its errors can differ by system (a scorer trained on older model outputs may under-detect newer error types). NCM summaries are often ungrammatical (18 of the first 20 on one AI reader's impression, task 1.3) while AggreFact-XSum holds fluent model summaries, so the validation does not test how the scorer treats broken grammar; it may mark a garbled sentence unsupported because it is garbled. Task 4.3 says which kind each example is.
+- Construct: the scorer is a proxy for human faithfulness judgments; it is validated on AggreFact-XSum, and its errors can differ by system (a scorer trained on older model outputs may under-detect newer error types). NCM summaries are often ungrammatical (18 of the first 20 on one AI reader's impression, task 1.3) while AggreFact-XSum holds fluent model summaries, so the validation does not test how the scorer treats broken grammar; it may mark a garbled sentence unsupported because it is garbled. Task 4.3 says which kind each example is. The AggreFact-XSum summaries come from two models, BART (1,185 of 1,335 validation and test rows) and Pegasus (150), both fine-tuned on XSum (task 2.1).
 - Statistical: the sample is documents from one dataset; the interval covers sampling error over documents, not over scorers or prompts.
 - External: XSum is news with one-sentence summaries; results do not transfer to other tasks, languages or long outputs.
 - Reproducibility: NCM is a preprint (arXiv 2610.14162) and the released code needed a seven-line CPU patch (three `.cuda()`, two `map_location`, two `device`); the repository commit, package versions and hardware are recorded in the notes file.
@@ -85,10 +85,13 @@ Serves: benefits 1, 2
 
 ## Phase 2: Validate the scorer
 Serves: benefit 2
-- [ ] 2.1 Choose a faithfulness scorer that runs on this CPU and has a published AggreFact-XSum result. Candidates to check against their own model cards: MiniCheck (RoBERTa-large, Flan-T5-large), AlignScore. Record model, parameter count, licence and the page read.
+- [x] 2.1 Choose a faithfulness scorer that runs on this CPU and has a published AggreFact-XSum result. Candidates to check against their own model cards: MiniCheck (RoBERTa-large, Flan-T5-large), AlignScore. Record model, parameter count, licence and the page read.
   Acceptance: the notes file names one scorer with its parameter count, the URL read and the date read; any figure copied from a card is tagged with who measured it.
+  Done 10 November 2026: chosen MiniCheck-RoBERTa-Large (`lytang/MiniCheck-RoBERTa-Large`), 355,361,794 parameters counted by loading, MIT. Published AggreFact-XSum balanced accuracy 70.8 (threshold 0.5) and 70.2 (threshold tuned on validation), measured by the MiniCheck authors on the 558-example test split, paper arXiv 2404.10774 Tables 2 and 7, read 10 November. Flan-T5-Large (783M, 74.3) is 5 to 28 times slower here, 3.4 GB resident and pushed swap to 91%; AlignScore (71.4) was not run and its card reports no XSum figure. On this CPU both MiniCheck models reproduce the probabilities their cards print (0.9582 and 0.0313 for RoBERTa) to four decimals; RoBERTa peaked at 1.54 GB resident. Spot checks: happy path matches the card; edge case found that a single pass at 512 tokens cuts the whole claim for 11 of the 20 NCM inputs (so the probe's score for document 0 is meaningless); failure case gave a library traceback for a bad model id and HTTP 403 for the gated benchmark. Details and the cost estimate for 2.2 in the notes file, section 2.1.
   Files: `docs/ncm_faithfulness_notes.md`
 - [ ] 2.2 Obtain the AggreFact-XSum labelled examples (document, summary, human label, split) from the benchmark's public release and run the scorer over the test split with a threshold chosen on the validation split only.
+  Data route, from 2.1: `lytang/LLM-AggreFact` on Hugging Face is gated and this machine's login has no access (403), so use `data/aggre_fact_sota.csv` of `github.com/Liyan06/AggreFact` with `origin == xsum`: 777 `val` and 558 `test` rows, the counts in the paper's Table 11. Label 1 = consistent. Run a 20-example probe and read it before either split; estimated 32 minutes for test and 45 for validation at the loads seen.
+  Method, from 2.1: split each document into chunks that leave room for the claim (400 tokens), score each chunk, take the maximum. The claim is never truncated; a single pass at `max_length=512` cuts it for long articles. Load the weights from `revision="refs/pr/1"` (safetensors), run under `~/ncm-study/.venv/bin/python`.
   Acceptance: the notes file prints balanced accuracy on the test split with a 95% interval, the count of examples, and the threshold; a log line per 50 examples.
   Files: `score_faithfulness.py`, `data/results/26_ncm_faithfulness/scorer_validation.json`
 - [ ] 2.3 Decide whether the scorer is usable. If balanced accuracy on the test split is below 0.65 or the interval includes 0.55, stop the plan here and write the result to the notes file.
@@ -97,7 +100,7 @@ Serves: benefit 2
 
 ### Acceptance Criteria
 **Happy Path** - Given the labelled split, When the scorer runs, Then a balanced accuracy with an interval is written.
-**Edge Cases** - An empty summary scores as unsupported and is counted separately.
+**Edge Cases** - An empty summary scores as unsupported and is counted separately. A document plus claim longer than the model's 512-token input is split into chunks and the claim is never cut (a test: 600-token document, 30-token claim, all 30 claim tokens reach the model).
 **Error States** - A failed model download stops with the model id and the HTTP status only.
 **Non-Functional** - Memory below 6 GB at peak, measured with `ps -Ao rss,comm -r | head -3` and quoted in the notes.
 
