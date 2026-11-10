@@ -59,3 +59,43 @@ The three summaries (generated, then the human reference):
 Read as a first impression only, from three documents: document 0 states a risen number of beds that the reference does not mention, and document 2 repeats "beat" and says "a white black man". Whether such claims are unsupported by the article is what phases 2 to 4 measure.
 
 Rough timing, not a measurement for task 1.3: the 29.6 s difference between the 3-document and the 1-document run suggests about 15 s per extra summary at batch size 3 under load 30. Task 1.2 times this properly.
+
+## 1.2 `ncm_generate.py` (10 November 2026)
+
+`ncm_generate.py` runs the released XSum checkpoint on documents `--start` to `--end` (or `--n` from `--start`) and writes one JSON line per summary to `data/results/26_ncm_faithfulness/ncm_summaries.jsonl`. It must run under `~/ncm-study/.venv/bin/python`; the module imports only the standard library, so `test_ncm_generate.py` (41 tests, fake model) runs under the workshop interpreter. The generation code is a copy of the document-conditional path of `scripts/eval_shard.py` (greedy, top-k 1, frequency penalty 2.0, adjacency penalty 5,4,0.5, all read from `config/eval/xsum.yaml`); it does not import the patched script, because that script runs at import time.
+
+### What the data file holds (the plan's wording was not exact)
+
+Each passage in `passages.pickle` is 560 GPT-2 token ids, already padded. Ids 0 to 511 are the article followed by `<|pad|>` (50257); ids 512 to 559 are the human reference summary, `<|endoftext|>` (50256) and padding. Checked on the first 300 documents: every list has length 560, the padding inside the first 512 is always one trailing run, the tail decodes to the entry in `reference_summaries.pickle` (documents 0, 1, 2), and 111 of 300 articles have no padding in the first 512 ids, so the article was cut at 512 or is exactly 512 long. So `len(item)` is always 560 and says nothing about the article. The record therefore holds:
+
+| Field | Meaning |
+|---|---|
+| `article_tokens` | non-padding ids among the first 512; at most 512 |
+| `truncated` | true when those 512 ids hold no padding (the article may have been cut; its full length is not in the file) |
+| `article` | those ids decoded; this is the text the Qwen runs (task 3.1) must read. It never contains the reference summary |
+| `summary`, `seconds`, `batch_size`, `index` | as in the plan; `seconds` is the model call divided by the documents in it, and `--batch-size` defaults to 1, so it is per document |
+
+### Acceptance check (task 1.2)
+
+Measured on 10 November 2026, 13:34 to 13:48. Log of the 20-document run: `~/ncm-study/out/ncm_generate_20.log` (outside the repo).
+
+| Check | Input | Expected | Actual |
+|---|---|---|---|
+| Happy path | `ncm_generate.py --n 20` | 20 JSON lines with article text, 20 `[k/20]` log lines, median printed, first 5 summaries printed | exit 0; 20 lines in the file with indices 0 to 19; 20 `[k/20]` lines in the log; `median seconds per summary: 27.10`; first 5 summaries printed; `skipped: 0`. Separate checks on the file: all 20 saved article texts re-encode with the GPT-2 tokenizer to exactly the non-padding ids the model read; no reference summary appears in any article text; `article_tokens` and `truncated` agree with the data; documents 0, 1, 2 are word-for-word the summaries `eval_shard.py` wrote in task 1.1 (`probe3.pkl`) |
+| Edge: shortest article (60 tokens, document 1) | inside the 20-document run | `article_tokens` 60, `truncated` false, padded to 512 | as expected; 10 of the 20 articles are shorter than 512 tokens (60, 325, 64, 499, 250, 140, 301, 76, 265, 401) and 10 are cut or exactly 512 |
+| Edge: last document, batch larger than the work | `--start 11333 --n 1 --batch-size 3` | exit 0, one record, index 11333 | exit 0; one record, `article_tokens` 72, `batch_size` 1 (the batch held one document); 72.1 s at load average 36 to 51 |
+| Edge: nothing left to do | same with `--resume` on that file | exit 0, no new line, file unchanged | exit 0; `already done: 1; to do: 0`; file still 1 line |
+| Failure: missing checkpoint | `--checkpoint-dir ~/ncm-study/artifacts/does_not_exist` | non-zero exit, path named, no library traceback, no output file | exit 1; `error: checkpoint directory not found: /Users/ben/ncm-study/artifacts/does_not_exist (set --checkpoint-dir)`; no file written |
+| Failure: range past the end | `--start 11333 --n 2` | non-zero exit, clear message, no output file, rejected before the model loads | exit 1; `error: the range 11333..11335 needs 11335 documents but the split has only 11334 documents`; 9.8 s; no file written |
+
+Other failure paths covered by tests with no model: existing output without `--resume` (refused, file untouched), a damaged line under `--resume` (names the line), missing NCM directory, config or data directory (each named), missing torch (says to use `~/ncm-study/.venv/bin/python`), a document that raises (logged `SKIP doc <index>: ...`, others kept, count printed), a batch that raises (each document retried alone), a model that returns the wrong number of summaries. Breaking the flush, or the one-by-one retry, makes the matching tests fail.
+
+### Raw timing, for task 1.3 (not the projection)
+
+| Run | Documents | Seconds per summary | Machine at the time |
+|---|---|---|---|
+| Probe | 1 (document 0) | 9.6 (21 s wall including model load) | load average 15.5, 21.7, 21.0; swap 2.7 of 4.1 GB |
+| 20 documents | 20 | median 27.1, mean 34.4, min 15.2, max 67.4; first ten median 18.4, last ten median 52.7 | load average 12.8 at the start, 36.0 at the end; swap 2.9 of 4.1 GB at the start, 3.7 of 5.1 GB at the end |
+| Last document | 1 (document 11333) | 72.1 | load average 36 to 51; swap 5.3 of 6.1 GB afterwards |
+
+The three runs differ by a factor of seven on near-identical work (one batch of one document each), and the slowdown coincides with the machine's load average and swap use, which grew while the run went on. I did not separate this run's own load from other jobs on this Mac, so these are timings on a loaded machine, not speeds of the model. Memory: one `ps -Ao rss,comm -r` sample mid-run showed 1.2 GB resident; the maximum resident set of the 1.1 run was 1.74 GB. No peak was measured for this script.
