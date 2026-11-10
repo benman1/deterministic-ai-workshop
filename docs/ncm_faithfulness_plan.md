@@ -19,7 +19,7 @@ Asked by Ben on 10 November 2026: "can we create a notebook to test and compare,
 ### Float
 - The ELF-B XSum PyTorch checkpoint (`embedded-language-flows/ELF-B-xsum-torch` on Hugging Face, one 837 MB checkpoint at step 39800 plus `config.yml`; code on the `pytorch_elf` branch of `github.com/lillian039/ELF`) is a second non-autoregressive comparator. It is not on the critical path. File listing read on 10 November; not yet run.
 
-Start first: task 2.3, the decision on the scorer (phase 1 is done, 2.1 chose MiniCheck-RoBERTa-Large and 2.2 measured it: balanced accuracy 0.7043 on the 558 test examples, interval 0.6678 to 0.7401; the 1.3 projection caps NCM generation at 100 documents, see `docs/ncm_faithfulness_notes.md` sections 1.3, 2.1 and 2.2).
+Start first: task 3.1, `qwen_generate.py` (phases 1 and 2 are done; 2.3 found the scorer usable, balanced accuracy 0.7043 on the 558 test examples, interval 0.6678 to 0.7401; the 1.3 projection caps NCM generation at 100 documents, see `docs/ncm_faithfulness_notes.md` sections 1.3, 2.2 and 2.3).
 
 ## Constraints
 - In scope: XSum test documents; four systems (NCM as released, Qwen3-0.6B and Qwen3-1.7B with thinking off, and the human reference summary as a control); one validated scorer; ROUGE-L and seconds per summary reported beside faithfulness.
@@ -33,7 +33,8 @@ Written before any scoring run, following the academic-researcher reporting rule
 - H1: NCM's unsupported-summary share is lower than Qwen3-0.6B's, on the same documents.
 - H2: the same against Qwen3-1.7B.
 - H3: NCM's ROUGE-L is at least as high as both.
-- Primary outcome: share of summaries with at least one sentence below the validated threshold. Secondary: ROUGE-L, median seconds per summary.
+- Primary outcome: share of summaries with at least one sentence below the validated threshold (0.07). Secondary: ROUGE-L, median seconds per summary.
+- Sensitivity (added by task 2.3 on 10 November 2026, before any generated summary was scored): the same share at threshold 0.5, the threshold of the scorer's published figure, reported beside the primary with its Wilson interval. No extra test, and it does not count towards H1, H2 or the Holm correction. The two thresholds trade recall for false alarms differently (notes 2.3), so a reader can see how much the shares depend on the threshold.
 - Test: exact McNemar on paired documents, two-sided, Holm correction over H1 and H2. Report the difference in shares with a paired bootstrap 95% interval. Alpha 0.05.
 - Decision: H1 and H2 count as supported only if both corrected p-values are below 0.05 and the difference favors NCM. Anything else is written as "no difference found at n documents", with the interval.
 - Exclusions fixed now: documents where any system fails to produce a summary; empty summaries count as unsupported and are reported separately.
@@ -42,7 +43,7 @@ Written before any scoring run, following the academic-researcher reporting rule
 
 ## Threats to validity
 - Internal: NCM is trained on XSum and Qwen is prompted zero-shot; Qwen's prompt was not tuned; Qwen may have seen XSum in pretraining; NCM decoding uses frequency and adjacency penalties that the Qwen runs do not have.
-- Construct: the scorer is a proxy for human faithfulness judgments; it is validated on AggreFact-XSum, and its errors can differ by system (a scorer trained on older model outputs may under-detect newer error types). NCM summaries are often ungrammatical (18 of the first 20 on one AI reader's impression, task 1.3) while AggreFact-XSum holds fluent model summaries, so the validation does not test how the scorer treats broken grammar; it may mark a garbled sentence unsupported because it is garbled. Task 4.3 says which kind each example is. The AggreFact-XSum summaries come from two models, BART (1,185 of 1,335 validation and test rows) and Pegasus (150), both fine-tuned on XSum (task 2.1).
+- Construct: the scorer is a proxy for human faithfulness judgments; it is validated on AggreFact-XSum, and its errors can differ by system (a scorer trained on older model outputs may under-detect newer error types). NCM summaries are often ungrammatical (18 of the first 20 on one AI reader's impression, task 1.3) while AggreFact-XSum holds fluent model summaries, so the validation does not test how the scorer treats broken grammar; it may mark a garbled sentence unsupported because it is garbled. The validation summaries are also one sentence each (1,334 of 1,335), so the "any sentence" rule of task 4.1 is untested for longer output. Task 4.3 says which kind each example is. The AggreFact-XSum summaries come from two models, BART (1,185 of 1,335 validation and test rows) and Pegasus (150), both fine-tuned on XSum (task 2.1).
 - Statistical: the sample is documents from one dataset; the interval covers sampling error over documents, not over scorers or prompts.
 - External: XSum is news with one-sentence summaries; results do not transfer to other tasks, languages or long outputs.
 - Reproducibility: NCM is a preprint (arXiv 2610.14162) and the released code needed a seven-line CPU patch (three `.cuda()`, two `map_location`, two `device`); the repository commit, package versions and hardware are recorded in the notes file.
@@ -95,9 +96,10 @@ Serves: benefit 2
   Acceptance: the notes file prints balanced accuracy on the test split with a 95% interval, the count of examples, and the threshold; a log line per 50 examples.
   Done 10 November 2026: all 777 validation and all 558 test rows scored (0 skipped, 0 empty); threshold 0.07, chosen on the validation rows only (validation balanced accuracy 0.6823). **Test balanced accuracy 0.7043, 95% interval 0.6678 to 0.7401** (2,000 bootstrap resamples of 479 articles, seed 20261110; resampling rows gives 0.6684 to 0.7409); at 0.5 it is 0.7112 (0.6762 to 0.7479) against the authors' published 70.8. At 0.07 the scorer finds 53.8% of the unsupported summaries and passes 87.0% of the supported ones; at 0.5 it finds 78.4% and passes 63.9% (notes, section 2.2, for task 2.3). Peak memory 1.48 GB resident. Spot checks: `summarize` rerun gives an identical test block and matches a separate recomputation from the CSV labels; a 557-row scores file is refused with both counts; a missing file and a damaged line each exit 1 in one line. Bug found and fixed at the finish: the bootstrap identified an article by a hash of its text (483 groups) and split four test ids that carry two near-identical texts; it now uses the AggreFact `id` (479), with a test that failed on the old code. 51 tests pass, `ruff check` clean. The test file was scored in pieces because the Mac was suspended in the afternoon and the harness killed three runs; the last 426 rows ran in one 31.8-minute run (notes, "What stopped it").
   Files: `score_faithfulness.py`, `test_score_faithfulness.py`, `data/results/26_ncm_faithfulness/scorer_scores_val.jsonl`, `data/results/26_ncm_faithfulness/scorer_scores_test.jsonl`, `data/results/26_ncm_faithfulness/scorer_validation.json`
-- [ ] 2.3 Decide whether the scorer is usable. If balanced accuracy on the test split is below 0.65 or the interval includes 0.55, stop the plan here and write the result to the notes file.
+- [x] 2.3 Decide whether the scorer is usable. If balanced accuracy on the test split is below 0.65 or the interval includes 0.55, stop the plan here and write the result to the notes file.
   Acceptance: the decision and its numbers are in the notes file, and the next phase checks that line exists before it starts.
-  Files: `docs/ncm_faithfulness_notes.md`
+  Done 10 November 2026: **USABLE.** Test balanced accuracy 0.7043 (limit 0.65), interval over articles 0.6678 to 0.7401 (does not include 0.55; its lower end also clears 0.65), n=558, threshold 0.07. The rule is now code: `python score_faithfulness.py decide` applies it to `scorer_validation.json` and prints the decision line that is in the notes (section 2.3); `decide --check` exits 0 only if that exact line is in the notes file, which is how phases 3 and 4 check it. Inputs recomputed by a separate script from the scores files (threshold 0.07, test 0.7043 and 0.7112 at 0.5). Spot checks: boundaries (interval start exactly 0.55 -> STOP; accuracy exactly 0.65 -> USABLE; 0.6499 -> STOP) and five unusable inputs (partial split, missing file, not JSON, a text where a number belongs, notes without or with a stale line) each exit 1 in one line. 21 new tests failed on the old code; 72 pass, `ruff check` clean. Facts carried into phase 4 (notes 2.3): whatever the threshold, a true gap shows at about 0.41 of its size if the scorer errs equally on every system; the validation holds one-sentence summaries (1,334 of 1,335); the broken-grammar gap stands. Plan edits made with it: the sensitivity result at 0.5 and the Task 3.1 and 4.2 preconditions.
+  Files: `docs/ncm_faithfulness_notes.md`, `score_faithfulness.py`, `test_score_faithfulness.py`
 
 ### Acceptance Criteria
 **Happy Path** - Given the labelled split, When the scorer runs, Then a balanced accuracy with an interval is written.
@@ -108,6 +110,7 @@ Serves: benefit 2
 ## Phase 3: Generate with the other systems
 Serves: benefit 1
 - [ ] 3.1 Write `qwen_generate.py`: Qwen3-0.6B and Qwen3-1.7B, thinking off, greedy, at most 48 new tokens, prompt "Summarize the article in one sentence.", reading the decoded article text saved by task 1.2. One flushed log line per summary.
+  Precondition: `python score_faithfulness.py decide --check` exits 0 (task 2.3's decision line is in the notes file and says USABLE); if it does not, stop.
   Acceptance: 20 summaries on the probe documents, median seconds printed, the first 5 printed for reading.
   Files: `qwen_generate.py`, `data/results/26_ncm_faithfulness/qwen_summaries.jsonl`
 - [ ] 3.2 Add the human reference summary as a control row on the same documents.
@@ -129,7 +132,7 @@ Serves: benefits 1, 3
   Acceptance: `scores.jsonl` has one row per (system, document) with the sentence scores.
   Files: `data/results/26_ncm_faithfulness/scores.jsonl`
 - [ ] 4.2 Compute per system the unsupported share with a Wilson interval, and for each pair of systems an exact McNemar test on the documents scored for both. Add ROUGE-L and median seconds per summary.
-  Acceptance: `data/results/RESULTS_ncm_faithfulness.md` contains one table with these columns, the scorer's validation figure, the document count and the exact commit of each script; every number matches `scores.jsonl` (a test recomputes them).
+  Acceptance: `data/results/RESULTS_ncm_faithfulness.md` contains one table with these columns, the scorer's validation figure, the document count and the exact commit of each script; every number matches `scores.jsonl` (a test recomputes them). Also in the table or beside it, from task 2.3: the unsupported share at threshold 0.5 as a sensitivity column, and per system the number of summaries with more than one sentence (the scorer was validated on one-sentence summaries). The script calls `score_faithfulness.decide` and `require_decision_in_notes` first.
   Files: `data/results/RESULTS_ncm_faithfulness.md`, `test_ncm_faithfulness_summary.py`
 - [ ] 4.3 Read 20 summaries per system by eye and list three unsupported claims per system with the sentence and the article passage, so the table has examples. Label these as read by an AI model.
   Acceptance: the results file has an examples section with the passages quoted.
@@ -145,7 +148,7 @@ Serves: benefits 1, 3
 ### Acceptance Criteria
 **Happy Path** - Given the three score files, When the summary script runs, Then the table and the decision line are produced.
 **Edge Cases** - A system with fewer than 50 scored documents is reported with its count and excluded from the test.
-**Error States** - If the scorer was not validated (task 2.3), the script refuses to run.
+**Error States** - If the scorer was not validated (task 2.3), the script refuses to run: it exits 1 unless `decide --check` would exit 0.
 **Non-Functional** - `python -m pytest test_ncm_faithfulness_summary.py` passes and fails when a number in the results file is edited by hand.
 
 ## Open decisions
