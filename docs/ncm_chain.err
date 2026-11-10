@@ -1,0 +1,21 @@
+Loading config from .wiggumrc
+=== WIGGUM CHAIN MODE (queue: docs/queue.txt) ===
+
+=== Chain plan 1 (queued): docs/ncm_faithfulness_plan.md ===
+Warning: this looks like a Python project but no virtualenv/conda env is active -- activate the project's virtualenv BEFORE launching, or the verify steps (pytest/ruff) run against the wrong interpreter and thrash.
+=== WIGGUM EXECUTE MODE ===
+Input files: docs/ncm_faithfulness_plan.md
+Model: claude default
+Max iterations: 30
+Summary output: docs/ncm_faithfulness_plan_summary.md
+Verification steps:
+  - .venv/bin/python -m pytest -q
+
+--- Phase 1: Diagnostic & Status Sync ---
+  session: 5b2fde0a-d0d9-420f-9bf6-4f54a5b90e43
+  session: 9a03680f-3f20-4949-a0de-1b54b850d24a
+
+--- Phase 2: Iteration 1 of 30 (13 tasks remaining, 0 dropped) ---
+  session: 8a2af8d7-9acd-456c-ac03-98c745165d67 (resumed from 9a03680f-3f20-4949-a0de-1b54b850d24a)
+Committing changes...
+  session: 004947ee-dcb0-4f4a-a100-553b95d37ac1
