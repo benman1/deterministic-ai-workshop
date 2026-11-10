@@ -99,3 +99,60 @@ Other failure paths covered by tests with no model: existing output without `--r
 | Last document | 1 (document 11333) | 72.1 | load average 36 to 51; swap 5.3 of 6.1 GB afterwards |
 
 The three runs differ by a factor of seven on near-identical work (one batch of one document each), and the slowdown coincides with the machine's load average and swap use, which grew while the run went on. I did not separate this run's own load from other jobs on this Mac, so these are timings on a loaded machine, not speeds of the model. Memory: one `ps -Ao rss,comm -r` sample mid-run showed 1.2 GB resident; the maximum resident set of the 1.1 run was 1.74 GB. No peak was measured for this script.
+
+## 1.3 First outputs and timing (10 November 2026)
+
+Read on 10 November 2026, 13:50 to 14:05, from `data/results/26_ncm_faithfulness/ncm_summaries.jsonl` (20 records, indices 0 to 19) and the log `~/ncm-study/out/ncm_generate_20.log`. No document was chosen or dropped after reading the outputs; the sample is still the first N documents in file order.
+
+### Timing and the 300-document projection
+
+The plan's rule: if seconds per summary projects a 300-document run above 120 minutes, stop and record the projection. 120 minutes for 300 documents is 24.00 s per summary. The plan's statistic is the median that `ncm_generate.py` prints (27.10 s). Projection = seconds per summary x 300 / 60.
+
+| Statistic over the 20 summaries | Seconds per summary | 300 documents | Against 120 minutes |
+|---|---|---|---|
+| **median (the plan's figure)** | **27.10** | **135.5 min** | **above** |
+| mean | 34.37 | 171.9 min | above |
+| first ten documents, median | 18.42 | 92.1 min | within |
+| last ten documents, median | 52.67 | 263.4 min | above |
+| fastest document | 15.22 | 76.1 min | within |
+| slowest document | 67.40 | 337.0 min | above |
+| document 11333 alone (task 1.2 edge run) | 72.07 | 360.4 min | above |
+
+**Swap at the time:** 2903.5 of 4096 MB (71%) at the start of the 20-document run, load average 12.8; 3711.75 of 5120 MB (73%) at its end, load average 36.0; 3577.5 of 5120 MB (70%) at 13:54 while this was read, load average 22.7, 35.6, 33.7. Swap stayed below the 90% where builds begin to fail, so swapping is unlikely to be the cause and CPU contention is the likelier one (paging activity was not measured).
+
+**Result: the rule triggers.** The median projects 135.5 minutes and the mean 171.9 minutes, both above 120. Recorded here instead of scaling to 300 documents. The plan's consequence is in task 3.3: stop at 100 documents. At the median that is 100 x 27.10 s = 45.2 minutes (57.3 minutes at the mean; 120.1 minutes if every document took the 72.07 s of the slowest reading). So the pre-registered sample is N = 100, the first 100 test documents in file order.
+
+**What the figure is, and what it is not.** It is a wall time on a loaded Mac, not the speed of the model:
+
+* The wall time varies 4.4 times (15.2 s to 67.4 s) on inputs of identical size: every article is padded to 512 ids, so the model does the same work each time.
+* It does not rise steadily: documents 12 to 14 took 65.4, 67.4 and 62.8 s, documents 16 and 17 took 21.8 and 18.6 s, and document 19 took 62.9 s. That is what a change in other jobs' load looks like.
+* It does not follow article length (Pearson r = -0.27 between seconds and `article_tokens`, n = 20; longer articles were not slower). It follows summary length weakly (r = +0.41 with words in the summary, n = 20; not tested).
+* At 13:53 and 13:54 no `ncm_generate` process was running (`pgrep -f` counted 0), yet the load average was 39.3 and 22.7. The busiest processes by name were three `node` processes (126%, 38% and 32% CPU), so most of the load comes from other work on this machine. This partly answers the open point in section 1.2 about separating the run's own load.
+
+The first ten documents (load average 12.8 at the start of the run) project to 92 minutes, within the limit. So a quieter machine could meet it. The plan's rule uses the measurement made, so N stays 100; a later measurement on a quieter machine would be a new line in this file, not an edit of this one. Peak memory: not measured for this task (1.74 GB maximum resident for the 1.1 run; 1.2 GB in one mid-run sample of the 1.2 run).
+
+### The first outputs
+
+All 20 summaries are one sentence long; none is empty; none was skipped. One reader (an AI model, so a first impression and not a measure) found that only documents 0 and 15 read as grammatical English. The other 18 hold a repeated word, a doubled function word or a garbled phrase, for example document 1 "a number of firearms ammunition and ammunition were seized", document 8 "Shares in shares in BT's share market plunged nearly 6.3% after from telecoms regulator Ofcom said it lost", and document 5, which is mostly word salad ("The familiar with fashion brand brands, wholesaryica, and Repome Rotottica ..."). Whether the content is supported by the article is what phases 2 to 4 measure.
+
+Two things follow for the study:
+
+* **No sign that the CPU port causes the garbling.** ROUGE with the NCM repo's own settings (`rouge_score`, stemmer on, F-measure, as in `scripts/eval_merge.py`) on these 20 summaries against the reference summaries, compared with the paper's Table 2 for NCM on XSum (8 function evaluations, no guidance, no MBR, full test set; read at `arxiv.org/html/2610.14162` on 10 November 2026). The released `config/eval/xsum.yaml` has `cfg_scale: 0.0` (no guidance) and no MBR step; the paper's count of 8 function evaluations for this row was not recounted in the code:
+
+  | | ROUGE-1 | ROUGE-2 | ROUGE-L |
+  |---|---|---|---|
+  | This run, 20 documents (mean, standard error) | 34.8 (3.2) | 12.2 (2.7) | 27.1 (3.1) |
+  | Paper, full test set (measured by the NCM authors) | 35.0 | 12.8 | 28.0 |
+
+  The 20-document scores sit within one standard error of the published ones, so there is no sign that the CPU patch degraded the output (a drop of a few points would not show at n = 20). These ROUGE figures are a sanity check on 20 documents, not the study's ROUGE-L (task 4.2). ROUGE does not penalise the broken grammar, which is why a model can score 28 ROUGE-L and still write "a white black man".
+* **A new construct risk for the scorer.** AggreFact-XSum (task 2.2) holds summaries from fluent models, so validating on it says nothing about how a scorer treats broken grammar. A scorer may mark a garbled sentence unsupported because it is garbled, not because it adds a claim. Task 4.3 should say which kind each unsupported NCM example is. This is added to the plan's threats to validity.
+
+### Acceptance check (task 1.3)
+
+The projection was computed with `~/ncm-study/out/timing_check.py` (outside the repo; it reads the JSONL and refuses an incomplete or damaged file). The formula is above, so it can be redone by hand.
+
+| Check | Input | Expected | Actual |
+|---|---|---|---|
+| Happy path | `ncm_summaries.jsonl`, `--expect 20` | 20 records, median 27.10 as the log printed, projection with the limit verdict | exit 0; 20 records, indices 0 to 19, median 27.10 (the log's `median seconds per summary: 27.10`), 20 `[k/20]` log lines, 20 file lines, 135.5 min, above the limit |
+| Edge: boundary and one record | the limit itself (24.00 s x 300 / 60), and the 1-record file from task 1.2 (document 11333) | exactly 120.0 min; one record handled without a traceback | 120.0 min; the first run **crashed with a `StatisticsError` traceback** on the one-record file (empty first half); fixed to skip the halves with fewer than 2 records, rerun exit 0 with 72.07 s and 360.4 min |
+| Failure: unusable input | missing file; a 1-record file when 20 are expected; a line that is not JSON | non-zero exit, one-line message, no projection | exit 1 each: `file not found: /nonexistent/x.jsonl`; `holds 1 records, expected 20; no projection from an incomplete run`; `bad.jsonl:1: not a record with index and seconds (JSONDecodeError ...)` |
