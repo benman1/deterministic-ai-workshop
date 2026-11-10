@@ -651,15 +651,29 @@ def run_summarize(args, log, expected) -> int:
     return 0
 
 
-def run_decide(args, log, expected) -> int:
-    path = Path(args.validation)
+def load_validation(path: Path) -> dict:
+    """Read scorer_validation.json. Raises UserError, naming the file, when it is missing or not JSON."""
     if not path.is_file():
         raise UserError(f"validation file not found: {path} (run `python score_faithfulness.py summarize` first)")
     try:
-        validation = json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
     except ValueError:
         raise UserError(f"{path} is not valid JSON; rerun `python score_faithfulness.py summarize`") from None
-    d = decide(validation, expected)
+
+
+def require_usable_scorer(validation: Path, notes: Path, expected: Mapping[str, int] | None = EXPECTED) -> str:
+    """The check that phases 3 and 4 run before they start: the same test as `decide --check`, returning the
+    decision line. Raises UserError unless the verdict is USABLE and that exact line is in the notes file."""
+    d = decide(load_validation(validation), expected)
+    if not d["usable"]:
+        raise UserError("the scorer is not usable here; stop the plan at task 2.3 and write the result to the notes file")
+    line = decision_line(d)
+    require_decision_in_notes(line, notes)
+    return line
+
+
+def run_decide(args, log, expected) -> int:
+    d = decide(load_validation(Path(args.validation)), expected)
     line = decision_line(d)
     emit(log, line)
     if not d["usable"]:
