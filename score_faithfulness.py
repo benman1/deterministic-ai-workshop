@@ -11,6 +11,8 @@ reports how often the scorer agrees with them.
     ~/ncm-study/.venv/bin/python score_faithfulness.py score --split test
     ~/ncm-study/.venv/bin/python score_faithfulness.py score --split test --resume --max-seconds 420   # a slice
     python score_faithfulness.py summarize
+    python score_faithfulness.py decide            # the plan's rule on scorer_validation.json; exit 1 on STOP
+    python score_faithfulness.py decide --check    # also require that line in docs/ncm_faithfulness_notes.md
 
 It must run under the interpreter of `~/ncm-study/.venv` (torch 2.2.2). The module imports only the
 standard library at the top, so the tests run under the workshop interpreter with a fake scorer.
@@ -358,6 +360,61 @@ def summarize(val: Sequence[dict], test: Sequence[dict], resamples: int = RESAMP
     }
 
 
+# ---- the decision (task 2.3) -----------------------------------------------------------------
+
+MIN_BALANCED_ACCURACY = 0.65    # the plan: below this on the test cut, the scorer is not used
+CHANCE_FLOOR = 0.55             # the plan: an interval that reaches this cannot be told from a weak scorer
+DEFAULT_NOTES = ROOT / "docs" / "ncm_faithfulness_notes.md"
+DECISION_PREFIX = "Decision 2.3:"
+
+
+def decide(validation: Mapping, expected: Mapping[str, int] | None = None) -> dict:
+    """Apply the plan's rule to the test figure: stop if balanced accuracy is below 0.65 or the interval
+    (the one over whole articles) includes 0.55. Exactly 0.65 does not stop; an interval that starts at 0.55 does."""
+    try:
+        test = validation["test"]
+        ba, n, threshold = float(test["balanced_accuracy"]), int(test["n"]), float(validation["threshold"])
+        lo, hi = (float(x) for x in test["interval_by_article"])
+    except (KeyError, TypeError, ValueError):
+        raise UserError("the validation file does not hold a test balanced accuracy with an interval; "
+                        "run `python score_faithfulness.py summarize` first") from None
+    if expected is not None and n != expected["test"]:
+        raise UserError(f"the validation file covers {n} test rows, expected {expected['test']}; "
+                        f"a partial test split cannot decide (run summarize on the complete files)")
+    reasons = []
+    if ba < MIN_BALANCED_ACCURACY:
+        reasons.append(f"balanced accuracy {ba:.4f} is below {MIN_BALANCED_ACCURACY:.2f}")
+    if lo <= CHANCE_FLOOR <= hi:
+        reasons.append(f"the interval {lo:.4f} to {hi:.4f} includes {CHANCE_FLOOR:.2f}")
+    return {"usable": not reasons, "reasons": reasons, "balanced_accuracy": ba, "interval": (lo, hi), "n": n,
+            "threshold": threshold}
+
+
+def decision_line(d: Mapping) -> str:
+    """The one line that goes in the notes file. `decide --check` looks for exactly this line."""
+    lo, hi = d["interval"]
+    line = (f"{DECISION_PREFIX} {'USABLE' if d['usable'] else 'STOP'}. Test balanced accuracy {d['balanced_accuracy']:.4f}, "
+            f"95% interval by article {lo:.4f} to {hi:.4f}, n={d['n']}, threshold {d['threshold']:.2f}. "
+            f"Rule: stop below {MIN_BALANCED_ACCURACY:.2f} or when the interval includes {CHANCE_FLOOR:.2f}.")
+    return line + (" Reasons: " + "; ".join(d["reasons"]) + "." if d["reasons"] else "")
+
+
+def require_decision_in_notes(line: str, notes: Path) -> None:
+    """Raise unless `line` is a line of the notes file on its own (markdown bold around it is allowed)."""
+    try:
+        text = Path(notes).read_text(encoding="utf-8")
+    except OSError as e:
+        raise UserError(f"notes file not readable: {notes} ({e.strerror or type(e).__name__})") from None
+    found = [ln.strip().strip("*").strip() for ln in text.splitlines()]
+    if line in found:
+        return
+    if any(ln.startswith(DECISION_PREFIX) for ln in found):
+        raise UserError(f"{notes} has a '{DECISION_PREFIX}' line that does not match scorer_validation.json; "
+                        "replace it with the output of `python score_faithfulness.py decide`")
+    raise UserError(f"{notes} has no line starting '{DECISION_PREFIX}'; add the output of "
+                    "`python score_faithfulness.py decide` (task 2.3)")
+
+
 # ---- the loop --------------------------------------------------------------------------------
 
 def peak_rss_gb() -> float:
@@ -513,6 +570,12 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--out", default=str(RESULTS / "scorer_validation.json"))
     m.add_argument("--resamples", type=int, default=RESAMPLES)
     m.add_argument("--seed", type=int, default=SEED)
+    d = sub.add_parser("decide", help="apply the plan's rule (stop below 0.65 or an interval that includes 0.55) to the "
+                                      "validation JSON and print the decision line; exit 1 on STOP")
+    d.add_argument("--validation", default=str(RESULTS / "scorer_validation.json"))
+    d.add_argument("--check", action="store_true",
+                   help="also require that line in --notes (phase 3 and 4 run this before they start)")
+    d.add_argument("--notes", default=str(DEFAULT_NOTES))
     return p
 
 
@@ -588,6 +651,24 @@ def run_summarize(args, log, expected) -> int:
     return 0
 
 
+def run_decide(args, log, expected) -> int:
+    path = Path(args.validation)
+    if not path.is_file():
+        raise UserError(f"validation file not found: {path} (run `python score_faithfulness.py summarize` first)")
+    try:
+        validation = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        raise UserError(f"{path} is not valid JSON; rerun `python score_faithfulness.py summarize`") from None
+    d = decide(validation, expected)
+    line = decision_line(d)
+    emit(log, line)
+    if not d["usable"]:
+        raise UserError("the scorer is not usable here; stop the plan at task 2.3 and write the result to the notes file")
+    if args.check:
+        require_decision_in_notes(line, Path(args.notes))
+    return 0
+
+
 def main(argv: list[str] | None = None, loader: Callable[[argparse.Namespace], Scorer] = load_scorer,
          log: TextIO | None = None, expected: Mapping[str, int] | None = EXPECTED) -> int:
     log = log or sys.stdout
@@ -595,6 +676,8 @@ def main(argv: list[str] | None = None, loader: Callable[[argparse.Namespace], S
     try:
         if args.command == "score":
             return run_score(args, loader, log, expected)
+        if args.command == "decide":
+            return run_decide(args, log, expected)
         return run_summarize(args, log, expected)
     except UserError as e:
         print(f"error: {e}", file=sys.stderr)
