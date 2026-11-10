@@ -561,6 +561,146 @@ def test_main_summarize_refuses_a_missing_or_short_score_file(tmp_path):
     assert not (tmp_path / "o.json").exists()
 
 
+# ---- the decision (task 2.3): is the scorer usable? ----------------------------------------------------
+
+def validation_json(ba=0.7043, lo=0.6678, hi=0.7401, n=558, threshold=0.07, row_interval=None):
+    """The parts of scorer_validation.json that the decision reads."""
+    return {"threshold": threshold, "val": {"n": 777, "balanced_accuracy": 0.6823},
+            "test": {"n": n, "n_articles": 479, "balanced_accuracy": ba,
+                     "interval_by_article": [lo, hi], "interval_by_row": row_interval or [lo, hi]}}
+
+
+def test_decide_accepts_a_scorer_above_both_limits():
+    d = sf.decide(validation_json())
+    assert d["usable"] is True and d["reasons"] == []
+
+
+def test_decide_stops_when_balanced_accuracy_is_below_0_65():
+    d = sf.decide(validation_json(ba=0.6499, lo=0.60, hi=0.70))
+    assert d["usable"] is False and any("0.65" in r for r in d["reasons"])
+
+
+def test_decide_stops_when_the_interval_includes_0_55():
+    d = sf.decide(validation_json(ba=0.70, lo=0.54, hi=0.76))
+    assert d["usable"] is False and any("0.55" in r for r in d["reasons"])
+
+
+def test_decide_boundaries_follow_the_wording_of_the_rule():
+    # "below 0.65" stops; exactly 0.65 does not. "the interval includes 0.55" stops; a lower bound of exactly 0.55 does.
+    assert sf.decide(validation_json(ba=0.65, lo=0.60, hi=0.70))["usable"] is True
+    assert sf.decide(validation_json(ba=0.70, lo=0.55, hi=0.76))["usable"] is False
+    assert sf.decide(validation_json(ba=0.70, lo=0.5501, hi=0.76))["usable"] is True
+
+
+def test_decide_reports_both_reasons_when_both_apply():
+    d = sf.decide(validation_json(ba=0.60, lo=0.52, hi=0.68))
+    assert len(d["reasons"]) == 2
+
+
+def test_decide_reads_the_interval_over_articles_not_over_rows():
+    d = sf.decide(validation_json(row_interval=[0.50, 0.80]))
+    assert d["usable"] is True
+
+
+def test_decide_refuses_a_summary_of_a_partial_test_split():
+    with pytest.raises(sf.UserError) as e:
+        sf.decide(validation_json(n=557), expected=sf.EXPECTED)
+    assert "557" in str(e.value) and "558" in str(e.value)
+
+
+@pytest.mark.parametrize("damaged", [{}, {"threshold": 0.07}, {"threshold": 0.07, "test": {}},
+                                     {"threshold": 0.07, "test": {"n": 558, "balanced_accuracy": 0.7}},
+                                     {"threshold": 0.07, "test": {"n": 558, "balanced_accuracy": "high",
+                                                                  "interval_by_article": [0.6, 0.7]}}])
+def test_decide_refuses_a_summary_without_the_numbers_it_needs(damaged):
+    with pytest.raises(sf.UserError) as e:
+        sf.decide(damaged)
+    assert "summarize" in str(e.value)
+
+
+def test_decision_line_carries_the_verdict_and_the_numbers():
+    line = sf.decision_line(sf.decide(validation_json()))
+    assert "\n" not in line
+    for part in ("Decision 2.3", "USABLE", "0.7043", "0.6678", "0.7401", "n=558", "threshold 0.07", "0.65", "0.55"):
+        assert part in line
+    stop = sf.decision_line(sf.decide(validation_json(ba=0.60, lo=0.52, hi=0.68)))
+    assert "STOP" in stop and "USABLE" not in stop and "0.6000" in stop
+
+
+def write_validation(tmp_path, **kw):
+    p = tmp_path / "scorer_validation.json"
+    p.write_text(json.dumps(validation_json(**kw)), encoding="utf-8")
+    return p
+
+
+def test_main_decide_prints_the_line_and_exits_0_when_usable(tmp_path):
+    log = Recorder()
+    code = sf.main(["decide", "--validation", str(write_validation(tmp_path))], log=log, expected={"val": 777, "test": 558})
+    assert code == 0 and len(log.lines) == 1 and log.lines[0].startswith("Decision 2.3: USABLE")
+
+
+def test_main_decide_exits_1_and_says_stop_when_the_scorer_is_not_usable(tmp_path, capsys):
+    log = Recorder()
+    code = sf.main(["decide", "--validation", str(write_validation(tmp_path, ba=0.60, lo=0.52, hi=0.68))], log=log)
+    assert code == 1 and log.lines[0].startswith("Decision 2.3: STOP")
+    assert capsys.readouterr().err.startswith("error:")
+
+
+def test_main_decide_check_needs_the_line_in_the_notes(tmp_path, capsys):
+    v = write_validation(tmp_path)
+    line = sf.decision_line(sf.decide(validation_json()))
+    notes = tmp_path / "notes.md"
+    args = ["decide", "--validation", str(v), "--check", "--notes", str(notes)]
+    notes.write_text("## 2.3\n\nno decision yet\n", encoding="utf-8")
+    assert sf.main(args, log=Recorder()) == 1
+    assert "no line" in capsys.readouterr().err
+    notes.write_text(f"## 2.3\n\n{line}\n", encoding="utf-8")
+    assert sf.main(args, log=Recorder()) == 0
+    notes.write_text(f"## 2.3\n\n**{line}**\n", encoding="utf-8")          # bold is still the line
+    assert sf.main(args, log=Recorder()) == 0
+
+
+def test_main_decide_check_refuses_a_line_from_other_numbers(tmp_path, capsys):
+    v = write_validation(tmp_path)
+    stale = sf.decision_line(sf.decide(validation_json(ba=0.7100, lo=0.6700, hi=0.7500)))
+    notes = tmp_path / "notes.md"
+    notes.write_text(f"{stale}\n", encoding="utf-8")
+    assert sf.main(["decide", "--validation", str(v), "--check", "--notes", str(notes)], log=Recorder()) == 1
+    assert "does not match" in capsys.readouterr().err
+
+
+def test_main_decide_check_does_not_accept_the_line_quoted_inside_a_sentence(tmp_path):
+    v = write_validation(tmp_path)
+    line = sf.decision_line(sf.decide(validation_json()))
+    notes = tmp_path / "notes.md"
+    notes.write_text(f"The old text said: {line} but that was a draft.\n", encoding="utf-8")
+    assert sf.main(["decide", "--validation", str(v), "--check", "--notes", str(notes)], log=Recorder()) == 1
+
+
+def test_main_decide_check_fails_on_a_missing_validation_or_notes_file(tmp_path, capsys):
+    assert sf.main(["decide", "--validation", str(tmp_path / "nope.json")], log=Recorder()) == 1
+    assert "summarize" in capsys.readouterr().err
+    v = write_validation(tmp_path)
+    assert sf.main(["decide", "--validation", str(v), "--check", "--notes", str(tmp_path / "none.md")], log=Recorder()) == 1
+    assert capsys.readouterr().err.startswith("error:")
+
+
+def test_main_decide_refuses_a_validation_file_that_is_not_json(tmp_path, capsys):
+    p = tmp_path / "scorer_validation.json"
+    p.write_text("{not json", encoding="utf-8")
+    assert sf.main(["decide", "--validation", str(p)], log=Recorder()) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:") and "Traceback" not in err
+
+
+def test_the_committed_notes_hold_the_decision_for_the_committed_validation_file():
+    """Phase 3 starts only when this passes: task 2.3's line is in the notes and matches scorer_validation.json."""
+    validation = sf.RESULTS / "scorer_validation.json"
+    if not validation.is_file():
+        pytest.skip("scorer_validation.json is not in this checkout")
+    assert sf.main(["decide", "--check"], log=Recorder()) == 0
+
+
 # ---- a time budget: stop cleanly, count what is left, lose nothing ---------------------------------
 
 class Ticker:
