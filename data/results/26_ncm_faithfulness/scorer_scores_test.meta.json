@@ -1,0 +1,20 @@
+{
+  "runs": [
+    {
+      "split": "test",
+      "rows": "0..557",
+      "scored": 39,
+      "skipped": 0,
+      "remaining": 519,
+      "model": "lytang/MiniCheck-RoBERTa-Large revision refs/pr/1 (weights commit b773ffe285110d560f3261ad1f0183f14a954d5f), 355,361,794 parameters, torch 2.2.2, 4 threads",
+      "chunk_tokens": 400,
+      "script_commit": "e71b26d2bb (script modified since)",
+      "script_sha256": "882433a49031da57329ccb1f1ec934668d4870ac211c0f15cd82ba850e4a40dd",
+      "data_sha256": "41084544be2303909cedd0fbea40f7322d5ac058d699179a6d80d43d76e5aba4",
+      "started": "2026-11-10 16:34:46",
+      "wall_seconds": 433.8,
+      "peak_rss_gb": 1.57,
+      "machine_after": "load average 13.8, 18.9, 30.6; swap 2375.50M of 4096.00M"
+    }
+  ]
+}
