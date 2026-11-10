@@ -19,7 +19,7 @@ Asked by Ben on 10 November 2026: "can we create a notebook to test and compare,
 ### Float
 - The ELF-B XSum PyTorch checkpoint (`embedded-language-flows/ELF-B-xsum-torch` on Hugging Face, one 837 MB checkpoint at step 39800 plus `config.yml`; code on the `pytorch_elf` branch of `github.com/lillian039/ELF`) is a second non-autoregressive comparator. It is not on the critical path. File listing read on 10 November; not yet run.
 
-Start first: task 1.1.
+Start first: task 1.3 (1.1 and 1.2 are done).
 
 ## Constraints
 - In scope: XSum test documents; four systems (NCM as released, Qwen3-0.6B and Qwen3-1.7B with thinking off, and the human reference summary as a control); one validated scorer; ROUGE-L and seconds per summary reported beside faithfulness.
@@ -67,16 +67,18 @@ Serves: benefits 1, 2
   Acceptance: `python scripts/eval_shard.py ... --n 3 --bs 3` exits 0 and writes a pickle with 3 summaries (measured on 10 November: 107 s including model load).
   Done 10 November 2026: exit 0, pickle with `idxs=[0,1,2]`, 3 hyps and 3 refs, 86.5 s wall including model load at load average 28 to 33; edge `--n 1 --bs 3` exit 0 with text identical to document 0; failure `--checkpoint-dir` missing exit 1 naming `.../does_not_exist/tokenizer.pt`, no pickle. Details, versions and commit `c70274273f` of the clone in `docs/ncm_faithfulness_notes.md`.
   Files: `~/ncm-study/` (not in a repo), `docs/ncm_faithfulness_notes.md`
-- [ ] 1.2 Write `ncm_generate.py` in the workshop repo that runs NCM on documents `i..j`, writes one JSON line per summary (index, article token count, summary, seconds) and prints a flushed line per document. Decode each article from the first 512 GPT-2 tokens with the same tokenizer and save the decoded text so the other systems read identical input.
+- [x] 1.2 Write `ncm_generate.py` in the workshop repo that runs NCM on documents `i..j`, writes one JSON line per summary (index, article token count, summary, seconds) and prints a flushed line per document. Decode each article from the first 512 GPT-2 tokens with the same tokenizer and save the decoded text so the other systems read identical input.
   Acceptance: 20 documents produced, 20 lines in the log; the median seconds per summary is printed; the first 5 summaries are printed in the log for reading.
-  Files: `ncm_generate.py`, `data/results/26_ncm_faithfulness/ncm_summaries.jsonl`
+  Done 10 November 2026: `--n 20` exit 0; 20 lines in `ncm_summaries.jsonl` (indices 0 to 19), 20 `[k/20]` lines in the log, `median seconds per summary: 27.10`, first 5 summaries printed, `skipped: 0`. The saved `article` text re-encodes to exactly the ids the model read for all 20, contains no reference summary, and documents 0 to 2 match `eval_shard.py` word for word. Edge: last document (11333) with `--batch-size 3` exit 0, `--resume` with nothing left exit 0; failure: missing checkpoint exit 1 naming the path with no traceback, range past the split exit 1 before the model loads. 41 tests in `test_ncm_generate.py`, full suite 304 passed, `ruff check` clean. Timings (9.6 s, 27.1 s, 72.1 s per summary on near-identical work) follow the machine's load and are in the notes file, section 1.2.
+  Correction found while reading the data: each passage is 560 ids, the article padded to 512 and then the reference summary, so `len(item)` is always 560. "Article token count" is therefore the number of non-padding ids among the first 512 (`article_tokens`), with `truncated` true when the article fills all 512. The Qwen runs read the `article` field of this file.
+  Files: `ncm_generate.py`, `test_ncm_generate.py`, `data/results/26_ncm_faithfulness/ncm_summaries.jsonl`, `docs/ncm_faithfulness_notes.md`
 - [ ] 1.3 Read the first outputs and the timing. If seconds per summary projects a 300-document run above 120 minutes, stop and record the projection in the notes file instead of continuing.
   Acceptance: `docs/ncm_faithfulness_notes.md` states the measured seconds per summary, the 300-document projection and the swap figure at the time.
   Files: `docs/ncm_faithfulness_notes.md`
 
 ### Acceptance Criteria
 **Happy Path** - Given the checkpoint and data, When `ncm_generate.py --n 20` runs, Then 20 summaries and 20 article texts are written.
-**Edge Cases** - An article shorter than 512 tokens is padded as the evaluation script does; a document that fails is logged with its index and skipped, and the count of skips is printed.
+**Edge Cases** - An article shorter than 512 tokens is padded as the evaluation script does (the data file already pads it; the script pads a shorter list itself); a document that fails is logged with its index and skipped, and the count of skips is printed.
 **Error States** - A missing checkpoint fails with the path named, with no traceback of library internals.
 **Non-Functional** - `ruff check` passes on new files; every log line is flushed.
 
