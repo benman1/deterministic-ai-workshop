@@ -219,3 +219,61 @@ Phase 2's limit is 6 GB at peak; both are under it. The swap rise after the Flan
 * **Never truncate the claim.** Split the document into chunks that leave room for the claim (the authors use 400 tokens for RoBERTa), score each chunk against the claim and take the maximum, as `minicheck/inference.py` does. A test must show that a 600-token document with a 30-token claim keeps all 30 claim tokens.
 * **What gets validated** is the procedure the study uses (this chunking, the threshold chosen on `val`), not the authors' figure.
 * **Errors.** A failed download stops with the model id and the HTTP status only (phase 2 criterion).
+
+## 2.2 Scoring AggreFact-XSum (10 November 2026): in progress, test split 132 of 558
+
+**Status: not done.** The scorer and its tests are written, the validation split is scored in full, and the test split is scored for rows 0 to 131 only. The task's acceptance criterion (balanced accuracy on the test split with an interval) is not met, so task 2.2 stays open and **no test-split accuracy is reported here**. The cause is the machine, not the code: see "What stopped it".
+
+### What was built
+
+`score_faithfulness.py` (`score` and `summarize` commands) and `test_score_faithfulness.py` (50 tests, fake scorer, one test with the real RoBERTa tokenizer when cached; `ruff check` clean). The method is the one in the 2.1 notes: chunks of at most 400 tokens (fewer when a long claim needs room), every chunk scored with the whole claim, the maximum taken. The length of each input is measured before the model is called and an input over 512 tokens is refused, so the claim is never cut. Three choices the plan did not fix:
+
+* **Sentences are found with a regular expression, not NLTK** (the MiniCheck code uses NLTK), so a chunk boundary can fall in a different place from the authors'. What is validated is the procedure this study runs.
+* **Threshold rule, written before any scoring:** from 0.01 to 0.99 in steps of 0.01, the highest balanced accuracy on the validation cut, ties nearest 0.5; "supported" means probability above the threshold (MiniCheck's own `prob > 0.5`). The test cut is scored with that threshold unchanged. The summary also prints the test figure at 0.5, which is the protocol of the paper's Table 2.
+* **Interval:** percentile bootstrap, 2,000 resamples, seed 20261110. Rows of one article are not independent (702 articles in the 777 validation rows; 479 in the 558 test rows by the 2.1 count), so the interval that counts is the one that resamples whole articles; the row-level interval is printed beside it.
+
+Data: `aggre_fact_sota.csv` from `github.com/Liyan06/AggreFact`, fetched with the `curl` command in the script's error message to `~/ncm-study/data/aggrefact/` (outside the repo, no licence declared); sha256 `41084544be2303909cedd0fbea40f7322d5ac058d699179a6d80d43d76e5aba4`, identical to the copy `gh api` returned; the file's last commit is `870a4b825bf3c0f4c5942a6637082fa611269a01` (15 June 2022). The scores files hold row, id, label and probability only, never article text.
+
+### The 20-row probe (read before either split)
+
+20 validation rows, 14.3 s median per example (5.5 to 22.6 s) at load averages of 115 to 390, longest input 437 tokens, peak resident set 1.54 GB. Balanced accuracy at 0.5 on those 20 was 0.70, which at n = 20 says nothing beyond "not broken". Eight of the 20 rows were one chunk; for those the script's probability equals the 2.1 probe's single pass over the raw text to five decimals (largest difference 0.00000, same token counts), so the chunking and joining code does not change the text the model reads. Two supported rows (2 and 6) scored 0.04 and 0.007; the check above shows that is the model's reading, not a pipeline fault.
+
+### Validation split: complete (777 rows)
+
+| Item | Value |
+|---|---|
+| Rows | 777: 394 supported, 383 unsupported; 702 articles; no empty summary or article; none skipped |
+| Chunks per example | 1: 460, 2: 255, 3: 40, 4: 16, 5: 6 |
+| Longest input | 456 tokens (limit 512) |
+| Seconds per example | median 7.53; the per-row seconds sum to 2.08 hours |
+| Balanced accuracy at 0.5 | 0.6677 |
+| **Threshold chosen on this split** | **0.07**, balanced accuracy 0.6823 |
+| Peak memory | 1,569,308,672 bytes maximum resident set (`/usr/bin/time -l`); one `ps -Ao rss,comm` sample mid-run: 1.29 GB. Under the 6 GB limit |
+
+The balanced accuracy curve on the validation split is flat: 0.66 to 0.67 for every threshold from 0.1 to 0.7 (0.6686 at 0.1, 0.6684 at 0.2 and 0.4, 0.6677 at 0.5, 0.6599 at 0.7), falling to 0.644 at 0.8 and 0.634 at 0.9. A maximum over 99 thresholds on a curve this flat gains about 1.5 points from noise; the rule was kept as written. This validation figure is on a different cut from the paper's 70.8 (test cut, threshold 0.5), so the two are not comparable until the test split is done.
+
+### Test split: 132 of 558 rows scored (rows 0 to 131, contiguous, none flagged, longest input 448 tokens)
+
+Scored in three pieces, 39 + 69 + 24 rows (slices started 16:35, 16:43 and 17:35; the last row was written at 19:00). The last two ended by being killed by the tool harness, not by the script; the file holds whole lines only (read back: 132 parseable, contiguous). To finish:
+
+```
+~/ncm-study/out/run_slice.sh test 3000        # repeat until the log says "remaining: 0"
+python score_faithfulness.py summarize        # threshold from val, test figure with intervals, writes scorer_validation.json
+```
+(`run_slice.sh` runs `~/ncm-study/.venv/bin/python score_faithfulness.py score --split test --resume --max-seconds <n>` under `/usr/bin/time -l` and appends to `~/ncm-study/out/scorer_test.log`.) 426 rows remain: about 50 minutes of compute at 7 s per row.
+
+### What stopped it
+
+* **The Mac was suspended for most of the afternoon.** Between 16:43 and 19:00 the two killed slices logged 93 rows whose own timings sum to a few minutes; the process had used 3 minutes 58 seconds of CPU in 69 minutes of wall time at 18:44; a 270-second wait loop overran its 290-second limit; `uptime` kept counting. I did not read the power log (`pmset -g log` did not return within 120 s) and changed no power setting. The read-only `pmset -g assertions` showed `PreventSystemSleep` and `PreventUserIdleSystemSleep` both 0 at 17:50. The earlier gaps (val run, 15:47 to 16:07) look the same.
+* **The first background chain hit the harness's 2-hour cap** at 16:27 with 748 of 777 validation rows done and was not restarted as a background job; the last 29 rows were finished in a foreground slice. Because that run was killed, it wrote no run record: its details are in `~/ncm-study/out/scorer_val.log`, and the script that produced those 748 rows has sha256 `fad4faa6f25420a84c526dc034c2ddf1c5850ba6398f277246f6ad312d5592b4` (the version before `--max-seconds` was added; scoring code identical). The current script's sha256 is recorded in each later run record.
+* **A bug found and fixed on the way:** the new `--max-seconds` budget first used `time.perf_counter()`, which does not advance while the Mac sleeps on macOS, so a suspended slice never reached its budget. The budget now uses the wall clock (a test with a frozen clock fails on the old code); per-row seconds still use the sleep-blind clock, so they measure compute.
+* **Cost estimate was off by a factor of 1.6 to 4, from load:** 2.1 estimated about 77 minutes for both splits at 7.6 ms per token; the validation split took 2.08 hours of compute (7.5 s per example median), at load averages that ranged from 13 to 390.
+
+### Acceptance check (task 2.2, so far)
+
+| Check | Input | Expected | Actual |
+|---|---|---|---|
+| Happy path | the model card's two examples through `score_example` (chunked code path) | 0.9582 and 0.0313, as the card prints | 0.9582 and 0.0313 (differences under 0.0001), 1 chunk, 28 and 26 tokens; the 777 validation rows scored with one log line each and a progress line every 50 |
+| Edge: long input | a 600-token article and a 30-token claim; the real RoBERTa tokenizer on a 700-token article | all claim tokens reach the model, input at most 512 | tests pass (fake and real tokenizer); in the validation run 62 of 777 rows needed 3 to 5 chunks, longest input 456; mutating the code to one pass, or to no length check, makes the matching tests fail. An empty summary scores 0.0, flag `empty_summary`, no model call |
+| Failure: unusable input | `--model-id lytang/MiniCheck-Does-Not-Exist`; a missing data file; a data file without the 558 test rows; an existing output without `--resume` | non-zero exit, one line, model id and HTTP status only, no output file | exit 1 each: `error: could not download lytang/MiniCheck-Does-Not-Exist (HTTP 404)`; `error: AggreFact file not found: /nonexistent/x.csv (get it with: curl -L -o ...)`; `error: ... holds 0 xsum test rows, expected 558: this is not the split the study validates on`; `error: ... already exists; add --resume ...`. The file of the live run was untouched |
+| Acceptance criterion | balanced accuracy on the test split with a 95% interval, the count, the threshold, a log line per 50 examples | printed in this file | **not met**: test split 132 of 558. Log lines per 50 examples: met |
