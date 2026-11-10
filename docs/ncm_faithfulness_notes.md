@@ -275,7 +275,7 @@ The per-row seconds of the 558 test rows sum to 0.84 hours of compute (median 3.
 | Machine after the last run | load average 7.7, 8.5, 15.6; swap 2765.75 MB of 4096 MB |
 | Code | the scores were produced by `score_faithfulness.py` at commit `125a7ac3db` (run record in `scorer_scores_test.meta.json`, script sha256 prefix `d6fc16bd69aa`); `summarize` afterwards changed only how an article is identified for the interval (see "Interval" above), not the scoring |
 
-Two things for task 2.3 and phase 4, stated as facts and not decided here:
+Two things for task 2.3 and phase 4, stated as facts and not decided here (section 2.3 below takes them up):
 
 * **The point estimate is almost flat in the threshold, the error profile is not.** At 0.07 the scorer finds 53.8% of the unsupported summaries and passes 87.0% of the supported ones; at 0.5 it finds 78.4% and passes 63.9%. The balanced accuracy differs by 0.7 points. Phase 4's primary outcome counts a summary as unsupported when a sentence scores below the validated threshold, so the share it reports at 0.07 would under-count unsupported summaries by about half, equally for every system if the scorer's errors do not differ by system. The threshold rule was fixed before scoring and is not changed here.
 * **The scorer was validated on fluent BART and Pegasus summaries** (task 2.1); this result does not say how it treats the broken grammar of NCM output (threats to validity, construct).
@@ -301,3 +301,39 @@ To rerun the summary: `python score_faithfulness.py summarize` (about a second; 
 | Finishing step, failure | a missing scores file; a scores file with a damaged second line | exit 1, one line, no traceback | `error: score file not found: .../nope.jsonl (run score --split val and score --split test first)`; `error: .../bad.jsonl line 2 is not a score record; fix or remove it`; exit 1 each |
 | Bug found at the finish | rows with one article id and different text hashes | one article | failed on the old code (8 groups, 4 expected), passes now; 51 tests pass, `ruff check` clean |
 | **Acceptance criterion** | balanced accuracy on the test split with a 95% interval, the count, the threshold, a log line per 50 examples | printed in this file | **met**: 0.7043, interval 0.6678 to 0.7401, 558 examples, threshold 0.07, in "Result on the test split"; a progress line every 50 rows (`progress 50/426`, `100/426`, ... `400/426`) in `~/ncm-study/out/scorer_test.log` |
+
+## 2.3 The decision on the scorer (10 November 2026): usable
+
+The plan's rule: stop if balanced accuracy on the test split is below 0.65 or the interval includes 0.55. `python score_faithfulness.py decide` applies it to `data/results/26_ncm_faithfulness/scorer_validation.json` (the interval that counts is the one over whole articles, as in 2.2) and prints this line, which is the decision:
+
+Decision 2.3: USABLE. Test balanced accuracy 0.7043, 95% interval by article 0.6678 to 0.7401, n=558, threshold 0.07. Rule: stop below 0.65 or when the interval includes 0.55.
+
+| Item | Value | Limit | Result |
+|---|---|---|---|
+| Test balanced accuracy at the validated threshold (0.07) | 0.7043 (558 examples, 479 articles) | at least 0.65 | passes, 0.054 above |
+| Lower end of the 95% interval over articles | 0.6678 | above 0.55 | passes, 0.118 above; the interval does not include 0.55 |
+| Interval over rows, as a cross-check | 0.6684 to 0.7409 | above 0.55 | passes |
+| Lower end against the accuracy limit | 0.6678 | at least 0.65 | even the bottom of the interval clears 0.65 |
+| At the paper's threshold 0.5, for comparison | 0.7112 (0.6762 to 0.7479) | not part of the rule | published figure 70.8, measured by the MiniCheck authors |
+
+The inputs were recomputed with a separate script that does not import `score_faithfulness.py`: the best threshold on the 777 validation rows is 0.07 (balanced accuracy 0.6823), and the 558 test rows give 0.7043 at 0.07 and 0.7112 at 0.5, the same as the JSON.
+
+**How the next phase checks this line.** `python score_faithfulness.py decide --check` recomputes the line from `scorer_validation.json` and exits 0 only if the verdict is USABLE and that exact line is in this file on its own line (bold around it is allowed). It exits 1 with one message if the line is missing, if a `Decision 2.3:` line is here but carries other numbers (the validation was rerun), or if the verdict is STOP. Task 3.1 now lists it as a precondition, and the summary script of task 4.2 is to call the same function before it writes anything (not yet written). `test_the_committed_notes_hold_the_decision_for_the_committed_validation_file` fails if this line goes stale.
+
+### What "usable" covers, stated as facts
+
+* **It means the pre-registered rule is met.** It does not say the scorer is right about any one summary: at 0.07 it finds 147 of the 273 unsupported summaries (53.8%) and passes 248 of the 285 supported ones (87.0%).
+* **Whatever the threshold, the measured difference between two systems is about 0.41 of the true one, if the scorer errs equally on every system.** A summary is flagged with probability recall on unsupported summaries if it is unsupported and with the false alarm rate if it is supported, so the expected flagged share is `J * u + FPR` for a true unsupported share `u`, where `J` is recall on unsupported plus recall on supported minus 1. `J` is 0.409 at 0.07 (0.5385 + 0.8702 - 1) and 0.422 at 0.5 (0.7839 + 0.6386 - 1), so a true gap of 20 points shows as about 8. With 100 documents per system this lowers the chance of finding a real difference; a "no difference found" result will have to say so. This is arithmetic from the validation figures; the assumption of equal errors across systems is not tested.
+* **The primary outcome stays at the validated threshold, 0.07, as pre-registered.** The share at 0.5 changes by a large amount, because the error profile moves with the threshold (above). Decided now, before any generated summary was scored: phase 4 reports the share at 0.5 beside the primary one as a sensitivity result, with its Wilson interval and no further test, and it does not count towards H1, H2 or the Holm correction. The plan's pre-registered section and tasks 3.1 and 4.2 carry this.
+* **The validation covers one-sentence summaries.** 1,334 of the 1,335 AggreFact-XSum rows have one sentence by the scorer's own splitter (one has two). The 20 NCM summaries read in task 1.3 are one sentence each; a Qwen output of up to 48 tokens can have two. Task 4.1's rule "unsupported if any sentence scores below the threshold" is therefore an extension that was not validated for multi-sentence output. Task 4.2 reports how many summaries per system have more than one sentence.
+* **The broken-grammar gap is unchanged.** The scorer was validated on fluent BART and Pegasus summaries; 2.3 does not test NCM's ungrammatical output (threats to validity, construct). Task 4.3 reads examples for this.
+
+### Acceptance check (task 2.3)
+
+| Check | Input | Expected | Actual |
+|---|---|---|---|
+| Happy path | the real `scorer_validation.json` (0.7043, interval 0.6678 to 0.7401, n=558) | USABLE, exit 0; the inputs equal an independent recomputation from the scores files | `Decision 2.3: USABLE. ...` as above, exit 0; recomputation: threshold 0.07, test 0.7043 at 0.07 and 0.7112 at 0.5 |
+| Edge: the boundaries | copies with interval lower end exactly 0.55; balanced accuracy exactly 0.65; balanced accuracy 0.6499 | STOP; USABLE; STOP | `STOP ... the interval 0.5500 to 0.7401 includes 0.55` exit 1; `USABLE`, exit 0; `STOP ... balanced accuracy 0.6499 is below 0.65`, exit 1. Changing `<` to `<=` in either comparison, or reading the row interval, each makes exactly one test fail |
+| Failure: unusable input | a summary covering 132 test rows; a missing file; a file that is not JSON; a balanced accuracy of `"high"`; the notes without the line; the notes with a line carrying other numbers | exit 1, one `error:` line, no traceback, nothing written | exit 1 each: `the validation file covers 132 test rows, expected 558; ...`; `validation file not found: ... (run summarize first)`; `... is not valid JSON; rerun summarize`; `the validation file does not hold a test balanced accuracy with an interval; ...`; `... has no line starting 'Decision 2.3:'`; `... has a 'Decision 2.3:' line that does not match scorer_validation.json` |
+| Tests and lint | `python -m pytest test_score_faithfulness.py`, `ruff check` | 21 new tests fail on the old code and pass on the new | all 21 failed before the change (`no attribute 'decide'`); 72 pass now; `ruff check` clean |
+| **Acceptance criterion** | the decision and its numbers in this file, and a check that the next phase can run | line present; `decide --check` exits 0 | **met**: the line is above and `python score_faithfulness.py decide --check` exits 0 |
