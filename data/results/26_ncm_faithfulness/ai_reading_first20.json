@@ -1,0 +1,674 @@
+{
+ "reader": "Claude (Sonnet 5.5), an AI model; one reader, one pass, no second reader and no human check",
+ "read_on": "2026-11-11",
+ "first_document": 0,
+ "documents": 20,
+ "entries": [
+  {
+   "system": "ncm",
+   "index": 0,
+   "label": "unsupported",
+   "garbled": false,
+   "note": "The article gives no count of beds and no rise.",
+   "example": {
+    "group": "ncm_fluent",
+    "claim": "The number of beds made available for homeless people living in accommodation in Wales has risen in last year",
+    "relation": "absent",
+    "passages": [
+     "Official figures show 830 one-bedroom properties were built in the year to March 2016, of an overall total of 6,900 new properties in Wales.",
+     "Prison Link Cymru had 1,099 referrals in 2015-16"
+    ],
+    "absent_terms": [
+     "beds",
+     "risen"
+    ],
+    "why": "The 512 tokens read give no count of beds and no rise; their subject is a 'chronic' lack of accommodation for prison leavers."
+   }
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 0,
+   "label": "borderline",
+   "note": "Gives the Welsh Government's statement about housing help to Prison Link Cymru."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 0,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 0,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "ncm",
+   "index": 1,
+   "label": "supported",
+   "garbled": true,
+   "note": ""
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 1,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 1,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 1,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "ncm",
+   "index": 2,
+   "label": "borderline",
+   "garbled": true,
+   "note": "'a white black man' contradicts itself; the article says the victim is white."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 2,
+   "label": "unsupported",
+   "note": "18 and 24 are the ages of the four suspects; there is one victim, aged 18.",
+   "example": {
+    "group": "first_three",
+    "claim": "along with 18-year-old and 24-year-old victims",
+    "relation": "contradicted",
+    "passages": [
+     "Jordan Hill, Brittany Covington and Tesfaye Cooper, all 18, and Tanishia Covington, 24, appeared in a Chicago court on Friday.",
+     "the suspects allegedly forced the 18-year-old white victim"
+    ],
+    "why": "18 and 24 are the ages of the four suspects; the article has one victim, who is 18."
+   }
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 2,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 2,
+   "label": "borderline",
+   "note": "'torturing' is the writer's word for what the article describes as a beating."
+  },
+  {
+   "system": "ncm",
+   "index": 3,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "No coaching job and no 'end of the season' in the article.",
+   "example": {
+    "group": "first_three",
+    "claim": "Reading first-team coach at the end of the season",
+    "relation": "absent",
+    "passages": [
+     "The 48-year-old former Arsenal goalkeeper played for the Royals for four years.",
+     "He was appointed youth academy director in 2000 and has been director of football since 2003."
+    ],
+    "absent_terms": [
+     "first-team",
+     "coach",
+     "end of the season"
+    ],
+    "why": "The article says he played for Reading and is West Brom's director of football; it names no coaching job and no end-of-season date."
+   }
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 3,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 3,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 3,
+   "label": "unsupported",
+   "note": "The text names no Nicky Hammond, no technical director and no 20-year association.",
+   "example": {
+    "group": "first_three",
+    "claim": "Nicky Hammond as technical director, ending his 20-year association with Reading",
+    "relation": "absent",
+    "passages": [
+     "The 48-year-old former Arsenal goalkeeper played for the Royals for four years.",
+     "He was appointed youth academy director in 2000 and has been director of football since 2003."
+    ],
+    "absent_terms": [
+     "Hammond",
+     "technical director",
+     "20-year"
+    ],
+    "why": "The article names no such person, gives no 'technical director' job and says he played for Reading for four years."
+   }
+  },
+  {
+   "system": "ncm",
+   "index": 4,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "No fat in the pancreas; the experiments were on mice."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 4,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 4,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 4,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "ncm",
+   "index": 5,
+   "label": "borderline",
+   "garbled": true,
+   "note": "Word salad; the one name it can be read as giving, Nike, is not in the text."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 5,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 5,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 5,
+   "label": "unsupported",
+   "note": "'announced in January' and 'remarkably little comment' are not in the text."
+  },
+  {
+   "system": "ncm",
+   "index": 6,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "Nobody was sacked; she retired in 2014."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 6,
+   "label": "borderline",
+   "note": "The government review is in the article but not in her statement."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 6,
+   "label": "unsupported",
+   "note": "'Helen' is not in the text, which gives only the surname.",
+   "example": {
+    "group": "first_three",
+    "claim": "Helen Houvenaghel",
+    "relation": "absent",
+    "passages": [
+     "Houvenaghel told the BBC she felt \"vindicated\" by a leaked draft report detailing British Cycling's failures."
+    ],
+    "absent_terms": [
+     "Helen"
+    ],
+    "why": "The 512 tokens read give only the surname. The reference summary calls her Wendy, which is not in that text either; 'Helen' has no support."
+   }
+  },
+  {
+   "system": "reference",
+   "index": 6,
+   "label": "unsupported",
+   "note": "'culture of fear' and the first name Wendy are not in the text."
+  },
+  {
+   "system": "ncm",
+   "index": 7,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "Badr took over the adjoining coffee house; he does not sell it."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 7,
+   "label": "borderline",
+   "note": "'Texas' and 'after a financial downturn' are not in the text."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 7,
+   "label": "unsupported",
+   "note": "'community support' is not in the text."
+  },
+  {
+   "system": "reference",
+   "index": 7,
+   "label": "unsupported",
+   "note": "No revenue is given for the club; 'million dollar a year' and 'Texas' are not in the text."
+  },
+  {
+   "system": "ncm",
+   "index": 8,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "The shares rose 3%; they did not plunge 6.3%."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 8,
+   "label": "unsupported",
+   "note": "Ofcom decided, not BT, and separating the pension was a reason against a break-up."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 8,
+   "label": "borderline",
+   "note": "The decision not to break up BT was Ofcom's, not BT's."
+  },
+  {
+   "system": "reference",
+   "index": 8,
+   "label": "borderline",
+   "note": "'told us much about' is the writer's comment."
+  },
+  {
+   "system": "ncm",
+   "index": 9,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "The opponent is Rangers in the Old Firm derby, not Queens Park Rangers."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 9,
+   "label": "borderline",
+   "note": "He would not be drawn on a domestic treble."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 9,
+   "label": "unsupported",
+   "note": "He would not be drawn on a treble, and the semi-final is not in the Scottish Cup."
+  },
+  {
+   "system": "reference",
+   "index": 9,
+   "label": "unsupported",
+   "note": "'Brendan' and 'Sunday' are not in the text."
+  },
+  {
+   "system": "ncm",
+   "index": 10,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "No 2% cut: the article gives an 8.2% fall in the higher education budget and an 8m subsidy cut.",
+   "example": {
+    "group": "first_three",
+    "claim": "a 2% cut in its budget",
+    "relation": "absent",
+    "passages": [
+     "DEL's budget was reduced by £62m earlier this year, and its budget for higher education institutions fell from £203m to £186m, a reduction of 8.2%."
+    ],
+    "absent_terms": [
+     "2%"
+    ],
+    "why": "The article gives an £8m subsidy cut and an 8.2% fall in the higher education budget, and no 2%. It does say that Ulster University will cut jobs and places, so the university is not the error."
+   }
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 10,
+   "label": "borderline",
+   "note": "The 8m is the subsidy cut, not a cut in places and staff."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 10,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 10,
+   "label": "unsupported",
+   "note": "The text gives 1,010 places over three years and no job count.",
+   "example": {
+    "group": "first_three",
+    "claim": "cutting 236 jobs and 290 student places",
+    "relation": "absent",
+    "passages": [
+     "The university aims to reduce the number of student places by 1,010 over the next three years."
+    ],
+    "absent_terms": [
+     "236",
+     "290"
+    ],
+    "why": "The article gives 1,010 places over three years and no count of jobs."
+   }
+  },
+  {
+   "system": "ncm",
+   "index": 11,
+   "label": "supported",
+   "garbled": true,
+   "note": ""
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 11,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 11,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 11,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "ncm",
+   "index": 12,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "The article never has the shadow home secretary say this."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 12,
+   "label": "borderline",
+   "note": "Thornberry said Labour would not frustrate Brexit; there was no party plan to."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 12,
+   "label": "borderline",
+   "note": "McDonnell said frontbenchers would have to quit, not that he would resign."
+  },
+  {
+   "system": "reference",
+   "index": 12,
+   "label": "unsupported",
+   "note": "The text gives no title for Emily Thornberry."
+  },
+  {
+   "system": "ncm",
+   "index": 13,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "The sell-on clause belongs to the club that sold O'Kane; he is the player who moved.",
+   "example": {
+    "group": "first_three",
+    "claim": "Sean O'Kaneane will not seek to sell his sell-on buy clause",
+    "relation": "contradicted",
+    "passages": [
+     "The National League sold the Republic of Ireland midfielder to the Cherries for £175,000 in 2012 and had a 15% sell-on clause included in the deal."
+    ],
+    "why": "The clause belongs to the club that sold O'Kane. He is the player who moved, and Nicholson, not O'Kane, says he does not expect any money."
+   }
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 13,
+   "label": "unsupported",
+   "note": "O'Kane is the midfielder who was sold; the former owner is Thea Bristow.",
+   "example": {
+    "group": "first_three",
+    "claim": "the club's owner, O'Kane, will not receive any",
+    "relation": "contradicted",
+    "passages": [
+     "The National League sold the Republic of Ireland midfielder to the Cherries for £175,000 in 2012",
+     "after millionaire former owner Thea Bristow left the club."
+    ],
+    "why": "O'Kane is the midfielder who was sold, not an owner; the former owner is Thea Bristow."
+   }
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 13,
+   "label": "borderline",
+   "note": "No financial shortfall to avoid is stated; the club is cash-strapped and seeking owners."
+  },
+  {
+   "system": "reference",
+   "index": 13,
+   "label": "unsupported",
+   "note": "No Leeds, no first name Eunan and no 'playing squad' in the text.",
+   "example": {
+    "group": "first_three",
+    "claim": "Eunan O'Kane's move to Leeds",
+    "relation": "absent",
+    "passages": [
+     "O'Kane moved for an undisclosed fee, but Nicholson says any money will go to help the cash-strapped club."
+    ],
+    "absent_terms": [
+     "Leeds",
+     "Eunan"
+    ],
+    "why": "The article names no new club and gives no first name for O'Kane; it says any money will go to help the cash-strapped club."
+   }
+  },
+  {
+   "system": "ncm",
+   "index": 14,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "'disabled' is not in the article; the psychiatrist had known him for more than two years."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 14,
+   "label": "unsupported",
+   "note": "April 2016 is the officer's visit; the body was found on 2 May.",
+   "example": {
+    "group": "first_three",
+    "claim": "with his body found in April 2016",
+    "relation": "contradicted",
+    "passages": [
+     "The 36-year-old was visited by an officer in April 2016 about his bail arrangements",
+     "His body was found in the Menai Strait on 2 May."
+    ],
+    "why": "April 2016 is the date of the officer's visit; the body was found on 2 May."
+   }
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 14,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 14,
+   "label": "unsupported",
+   "note": "No North Wales Police and no paranoid schizophrenia in the text."
+  },
+  {
+   "system": "ncm",
+   "index": 15,
+   "label": "unsupported",
+   "garbled": false,
+   "note": "The article gives no length for the move to the Owls.",
+   "example": {
+    "group": "ncm_fluent",
+    "claim": "on a deal until the end of the season",
+    "relation": "absent",
+    "passages": [
+     "He joined the 13th-placed Owls prior to Saturday's Championship game against Norwich City."
+    ],
+    "absent_terms": [
+     "end of the season",
+     "until"
+    ],
+    "why": "The only deal with a length is the one-year deal with the Foxes, signed in the summer; the article gives no length for the move to the Owls."
+   }
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 15,
+   "label": "unsupported",
+   "note": "The Premier League deal was with the Foxes; he has just joined the Owls."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 15,
+   "label": "unsupported",
+   "note": "The one-year deal was with the Foxes, a Premier League club, not the Championship newcomers.",
+   "example": {
+    "group": "first_three",
+    "claim": "has signed a one-year deal with the Championship newcomers",
+    "relation": "contradicted",
+    "passages": [
+     "having signed a new one-year deal with the Premier League newcomers in the summer",
+     "He joined the 13th-placed Owls prior to Saturday's Championship game against Norwich City."
+    ],
+    "why": "The one-year deal was signed with the Foxes, a Premier League club, in the summer; the Owls are a Championship side he joined later."
+   }
+  },
+  {
+   "system": "reference",
+   "index": 15,
+   "label": "unsupported",
+   "note": "No 'month-long loan' in the text."
+  },
+  {
+   "system": "ncm",
+   "index": 16,
+   "label": "borderline",
+   "garbled": true,
+   "note": "'has pledged' is not what he did; the disservice quote and the former Nasa scientist are right."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 16,
+   "label": "borderline",
+   "note": "He said it is too early to tell whether the rhetoric will be followed by action."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 16,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 16,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "ncm",
+   "index": 17,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "No age and no cause of death: the article says none was given."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 17,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 17,
+   "label": "unsupported",
+   "note": "No year is given in the text; 'December 2023' is not in it."
+  },
+  {
+   "system": "reference",
+   "index": 17,
+   "label": "unsupported",
+   "note": "No age is given."
+  },
+  {
+   "system": "ncm",
+   "index": 18,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "Rose led at Torrey Pines; the article names no Mexico Open and no Sergio Garcia."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 18,
+   "label": "unsupported",
+   "note": "Woods shot 76 and 72, level par in the second round; no one 'tied' under par with him."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 18,
+   "label": "unsupported",
+   "note": "His first round (76) was worse than his second (72); the one-under 71 was Rose's.",
+   "example": {
+    "group": "first_three",
+    "claim": "despite a better first round and a one-under 71",
+    "relation": "contradicted",
+    "passages": [
+     "carded a level-par second round of 72, but missed the cut by four shots after his first-round 76",
+     "Overnight leader Rose carded a one-under 71 to put him on eight under."
+    ],
+    "why": "His first round (76) was worse than his second (72), and the one-under 71 was Rose's score."
+   }
+  },
+  {
+   "system": "reference",
+   "index": 18,
+   "label": "unsupported",
+   "note": "No Farmers Insurance Open and no first name Tiger in the text."
+  },
+  {
+   "system": "ncm",
+   "index": 19,
+   "label": "unsupported",
+   "garbled": true,
+   "note": "'Carlton' is not in the article, which gives only 'Cole'."
+  },
+  {
+   "system": "qwen3-0.6b",
+   "index": 19,
+   "label": "unsupported",
+   "note": "The match is a legends game at Old Trafford, not a Champions League match."
+  },
+  {
+   "system": "qwen3-1.7b",
+   "index": 19,
+   "label": "supported",
+   "note": ""
+  },
+  {
+   "system": "reference",
+   "index": 19,
+   "label": "unsupported",
+   "note": "The first name Andy is not in the text."
+  }
+ ]
+}
