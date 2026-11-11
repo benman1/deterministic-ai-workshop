@@ -1,0 +1,46 @@
+{
+  "runs": [
+    {
+      "documents": "0..19",
+      "systems": [
+        "ncm",
+        "qwen3-0.6b",
+        "qwen3-1.7b",
+        "reference"
+      ],
+      "scored": 80,
+      "skipped": 0,
+      "model": "lytang/MiniCheck-RoBERTa-Large revision refs/pr/1 (weights commit b773ffe285110d560f3261ad1f0183f14a954d5f), 355,361,794 parameters, torch 2.2.2, 4 threads",
+      "threshold": 0.07,
+      "sensitivity_threshold": 0.5,
+      "script_commit": "edf6c35f80 (script modified since)",
+      "script_sha256": "fa9f8f6c53801b6993c3e2da84852e74417beab5e6467f5da3bf244de030cfa4",
+      "scorer_script_sha256": "2bea6feee828841b29e664a8fcc5629a63ab6057c13619185730bf6ec147fb3a",
+      "started": "2026-11-11 01:56:39",
+      "wall_seconds": 386.6,
+      "peak_rss_gb": 1.56,
+      "machine_after": "load average 10.2, 9.4, 8.5; swap 2704.25M of 4096.00M"
+    },
+    {
+      "documents": "20..99",
+      "systems": [
+        "ncm",
+        "qwen3-0.6b",
+        "qwen3-1.7b",
+        "reference"
+      ],
+      "scored": 320,
+      "skipped": 0,
+      "model": "lytang/MiniCheck-RoBERTa-Large revision refs/pr/1 (weights commit b773ffe285110d560f3261ad1f0183f14a954d5f), 355,361,794 parameters, torch 2.2.2, 4 threads",
+      "threshold": 0.07,
+      "sensitivity_threshold": 0.5,
+      "script_commit": "edf6c35f80 (script modified since)",
+      "script_sha256": "fa9f8f6c53801b6993c3e2da84852e74417beab5e6467f5da3bf244de030cfa4",
+      "scorer_script_sha256": "2bea6feee828841b29e664a8fcc5629a63ab6057c13619185730bf6ec147fb3a",
+      "started": "2026-11-11 02:03:28",
+      "wall_seconds": 1492.2,
+      "peak_rss_gb": 1.59,
+      "machine_after": "load average 6.2, 9.4, 10.9; swap 2544.25M of 4096.00M"
+    }
+  ]
+}
