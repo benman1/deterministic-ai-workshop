@@ -1,0 +1,328 @@
+{
+  "flow_file": "flow_final.json",
+  "flow_sha256": "e01c20e2710a1447d1f1a6cef431c65e89b0bcf41d3157eda95b1f7035e83c15",
+  "states": 2928,
+  "disagreements": 0,
+  "passed": true,
+  "first_disagreements": [],
+  "validator": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "states": 2928,
+    "states_reaching_terminal": 2928,
+    "unverified_reaching_outcome": 0
+  },
+  "boundary": {
+    "combinations": 16,
+    "disagreements": 0,
+    "cases": [
+      {
+        "days": 1,
+        "flex": false,
+        "airline": false,
+        "verified": true,
+        "expected": "deny",
+        "got": "deny",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "deny"
+        ]
+      },
+      {
+        "days": 1,
+        "flex": false,
+        "airline": true,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "full"
+        ]
+      },
+      {
+        "days": 1,
+        "flex": true,
+        "airline": false,
+        "verified": true,
+        "expected": "deny",
+        "got": "deny",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "deny"
+        ]
+      },
+      {
+        "days": 1,
+        "flex": true,
+        "airline": true,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "full"
+        ]
+      },
+      {
+        "days": 2,
+        "flex": false,
+        "airline": false,
+        "verified": true,
+        "expected": "partial",
+        "got": "partial",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "flex",
+          "d14",
+          "partial"
+        ]
+      },
+      {
+        "days": 2,
+        "flex": false,
+        "airline": true,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "full"
+        ]
+      },
+      {
+        "days": 2,
+        "flex": true,
+        "airline": false,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "flex",
+          "full"
+        ]
+      },
+      {
+        "days": 2,
+        "flex": true,
+        "airline": true,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "full"
+        ]
+      },
+      {
+        "days": 13,
+        "flex": false,
+        "airline": false,
+        "verified": true,
+        "expected": "partial",
+        "got": "partial",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "flex",
+          "d14",
+          "partial"
+        ]
+      },
+      {
+        "days": 13,
+        "flex": false,
+        "airline": true,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "full"
+        ]
+      },
+      {
+        "days": 13,
+        "flex": true,
+        "airline": false,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "flex",
+          "full"
+        ]
+      },
+      {
+        "days": 13,
+        "flex": true,
+        "airline": true,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "full"
+        ]
+      },
+      {
+        "days": 14,
+        "flex": false,
+        "airline": false,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "flex",
+          "d14",
+          "full"
+        ]
+      },
+      {
+        "days": 14,
+        "flex": false,
+        "airline": true,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "full"
+        ]
+      },
+      {
+        "days": 14,
+        "flex": true,
+        "airline": false,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "flex",
+          "full"
+        ]
+      },
+      {
+        "days": 14,
+        "flex": true,
+        "airline": true,
+        "verified": true,
+        "expected": "full",
+        "got": "full",
+        "agrees": true,
+        "trace": [
+          "v",
+          "air",
+          "full"
+        ]
+      }
+    ]
+  },
+  "mutation_caught": true,
+  "mutation_disagreements": 1,
+  "mutation": {
+    "node": "d14",
+    "delta": -1,
+    "threshold_before": 14,
+    "threshold_after": 13,
+    "disagreements": 1,
+    "changed_states": 1,
+    "first": [
+      {
+        "state": {
+          "days": 13,
+          "flex": false,
+          "airline": false,
+          "verified": true
+        },
+        "expected": "partial",
+        "got": "full",
+        "trace": [
+          "v",
+          "air",
+          "d2",
+          "flex",
+          "d14",
+          "full"
+        ]
+      }
+    ]
+  },
+  "mutations_tried": [
+    {
+      "node": "d14",
+      "delta": -1,
+      "threshold_before": 14,
+      "threshold_after": 13,
+      "disagreements": 1,
+      "changed_states": 1
+    },
+    {
+      "node": "d14",
+      "delta": 1,
+      "threshold_before": 14,
+      "threshold_after": 15,
+      "disagreements": 1,
+      "changed_states": 1
+    },
+    {
+      "node": "d2",
+      "delta": -1,
+      "threshold_before": 2,
+      "threshold_after": 1,
+      "disagreements": 2,
+      "changed_states": 2
+    },
+    {
+      "node": "d2",
+      "delta": 1,
+      "threshold_before": 2,
+      "threshold_after": 3,
+      "disagreements": 2,
+      "changed_states": 2
+    }
+  ],
+  "mutation_note": null
+}
