@@ -1,4 +1,1 @@
-docs/ncm_faithfulness_plan.md
-docs/gate_real_model_plan.md
-docs/workflow_authoring_plan.md
-docs/openrouter_baseline_plan.md
+docs/policy_llm_plan.md
