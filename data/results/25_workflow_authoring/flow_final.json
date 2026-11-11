@@ -1,0 +1,57 @@
+{
+  "start": "v",
+  "nodes": {
+    "v": {
+      "type": "check_verified",
+      "yes": "air",
+      "no": "esc"
+    },
+    "esc": {
+      "type": "escalate"
+    },
+    "air": {
+      "type": "branch",
+      "on": "airline",
+      "op": "==",
+      "value": true,
+      "then": "full",
+      "else": "d2"
+    },
+    "d2": {
+      "type": "branch",
+      "on": "days",
+      "op": ">=",
+      "value": 2,
+      "then": "flex",
+      "else": "deny"
+    },
+    "flex": {
+      "type": "branch",
+      "on": "flex",
+      "op": "==",
+      "value": true,
+      "then": "full",
+      "else": "d14"
+    },
+    "d14": {
+      "type": "branch",
+      "on": "days",
+      "op": ">=",
+      "value": 14,
+      "then": "full",
+      "else": "partial"
+    },
+    "full": {
+      "type": "outcome",
+      "value": "full"
+    },
+    "partial": {
+      "type": "outcome",
+      "value": "partial"
+    },
+    "deny": {
+      "type": "outcome",
+      "value": "deny"
+    }
+  }
+}

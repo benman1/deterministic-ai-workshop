@@ -451,3 +451,416 @@ def test_flow_py_loads_with_torch_made_unimportable():
     r = subprocess.run([sys.executable, "-I", "-c", snippet, str(ROOT), str(WA / "flow.py")],
                        capture_output=True, text=True, timeout=60)
     assert r.returncode == 0 and r.stdout.strip() == "2928", r.stderr
+
+
+# ---------------------------------------------------------------- author.py (task 1.3): no model is called here
+
+author = load("wa_author", "author.py")
+
+
+def reply_of(flow_obj, before="", after=""):
+    return before + json.dumps(flow_obj, indent=1) + after
+
+
+def fake_result(reply, **changes):
+    """What call_claude returns for a good call, with fields replaced."""
+    base = {"exit_code": 0, "error": None, "reply": reply, "model": "claude-sonnet-5-5",
+            "model_ids": ["claude-sonnet-5-5"], "usage": {"input_tokens": 3, "output_tokens": 5},
+            "model_usage": {"claude-sonnet-5-5": {"inputTokens": 3}}, "total_cost_usd": 0.01, "duration_ms": 10,
+            "duration_api_ms": 9, "num_turns": 1, "permission_denials": [], "stop_reason": "end_turn",
+            "is_error": False, "terminal_reason": "completed", "seconds": 0.1}
+    base.update(changes)
+    return base
+
+
+class FakeModel:
+    """Answers each call from a script of replies (a string, or a dict that is used as the whole result)."""
+
+    def __init__(self, *replies):
+        self.replies = list(replies)
+        self.prompts = []
+
+    def __call__(self, prompt):
+        self.prompts.append(prompt)
+        item = self.replies.pop(0)
+        return item if isinstance(item, dict) else fake_result(item)
+
+
+POLICY_TEXT = (WA / "policy_small.md").read_text()
+# The 14-day line moved to 38: standard fare, customer canceled, days 14 to 37 get partial where the policy says full.
+# Measured on the development set: 6 of the 500 states differ (22 for a line at 114; 24 of 2,928 in all for 38).
+# A line moved by one (13 or 15) differs on 0 or 1 development states, which is why the development set cannot settle
+# the boundaries and the exhaustive comparison of task 1.4 does.
+BAD_FLOW = hand(d14={"value": 38})
+WORSE_FLOW = hand(d14={"value": 114})
+DEV = author.dev_states()
+
+
+def run_author(tmp_path, model, **kw):
+    return author.author("small", POLICY_TEXT, tmp_path / "flow_final.json", tmp_path / "log.jsonl", call_model=model,
+                         dev=kw.pop("dev", DEV), **kw)
+
+
+def logged(tmp_path):
+    return [json.loads(line) for line in (tmp_path / "log.jsonl").read_text().splitlines()]
+
+
+# -- the development set and the reply parser
+
+def test_development_set_is_500_states_drawn_with_seed_11():
+    assert DEV == random.Random(11).sample(flow.DOMAIN, 500)
+    assert len(DEV) == len(set(DEV)) == 500
+    assert sum(not s.verified for s in DEV) == 242
+
+
+def test_extract_flow_reads_bare_json():
+    got, why = author.extract_flow(json.dumps(HAND_FLOW))
+    assert got == HAND_FLOW and why is None
+
+
+def test_extract_flow_ignores_text_and_a_code_fence_around_the_json():
+    text = "Here is the flow:\n\n```json\n" + json.dumps(HAND_FLOW, indent=2) + "\n```\n\nIt checks {verified} first."
+    got, why = author.extract_flow(text)
+    assert got == HAND_FLOW and why is None
+
+
+def test_extract_flow_takes_the_last_flow_shaped_object_and_skips_nested_ones():
+    other = {"start": "x", "nodes": {"x": {"type": "escalate"}}}
+    got, _ = author.extract_flow(reply_of(other, "first try: ") + "\nbetter: " + reply_of(HAND_FLOW))
+    assert got == HAND_FLOW
+    got, _ = author.extract_flow(reply_of(HAND_FLOW) + ' and a note {"detail": 1}')
+    assert got == HAND_FLOW  # a later object without start and nodes does not replace the flow
+
+
+def test_extract_flow_returns_a_json_object_that_is_not_a_flow_for_the_validator_to_name():
+    got, why = author.extract_flow('{"answer": "full"}')
+    assert got == {"answer": "full"} and why is None
+    assert has_error(got, "'start'")
+
+
+@pytest.mark.parametrize("reply", ["", "   \n", None, 42, "I cannot do that.", "[1, 2, 3]", '{"start": "a", ',
+                                   "{'start': 'a'}"])
+def test_extract_flow_reports_a_reply_with_no_json_object(reply):
+    got, why = author.extract_flow(reply)
+    assert got is None and isinstance(why, str) and why
+
+
+def test_extract_flow_says_what_is_wrong_when_the_braces_do_not_parse():
+    _, why = author.extract_flow('{"start": "a",}')
+    assert "valid JSON" in why
+
+
+# -- the prompts
+
+def test_draft_prompt_holds_the_policy_and_the_schema_and_nothing_about_evaluation():
+    prompt = author.draft_prompt(POLICY_TEXT)
+    assert POLICY_TEXT.strip() in prompt  # policy_small.md goes in as it is
+    for word in ("check_verified", "branch", "outcome", "escalate", '"then"', '"else"', "0 to 365"):
+        assert word in prompt, word
+    # what author.py adds around the policy says nothing about the evaluation, the domain size, the seed or the repo
+    scaffold = author.draft_prompt("POLICY").lower()
+    for word in ("2928", "2,928", "seed", "development", "evaluation", "refund_outcome", "gate.py", "notebook",
+                 "repository", "test", "exhaustive"):
+        assert word not in scaffold, word
+    assert "—" not in prompt
+
+
+def failing_check(flow_obj):
+    return author.check_flow(flow_obj, author.flowlib.DOMAIN)  # every state, so there are many failures to cut down
+
+
+def test_revision_prompt_lists_exactly_ten_failing_states_with_the_policy_outcome_and_the_validator_message():
+    bad = hand(f={"then": "o_deny"}, esc={"type": "outcome", "value": "deny"})  # wrong on many states, leaks unverified
+    check = failing_check(bad)
+    assert check["dev"]["disagreements"] > 10 and not check["passed"]
+    prompt = author.revision_prompt(POLICY_TEXT, bad, check, None)
+    lines = [l for l in prompt.splitlines() if l.startswith("- days=")]
+    assert len(lines) == 10
+    for item, line in zip(check["dev"]["first"], lines):
+        s = item["state"]
+        assert line == (f"- days={s['days']}, flex={str(s['flex']).lower()}, airline={str(s['airline']).lower()}, "
+                        f"verified={str(s['verified']).lower()}: the policy gives {item['expected']}")
+    assert "The flow checker reported" in prompt and "verified false reach an outcome" in prompt
+    assert POLICY_TEXT.strip() in prompt and '"d14"' in prompt  # the policy again, and the flow being revised
+
+
+def test_revision_prompt_shows_fewer_than_ten_when_fewer_fail_and_no_validator_section_when_it_passed():
+    check = author.check_flow(BAD_FLOW, DEV)
+    assert check["dev"]["disagreements"] == 6 and check["validator"]["ok"]
+    prompt = author.revision_prompt(POLICY_TEXT, BAD_FLOW, check, None)
+    lines = [l for l in prompt.splitlines() if l.startswith("- days=")]
+    assert len(lines) == 6
+    assert "The flow checker reported" not in prompt
+    assert all("flex=false, airline=false, verified=true: the policy gives full" in l for l in lines)
+    assert all(14 <= int(l.split("=")[1].split(",")[0]) <= 37 for l in lines)
+
+
+def test_revision_prompt_after_a_reply_with_no_json_says_so_and_shows_no_flow_or_cases():
+    prompt = author.revision_prompt(POLICY_TEXT, None, None, "the reply has no JSON object; reply with the flow")
+    assert "could not be used: the reply has no JSON object" in prompt
+    assert "- days=" not in prompt and "```json" not in prompt
+    assert POLICY_TEXT.strip() in prompt
+
+
+# -- the loop, with a fake model
+
+def test_first_attempt_passes_one_call_one_log_line_and_the_flow_is_frozen(tmp_path):
+    model = FakeModel(reply_of(HAND_FLOW))
+    result = run_author(tmp_path, model)
+    assert (result["status"], result["attempts"], result["calls_total"], result["frozen"]) == ("passed", 1, 1, True)
+    assert json.loads((tmp_path / "flow_final.json").read_text()) == HAND_FLOW
+    (entry,) = logged(tmp_path)
+    assert entry["model"] == "claude-sonnet-5-5" and entry["kind"] == "draft" and entry["attempt"] == 1
+    assert entry["prompt"] == model.prompts[0] == author.draft_prompt(POLICY_TEXT)
+    assert entry["reply"] == reply_of(HAND_FLOW) and entry["usage"] == {"input_tokens": 3, "output_tokens": 5}
+    assert entry["validator"]["ok"] is True and entry["dev_disagreements"] == 0 and entry["passed"] is True
+
+
+def test_a_failing_draft_goes_back_as_a_revision_with_the_failing_cases(tmp_path):
+    model = FakeModel(reply_of(BAD_FLOW), reply_of(HAND_FLOW))
+    result = run_author(tmp_path, model)
+    assert (result["status"], result["attempts"], result["calls_total"]) == ("passed", 2, 2)
+    assert "flex=false, airline=false, verified=true: the policy gives full" in model.prompts[1]
+    assert model.prompts[1] == author.revision_prompt(POLICY_TEXT, BAD_FLOW, author.check_flow(BAD_FLOW, DEV), None)
+    first, second = logged(tmp_path)
+    assert (first["kind"], second["kind"], second["attempt"]) == ("draft", "revision", 2)
+    assert first["passed"] is False and first["dev_disagreements"] > 0
+    assert json.loads((tmp_path / "flow_final.json").read_text()) == HAND_FLOW
+
+
+def test_text_around_the_json_is_parsed(tmp_path):
+    model = FakeModel(reply_of(HAND_FLOW, "Sure! Here is the flow.\n```json\n", "\n```\nLet me know."))
+    assert run_author(tmp_path, model)["status"] == "passed"
+
+
+def test_a_reply_with_no_json_is_a_failed_attempt_and_the_next_prompt_says_why(tmp_path):
+    model = FakeModel("I would rather not.", reply_of(HAND_FLOW))
+    result = run_author(tmp_path, model)
+    assert (result["status"], result["attempts"]) == ("passed", 2)
+    assert "could not be used" in model.prompts[1] and "no JSON object" in model.prompts[1]
+    first = logged(tmp_path)[0]
+    assert first["parse_error"] and first["validator"] is None and first["passed"] is False
+
+
+def test_a_validator_failure_fails_the_check_even_when_the_verified_development_cases_agree():
+    # no check_verified node: an unverified customer reaches an outcome
+    leaky = hand()
+    leaky["start"] = "a"
+    check = author.check_flow(leaky, [s for s in DEV if s.verified])
+    assert check["dev"]["disagreements"] == 0 and not check["validator"]["ok"] and not check["passed"]
+
+
+def test_three_failed_attempts_freeze_the_last_flow_as_it_is_and_report_failure_without_a_fourth_call(tmp_path):
+    worse = WORSE_FLOW
+    model = FakeModel(reply_of(BAD_FLOW), reply_of(BAD_FLOW), reply_of(worse), reply_of(HAND_FLOW))
+    result = run_author(tmp_path, model)
+    assert (result["status"], result["attempts"], result["calls_total"], result["frozen"]) == ("failed", 3, 3, True)
+    assert len(model.prompts) == 3 and len(model.replies) == 1
+    assert json.loads((tmp_path / "flow_final.json").read_text()) == worse
+    assert result["check"]["dev"]["disagreements"] > 0
+
+
+def test_three_replies_with_no_json_freeze_nothing(tmp_path):
+    result = run_author(tmp_path, FakeModel("no", "still no", "never"))
+    assert (result["status"], result["frozen"], result["calls_total"]) == ("failed", False, 3)
+    assert not (tmp_path / "flow_final.json").exists()
+
+
+def test_the_ninth_call_is_refused_and_nothing_is_written(tmp_path):
+    (tmp_path / "log.jsonl").write_text("".join(json.dumps({"policy": "big", "exit_code": 0, "reply": "x"}) + "\n"
+                                                for _ in range(8)))
+    model = FakeModel(reply_of(HAND_FLOW))
+    with pytest.raises(author.BudgetExhausted, match="8 calls"):
+        run_author(tmp_path, model)
+    assert model.prompts == [] and not (tmp_path / "flow_final.json").exists()
+    assert len(logged(tmp_path)) == 8
+
+
+def test_the_budget_stops_a_run_part_way_when_seven_calls_are_already_used(tmp_path):
+    (tmp_path / "log.jsonl").write_text("".join(json.dumps({"policy": "big", "exit_code": 0, "reply": "x"}) + "\n"
+                                                for _ in range(7)))
+    model = FakeModel(reply_of(BAD_FLOW), reply_of(BAD_FLOW))
+    with pytest.raises(author.BudgetExhausted):
+        run_author(tmp_path, model)
+    assert len(model.prompts) == 1 and len(logged(tmp_path)) == 8 and not (tmp_path / "flow_final.json").exists()
+
+
+def test_a_failed_call_stops_with_the_exit_code_writes_no_flow_and_is_logged(tmp_path):
+    model = FakeModel(fake_result(None, exit_code=2, error="boom", model=None, model_ids=[], num_turns=None))
+    with pytest.raises(author.CallFailed, match="boom") as info:
+        run_author(tmp_path, model)
+    assert info.value.code == 2
+    assert not (tmp_path / "flow_final.json").exists()
+    (entry,) = logged(tmp_path)
+    assert entry["exit_code"] == 2 and entry["reply"] is None
+
+
+def test_a_call_with_is_error_set_counts_as_failed(tmp_path):
+    reply = fake_result("API error", exit_code=1, error="API error", is_error=True)
+    with pytest.raises(author.CallFailed) as info:
+        run_author(tmp_path, FakeModel(reply))
+    assert info.value.code == 1 and not (tmp_path / "flow_final.json").exists()
+
+
+@pytest.mark.parametrize("changes, words", [
+    ({"num_turns": 3}, "num_turns"),
+    ({"permission_denials": [{"tool_name": "Bash"}]}, "tool"),
+    ({"model": "claude-haiku-5-5", "model_ids": ["claude-haiku-5-5"]}, "other than claude-sonnet-5-5"),
+    ({"model": "claude-sonnet-5-5", "model_ids": ["claude-sonnet-5-5", "claude-haiku-5-5"]}, "claude-haiku-5-5"),
+    ({"model": None, "model_ids": []}, "no model id"),
+])
+def test_an_invalid_run_stops_without_freezing_even_if_the_flow_is_right(tmp_path, changes, words):
+    with pytest.raises(author.InvalidRun, match=words):
+        run_author(tmp_path, FakeModel(fake_result(reply_of(HAND_FLOW), **changes)))
+    assert not (tmp_path / "flow_final.json").exists()
+    assert logged(tmp_path)[0]["run_problem"]
+
+
+def test_a_rerun_after_an_invalid_run_is_refused(tmp_path):
+    with pytest.raises(author.InvalidRun):
+        run_author(tmp_path, FakeModel(fake_result(reply_of(HAND_FLOW), num_turns=2)))
+    model = FakeModel(reply_of(HAND_FLOW))
+    with pytest.raises(author.InvalidRun, match="invalid run"):
+        run_author(tmp_path, model)
+    assert model.prompts == []
+
+
+def test_an_existing_flow_file_is_never_overwritten_and_no_call_is_made(tmp_path):
+    (tmp_path / "flow_final.json").write_text("{}")
+    model = FakeModel(reply_of(HAND_FLOW))
+    with pytest.raises(author.AlreadyFrozen):
+        run_author(tmp_path, model)
+    assert model.prompts == [] and (tmp_path / "flow_final.json").read_text() == "{}"
+
+
+def test_freeze_writes_the_parsed_flow_once_and_refuses_to_overwrite_it(tmp_path):
+    out = tmp_path / "flow_final.json"
+    author.freeze(HAND_FLOW, out)
+    assert json.loads(out.read_text()) == HAND_FLOW
+    with pytest.raises(author.AlreadyFrozen, match="does not change"):
+        author.freeze(BAD_FLOW, out)
+    assert json.loads(out.read_text()) == HAND_FLOW
+
+
+def test_a_rerun_replays_the_log_and_carries_on_with_a_revision_not_a_new_draft(tmp_path):
+    first = FakeModel(reply_of(BAD_FLOW), fake_result(None, exit_code=7, error="net down", model=None, model_ids=[]))
+    with pytest.raises(author.CallFailed):
+        run_author(tmp_path, first)  # attempt 1 logged, the revision call failed
+    assert len(logged(tmp_path)) == 2
+    second = FakeModel(reply_of(HAND_FLOW))
+    result = run_author(tmp_path, second)
+    assert (result["status"], result["attempts"], result["calls_total"]) == ("passed", 2, 3)
+    assert second.prompts[0] == author.revision_prompt(POLICY_TEXT, BAD_FLOW, author.check_flow(BAD_FLOW, DEV), None)
+    assert logged(tmp_path)[-1]["attempt"] == 2
+
+
+def test_the_other_policies_log_lines_count_against_the_total_but_not_the_attempts(tmp_path):
+    (tmp_path / "log.jsonl").write_text("".join(json.dumps({"policy": "big", "exit_code": 0, "reply": "x"}) + "\n"
+                                                for _ in range(3)))
+    result = run_author(tmp_path, FakeModel(reply_of(HAND_FLOW)))
+    assert (result["attempts"], result["calls_total"]) == (1, 4)
+
+
+# -- the call itself, with a fake runner
+
+class Proc:
+    def __init__(self, stdout="", stderr="", returncode=0):
+        self.stdout, self.stderr, self.returncode = stdout, stderr, returncode
+
+
+def test_call_claude_runs_the_protocol_command_in_an_empty_directory_outside_the_repo():
+    seen = {}
+
+    def runner(args, **kw):
+        seen["args"], seen["kw"] = args, kw
+        seen["empty"] = list(Path(kw["cwd"]).iterdir()) == []
+        return Proc(json.dumps({"result": "hi", "num_turns": 1, "modelUsage": {"claude-sonnet-5-5": {"inputTokens": 1}},
+                                "usage": {"output_tokens": 1}, "total_cost_usd": 0.5, "permission_denials": [],
+                                "is_error": False, "credential_expires_at": "do-not-keep"}))
+    got = author.call_claude("the prompt", runner=runner)
+    args = seen["args"]
+    assert args[:2] == ["claude", "-p"] and args[args.index("--model") + 1] == "claude-sonnet-5-5"
+    assert args[args.index("--output-format") + 1] == "json"
+    assert args[args.index("--tools") + 1] == ""  # an empty argument: no tools
+    assert "--no-session-persistence" in args and "--safe-mode" in args
+    assert seen["kw"]["input"] == "the prompt" and seen["empty"] is True
+    assert not Path(seen["kw"]["cwd"]).exists()  # the scratch directory is removed afterwards
+    assert not str(seen["kw"]["cwd"]).startswith(str(ROOT))
+    assert (got["exit_code"], got["reply"], got["model"], got["num_turns"]) == (0, "hi", "claude-sonnet-5-5", 1)
+    assert "credential_expires_at" not in json.dumps(got)  # a fixed list of fields is kept, not the whole output
+    assert author.run_problem(got) is None
+
+
+def test_call_claude_reports_a_missing_command_a_timeout_a_nonzero_exit_and_bad_output():
+    def missing(args, **kw):
+        raise FileNotFoundError("claude")
+
+    def slow(args, **kw):
+        raise subprocess.TimeoutExpired(args, 1)
+    assert author.call_claude("p", runner=missing)["exit_code"] == 127
+    assert "not found" in author.call_claude("p", runner=missing)["error"]
+    assert author.call_claude("p", runner=slow)["exit_code"] == 124
+    got = author.call_claude("p", runner=lambda a, **k: Proc("", "Error: no auth", 3))
+    assert got["exit_code"] == 3 and "no auth" in got["error"] and got["reply"] is None
+    for stdout in ("not json", "[1]", ""):
+        got = author.call_claude("p", runner=lambda a, **k: Proc(stdout))
+        assert got["exit_code"] == 65 and got["reply"] is None, stdout
+    got = author.call_claude("p", runner=lambda a, **k: Proc(json.dumps({"result": "x", "is_error": True})))
+    assert got["exit_code"] == 1 and got["error"] == "x"
+
+
+# -- the command line
+
+def run_main(tmp_path, path_dir, *extra):
+    env = {"PATH": str(path_dir)}
+    return subprocess.run([sys.executable, "-I", str(WA / "author.py"), "--policy", "small",
+                           "--out", str(tmp_path / "flow_final.json"), "--log", str(tmp_path / "log.jsonl"), *extra],
+                          capture_output=True, text=True, timeout=60, env=env)
+
+
+def test_main_with_no_claude_command_exits_127_and_writes_no_flow(tmp_path):
+    empty = tmp_path / "bin"
+    empty.mkdir()
+    r = run_main(tmp_path, empty)
+    assert r.returncode == 127, (r.stdout, r.stderr)
+    assert "not found" in r.stderr
+    assert not (tmp_path / "flow_final.json").exists()
+    (entry,) = [json.loads(l) for l in (tmp_path / "log.jsonl").read_text().splitlines()]
+    assert entry["exit_code"] == 127
+
+
+def test_main_passes_the_claude_exit_code_through(tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    fake = bin_dir / "claude"
+    fake.write_text("#!/bin/sh\n/bin/cat > /dev/null\necho 'login required' >&2\nexit 9\n")
+    fake.chmod(0o755)
+    r = run_main(tmp_path, bin_dir)
+    assert r.returncode == 9 and "login required" in r.stderr
+    assert not (tmp_path / "flow_final.json").exists()
+
+
+def test_main_end_to_end_with_a_stand_in_claude_command_that_returns_the_hand_flow(tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    payload = json.dumps({"type": "result", "is_error": False, "num_turns": 1, "result": json.dumps(HAND_FLOW),
+                          "modelUsage": {"claude-sonnet-5-5": {"inputTokens": 1}}, "permission_denials": [],
+                          "usage": {"input_tokens": 1, "output_tokens": 1}})
+    (tmp_path / "payload.json").write_text(payload)
+    fake = bin_dir / "claude"
+    fake.write_text(f"#!/bin/sh\n/bin/cat > /dev/null\n/bin/cat '{tmp_path / 'payload.json'}'\n")
+    fake.chmod(0o755)
+    r = run_main(tmp_path, bin_dir)
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    assert json.loads((tmp_path / "flow_final.json").read_text()) == HAND_FLOW
+    assert "passed after 1 attempt" in r.stdout
+    again = run_main(tmp_path, bin_dir)
+    assert again.returncode == 13 and "already exists" in again.stderr
+
+
+def test_author_py_loads_with_torch_and_anthropic_made_unimportable():
+    snippet = ("import sys, runpy; sys.modules['torch'] = None; sys.modules['anthropic'] = None; "
+               "ns = runpy.run_path(sys.argv[1]); print(ns['MAX_CALLS'], ns['MAX_ATTEMPTS'], ns['MODEL'])")
+    r = subprocess.run([sys.executable, "-I", "-c", snippet, str(WA / "author.py")],
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and r.stdout.split() == ["8", "3", "claude-sonnet-5-5"], r.stderr
