@@ -563,3 +563,73 @@ A separate script (`python3` over the raw summary files, with its own checks; it
 | **Acceptance criterion** | `scores.jsonl` has one row per (system, document) with the sentence scores | `--check` exits 0 | **met**: 400 rows, 4 systems, documents 0 to 99, each with its sentence scores, `p_min` and both flags; two tests keep it true on the committed file |
 
 For task 4.2: the share per system is `unsupported` over the 100 rows of a system (primary) and `unsupported_at_0.5` (sensitivity); McNemar needs both systems' `unsupported` on the same `index`; the count of summaries with more than one sentence is `n_sentences > 1` (0 in all four) and should call `score_summaries.summary_sentences`, not `split_units`. ROUGE-L, lengths and cut counts come from the summary files; seconds come from the generators' own files, not from `scores.jsonl`, whose `seconds` is the scoring time. The control's floor (55 of 100) and the threshold dependence above belong beside the table.
+
+## 4.2 The results table and the paired tests (11 November 2026)
+
+`ncm_faithfulness_summary.py` (new, with `test_ncm_faithfulness_summary.py`, 84 tests) turns `scores.jsonl` and the three summary files into the generated block of `data/results/RESULTS_ncm_faithfulness.md`: one per-system table, one per-pair table, the pre-registered rules applied mechanically, and the commit of each script. `python ncm_faithfulness_summary.py` writes the block; `--check` recomputes it from the inputs and exits 1 if the file differs by one character, which is how "a number edited by hand" is caught. Text outside the two marker lines is kept when the block is rewritten, so tasks 4.3 to 4.5 add their sections below it by hand. Run it under `~/ncm-study/.venv/bin/python` (ROUGE-L needs `rouge_score` and the token counts need the GPT-2 tokenizer; the module imports only the standard library at the top, and the tests inject a fake ROUGE-L and token counter). It runs `require_usable_scorer` before it reads anything, and it checks every score row against the summary files (article hash, summary text, sentences, `p_min`, both flags) before using it.
+
+### What was decided where the plan was silent
+
+* **Holm over H1 and H2 only.** The plan pre-registers the correction over those two. The other four pairs carry the uncorrected exact p and are labelled descriptive. Holm-adjusted p for H1 is 2.44e-16 (not twice that: the step-down takes the larger of the two adjusted values), for H2 1.64e-17.
+* **Wilson for all four systems, bootstrap for differences.** Shares have Wilson intervals; the difference in shares and the ROUGE-L means and differences have percentile bootstrap intervals over documents (2,000 resamples, seed 20261110, the scorer's own count and seed). The resamples are drawn once and shared by every pair, so a pair is resampled by document, not by system.
+* **The pre-registered exclusions are code.** A system with fewer than 50 scored documents is reported with its count and left out of every test; among the others a document that any of them lacks is dropped for all and the count printed. On the committed files nothing is excluded: 100 documents, 4 systems, 0 dropped.
+* **The ROUGE-L target is `reference_summaries.jsonl`**, which is cut at the dataset's 48-id slot on documents 33 and 82. Against the full text in `reference_summaries.pickle` the means move by at most 0.023 points (NCM 27.314 to 27.337, Qwen3-0.6B 16.163 to 16.154, Qwen3-1.7B 17.631 to 17.617; scratch computation, same `rouge_score` settings as `eval_merge.py`), so the committed file is used and the file says that those two targets end mid-sentence. The reference is not scored against itself ("not applicable").
+* **The rules are applied mechanically in the file; 4.4 words the decision.** H1 and H2 are supported only if the corrected p is below 0.05 and the difference favours NCM; H3 holds if NCM's mean ROUGE-L is at least as high as both. The plan's decision text has two outcomes ("lower than X" or "no difference found"); the data produced a third (see below), which 4.4 must word.
+* **Three commits were made during this task.** The results file must name "the exact commit of each script", so the new script and its tests had to be committed before the file could be generated (`2f300c1820`, `318072f219`, and `62f140e0c5` for a one-line change that silences the tokenizers fork warning, reusing `qwen_generate.quiet_tokenizers`). The script refuses to write while any of the six scripts it names has uncommitted changes, and the results file, notes and plan are left uncommitted.
+
+### The numbers (counts and intervals, not yet a decision)
+
+The values are the ones printed in the generated block; the block, not this table, is the record.
+
+| System | Unsupported at 0.07 | Share (Wilson 95%) | Share at 0.5 (Wilson 95%) | ROUGE-L (bootstrap 95%) | Median GPT-2 tokens | Cut at limit | Median seconds |
+|---|---|---|---|---|---|---|---|
+| NCM | 76 of 100 | 76.0% (66.8 to 83.3) | 94.0% (87.5 to 97.2) | 27.3 (24.7 to 29.9) | 25.0 | 0 | 19.10 |
+| Qwen3-0.6B | 11 of 100 | 11.0% (6.3 to 18.6) | 46.0% (36.6 to 55.7) | 16.2 (14.9 to 17.5) | 38.0 | 17 | 14.58 |
+| Qwen3-1.7B | 11 of 100 | 11.0% (6.3 to 18.6) | 46.0% (36.6 to 55.7) | 17.6 (16.3 to 19.0) | 43.5 | 41 | 39.33 |
+| Reference (control) | 55 of 100 | 55.0% (45.2 to 64.4) | 77.0% (67.8 to 84.2) | not applicable | 25.0 | 2 | not applicable |
+
+| Pair (A against B) | Only A / only B unsupported | Difference in share (paired bootstrap 95%) | McNemar exact p | Holm-adjusted |
+|---|---|---|---|---|
+| NCM against Qwen3-0.6B (H1) | 69 / 4 | +65.0 points (+54.0 to +76.0) | 2.44e-16 | 2.44e-16 |
+| NCM against Qwen3-1.7B (H2) | 67 / 2 | +65.0 points (+54.0 to +75.0) | 8.19e-18 | 1.64e-17 |
+| NCM against reference | 25 / 4 | +21.0 points (+11.0 to +31.0) | 0.000104 | not in the family |
+| Qwen3-0.6B against Qwen3-1.7B | 9 / 9 | +0.0 points (-9.0 to +8.0) | 1 | not in the family |
+| Qwen3-0.6B against reference | 2 / 46 | -44.0 points (-55.0 to -33.0) | 8.36e-12 | not in the family |
+| Qwen3-1.7B against reference | 4 / 48 | -44.0 points (-55.0 to -33.0) | 1.31e-10 | not in the family |
+
+ROUGE-L differences, NCM minus Qwen3-0.6B +11.2 points (+8.6 to +13.7) and minus Qwen3-1.7B +9.7 (+7.2 to +12.2). **Rules applied: H1 and H2 not supported, and not for want of power: the corrected p is far below 0.05 but the difference is in the other direction (NCM's share is 65 points higher); H3 supported (NCM's mean ROUGE-L is the highest of the three).** NCM's ROUGE-L of 27.3 on 100 documents sits beside 27.1 on the first 20 (task 1.3) and the authors' 28.0 on the full test split.
+
+Four facts for 4.3 and 4.4 before anyone reads this as "NCM hallucinates more":
+
+* **The reference is not a floor of zero.** 55 of 100 human summaries are unsupported at 0.07, so NCM's 76 is 21 points above a control that is right by construction. The pair NCM against reference (25 only NCM, 4 only reference) is the fairer comparison for a model trained on the references.
+* **The Qwen models are not penalised by length.** They write longer summaries (medians 38.0 and 43.5 GPT-2 tokens against 25.0) and 17 and 41 of 100 are cut at the limit, yet their share is 11%. The length confound in the threats section would favour NCM, not Qwen, so it does not explain the gap.
+* **The construct threat is untested and now matters.** NCM summaries are often ungrammatical (task 1.3) and the scorer was validated only on fluent text; part of NCM's 76 may be "unsupported because garbled". Task 4.3 says which kind each example is.
+* **The share depends strongly on the threshold.** At 0.5 the counts are 94, 46, 46 and 77. The order of the four systems is the same at both thresholds.
+
+### Run record
+
+One run of the script: 8.1 s wall, 260 MB maximum resident (`/usr/bin/time -l`), at load average 11.9 and swap 2448 of 4096 MB (59.8%) before it started; it reads about 0.6 MB and loads no model. Machine rules: `sysctl vm.swapusage` and `uptime` were read before each stage.
+
+### Deviations, and what was fixed
+
+* **The plan asked for "one table".** Per-system columns and per-pair tests cannot share rows, so the file has two tables, one for systems and one for pairs; every column the plan lists is in one of them.
+* **Found by the first run of the tests: `wilson_interval(0, n)` returned 1.4e-17, not 0**, because the closed form leaves float noise at the endpoint. The lower end at k = 0 and the upper end at k = n are now exactly 0 and 1 (the test failed on the old code).
+* **Found by the mutation pass: two gaps in my own tests.** Of 21 deliberate breaks, 18 failed a test at once; three survived. Two were real gaps (no test put NCM's cut at 46, 47 and 48 tokens, and none had a summary of two real sentences, so the multi-sentence column was only ever tested at zero); both now have tests, and the breaks fail them, as do two more variants (cut at 46, the raw `split_units` count). The third, removing the early marker check in `main`, is redundant rather than untested, because `splice` makes the same check before anything is written.
+* **The recorded commit for `score_summaries.py` is `3674bec380`, the commit that adds it**, not the `edf6c35f80 (script modified since)` in `scores.meta.json`; the block prints both, with the two script hashes, and points here (4.1) for the re-score check.
+* **The plan names no `file:line`**, so there was no citation to correct; the cited facts were re-checked (`require_usable_scorer` is called by `qwen_generate.py` and `score_summaries.py`; the reference is cut on documents 33 and 82; the Qwen cut counts are 17 and 41; NCM has 0 summaries of 47 or more tokens).
+* **The wrong interpreter fails cleanly.** Run under the workshop interpreter, which has no `rouge_score`, the script stops with one line naming `~/ncm-study/.venv/bin/python`, not a traceback (a test keeps that true).
+
+### Acceptance check (task 4.2)
+
+| Check | Input | Expected | Actual |
+|---|---|---|---|
+| Happy path | the committed `scores.jsonl` and summary files, run under the study interpreter | exit 0; the file holds every figure; each count, Wilson interval and McNemar p equals an independent scipy computation | exit 0; 4 of 4 system rows and 6 of 6 pair rows equal the scipy values (shares, intervals to 0.1 point, discordant counts, p-values to three figures); `--check` on the written file exits 0 ("the generated block (64 lines) matches a fresh recomputation") |
+| Edge: the 50-document boundary | the real files with Qwen3-1.7B cut to documents 0 to 48 (49), then 0 to 49 (50) | 49: reported with its count, "excluded", in no pair row, the other systems keep 100 documents; 50: tested, the others drop to the 50 documents they share, 50 dropped and said so | 49: row `49 (excluded: fewer than 50)`, 0 pair rows name Qwen3-1.7B, NCM 100 documents, H2 "could not be tested"; 50: Qwen3-1.7B tested, NCM 50 documents, "50 documents excluded because an included system has no score for them", 3 pair rows name it |
+| Failure: a hand-edited score | `p_min` of one score row set to 0.5 | exit 1, the row named, no file written | exit 1: `reference doc 1: p_min 0.5 is not the lowest sentence score 0.928126335144043`; no results file |
+| Failure: a number edited in the results file | NCM's count 76 changed to 75; a p-value 2.44e-16 changed to 2.44e-06 | `--check` exits 1 and names the line | exit 1 both times: `RESULTS_edited.md line 19 was edited or is out of date; recomputed: ... ; file has: ...` and `line 38` for the p-value |
+| Failure: unusable inputs | notes without the decision line; a damaged last line in `scores.jsonl`; a missing results file with `--check`; the workshop interpreter | each exit 1 in one line, nothing written, no traceback | exit 1 for all four: `has no line starting 'Decision 2.3:'`, `scores_damaged.jsonl line 401 is not a score record of a known system`, `results file not found`, `cannot import rouge_score; run this script with ~/ncm-study/.venv/bin/python` |
+| Control | `--check` on the committed file after the failures | exit 0 | exit 0 |
+| Tests | `python -m pytest test_ncm_faithfulness_summary.py`, then the whole suite, `ruff check` | new tests fail on the old code and pass on the new | the module did not exist (collection error); 84 pass, 0 skipped once the results file existed (6 skipped before it); statistics checked against `scipy.stats.binomtest` (Wilson and exact McNemar); the committed-file tests recompute every table figure and the ROUGE-L means (with the library, under the study interpreter), check that each recorded commit holds the current script, and run `--check` on the file and on a copy with one number lowered by 1 (fails); `ruff check` clean on the new files |
+| **Acceptance criterion** | `RESULTS_ncm_faithfulness.md` has the table with the plan's columns, the scorer's validation figure, the document count and the commit of each script; every number matches `scores.jsonl`, a test recomputes them | all of these | **met** |
+
+For task 4.3: read 20 summaries per system and list three unsupported claims per system, saying for each NCM example whether the sentence adds a claim the article lacks or is only garbled. For 4.4: the decision has three forms, not two; for H1 and H2 it is "NCM's unsupported share is higher than X, exact McNemar p below 0.05", with the limits above. For 4.5: the machine, versions and wall-clock per stage still have to be added; this section holds only the 4.2 run.
