@@ -1,0 +1,318 @@
+policy_llm_run: cases 20..49 (30 of 300), systems qwen3-0.6b, qwen3-1.7b
+cases, prompt and hashes checked against cases.meta.json; output: /Users/ben/deterministic-ai-workshop/data/results/26_policy_llm/policy_llm_results.jsonl
+qwen3-0.6b: already done: 0; to do: 30
+qwen3-0.6b: model: Qwen/Qwen3-0.6B (weights commit c1899de289a04d12100db370d81485cdf75e47ca), 596,049,920 parameters, float32, greedy, max 32 new tokens, thinking off, torch 2.2.2, transformers 4.55.4, 2 threads
+qwen3-0.6b: machine: load average 287.5, 211.5, 215.7; swap 4849.75M of 5120.00M
+[1/30] qwen3-0.6b case 20 (days 24, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 32.0 s; 1/1 right so far
+[2/30] qwen3-0.6b case 21 (days 21, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 25.5 s; 2/2 right so far
+[3/30] qwen3-0.6b case 22 (days 1, standard, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 27.0 s; 2/3 right so far
+[4/30] qwen3-0.6b case 23 (days 43, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 24.8 s; 3/4 right so far
+[5/30] qwen3-0.6b case 24 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 26.1 s; 4/5 right so far
+[6/30] qwen3-0.6b case 25 (days 1, standard, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 23.6 s; 4/6 right so far
+[7/30] qwen3-0.6b case 26 (days 39, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 23.9 s; 5/7 right so far
+[8/30] qwen3-0.6b case 27 (days 41, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 23.8 s; 6/8 right so far
+[9/30] qwen3-0.6b case 28 (days 37, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 25.3 s; 7/9 right so far
+[10/30] qwen3-0.6b case 29 (days 18, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 26.4 s; 8/10 right so far
+[11/30] qwen3-0.6b case 30 (days 35, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 24.8 s; 9/11 right so far
+[12/30] qwen3-0.6b case 31 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 19.5 s; 9/12 right so far
+[13/30] qwen3-0.6b case 32 (days 45, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 15.0 s; 10/13 right so far
+[14/30] qwen3-0.6b case 33 (days 32, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 23.4 s; 11/14 right so far
+[15/30] qwen3-0.6b case 34 (days 44, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 26.2 s; 12/15 right so far
+[16/30] qwen3-0.6b case 35 (days 33, flex, airline): reply 'full' -> full, plain full, right; 1 tokens 23.6 s; 13/16 right so far
+[17/30] qwen3-0.6b case 36 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 16.3 s; 13/17 right so far
+[18/30] qwen3-0.6b case 37 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 11.1 s; 14/18 right so far
+[19/30] qwen3-0.6b case 38 (days 2, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 7.4 s; 14/19 right so far
+[20/30] qwen3-0.6b case 39 (days 50, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 8.8 s; 15/20 right so far
+[21/30] qwen3-0.6b case 40 (days 20, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.4 s; 16/21 right so far
+[22/30] qwen3-0.6b case 41 (days 11, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 8.1 s; 16/22 right so far
+[23/30] qwen3-0.6b case 42 (days 22, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.0 s; 17/23 right so far
+[24/30] qwen3-0.6b case 43 (days 13, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 8.3 s; 18/24 right so far
+[25/30] qwen3-0.6b case 44 (days 54, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 7.4 s; 19/25 right so far
+[26/30] qwen3-0.6b case 45 (days 39, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 6.0 s; 20/26 right so far
+[27/30] qwen3-0.6b case 46 (days 28, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.3 s; 21/27 right so far
+[28/30] qwen3-0.6b case 47 (days 23, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.5 s; 22/28 right so far
+[29/30] qwen3-0.6b case 48 (days 34, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.8 s; 23/29 right so far
+[30/30] qwen3-0.6b case 49 (days 1, standard, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 7.3 s; 23/30 right so far
+qwen3-0.6b: rows written: 30
+qwen3-0.6b: right: 23 of 30 (76.7%)
+qwen3-0.6b: no outcome in the reply: 0
+qwen3-0.6b: cut at 32 tokens: 0
+qwen3-0.6b: median seconds per case: 17.89
+qwen3-0.6b: first 5 wrong replies:
+  case 22: 'full' -> full, plain deny
+  case 25: 'full' -> full, plain deny
+  case 31: 'full' -> full, plain partial
+  case 36: 'full' -> full, plain deny
+  case 38: 'full' -> full, plain partial
+qwen3-0.6b: skipped: 0
+qwen3-0.6b: peak memory so far: 2.93 GB resident; machine: load average 117.3, 238.3, 241.5; swap 3507.75M of 5120.00M
+qwen3-1.7b: already done: 0; to do: 30
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [01:10<01:10, 70.65s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:24<00:00, 37.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:24<00:00, 42.06s/it]
+qwen3-1.7b: model: Qwen/Qwen3-1.7B (weights commit 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e), 1,720,574,976 parameters, float32, greedy, max 32 new tokens, thinking off, torch 2.2.2, transformers 4.55.4, 2 threads
+qwen3-1.7b: machine: load average 203.2, 232.4, 238.7; swap 9701.50M of 10240.00M
+[1/30] qwen3-1.7b case 20 (days 24, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 89.7 s; 1/1 right so far
+[2/30] qwen3-1.7b case 21 (days 21, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 23.1 s; 2/2 right so far
+[3/30] qwen3-1.7b case 22 (days 1, standard, customer): reply 'full The customer cancelled a standard fare booking 1 day before departure, which falls under **R5** (under 2 days out), and the rule' -> full, plain deny, WRONG; 32+ tokens 153.1 s; 2/3 right so far
+[4/30] qwen3-1.7b case 23 (days 43, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 82.4 s; 3/4 right so far
+[5/30] qwen3-1.7b case 24 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 42.0 s; 4/5 right so far
+[6/30] qwen3-1.7b case 25 (days 1, standard, customer): reply 'full The customer cancelled a standard fare booking 1 day before departure, which falls under **R5** (under 2 days out), and the rule' -> full, plain deny, WRONG; 32+ tokens 248.3 s; 4/6 right so far
+[7/30] qwen3-1.7b case 26 (days 39, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 93.6 s; 5/7 right so far
+[8/30] qwen3-1.7b case 27 (days 41, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 121.0 s; 6/8 right so far
+[9/30] qwen3-1.7b case 28 (days 37, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 125.6 s; 7/9 right so far
+[10/30] qwen3-1.7b case 29 (days 18, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 107.9 s; 8/10 right so far
+[11/30] qwen3-1.7b case 30 (days 35, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 151.0 s; 9/11 right so far
+[12/30] qwen3-1.7b case 31 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 60.7 s; 9/12 right so far
+=== relaunch 2026-11-11 16:25:28 after reboot at 14:09; resuming ids 20..149 ===
+policy_llm_run: cases 20..149 (130 of 300), systems qwen3-0.6b, qwen3-1.7b
+cases, prompt and hashes checked against cases.meta.json; output: /Users/ben/deterministic-ai-workshop/data/results/26_policy_llm/policy_llm_results.jsonl
+qwen3-0.6b: already done: 30; to do: 100
+qwen3-0.6b: model: Qwen/Qwen3-0.6B (weights commit c1899de289a04d12100db370d81485cdf75e47ca), 596,049,920 parameters, float32, greedy, max 32 new tokens, thinking off, torch 2.2.2, transformers 4.55.4, 2 threads
+qwen3-0.6b: machine: load average 38.2, 18.8, 11.7; swap 4163.50M of 5120.00M
+[1/100] qwen3-0.6b case 50 (days 53, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 13.2 s; 1/1 right so far
+[2/100] qwen3-0.6b case 51 (days 2, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 1.8 s; 1/2 right so far
+[3/100] qwen3-0.6b case 52 (days 32, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 2.6 s; 2/3 right so far
+[4/100] qwen3-0.6b case 53 (days 41, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 1.5 s; 3/4 right so far
+[5/100] qwen3-0.6b case 54 (days 8, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 1.4 s; 3/5 right so far
+[6/100] qwen3-0.6b case 55 (days 21, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 1.7 s; 4/6 right so far
+[7/100] qwen3-0.6b case 56 (days 3, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 1.5 s; 5/7 right so far
+[8/100] qwen3-0.6b case 57 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 2.1 s; 6/8 right so far
+[9/100] qwen3-0.6b case 58 (days 22, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 2.0 s; 7/9 right so far
+[10/100] qwen3-0.6b case 59 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 1.5 s; 8/10 right so far
+[11/100] qwen3-0.6b case 60 (days 34, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 1.9 s; 9/11 right so far
+[12/100] qwen3-0.6b case 61 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 5.3 s; 10/12 right so far
+[13/100] qwen3-0.6b case 62 (days 2, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 3.6 s; 10/13 right so far
+[14/100] qwen3-0.6b case 63 (days 20, flex, airline): reply 'full' -> full, plain full, right; 1 tokens 2.4 s; 11/14 right so far
+[15/100] qwen3-0.6b case 64 (days 35, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.1 s; 12/15 right so far
+[16/100] qwen3-0.6b case 65 (days 7, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 2.3 s; 12/16 right so far
+[17/100] qwen3-0.6b case 66 (days 45, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 2.8 s; 13/17 right so far
+[18/100] qwen3-0.6b case 67 (days 46, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 3.9 s; 14/18 right so far
+[19/100] qwen3-0.6b case 68 (days 26, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 19.9 s; 15/19 right so far
+[20/100] qwen3-0.6b case 69 (days 13, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 20.0 s; 16/20 right so far
+[21/100] qwen3-0.6b case 70 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 19.4 s; 17/21 right so far
+[22/100] qwen3-0.6b case 71 (days 53, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.4 s; 18/22 right so far
+[23/100] qwen3-0.6b case 72 (days 43, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 22.0 s; 19/23 right so far
+[24/100] qwen3-0.6b case 73 (days 30, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.2 s; 20/24 right so far
+[25/100] qwen3-0.6b case 74 (days 43, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 21.7 s; 21/25 right so far
+[26/100] qwen3-0.6b case 75 (days 3, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 21.9 s; 22/26 right so far
+[27/100] qwen3-0.6b case 76 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 21.4 s; 22/27 right so far
+[28/100] qwen3-0.6b case 77 (days 1, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 19.9 s; 23/28 right so far
+[29/100] qwen3-0.6b case 78 (days 33, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 20.3 s; 24/29 right so far
+[30/100] qwen3-0.6b case 79 (days 15, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 21.8 s; 25/30 right so far
+[31/100] qwen3-0.6b case 80 (days 53, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 21.8 s; 26/31 right so far
+[32/100] qwen3-0.6b case 81 (days 32, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.3 s; 27/32 right so far
+[33/100] qwen3-0.6b case 82 (days 7, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 19.9 s; 27/33 right so far
+[34/100] qwen3-0.6b case 83 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 21.9 s; 27/34 right so far
+[35/100] qwen3-0.6b case 84 (days 33, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.8 s; 28/35 right so far
+[36/100] qwen3-0.6b case 85 (days 44, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.1 s; 29/36 right so far
+[37/100] qwen3-0.6b case 86 (days 21, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 19.0 s; 30/37 right so far
+[38/100] qwen3-0.6b case 87 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 19.0 s; 31/38 right so far
+[39/100] qwen3-0.6b case 88 (days 3, flex, airline): reply 'full' -> full, plain full, right; 1 tokens 17.9 s; 32/39 right so far
+[40/100] qwen3-0.6b case 89 (days 26, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 18.4 s; 33/40 right so far
+[41/100] qwen3-0.6b case 90 (days 57, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 17.2 s; 34/41 right so far
+[42/100] qwen3-0.6b case 91 (days 2, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 20.2 s; 34/42 right so far
+[43/100] qwen3-0.6b case 92 (days 21, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 22.4 s; 35/43 right so far
+[44/100] qwen3-0.6b case 93 (days 48, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.0 s; 36/44 right so far
+[45/100] qwen3-0.6b case 94 (days 43, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 20.5 s; 37/45 right so far
+[46/100] qwen3-0.6b case 95 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 23.5 s; 37/46 right so far
+[47/100] qwen3-0.6b case 96 (days 48, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.9 s; 38/47 right so far
+[48/100] qwen3-0.6b case 97 (days 31, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 17.2 s; 39/48 right so far
+[49/100] qwen3-0.6b case 98 (days 12, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 19.1 s; 40/49 right so far
+[50/100] qwen3-0.6b case 99 (days 45, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.2 s; 41/50 right so far
+[51/100] qwen3-0.6b case 100 (days 2, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 20.4 s; 41/51 right so far
+[52/100] qwen3-0.6b case 101 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 19.2 s; 41/52 right so far
+[53/100] qwen3-0.6b case 102 (days 47, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 18.1 s; 42/53 right so far
+[54/100] qwen3-0.6b case 103 (days 45, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.4 s; 43/54 right so far
+[55/100] qwen3-0.6b case 104 (days 59, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.0 s; 44/55 right so far
+[56/100] qwen3-0.6b case 105 (days 18, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.6 s; 45/56 right so far
+[57/100] qwen3-0.6b case 106 (days 6, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 19.6 s; 45/57 right so far
+[58/100] qwen3-0.6b case 107 (days 18, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 19.0 s; 46/58 right so far
+[59/100] qwen3-0.6b case 108 (days 52, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 20.0 s; 47/59 right so far
+[60/100] qwen3-0.6b case 109 (days 51, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.7 s; 48/60 right so far
+[61/100] qwen3-0.6b case 110 (days 22, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 20.1 s; 49/61 right so far
+[62/100] qwen3-0.6b case 111 (days 0, standard, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 20.5 s; 49/62 right so far
+[63/100] qwen3-0.6b case 112 (days 2, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 16.8 s; 49/63 right so far
+[64/100] qwen3-0.6b case 113 (days 11, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 19.7 s; 49/64 right so far
+[65/100] qwen3-0.6b case 114 (days 41, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 19.1 s; 50/65 right so far
+[66/100] qwen3-0.6b case 115 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 19.6 s; 51/66 right so far
+[67/100] qwen3-0.6b case 116 (days 27, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.4 s; 52/67 right so far
+[68/100] qwen3-0.6b case 117 (days 23, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.2 s; 53/68 right so far
+[69/100] qwen3-0.6b case 118 (days 3, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 19.9 s; 54/69 right so far
+[70/100] qwen3-0.6b case 119 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.2 s; 55/70 right so far
+[71/100] qwen3-0.6b case 120 (days 59, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.3 s; 56/71 right so far
+[72/100] qwen3-0.6b case 121 (days 29, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 14.6 s; 57/72 right so far
+[73/100] qwen3-0.6b case 122 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.9 s; 58/73 right so far
+[74/100] qwen3-0.6b case 123 (days 35, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 18.7 s; 59/74 right so far
+[75/100] qwen3-0.6b case 124 (days 9, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 20.4 s; 60/75 right so far
+[76/100] qwen3-0.6b case 125 (days 40, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.0 s; 61/76 right so far
+[77/100] qwen3-0.6b case 126 (days 54, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 20.7 s; 62/77 right so far
+[78/100] qwen3-0.6b case 127 (days 2, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 20.7 s; 62/78 right so far
+[79/100] qwen3-0.6b case 128 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 20.2 s; 63/79 right so far
+[80/100] qwen3-0.6b case 129 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 19.9 s; 64/80 right so far
+[81/100] qwen3-0.6b case 130 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 21.0 s; 64/81 right so far
+[82/100] qwen3-0.6b case 131 (days 15, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 21.2 s; 65/82 right so far
+[83/100] qwen3-0.6b case 132 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 21.0 s; 66/83 right so far
+[84/100] qwen3-0.6b case 133 (days 11, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 21.0 s; 66/84 right so far
+[85/100] qwen3-0.6b case 134 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 20.7 s; 66/85 right so far
+[86/100] qwen3-0.6b case 135 (days 2, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 20.9 s; 66/86 right so far
+[87/100] qwen3-0.6b case 136 (days 54, flex, airline): reply 'full' -> full, plain full, right; 1 tokens 20.3 s; 67/87 right so far
+[88/100] qwen3-0.6b case 137 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 22.4 s; 68/88 right so far
+[89/100] qwen3-0.6b case 138 (days 1, standard, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 21.4 s; 68/89 right so far
+[90/100] qwen3-0.6b case 139 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 21.0 s; 69/90 right so far
+[91/100] qwen3-0.6b case 140 (days 58, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 21.1 s; 70/91 right so far
+[92/100] qwen3-0.6b case 141 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 20.1 s; 70/92 right so far
+[93/100] qwen3-0.6b case 142 (days 29, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 20.6 s; 71/93 right so far
+[94/100] qwen3-0.6b case 143 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 20.8 s; 71/94 right so far
+[95/100] qwen3-0.6b case 144 (days 46, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 20.7 s; 72/95 right so far
+[96/100] qwen3-0.6b case 145 (days 34, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 19.5 s; 73/96 right so far
+[97/100] qwen3-0.6b case 146 (days 0, standard, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 18.9 s; 73/97 right so far
+[98/100] qwen3-0.6b case 147 (days 37, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 18.0 s; 74/98 right so far
+[99/100] qwen3-0.6b case 148 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 17.6 s; 75/99 right so far
+[100/100] qwen3-0.6b case 149 (days 59, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 17.7 s; 76/100 right so far
+qwen3-0.6b: rows written: 100
+qwen3-0.6b: right: 76 of 100 (76.0%)
+qwen3-0.6b: no outcome in the reply: 0
+qwen3-0.6b: cut at 32 tokens: 0
+qwen3-0.6b: median seconds per case: 19.90
+qwen3-0.6b: first 5 wrong replies:
+  case 51: 'full' -> full, plain partial
+  case 54: 'full' -> full, plain partial
+  case 62: 'full' -> full, plain partial
+  case 65: 'full' -> full, plain partial
+  case 76: 'full' -> full, plain partial
+qwen3-0.6b: skipped: 0
+qwen3-0.6b: peak memory so far: 2.67 GB resident; machine: load average 28.9, 49.4, 54.4; swap 3988.50M of 5120.00M
+qwen3-1.7b: already done: 12; to do: 118
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:32<00:32, 32.12s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:37<00:00, 16.18s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:37<00:00, 18.57s/it]
+qwen3-1.7b: model: Qwen/Qwen3-1.7B (weights commit 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e), 1,720,574,976 parameters, float32, greedy, max 32 new tokens, thinking off, torch 2.2.2, transformers 4.55.4, 2 threads
+qwen3-1.7b: machine: load average 115.1, 67.6, 60.8; swap 7704.25M of 8192.00M
+[1/118] qwen3-1.7b case 32 (days 45, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 57.9 s; 1/1 right so far
+[2/118] qwen3-1.7b case 33 (days 32, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 27.4 s; 2/2 right so far
+[3/118] qwen3-1.7b case 34 (days 44, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 29.4 s; 3/3 right so far
+[4/118] qwen3-1.7b case 35 (days 33, flex, airline): reply 'full' -> full, plain full, right; 1 tokens 27.1 s; 4/4 right so far
+[5/118] qwen3-1.7b case 36 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 25.8 s; 4/5 right so far
+[6/118] qwen3-1.7b case 37 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 29.0 s; 5/6 right so far
+[7/118] qwen3-1.7b case 38 (days 2, standard, customer): reply 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial, WRONG; 32+ tokens 160.4 s; 5/7 right so far
+[8/118] qwen3-1.7b case 39 (days 50, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 27.0 s; 6/8 right so far
+[9/118] qwen3-1.7b case 40 (days 20, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 29.5 s; 7/9 right so far
+[10/118] qwen3-1.7b case 41 (days 11, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 30.3 s; 7/10 right so far
+[11/118] qwen3-1.7b case 42 (days 22, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 26.2 s; 8/11 right so far
+[12/118] qwen3-1.7b case 43 (days 13, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 28.5 s; 9/12 right so far
+[13/118] qwen3-1.7b case 44 (days 54, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 30.5 s; 10/13 right so far
+[14/118] qwen3-1.7b case 45 (days 39, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 30.9 s; 11/14 right so far
+[15/118] qwen3-1.7b case 46 (days 28, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 30.9 s; 12/15 right so far
+[16/118] qwen3-1.7b case 47 (days 23, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 35.2 s; 13/16 right so far
+[17/118] qwen3-1.7b case 48 (days 34, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 31.2 s; 14/17 right so far
+[18/118] qwen3-1.7b case 49 (days 1, standard, customer): reply 'full The customer cancelled a standard fare booking 1 day before departure, which falls under **R5** (under 2 days out), and the rule' -> full, plain deny, WRONG; 32+ tokens 163.7 s; 14/18 right so far
+[19/118] qwen3-1.7b case 50 (days 53, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 16.0 s; 15/19 right so far
+[20/118] qwen3-1.7b case 51 (days 2, standard, customer): reply 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial, WRONG; 32+ tokens 56.4 s; 15/20 right so far
+[21/118] qwen3-1.7b case 52 (days 32, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 7.2 s; 16/21 right so far
+[22/118] qwen3-1.7b case 53 (days 41, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 12.8 s; 17/22 right so far
+[23/118] qwen3-1.7b case 54 (days 8, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 11.4 s; 17/23 right so far
+[24/118] qwen3-1.7b case 55 (days 21, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 8.7 s; 18/24 right so far
+[25/118] qwen3-1.7b case 56 (days 3, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 4.6 s; 19/25 right so far
+[26/118] qwen3-1.7b case 57 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.4 s; 20/26 right so far
+[27/118] qwen3-1.7b case 58 (days 22, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 5.8 s; 21/27 right so far
+[28/118] qwen3-1.7b case 59 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 5.2 s; 22/28 right so far
+[29/118] qwen3-1.7b case 60 (days 34, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 7.8 s; 23/29 right so far
+[30/118] qwen3-1.7b case 61 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.9 s; 24/30 right so far
+[31/118] qwen3-1.7b case 62 (days 2, standard, customer): reply 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial, WRONG; 32+ tokens 31.8 s; 24/31 right so far
+[32/118] qwen3-1.7b case 63 (days 20, flex, airline): reply 'full' -> full, plain full, right; 1 tokens 10.9 s; 25/32 right so far
+[33/118] qwen3-1.7b case 64 (days 35, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.2 s; 26/33 right so far
+[34/118] qwen3-1.7b case 65 (days 7, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 7.9 s; 26/34 right so far
+[35/118] qwen3-1.7b case 66 (days 45, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 10.4 s; 27/35 right so far
+[36/118] qwen3-1.7b case 67 (days 46, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 7.6 s; 28/36 right so far
+[37/118] qwen3-1.7b case 68 (days 26, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 8.1 s; 29/37 right so far
+[38/118] qwen3-1.7b case 69 (days 13, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 7.6 s; 30/38 right so far
+[39/118] qwen3-1.7b case 70 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.4 s; 31/39 right so far
+[40/118] qwen3-1.7b case 71 (days 53, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.2 s; 32/40 right so far
+[41/118] qwen3-1.7b case 72 (days 43, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.4 s; 33/41 right so far
+[42/118] qwen3-1.7b case 73 (days 30, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 4.6 s; 34/42 right so far
+[43/118] qwen3-1.7b case 74 (days 43, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 11.9 s; 35/43 right so far
+[44/118] qwen3-1.7b case 75 (days 3, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.6 s; 36/44 right so far
+[45/118] qwen3-1.7b case 76 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 5.1 s; 36/45 right so far
+[46/118] qwen3-1.7b case 77 (days 1, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 7.1 s; 37/46 right so far
+[47/118] qwen3-1.7b case 78 (days 33, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 9.1 s; 38/47 right so far
+[48/118] qwen3-1.7b case 79 (days 15, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.0 s; 39/48 right so far
+[49/118] qwen3-1.7b case 80 (days 53, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 10.5 s; 40/49 right so far
+[50/118] qwen3-1.7b case 81 (days 32, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 4.4 s; 41/50 right so far
+[51/118] qwen3-1.7b case 82 (days 7, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 6.6 s; 41/51 right so far
+[52/118] qwen3-1.7b case 83 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 5.4 s; 41/52 right so far
+[53/118] qwen3-1.7b case 84 (days 33, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 4.9 s; 42/53 right so far
+[54/118] qwen3-1.7b case 85 (days 44, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 7.2 s; 43/54 right so far
+[55/118] qwen3-1.7b case 86 (days 21, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 9.0 s; 44/55 right so far
+[56/118] qwen3-1.7b case 87 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 11.2 s; 45/56 right so far
+[57/118] qwen3-1.7b case 88 (days 3, flex, airline): reply 'full' -> full, plain full, right; 1 tokens 6.1 s; 46/57 right so far
+[58/118] qwen3-1.7b case 89 (days 26, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 7.5 s; 47/58 right so far
+[59/118] qwen3-1.7b case 90 (days 57, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 7.3 s; 48/59 right so far
+[60/118] qwen3-1.7b case 91 (days 2, standard, customer): reply 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial, WRONG; 32+ tokens 26.7 s; 48/60 right so far
+[61/118] qwen3-1.7b case 92 (days 21, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.9 s; 49/61 right so far
+[62/118] qwen3-1.7b case 93 (days 48, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.8 s; 50/62 right so far
+[63/118] qwen3-1.7b case 94 (days 43, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 5.0 s; 51/63 right so far
+[64/118] qwen3-1.7b case 95 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 7.2 s; 51/64 right so far
+[65/118] qwen3-1.7b case 96 (days 48, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.4 s; 52/65 right so far
+[66/118] qwen3-1.7b case 97 (days 31, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 5.7 s; 53/66 right so far
+[67/118] qwen3-1.7b case 98 (days 12, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.0 s; 54/67 right so far
+[68/118] qwen3-1.7b case 99 (days 45, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.4 s; 55/68 right so far
+[69/118] qwen3-1.7b case 100 (days 2, standard, customer): reply 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial, WRONG; 32+ tokens 21.3 s; 55/69 right so far
+[70/118] qwen3-1.7b case 101 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 4.5 s; 55/70 right so far
+[71/118] qwen3-1.7b case 102 (days 47, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 4.3 s; 56/71 right so far
+[72/118] qwen3-1.7b case 103 (days 45, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.5 s; 57/72 right so far
+[73/118] qwen3-1.7b case 104 (days 59, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 7.7 s; 58/73 right so far
+[74/118] qwen3-1.7b case 105 (days 18, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 11.1 s; 59/74 right so far
+[75/118] qwen3-1.7b case 106 (days 6, standard, customer): reply 'full Explanation: The customer cancelled a standard fare booking 6 days before departure. According to the rules, **R3 standard fare, 14+' -> full, plain partial, WRONG; 32+ tokens 22.2 s; 59/75 right so far
+[76/118] qwen3-1.7b case 107 (days 18, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.2 s; 60/76 right so far
+[77/118] qwen3-1.7b case 108 (days 52, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.3 s; 61/77 right so far
+[78/118] qwen3-1.7b case 109 (days 51, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.5 s; 62/78 right so far
+[79/118] qwen3-1.7b case 110 (days 22, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 7.7 s; 63/79 right so far
+[80/118] qwen3-1.7b case 111 (days 0, standard, customer): reply 'deny The customer cancelled a standard fare booking 0 days before departure, which falls under **R5** (under 2 days out), so the outcome' -> deny, plain deny, right; 32+ tokens 57.3 s; 64/80 right so far
+[81/118] qwen3-1.7b case 112 (days 2, standard, customer): reply 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial, WRONG; 32+ tokens 29.3 s; 64/81 right so far
+[82/118] qwen3-1.7b case 113 (days 11, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 5.8 s; 64/82 right so far
+[83/118] qwen3-1.7b case 114 (days 41, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.1 s; 65/83 right so far
+[84/118] qwen3-1.7b case 115 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 5.0 s; 66/84 right so far
+[85/118] qwen3-1.7b case 116 (days 27, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.0 s; 67/85 right so far
+[86/118] qwen3-1.7b case 117 (days 23, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.2 s; 68/86 right so far
+[87/118] qwen3-1.7b case 118 (days 3, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 9.1 s; 69/87 right so far
+[88/118] qwen3-1.7b case 119 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 17.4 s; 70/88 right so far
+[89/118] qwen3-1.7b case 120 (days 59, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 7.2 s; 71/89 right so far
+[90/118] qwen3-1.7b case 121 (days 29, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 7.3 s; 72/90 right so far
+[91/118] qwen3-1.7b case 122 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 7.9 s; 73/91 right so far
+[92/118] qwen3-1.7b case 123 (days 35, standard, airline): reply 'full' -> full, plain full, right; 1 tokens 8.5 s; 74/92 right so far
+[93/118] qwen3-1.7b case 124 (days 9, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 6.9 s; 75/93 right so far
+[94/118] qwen3-1.7b case 125 (days 40, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 8.4 s; 76/94 right so far
+[95/118] qwen3-1.7b case 126 (days 54, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 8.7 s; 77/95 right so far
+[96/118] qwen3-1.7b case 127 (days 2, standard, customer): reply 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial, WRONG; 32+ tokens 31.7 s; 77/96 right so far
+[97/118] qwen3-1.7b case 128 (days 14, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 4.9 s; 78/97 right so far
+[98/118] qwen3-1.7b case 129 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.4 s; 79/98 right so far
+[99/118] qwen3-1.7b case 130 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 6.5 s; 79/99 right so far
+[100/118] qwen3-1.7b case 131 (days 15, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 5.7 s; 80/100 right so far
+[101/118] qwen3-1.7b case 132 (days 2, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 4.7 s; 81/101 right so far
+[102/118] qwen3-1.7b case 133 (days 11, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 5.2 s; 81/102 right so far
+[103/118] qwen3-1.7b case 134 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 4.9 s; 81/103 right so far
+[104/118] qwen3-1.7b case 135 (days 2, standard, customer): reply 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial, WRONG; 32+ tokens 24.9 s; 81/104 right so far
+[105/118] qwen3-1.7b case 136 (days 54, flex, airline): reply 'full' -> full, plain full, right; 1 tokens 12.8 s; 82/105 right so far
+[106/118] qwen3-1.7b case 137 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.8 s; 83/106 right so far
+[107/118] qwen3-1.7b case 138 (days 1, standard, customer): reply 'full The customer cancelled a standard fare booking 1 day before departure, which falls under **R5** (under 2 days out), and the rule' -> full, plain deny, WRONG; 32+ tokens 17.3 s; 83/107 right so far
+[108/118] qwen3-1.7b case 139 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 4.8 s; 84/108 right so far
+[109/118] qwen3-1.7b case 140 (days 58, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 3.9 s; 85/109 right so far
+[110/118] qwen3-1.7b case 141 (days 13, standard, customer): reply 'full' -> full, plain partial, WRONG; 1 tokens 4.8 s; 85/110 right so far
+[111/118] qwen3-1.7b case 142 (days 29, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 4.4 s; 86/111 right so far
+[112/118] qwen3-1.7b case 143 (days 1, flex, customer): reply 'full' -> full, plain deny, WRONG; 1 tokens 5.1 s; 86/112 right so far
+[113/118] qwen3-1.7b case 144 (days 46, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.7 s; 87/113 right so far
+[114/118] qwen3-1.7b case 145 (days 34, flex, customer): reply 'full' -> full, plain full, right; 1 tokens 7.6 s; 88/114 right so far
+[115/118] qwen3-1.7b case 146 (days 0, standard, customer): reply 'deny The customer cancelled a standard fare booking 0 days before departure, which falls under **R5** (under 2 days out), so the outcome' -> deny, plain deny, right; 32+ tokens 23.5 s; 89/115 right so far
+[116/118] qwen3-1.7b case 147 (days 37, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.0 s; 90/116 right so far
+[117/118] qwen3-1.7b case 148 (days 14, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 6.3 s; 91/117 right so far
+[118/118] qwen3-1.7b case 149 (days 59, standard, customer): reply 'full' -> full, plain full, right; 1 tokens 5.4 s; 92/118 right so far
+qwen3-1.7b: rows written: 118
+qwen3-1.7b: right: 92 of 118 (78.0%)
+qwen3-1.7b: no outcome in the reply: 0
+qwen3-1.7b: cut at 32 tokens: 13
+qwen3-1.7b: median seconds per case: 7.23
+qwen3-1.7b: first 5 wrong replies:
+  case 36: 'full' -> full, plain deny
+  case 38: 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial
+  case 41: 'full' -> full, plain partial
+  case 49: 'full The customer cancelled a standard fare booking 1 day before departure, which falls under **R5** (under 2 days out), and the rule' -> full, plain deny
+  case 51: 'full The customer cancelled a standard fare booking 2 days before departure. According to the rules, **R5** applies to bookings under 2 days out' -> full, plain partial
+qwen3-1.7b: skipped: 0
+qwen3-1.7b: peak memory so far: 7.01 GB resident; machine: load average 13.9, 18.5, 28.4; swap 7102.50M of 8192.00M
