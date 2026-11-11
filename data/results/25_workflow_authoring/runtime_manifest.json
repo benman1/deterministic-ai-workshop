@@ -1,0 +1,65 @@
+{
+  "plan_task": "2.1",
+  "model": "Qwen/Qwen3-1.7B",
+  "model_path": "/Users/ben/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "model_commit": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "settings": {
+    "dtype": "float32",
+    "enable_thinking": false,
+    "do_sample": false,
+    "max_new_tokens": 8,
+    "offline": true,
+    "random_seed": 23,
+    "random_cases": 500,
+    "boundary_cases": 16,
+    "boundary_days": [
+      1,
+      2,
+      13,
+      14
+    ],
+    "cases": 516,
+    "generations": 1548,
+    "wordings": [
+      "sentence",
+      "short",
+      "terse"
+    ]
+  },
+  "prompt_template": "{policy}\n\nCase:\n{case}\n\nApply the policy to the case. Answer with one word only: full, partial or deny.",
+  "policy_file": "policy_small.md",
+  "policy_sha256": "527c2e22bdba1d39de7d27603268cef08d2e90890529679929d6bca9b3143f03",
+  "runs": [
+    {
+      "started_utc": "2026-11-11T05:06:18Z",
+      "limit": 3,
+      "model_commit": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "pairs_before": 0,
+      "pairs_todo": 9,
+      "swap_used_mb": 2399.75,
+      "swap_total_mb": 4096.0,
+      "swap_fraction": 0.58587646484375,
+      "load_average": [
+        15.43,
+        24.65,
+        25.47
+      ],
+      "swap_wait": {
+        "checks": 1,
+        "waited_seconds": 0,
+        "gave_up": false
+      },
+      "torch": "2.2.2",
+      "transformers": "4.57.6",
+      "threads": 2,
+      "parameters": 1720574976,
+      "load_seconds": 38.8,
+      "finished_utc": "2026-11-11T05:13:49Z",
+      "written": 9,
+      "skipped": 0,
+      "invalid": 0,
+      "correct": 3,
+      "exit_code": 0
+    }
+  ]
+}
