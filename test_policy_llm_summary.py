@@ -5,6 +5,7 @@ models (one skipped), and 6 cases of a longer policy. The counts are small enoug
 """
 import itertools
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -482,6 +483,166 @@ def test_a_case_set_with_no_case_that_needs_a_non_full_word_gets_no_interval_and
     assert cells[1:4] == ["0 of 0", "no such case", "no such case"]
 
 
+# ---- task 4.2: the wrong replies selected for an AI to read ------------------------------------------------
+
+def synthetic(texts, plain="partial", days=2):
+    """Cases whose sentences are `texts` and rows that are all wrong (the model said `full`), for the selection rule."""
+    cases = [{"id": i, "plain": plain, "days": days, "airline": False, "case_text": t} for i, t in enumerate(texts)]
+    rows = {i: {"parsed": "full", "correct": False, "reply": "full"} for i in range(len(texts))}
+    return rows, cases
+
+
+def test_twenty_wrong_replies_per_model_are_read_as_the_plan_says():
+    assert ps.READ_PER_MODEL == 20
+
+
+def test_the_selection_visits_every_group_of_wrong_replies_before_taking_a_second_from_any(data):
+    cases, rows = data.five.cases, data.qwen["qwen3-0.6b"]
+    # wrong: partial on a threshold day {2, 3}, partial on another day {7, 10}, deny on a threshold day {1}, deny on another day {5}
+    assert ps.pick_for_reading(rows, cases, 4) == [1, 2, 5, 7]
+    assert ps.pick_for_reading(rows, cases, 5) == [1, 2, 3, 5, 7]
+    assert ps.pick_for_reading(rows, cases, 6) == [1, 2, 3, 5, 7, 10]
+
+
+def test_the_selection_returns_every_wrong_reply_when_there_are_fewer_than_asked(data):
+    cases = data.five.cases
+    assert ps.pick_for_reading(data.qwen["qwen3-0.6b"], cases, 20) == [1, 2, 3, 5, 7, 10]
+    assert ps.pick_for_reading(data.qwen["qwen3-1.7b"], cases, 20) == [2, 3, 7, 10]
+
+
+def test_a_reply_with_no_outcome_word_is_a_group_of_its_own(data):
+    # the 1.7B is wrong on 2 and 3 (threshold days), 7 (no outcome word) and 10 (another day): three groups
+    assert ps.pick_for_reading(data.qwen["qwen3-1.7b"], data.five.cases, 3) == [2, 7, 10]
+
+
+def test_the_selection_takes_one_case_of_each_sentence_before_repeating_a_sentence():
+    rows, cases = synthetic(["a", "a", "b", "a", "c"])
+    assert ps.pick_for_reading(rows, cases, 3) == [0, 2, 4]
+    assert ps.pick_for_reading(rows, cases, 4) == [0, 1, 2, 4]
+
+
+def test_the_selection_skips_right_answers_and_gives_nothing_when_nothing_is_wrong():
+    rows, cases = synthetic(["a", "b", "c"])
+    rows[1].update(parsed="partial", correct=True)
+    assert ps.pick_for_reading(rows, cases, 5) == [0, 2]
+    assert ps.pick_for_reading({i: {**r, "correct": True} for i, r in rows.items()}, cases, 5) == []
+
+
+def test_the_selection_is_the_same_every_time_and_refuses_a_count_below_one(data):
+    cases, rows = data.five.cases, data.qwen["qwen3-0.6b"]
+    assert ps.pick_for_reading(rows, cases, 4) == ps.pick_for_reading(dict(reversed(list(rows.items()))), cases, 4)
+    with pytest.raises(ValueError, match="at least one"):
+        ps.pick_for_reading(rows, cases, 0)
+
+
+def test_a_reply_is_shown_in_a_code_span_that_survives_a_table_cell():
+    assert ps.code_span("full") == "`full`"
+    assert ps.code_span("full\n\nExplanation: x") == "`full\\n\\nExplanation: x`"        # newlines shown as \n, on one line
+    assert ps.code_span("a | b") == "`a \\| b`"
+    assert ps.code_span("use `x`") == "`` use `x` ``"
+    assert ps.code_span("``") == "``` `` ```"
+    assert ps.reply_cell("") == "(empty reply)" and ps.reply_cell("deny") == "`deny`"
+
+
+def test_the_five_rule_block_says_how_many_wrong_replies_were_selected_of_how_many(data):
+    text = ps.render_five(data)
+    assert "### Wrong replies selected for an AI to read (task 4.2)" in text
+    assert "* Qwen3-0.6B: 6 of 6 wrong replies selected for reading." in text
+    assert "* Qwen3-1.7B: 4 of 4 wrong replies selected for reading." in text
+    assert ("In all 6: 6 are a single word, 0 have more words (0 cut at the token limit); the word given: `full` 6; "
+            "they come from 6 different case sentences") in text
+    assert ("In all 4: 3 are a single word, 1 has more words (0 cut at the token limit); the word given: `full` 3, "
+            "no outcome word 1; they come from 4 different case sentences") in text
+
+
+def test_words_given_lists_the_outcome_words_in_the_plans_order_and_leaves_out_the_unused(data):
+    rows = {0: {"parsed": "deny"}, 1: {"parsed": "full"}, 2: {"parsed": None}, 3: {"parsed": "full"}, 4: {"parsed": None}}
+    assert ps.words_given(rows, [0, 1, 2, 3, 4]) == "`full` 2, `deny` 1, no outcome word 2"
+    assert ps.words_given(rows, [0]) == "`deny` 1"
+    assert ps.words_given(rows, []) == ""
+
+
+def test_the_block_tells_how_the_replies_were_picked_and_that_the_pick_is_not_a_random_sample(data):
+    text = ps.render_five(data)
+    assert "not a random sample" in text and "one reply per visit" in text
+
+
+def test_the_block_counts_the_wrong_and_the_selected_replies_per_group(data):
+    text = ps.render_five(data)
+    assert ("| Required | Where the error falls | Qwen3-0.6B wrong | Qwen3-0.6B selected | Qwen3-1.7B wrong | Qwen3-1.7B selected |"
+            in text)
+    assert "| `partial` | wrong outcome on a threshold day | 2 | 2 | 2 | 2 |" in text
+    assert "| `partial` | wrong outcome on another day | 2 | 2 | 1 | 1 |" in text
+    assert "| `partial` | no outcome | 0 | 0 | 1 | 1 |" in text
+    assert "| `deny` | wrong outcome on a threshold day | 1 | 1 | 0 | 0 |" in text
+    assert "| `deny` | wrong outcome on another day | 1 | 1 | 0 | 0 |" in text
+    assert "| All | every kind | 6 | 6 | 4 | 4 |" in text
+
+
+def test_the_block_shows_each_selected_reply_verbatim_with_its_case(data):
+    text = ps.render_five(data)
+    assert "| Case | Required | Where the error falls | Case sentence | Reply | Cut at the token limit |" in text
+    assert "| 7 | `partial` | wrong outcome on another day | Case sentence 7. | `full` | no |" in text
+    assert "| 7 | `partial` | no outcome | Case sentence 7. | `Let me think about the rules first.` | no |" in text
+
+
+def test_a_cut_reply_is_marked_cut_and_counted(folder):
+    edit_rows(folder / "policy_llm_results.jsonl", lambda r: r[12 + 2].update(reply="full\n\nBecause R5 applies", hit_token_limit=True))
+    text = ps.render_five(ps.load(folder, cases_run=12))
+    assert "| 2 | `partial` | wrong outcome on a threshold day | Case sentence 2. | `full\\n\\nBecause R5 applies` | yes |" in text
+    assert "In all 4: 2 are a single word, 2 have more words (1 cut at the token limit)" in text
+
+
+def test_when_fewer_are_selected_than_are_wrong_the_tables_count_both_and_show_only_the_selected(data):
+    text = "\n".join(ps.reading_lines(data, 2))
+    assert "* Qwen3-0.6B: 2 of 6 wrong replies selected for reading." in text
+    assert "* Qwen3-1.7B: 2 of 4 wrong replies selected for reading." in text
+    assert "until 2 are picked or none is left" in text
+    # groups in turn: partial on a threshold day, partial on another day, partial with no outcome word, then deny
+    assert "| `partial` | wrong outcome on a threshold day | 2 | 1 | 2 | 1 |" in text
+    assert "| `partial` | wrong outcome on another day | 2 | 1 | 1 | 1 |" in text
+    assert "| `partial` | no outcome | 0 | 0 | 1 | 0 |" in text
+    assert "| `deny` | wrong outcome on a threshold day | 1 | 0 | 0 | 0 |" in text
+    assert "| All | every kind | 6 | 2 | 4 | 2 |" in text
+    small = text.split("#### Qwen3-0.6B")[1].split("#### Qwen3-1.7B")[0]
+    large = text.split("#### Qwen3-1.7B")[1]
+    assert [ln.split(" | ")[0] for ln in small.splitlines() if ln.startswith("| ") and ln[2].isdigit()] == ["| 2", "| 7"]
+    assert [ln.split(" | ")[0] for ln in large.splitlines() if ln.startswith("| ") and ln[2].isdigit()] == ["| 2", "| 10"]
+
+
+def test_the_groups_are_visited_partial_before_deny_and_a_threshold_day_before_another_day(data):
+    cases, rows = data.five.cases, data.qwen["qwen3-0.6b"]
+    assert ps.pick_for_reading(rows, cases, 2) == [2, 7]
+    assert ps.pick_for_reading(rows, cases, 3) == [1, 2, 7]
+
+
+def test_a_model_with_no_wrong_reply_gets_a_plain_sentence_and_no_empty_table(folder):
+    def all_right(rows):
+        for r in rows[12:24]:                                     # the 1.7B's twelve rows
+            r.update(reply=r["plain"], parsed=r["plain"], correct=True)
+    edit_rows(folder / "policy_llm_results.jsonl", all_right)
+    text = ps.render_five(ps.load(folder, cases_run=12))
+    assert "* Qwen3-1.7B: 0 of 0 wrong replies selected for reading. In all 0: 0 are a single word, 0 have more words" in text
+    assert "the word given: none; they come from 0 different case sentences" in text
+    assert "#### Qwen3-1.7B: 0 wrong replies selected, in case-id order\n\nNo wrong reply to read.\n" in text
+    assert "| All | every kind | 6 | 6 | 0 | 0 |" in text
+    assert "#### Qwen3-0.6B: 6 wrong replies selected, in case-id order\n\n| Case |" in text           # the other model is unchanged
+
+
+def test_the_reading_tables_come_last_in_the_block(data):
+    lines = ps.render_five(data).splitlines()
+    heading = next(i for i, ln in enumerate(lines) if ln.startswith("### Wrong replies selected"))
+    assert heading > next(i for i, ln in enumerate(lines) if ln.startswith("Not pre-registered: the same counts"))
+    assert lines[-1] == ps.end_marker("five-rule policy")
+
+
+def test_the_committed_results_file_says_how_many_wrong_replies_were_read_and_by_whom():
+    text = ps.DEFAULT_OUT.read_text(encoding="utf-8")
+    assert "* Qwen3-0.6B: 20 of 36 wrong replies selected for reading." in text
+    assert "* Qwen3-1.7B: 20 of 34 wrong replies selected for reading." in text
+    assert "### Wrong replies read by an AI (task 4.2, written by hand)" in text
+
+
 def test_the_hosted_block_gives_each_model_its_own_n_and_does_not_pool(data):
     text = ps.render_hosted(data)
     rows = [ln for ln in text.splitlines() if ln.startswith("| `")]
@@ -659,6 +820,25 @@ def test_main_check_does_not_write(folder, tmp_path):
 def test_main_uses_the_cases_run_of_task_2_2_by_default():
     args = ps.build_parser().parse_args([])
     assert args.cases_run == proj.REDUCED_CASES == 150
+
+
+# what the notes of task 4.2 quote, the cases they cite, and whether the 1.7B was right on them
+QUOTED = [("which falls under **R5** (under 2 days out)", (9, 10, 22, 25), False),
+          ("which falls under **R5** (under 2 days out)", (111, 146), True),
+          ("**R5** applies to bookings under 2 days out", (38, 51, 62, 91, 100), False),
+          ("**R3 standard fare, 14+", (6, 106), False)]
+
+
+@pytest.mark.parametrize("fragment,case_ids,right", QUOTED)
+def test_what_the_reading_notes_quote_is_in_the_replies_of_the_cases_they_cite(fragment, case_ids, right):
+    notes = ps.DEFAULT_OUT.read_text(encoding="utf-8").split("### Wrong replies read by an AI (task 4.2, written by hand)")[1]
+    notes = notes.split("<!-- BEGIN GENERATED")[0]
+    assert fragment in notes
+    rows = {r["case_id"]: r for r in map(json.loads, (ps.DATA_DIR / "policy_llm_results.jsonl").read_text().splitlines())
+            if "provider" not in r and r["system"] == "qwen3-1.7b"}
+    for cid in case_ids:
+        assert fragment in rows[cid]["reply"] and rows[cid]["correct"] is right, cid
+        assert re.search(rf"\b{cid}\b", notes), f"the notes do not cite case {cid}"
 
 
 def test_the_committed_results_file_is_current():
