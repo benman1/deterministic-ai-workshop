@@ -57,6 +57,7 @@ FILES = {"cases": "cases.jsonl", "prompt": "prompt.txt", "meta": "cases.meta.jso
          "long_results": "long_policy_results.jsonl"}
 BLOCKS = ("five-rule policy", "hosted models", "49-rule policy")
 KINDS = ("right", "wrong outcome on a threshold day", "wrong outcome on another day", "no outcome")
+NO_OUTCOME = "no outcome"
 
 
 def begin_marker(name: str) -> str:
@@ -326,6 +327,40 @@ def right_of(rows: Mapping[int, dict]) -> int:
     return sum(r["correct"] for r in rows.values())
 
 
+def reply_counts(rows: Mapping[int, dict]) -> Counter:
+    """How many replies were each outcome word; a reply with none of the words counts as `no outcome`."""
+    counts: Counter = Counter()
+    for i, row in rows.items():
+        word = NO_OUTCOME if row["parsed"] is None else row["parsed"]
+        if word != NO_OUTCOME and word not in OUTCOMES:
+            raise UserError(f"case {i}: parsed {word!r} is not full, partial, deny or none")
+        counts[word] += 1
+    return counts
+
+
+def right_where(rows: Mapping[int, dict], cases: Sequence[dict], words: Sequence[str]) -> tuple[int, int]:
+    """(right, n) among the cases whose required outcome is one of `words`."""
+    ids = [i for i in rows if cases[i]["plain"] in words]
+    return sum(rows[i]["correct"] for i in ids), len(ids)
+
+
+def not_full_cells(rows: Mapping[int, dict], cases: Sequence[dict]) -> list[str]:
+    """The cells of one row of the table of accuracy where `full` is not required: right where `full` is required, right
+    where it is not, that accuracy and its Wilson interval, then right where `partial` and where `deny` is required."""
+    on_full, n_full = right_where(rows, cases, ("full",))
+    k, n = right_where(rows, cases, tuple(w for w in OUTCOMES if w != "full"))
+    on_partial, n_partial = right_where(rows, cases, ("partial",))
+    on_deny, n_deny = right_where(rows, cases, ("deny",))
+    return [f"{on_full} of {n_full}", f"{k} of {n}", pct(k / n) if n else "no such case", interval(k, n) if n else "no such case",
+            f"{on_partial} of {n_partial}", f"{on_deny} of {n_deny}"]
+
+
+def fewer_or_more(model_wrong: int, base_wrong: int) -> str:
+    """`model_wrong` errors against `base_wrong` errors of the baseline, as words that finish "makes ... that rule"."""
+    d = model_wrong - base_wrong
+    return "the same number of errors as" if d == 0 else f"{abs(d)} {'fewer' if d < 0 else 'more'} error{'s' if abs(d) != 1 else ''} than"
+
+
 def decide_p1(right: int, n: int) -> bool:
     """P1: the upper end of the Wilson 95% interval for Qwen3-1.7B is below 95%."""
     return wilson_interval(right, n)[1] < P1_LIMIT
@@ -352,6 +387,15 @@ def accuracy_cells(rows: Mapping[int, dict]) -> list[object]:
     return [n, k, pct(k / n), interval(k, n)]
 
 
+def not_full_sentence(rows: Mapping[int, dict], cases: Sequence[dict]) -> str:
+    """For a decision line: how the system does on the cases where answering `full` is always wrong."""
+    k, n = right_where(rows, cases, tuple(w for w in OUTCOMES if w != "full"))
+    if n == 0:
+        return "No case requires `partial` or `deny`."
+    return (f"On the {n} cases that do not require `full` it is right on {share(k, n)}, Wilson 95% {interval(k, n)}; the "
+            "always-`full` rule is right on none of them.")
+
+
 def render_five(data: Data) -> str:
     n = data.cases_run
     cases = data.five.cases[:n]
@@ -360,7 +404,7 @@ def render_five(data: Data) -> str:
     systems = [("Plain function (by construction)", plain), ("Always `full` (not a model)", always),
                (LABELS[SMALL], small), (LABELS[LARGE], large)]
     modelled = {SMALL: small, LARGE: large}
-    lines = [begin_marker(BLOCKS[0]), "", "## Accuracy on the five-rule policy (task 4.1)", "",
+    lines = [begin_marker(BLOCKS[0]), "", "## Accuracy on the five-rule policy (tasks 4.1 and 4.1b)", "",
              f"Cases analysed: ids 0 to {n - 1} of `cases.jsonl`, the {n} that task 2.2 chose and task 3.1 ran, {n} per model. "
              f"Rows: the lines of `policy_llm_results.jsonl` without a `provider` field ({sum(len(r) for r in data.qwen.values())} "
              "rows, two models); the hosted models are in the next block and are never pooled with these. Each row was "
@@ -371,13 +415,32 @@ def render_five(data: Data) -> str:
     lines += table(["System", "n", "Right", "Accuracy", "Wilson 95%", "Replies with no outcome word"],
                    [[name, *accuracy_cells(rows), sum(r["parsed"] is None for r in rows.values())] for name, rows in systems])
     full_n = sum(c["plain"] == "full" for c in cases)
+    all_cases = data.five.cases
+    whole = (f" Over all {len(all_cases)} cases of the file it is {share(sum(c['plain'] == 'full' for c in all_cases), len(all_cases))}, "
+             f"but only the first {n} were run, so that is not the baseline." if len(all_cases) > n else "")
     pr = paired(small, large)
     lines += ["", f"A rule that answers `full` on every case is right on {share(full_n, n)}: the baseline each model is read "
-              "against. The plain function is right on every case because the case file's outcomes are its outcomes "
+              f"against.{whole} The plain function is right on every case because the case file's outcomes are its outcomes "
               "(task 1.1 also checked all of them against the Z3 solver).", "",
               f"Paired by case, {LABELS[SMALL]} against {LABELS[LARGE]}: both right {pr.both}, only {LABELS[LARGE]} right "
               f"{pr.only_large}, only {LABELS[SMALL]} right {pr.only_small}, both wrong {pr.neither} "
-              f"({pr.discordant} discordant pairs).", "", "### Errors by kind", ""]
+              f"({pr.discordant} discordant pairs).", "",
+              "### Replies by outcome word, and accuracy where `full` is not required (task 4.1b, not pre-registered)", "",
+              "The share of each model's replies that were each outcome word. The row for the plain function is the share of "
+              "cases that require each word. A reply with none of the three words is counted apart.", ""]
+    counts = [(name, reply_counts(rows)) for name, rows in systems]
+    lines += table(["System", "n", "`full`", "`partial`", "`deny`", "No outcome word"],
+                   [[name, n, *(f"{c[w]} ({pct(c[w] / n)})" for w in (*OUTCOMES, NO_OUTCOME))] for name, c in counts])
+    required = Counter(c["plain"] for c in cases)
+    not_full_n = n - required["full"]
+    lines += ["", f"Accuracy split by what the case requires. {not_full_n} of the {n} cases ({pct(not_full_n / n)}) require `partial` or "
+              "`deny`; an answer of `full` is wrong on all of them, so a right answer there cannot come from answering `full`. "
+              "The interval is Wilson 95%, in percentage points.", ""]
+    lines += table(["System", f"Right where `full` is required ({required['full']} cases)",
+                    f"Right where `full` is not required ({not_full_n} cases)", "Accuracy there", "Wilson 95% there",
+                    f"Right where `partial` is required ({required['partial']} cases)", f"Right where `deny` is required ({required['deny']} cases)"],
+                   [[name, *not_full_cells(rows, cases)] for name, rows in systems])
+    lines += ["", "### Errors by kind", ""]
     kinds = [(name, kind_counts(rows, cases)) for name, rows in systems[1:]]
     lines += table(["System", *KINDS, "Total"], [[name, *(c[k] for k in KINDS), sum(c.values())] for name, c in kinds])
     adjacent = sum(is_adjacent(c) for c in cases)
@@ -392,7 +455,8 @@ def render_five(data: Data) -> str:
               f"Wilson 95% interval {100 * lo:.1f} to {100 * hi:.1f}; the rule asks for the upper end to be below "
               f"{100 * P1_LIMIT:.0f}%. Read against the baseline: answering `full` on every case is right on "
               f"{share(full_n, n)}, so the model is {abs(diff)} case{'s' if abs(diff) != 1 else ''} "
-              f"{'above' if diff > 0 else 'below' if diff < 0 else 'level with'}{'' if diff == 0 else ' it'}.`", ""]
+              f"{'above' if diff > 0 else 'below' if diff < 0 else 'level with'}{'' if diff == 0 else ' it'}. "
+              f"{not_full_sentence(large, cases)}`", ""]
     p = mcnemar_exact(pr.only_small, pr.only_large)
     p2 = decide_p2(pr)
     floor = mcnemar_exact(pr.discordant, 0)
@@ -406,17 +470,18 @@ def render_five(data: Data) -> str:
                    [[name, f"{share(c.adj_wrong, c.adj_n)}", f"{share(c.other_wrong, c.other_n)}", fmt_p(c.p)]
                     for name, c in ((name, cluster(rows, cases)) for name, rows in systems[1:])])
     lines.append("")
+    a = cluster(always, cases)
     for system in (SMALL, LARGE):
         c = cluster(modelled[system], cases)
         ok = decide_p3(c)
         lines += [f"`P3 {'SUPPORTED' if ok else 'NOT SUPPORTED'} for {LABELS[system]}: error rate {share(c.adj_wrong, c.adj_n)} on "
                   f"cases within one day of a threshold against {share(c.other_wrong, c.other_n)} elsewhere; Fisher exact "
                   f"two-sided p = {fmt_p(c.p)}, alpha {ALPHA}, the rate on threshold days is "
-                  f"{'higher' if c.higher_at_thresholds else 'not higher'}.`", ""]
-    a = cluster(always, cases)
-    lines += [f"For comparison, answering `full` on every case gives {share(a.adj_wrong, a.adj_n)} on threshold-day cases against "
-              f"{share(a.other_wrong, a.other_n)} elsewhere (p = {fmt_p(a.p)}).", "",
-              f"Not pre-registered: the same counts among only the {sum(c['plain'] != 'full' for c in cases)} cases whose required "
+                  f"{'higher' if c.higher_at_thresholds else 'not higher'}. Read against the baseline: answering `full` on every "
+                  f"case gives {share(a.adj_wrong, a.adj_n)} on threshold-day cases against {share(a.other_wrong, a.other_n)} "
+                  f"elsewhere (p = {fmt_p(a.p)}); this model makes {fewer_or_more(c.adj_wrong, a.adj_wrong)} that rule on "
+                  f"threshold-day cases and {fewer_or_more(c.other_wrong, a.other_wrong)} that rule elsewhere.`", ""]
+    lines += [f"Not pre-registered: the same counts among only the {sum(c['plain'] != 'full' for c in cases)} cases whose required "
               "outcome is not `full`, where an answer of `full` is always wrong:", ""]
     lines += table(["System", "Wrong on threshold-day cases", "Wrong on other cases", "Fisher exact p (two-sided)"],
                    [[name, share(c.adj_wrong, c.adj_n), share(c.other_wrong, c.other_n), fmt_p(c.p)]
