@@ -102,6 +102,8 @@ def read_probe(path: Path) -> list[dict]:
     rows: list[dict] = []
     seen: set[tuple[str, int]] = set()
     for n, row in _jsonl(path, "results file"):
+        if row.get("provider") == "openrouter":   # hosted rows (task 3.2) are not Qwen timings on this machine
+            continue
         system, cid, sec = row.get("system"), row.get("case_id"), row.get("seconds")
         if system not in LABELS:
             raise UserError(f"{path.name} line {n}: unknown system {system!r}")
