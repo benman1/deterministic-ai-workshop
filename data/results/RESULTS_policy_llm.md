@@ -41,3 +41,16 @@ Cases run: ids 0 to 149 of `cases.jsonl`, the first 150 of its 300 rows. The ord
 * **What the smaller run costs.** A Wilson 95% interval for an accuracy of 90% is 6.8 points wide at 300 cases and 9.7 at 150. The plan's Threats section said "about 5" for 300; that was wrong and is corrected there. Differences under about 10 points are not claimed at 150 cases. The first 150 rows hold 45 threshold-day cases (30%) against 80 of 300 (27%) in the whole file, so the P3 comparison keeps its share of such cases, but with 2 to 8 per (days, flex) value instead of 10.
 * **The always-full baseline for task 4.1b is 76.0%** (114 of the 150 cases run), not the 78.0% of all 300 (234 of 300).
 * Nothing here is an accuracy result. The probe replies were all `full` (task 2.1), and 20 cases cannot support a claim.
+
+## The 49-rule policy (task 3.3, written by hand)
+
+**This is one longer policy, not a test of long policies.** One policy of 49 rules (notebook 07's 48 generated rules plus rule G49), one prompt, one model (Qwen3-1.7B, greedy, thinking off, at most 32 new tokens), 100 cases drawn as `policy_llm_long.py` documents. The rows are in `long_policy_results.jsonl`, the cases in `long_cases.jsonl`; they are never pooled with the five-rule rows above, and the two accuracies below are not comparable as numbers because their baselines differ (76.0% and 26.0%). Task 4.1 recomputes every figure here with its own `--check`; until then they are counts from the raw file, re-derived by a separate script.
+
+* **Ground truth.** The first listed rule that applies decides, as in notebook 07's policy-change cell. G49 is listed last and fits one case only, which also fits G5.0.0 (`deny`), so G49 never decides a case (a Z3 proof over every case inside the notebook's bounds, in `long_cases.meta.json`). The prompt says that the first rule listed decides.
+* **Cases run:** 100 (ids 0 to 99). Required outcomes: `full` 26, `partial` 38, `deny` 36.
+* **Replies:** `full` 97, `partial` 1, no outcome 2. The two without an outcome (cases 22 and 36) start "To determine the refund, we need to check the rules in priority order." and were cut at the 32-token limit; they count as errors of kind "no outcome" by the plan's rule.
+* **Accuracy:** 26 of 100 right (26.0%, Wilson 95% interval 18.4 to 35.4). A model that always answers `full` is right on 26 of 100 (26.0%); always `partial` would be right on 38.
+* **The cases whose required outcome is not `full` (74):** 1 right (1.4%, Wilson 0.2 to 7.3): `partial` 1 of 38 (case 86), `deny` 0 of 36. On the 26 `full` cases it is right on 25 (case 36 got a cut reply). The model's 26 equals the always-`full` figure, but not as the same cases.
+* **Where the cases came from:** rule cells 14 of 48, band edges (days 1, 2, 6, 7, 13, 14) 6 of 24, uniform draws 5 of 20, rule G49's near-misses 1 of 7 (the one whose required outcome is `full`), the exact G49 case 0 of 1 (case 56: replied `full`, the rules require `deny`).
+* **Cost:** median 44.4 s a case (range 30.0 to 86.1), 75.8 minutes for the 100, at a load average of 4.6 to 9 and swap of 56% to 86%; the process peaked at 9.04 GB resident.
+* Nothing here is a decision on P1, P2 or P3: those are about the five-rule policy and are read in task 4.1.
