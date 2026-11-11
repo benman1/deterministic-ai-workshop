@@ -97,3 +97,29 @@ All tasks complete — stopping early.
 --- Phase 3: Summary & Alignment (complete) ---
   session: 17e58350-4ff9-4c2d-bee2-8c25b8c01ccc (resumed from c67b5957-3f68-4ac3-811e-6abef2020f39)
   session: 23af4f32-f1ab-4509-bebd-b7ae35332e09
+
+Summary: docs/ncm_faithfulness_plan_summary.md
+Status: complete
+Log: docs/ncm_faithfulness_plan.log
+Session: 23af4f32-f1ab-4509-bebd-b7ae35332e09
+=== WIGGUM EXECUTION COMPLETE ===
+=== Chain plan 1 complete: docs/ncm_faithfulness_plan.md ===
+
+=== Chain plan 2 (queued): docs/gate_real_model_plan.md ===
+Warning: this looks like a Python project but no virtualenv/conda env is active -- activate the project's virtualenv BEFORE launching, or the verify steps (pytest/ruff) run against the wrong interpreter and thrash.
+=== WIGGUM EXECUTE MODE ===
+Input files: docs/gate_real_model_plan.md
+Model: claude default
+Max iterations: 30
+Summary output: docs/gate_real_model_plan_summary.md
+Verification steps:
+  - .venv/bin/python -m pytest -q
+
+--- Phase 1: Diagnostic & Status Sync ---
+  session: c34ca4a1-6513-4b5f-88c8-73b4f6c93ca7
+  session: b21de16a-9519-4228-a9a6-226c30587ff0
+
+--- Phase 2: Iteration 1 of 30 (5 tasks remaining, 0 dropped) ---
+  session: af50bf85-33ad-4a9a-94b1-ba819c2216fa (resumed from b21de16a-9519-4228-a9a6-226c30587ff0)
+Committing changes...
+  session: c3518abb-07e9-4bb3-ace4-c1787d9f65c4
