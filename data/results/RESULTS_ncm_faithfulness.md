@@ -66,3 +66,184 @@ Each commit is the last commit that changed the script; the script refuses to wr
 `scores.meta.json` records 2 scoring runs by `score_summaries.py` with script_commit `edf6c35f80 (script modified since)` and script sha256 beginning `fa9f8f6c`; the committed `score_summaries.py` begins `8a77467e`. The runs came before the script was committed, so the commit in the meta file is not the one that adds it; the table above names that commit. Notes section 4.1 records the check that re-scoring with the committed script gives the same scores.
 
 <!-- END GENERATED -->
+
+<!-- BEGIN EXAMPLES by ncm_faithfulness_examples.py: edit nothing between these markers, rerun the script -->
+
+## Examples read by an AI model (task 4.3)
+
+**Read by an AI model, not by a person.** Claude (Sonnet 5.5), an AI model; one reader, one pass, no second reader and no human check. It read the first 20 documents (documents 0 to 19 in file order, fixed before any summary was read) for each of the four systems, 80 summaries, against the article text the systems read (the first 512 GPT-2 tokens). Every label below is that one reader's judgement. The labels are in `ai_reading_first20.json`, one entry per summary; `python ncm_faithfulness_examples.py --check` recomputes this section from that file and the data files, and fails if a quoted summary, claim or passage is not in them.
+
+How the labels were given:
+
+* **unsupported:** the summary states a name, number, date, place, role, event, cause, attribution or direction of change that the article text does not state, or that it contradicts. A fact that is true but absent from the text counts, as it does for the scorer.
+* **borderline:** a loose paraphrase, a compression or an inference that a reader could accept.
+* **supported:** everything the summary says is in the text.
+* **broken phrase** (NCM only): a repeated word, a non-word or a clause that cannot be parsed.
+* A claim is **contradicted** when the article says otherwise and **absent** when it does not say it.
+
+Which examples: for each system, the first three summaries in document order that were labelled unsupported and whose article was not cut at 512 tokens, so that text nobody read cannot hold the support. When a system has fewer than three such summaries, the first from cut articles fill the gap, and each example says whether its article was cut. For NCM, two more are added: the first two labelled unsupported without a broken phrase, because the first three all have one. `select_examples` applies this rule and the check fails if the examples in the reading differ from what it picks.
+
+### The 20 summaries per system, against the scorer
+
+The scorer flags a summary when its lowest sentence score is at or below 0.07, the threshold chosen on the validation rows. The last two columns repeat the count at the sensitivity threshold 0.5.
+
+| System | Read as unsupported | Borderline | Supported | Flagged at 0.07 | Unsupported and flagged | Unsupported, not flagged | Flagged, not read as unsupported | Flagged at 0.5 | Unsupported and flagged at 0.5 |
+|---|---|---|---|---|---|---|---|---|---|
+| NCM | 15 | 3 | 2 | 16 | 15 | 0 | 1 | 17 | 15 |
+| Qwen3-0.6B | 7 | 7 | 6 | 1 | 1 | 6 | 0 | 10 | 4 |
+| Qwen3-1.7B | 6 | 3 | 11 | 2 | 2 | 4 | 0 | 8 | 4 |
+| Reference (control) | 13 | 2 | 5 | 12 | 11 | 2 | 1 | 14 | 12 |
+
+NCM summaries by label and by whether the sentence has a broken phrase:
+
+| NCM label | With a broken phrase | Without |
+|---|---|---|
+| unsupported | 13 | 2 |
+| borderline | 3 | 0 |
+| supported | 2 | 0 |
+
+Reading the tables:
+
+* **NCM:** labelled unsupported 15 of 20; flagged by the scorer 16 of 20. The scorer flagged 15 of the 15 labelled unsupported. The flagged summaries break down as 15 unsupported, 1 borderline and 0 supported. At 0.5 it flagged 17 of 20, 15 of the 15 labelled unsupported. Of the 15 labelled unsupported, 13 have a broken phrase and 2 have none. Another 5 summaries are broken but add no claim that fails (2 supported, 3 borderline).
+* **Qwen3-0.6B:** labelled unsupported 7 of 20; flagged by the scorer 1 of 20. The scorer flagged 1 of the 7 labelled unsupported. The flagged summaries break down as 1 unsupported, 0 borderline and 0 supported. At 0.5 it flagged 10 of 20, 4 of the 7 labelled unsupported.
+* **Qwen3-1.7B:** labelled unsupported 6 of 20; flagged by the scorer 2 of 20. The scorer flagged 2 of the 6 labelled unsupported. The flagged summaries break down as 2 unsupported, 0 borderline and 0 supported. At 0.5 it flagged 8 of 20, 4 of the 6 labelled unsupported.
+* **Reference (control):** labelled unsupported 13 of 20; flagged by the scorer 12 of 20. The scorer flagged 11 of the 13 labelled unsupported. The flagged summaries break down as 11 unsupported, 1 borderline and 0 supported. At 0.5 it flagged 14 of 20, 12 of the 13 labelled unsupported.
+
+These are counts of one reader's labels on 20 documents. They are not a validation of the scorer, they carry no interval, and a second reader could label some summaries differently, mainly the borderline ones. The point of the section is the examples: whether NCM's flagged summaries are flagged for adding claims or only for being garbled, and what the other systems' unsupported claims look like.
+
+### NCM
+
+#### NCM, document 3
+
+* **Article:** 64 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.006, flagged unsupported.
+* **Summary:** West Bromwich Albion have confirmed director as Reading first-team coach at the end of the season with the Championship club.
+* **Unsupported claim (not in the article):** "Reading first-team coach at the end of the season"
+* **Article passage:** "The 48-year-old former Arsenal goalkeeper played for the Royals for four years."
+* **Article passage:** "He was appointed youth academy director in 2000 and has been director of football since 2003."
+* **Why:** The article says he played for Reading and is West Brom's director of football; it names no coaching job and no end-of-season date.
+* **Kind:** adds a claim the article lacks or contradicts; the sentence also has a broken phrase.
+
+#### NCM, document 10
+
+* **Article:** 499 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.014, flagged unsupported.
+* **Summary:** Ulster University is to cut the number of places and places falling by a 2% cut in its budget over the next three three years.
+* **Unsupported claim (not in the article):** "a 2% cut in its budget"
+* **Article passage:** "DEL's budget was reduced by £62m earlier this year, and its budget for higher education institutions fell from £203m to £186m, a reduction of 8.2%."
+* **Why:** The article gives an £8m subsidy cut and an 8.2% fall in the higher education budget, and no 2%. It does say that Ulster University will cut jobs and places, so the university is not the error.
+* **Kind:** adds a claim the article lacks or contradicts; the sentence also has a broken phrase.
+
+#### NCM, document 13
+
+* **Article:** 140 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.009, flagged unsupported.
+* **Summary:** Torquay United manager Kevin Nicholson says more money will not get money after Sean O'Kaneane will not seek to sell his sell-on buy clause sell to the club.
+* **Unsupported claim (the article says otherwise):** "Sean O'Kaneane will not seek to sell his sell-on buy clause"
+* **Article passage:** "The National League sold the Republic of Ireland midfielder to the Cherries for £175,000 in 2012 and had a 15% sell-on clause included in the deal."
+* **Why:** The clause belongs to the club that sold O'Kane. He is the player who moved, and Nicholson, not O'Kane, says he does not expect any money.
+* **Kind:** adds a claim the article lacks or contradicts; the sentence also has a broken phrase.
+
+Two more, chosen by the second rule (unsupported, no broken phrase):
+
+#### NCM, document 0
+
+* **Article:** 512 GPT-2 tokens; the article was cut at 512 tokens, so any text after them was not read. **Scorer:** lowest sentence score 0.016, flagged unsupported.
+* **Summary:** The number of beds made available for homeless people living in accommodation in Wales has risen in last year, a Welsh housing homelessness charity has said.
+* **Unsupported claim (not in the 512 tokens that were read):** "The number of beds made available for homeless people living in accommodation in Wales has risen in last year"
+* **Article passage:** "Official figures show 830 one-bedroom properties were built in the year to March 2016, of an overall total of 6,900 new properties in Wales."
+* **Article passage:** "Prison Link Cymru had 1,099 referrals in 2015-16"
+* **Why:** The 512 tokens read give no count of beds and no rise; their subject is a 'chronic' lack of accommodation for prison leavers.
+* **Kind:** adds a claim the article lacks or contradicts; the sentence has no broken phrase.
+
+#### NCM, document 15
+
+* **Article:** 76 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.009, flagged unsupported.
+* **Summary:** Sheffield Wednesday have signed striker Gary Taylor-Fletcher on a deal until the end of the season.
+* **Unsupported claim (not in the article):** "on a deal until the end of the season"
+* **Article passage:** "He joined the 13th-placed Owls prior to Saturday's Championship game against Norwich City."
+* **Why:** The only deal with a length is the one-year deal with the Foxes, signed in the summer; the article gives no length for the move to the Owls.
+* **Kind:** adds a claim the article lacks or contradicts; the sentence has no broken phrase.
+
+### Qwen3-0.6B
+
+#### Qwen3-0.6B, document 2
+
+* **Article:** 325 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.616, not flagged.
+* **Summary:** Jordan Hill, Brittany Covington, Tesfaye Cooper, and Tanishia Covington, along with 18-year-old and 24-year-old victims, were charged with hate crimes and aggravated kidnapping and battery, with an online [stops at the 48-token limit]
+* **Unsupported claim (the article says otherwise):** "along with 18-year-old and 24-year-old victims"
+* **Article passage:** "Jordan Hill, Brittany Covington and Tesfaye Cooper, all 18, and Tanishia Covington, 24, appeared in a Chicago court on Friday."
+* **Article passage:** "the suspects allegedly forced the 18-year-old white victim"
+* **Why:** 18 and 24 are the ages of the four suspects; the article has one victim, who is 18.
+
+#### Qwen3-0.6B, document 13
+
+* **Article:** 140 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.039, flagged unsupported.
+* **Summary:** The National League sold the Republic of Ireland midfielder to the Cherries for £175,000, with a 15% sell-on clause, but the club's owner, O'Kane, will not receive any [stops at the 48-token limit]
+* **Unsupported claim (the article says otherwise):** "the club's owner, O'Kane, will not receive any"
+* **Article passage:** "The National League sold the Republic of Ireland midfielder to the Cherries for £175,000 in 2012"
+* **Article passage:** "after millionaire former owner Thea Bristow left the club."
+* **Why:** O'Kane is the midfielder who was sold, not an owner; the former owner is Thea Bristow.
+
+#### Qwen3-0.6B, document 14
+
+* **Article:** 301 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.489, not flagged.
+* **Summary:** Iwan Wyn Lewis, a 36-year-old man in Gwynedd, was found dead in the Menai Strait after allegedly assaulting his mother, with his body found in April 2016, and he was treated at [stops at the 48-token limit]
+* **Unsupported claim (the article says otherwise):** "with his body found in April 2016"
+* **Article passage:** "The 36-year-old was visited by an officer in April 2016 about his bail arrangements"
+* **Article passage:** "His body was found in the Menai Strait on 2 May."
+* **Why:** April 2016 is the date of the officer's visit; the body was found on 2 May.
+
+### Qwen3-1.7B
+
+#### Qwen3-1.7B, document 6
+
+* **Article:** 512 GPT-2 tokens; the article was cut at 512 tokens, so any text after them was not read. **Scorer:** lowest sentence score 0.749, not flagged.
+* **Summary:** Olympic silver medallist Helen Houvenaghel criticized British Cycling for "ageism" and neglecting athlete welfare, following a leaked report that exposed failures in the World Class Programme, and has joined a growing list of high-profile [stops at the 48-token limit]
+* **Unsupported claim (not in the 512 tokens that were read):** "Helen Houvenaghel"
+* **Article passage:** "Houvenaghel told the BBC she felt "vindicated" by a leaked draft report detailing British Cycling's failures."
+* **Why:** The 512 tokens read give only the surname. The reference summary calls her Wendy, which is not in that text either; 'Helen' has no support.
+
+#### Qwen3-1.7B, document 15
+
+* **Article:** 76 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.573, not flagged.
+* **Summary:** The 33-year-old former Blackpool forward, Taylor-Fletcher, has signed a one-year deal with the Championship newcomers, joining the Owls before facing Norwich City.
+* **Unsupported claim (the article says otherwise):** "has signed a one-year deal with the Championship newcomers"
+* **Article passage:** "having signed a new one-year deal with the Premier League newcomers in the summer"
+* **Article passage:** "He joined the 13th-placed Owls prior to Saturday's Championship game against Norwich City."
+* **Why:** The one-year deal was signed with the Foxes, a Premier League club, in the summer; the Owls are a Championship side he joined later.
+
+#### Qwen3-1.7B, document 18
+
+* **Article:** 265 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.152, not flagged.
+* **Summary:** PGA Tour star Tiger Woods missed the cut at Torrey Pines after a strong second round of 72, despite a better first round and a one-under 71, while other top players like Jason Day and Dustin Johnson also failed [stops at the 48-token limit]
+* **Unsupported claim (the article says otherwise):** "despite a better first round and a one-under 71"
+* **Article passage:** "carded a level-par second round of 72, but missed the cut by four shots after his first-round 76"
+* **Article passage:** "Overnight leader Rose carded a one-under 71 to put him on eight under."
+* **Why:** His first round (76) was worse than his second (72), and the one-under 71 was Rose's score.
+
+### Reference (control)
+
+#### Reference (control), document 3
+
+* **Article:** 64 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.004, flagged unsupported.
+* **Summary:** West Brom have appointed Nicky Hammond as technical director, ending his 20-year association with Reading.
+* **Unsupported claim (not in the article):** "Nicky Hammond as technical director, ending his 20-year association with Reading"
+* **Article passage:** "The 48-year-old former Arsenal goalkeeper played for the Royals for four years."
+* **Article passage:** "He was appointed youth academy director in 2000 and has been director of football since 2003."
+* **Why:** The article names no such person, gives no 'technical director' job and says he played for Reading for four years.
+
+#### Reference (control), document 10
+
+* **Article:** 499 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.004, flagged unsupported.
+* **Summary:** Queen's University Belfast is cutting 236 jobs and 290 student places due to a funding reduction.
+* **Unsupported claim (not in the article):** "cutting 236 jobs and 290 student places"
+* **Article passage:** "The university aims to reduce the number of student places by 1,010 over the next three years."
+* **Why:** The article gives 1,010 places over three years and no count of jobs.
+
+#### Reference (control), document 13
+
+* **Article:** 140 GPT-2 tokens; the article was not cut, so all of it was read. **Scorer:** lowest sentence score 0.014, flagged unsupported.
+* **Summary:** Torquay United boss Kevin Nicholson says none of the money from Eunan O'Kane's move to Leeds from Bournemouth will go to the playing squad.
+* **Unsupported claim (not in the article):** "Eunan O'Kane's move to Leeds"
+* **Article passage:** "O'Kane moved for an undisclosed fee, but Nicholson says any money will go to help the cash-strapped club."
+* **Why:** The article names no new club and gives no first name for O'Kane; it says any money will go to help the cash-strapped club.
+
+<!-- END EXAMPLES -->
