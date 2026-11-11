@@ -1787,3 +1787,212 @@ def test_runtime_baseline_py_never_prints_the_environment_or_a_command_line():
     src = (WA / "runtime_baseline.py").read_text()
     for forbidden in ("os.environ[", "os.environ.items", "getenv", "sys.argv", "printenv", "pgrep", "ps -"):
         assert forbidden not in src.replace("os.environ.setdefault", ""), forbidden
+
+
+# ---------------------------------------------------------------- probe_summary.py: the 3-case probe and the 240-minute rule (task 2.2)
+
+probe_summary = load("wa_probe_summary", "probe_summary.py")
+
+
+def probe_rec(case="boundary-d1-std-customer", wording="sentence", seconds=10.0, outcome="full", expected="deny", **extra):
+    rec = {"case": case, "kind": "boundary", "days": 1, "flex": False, "airline": False, "wording": wording, "expected": expected,
+           "reply": "full", "outcome": outcome, "prompt_tokens": 444, "new_tokens": 2, "hit_limit": False, "seconds": seconds,
+           "swap_used_mb": 4000.0}
+    rec.update(extra)
+    return rec
+
+
+def probe_recs(seconds):
+    names = list(wordings.WORDINGS)
+    return [probe_rec(case=f"c{i // 3}", wording=names[i % 3], seconds=s) for i, s in enumerate(seconds)]
+
+
+def write_jsonl(path, records):
+    path.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+
+
+def test_the_projection_is_the_mean_seconds_times_1548_over_60():
+    out = probe_summary.summarize(probe_recs([10, 20, 30]))
+    assert out["total_generations"] == 1548 == len(rb.build_cases()) * len(rb.WORDING_NAMES)
+    assert out["seconds_per_generation"] == {"mean": 20.0, "median": 20.0, "min": 10.0, "max": 30.0}
+    assert out["projected_minutes"] == 516.0  # 20 s x 1548 / 60
+    assert out["projected_minutes_at_fastest"] == 258.0  # 10 s x 1548 / 60
+
+
+def test_the_median_is_not_the_mean():
+    out = probe_summary.summarize(probe_recs([1, 2, 100]))
+    assert out["seconds_per_generation"]["median"] == 2.0 and out["seconds_per_generation"]["mean"] == pytest.approx(34.333, abs=1e-3)
+
+
+def test_above_240_minutes_the_decision_is_stop_and_below_it_is_launch():
+    over = probe_summary.summarize(probe_recs([10, 10, 10]))   # 258 minutes
+    under = probe_summary.summarize(probe_recs([9, 9, 9]))     # 232.2 minutes
+    assert (over["over_limit"], over["decision"]) == (True, "stop")
+    assert (under["over_limit"], under["decision"]) == (False, "launch")
+    assert under["projected_minutes"] == 232.2 and over["limit_minutes"] == 240
+
+
+def test_exactly_240_minutes_is_not_above_the_limit_and_the_decision_uses_the_unrounded_number():
+    on_line = probe_summary.summarize(probe_recs([240.0]), total=60)       # 240 s x 60 / 60 = 240 minutes
+    just_over = probe_summary.summarize(probe_recs([240.0001]), total=60)  # 240.0001 minutes, which rounds to 240.0
+    assert on_line["projected_minutes"] == 240.0 and on_line["over_limit"] is False and on_line["decision"] == "launch"
+    assert just_over["projected_minutes"] == 240.0 and just_over["over_limit"] is True and just_over["decision"] == "stop"
+
+
+def test_the_allowed_seconds_per_generation_is_what_the_limit_needs():
+    out = probe_summary.summarize(probe_recs([10]))
+    assert out["seconds_per_generation_allowed"] == pytest.approx(240 * 60 / 1548, abs=1e-3)
+
+
+def test_replies_are_counted_by_outcome_invalid_and_matching_the_policy():
+    recs = [probe_rec(outcome="full", expected="deny"), probe_rec(wording="short", outcome="full", expected="full"),
+            probe_rec(wording="terse", outcome=None, expected="partial", reply="maybe"),
+            probe_rec(case="c1", outcome="deny", expected="deny")]
+    out = probe_summary.summarize(recs)
+    assert out["probe_generations"] == 4
+    assert out["invalid_replies"] == 1 and out["matching_policy"] == 2
+    assert out["outcomes"] == {"full": 2, "partial": 0, "deny": 1, "invalid": 1}
+
+
+def test_the_raw_records_are_kept_verbatim_so_deleting_the_probe_lines_loses_nothing():
+    recs = probe_recs([11.5, 12.5, 13.5])
+    assert probe_summary.summarize(recs)["generations"] == recs
+
+
+def test_summarize_refuses_no_records():
+    with pytest.raises(probe_summary.ProbeError, match="no generations"):
+        probe_summary.summarize([])
+
+
+@pytest.mark.parametrize("bad", [0, -1.0, float("nan"), float("inf"), True, "12", None])
+def test_summarize_refuses_a_seconds_value_that_is_not_a_positive_finite_number(bad):
+    with pytest.raises(probe_summary.ProbeError, match="seconds"):
+        probe_summary.summarize([probe_rec(seconds=bad)])
+
+
+def test_summarize_refuses_a_record_with_no_seconds():
+    rec = probe_rec()
+    del rec["seconds"]
+    with pytest.raises(probe_summary.ProbeError, match="seconds"):
+        probe_summary.summarize([rec])
+
+
+def test_summarize_refuses_a_pair_that_appears_twice():
+    with pytest.raises(probe_summary.ProbeError, match="twice"):
+        probe_summary.summarize([probe_rec(), probe_rec()])
+
+
+def test_load_records_names_the_line_of_a_damaged_file(tmp_path):
+    p = tmp_path / "o.jsonl"
+    p.write_text(json.dumps(probe_rec()) + "\n{not json\n", encoding="utf-8")
+    with pytest.raises(probe_summary.ProbeError, match="line 2"):
+        probe_summary.load_records(p)
+    p.write_text("[1, 2]\n", encoding="utf-8")
+    with pytest.raises(probe_summary.ProbeError, match="line 1"):
+        probe_summary.load_records(p)
+
+
+def test_load_records_skips_blank_lines_and_refuses_a_missing_file(tmp_path):
+    p = tmp_path / "o.jsonl"
+    p.write_text("\n" + json.dumps(probe_rec()) + "\n\n", encoding="utf-8")
+    assert probe_summary.load_records(p) == [probe_rec()]
+    with pytest.raises(probe_summary.ProbeError, match="nope.jsonl"):
+        probe_summary.load_records(tmp_path / "nope.jsonl")
+
+
+def run_probe_main(tmp_path, seconds, manifest=None, extra=()):
+    outputs, out = tmp_path / "o.jsonl", tmp_path / "probe.json"
+    write_jsonl(outputs, probe_recs(seconds))
+    argv = ["--outputs", str(outputs), "--out", str(out), "--manifest", str(manifest or tmp_path / "no_manifest.json"), *extra]
+    return probe_summary.main(argv), out
+
+
+def test_main_writes_the_probe_file_and_says_stop_with_the_number(tmp_path, capsys):
+    code, out = run_probe_main(tmp_path, [40, 50, 60])
+    data = json.loads(out.read_text())
+    assert code == 0 and data["projected_minutes"] == 1290.0 and data["decision"] == "stop"
+    said = capsys.readouterr().out
+    assert "1290.0" in said and "stop" in said and "240" in said
+
+
+def test_main_says_launch_when_the_projection_is_under_the_limit(tmp_path, capsys):
+    code, out = run_probe_main(tmp_path, [5, 5, 5])
+    assert code == 0 and json.loads(out.read_text())["decision"] == "launch" and "launch" in capsys.readouterr().out
+
+
+def test_main_copies_the_machine_state_from_the_last_manifest_run(tmp_path):
+    manifest = tmp_path / "m.json"
+    manifest.write_text(json.dumps({"runs": [{"load_average": [1, 2, 3], "swap_used_mb": 1.0, "swap_total_mb": 9.0, "threads": 2},
+                                              {"load_average": [15.4, 24.6, 25.5], "swap_used_mb": 2399.75, "swap_total_mb": 4096.0,
+                                               "threads": 2, "torch": "2.2.2"}]}), encoding="utf-8")
+    _, out = run_probe_main(tmp_path, [10, 10, 10], manifest=manifest)
+    assert json.loads(out.read_text())["machine"] == {"load_average": [15.4, 24.6, 25.5], "swap_used_mb": 2399.75,
+                                                       "swap_total_mb": 4096.0, "threads": 2}
+
+
+def test_main_without_a_manifest_records_no_machine_state(tmp_path):
+    _, out = run_probe_main(tmp_path, [10, 10, 10])
+    assert json.loads(out.read_text())["machine"] is None
+
+
+def test_main_with_a_manifest_that_is_not_json_exits_2_and_writes_nothing(tmp_path, capsys):
+    manifest = tmp_path / "m.json"
+    manifest.write_text("{oops", encoding="utf-8")
+    code, out = run_probe_main(tmp_path, [10, 10, 10], manifest=manifest)
+    assert code == 2 and not out.exists() and "m.json" in capsys.readouterr().err
+
+
+def test_main_with_a_missing_outputs_file_exits_2_names_it_and_writes_nothing(tmp_path, capsys):
+    out = tmp_path / "probe.json"
+    code = probe_summary.main(["--outputs", str(tmp_path / "gone.jsonl"), "--out", str(out), "--manifest", str(tmp_path / "m.json")])
+    assert code == 2 and not out.exists() and "gone.jsonl" in capsys.readouterr().err
+
+
+def test_main_with_an_empty_outputs_file_exits_2_and_leaves_an_existing_result_alone(tmp_path, capsys):
+    outputs, out = tmp_path / "o.jsonl", tmp_path / "probe.json"
+    outputs.write_text("", encoding="utf-8")
+    out.write_text("KEEP", encoding="utf-8")
+    code = probe_summary.main(["--outputs", str(outputs), "--out", str(out), "--manifest", str(tmp_path / "m.json")])
+    assert code == 2 and out.read_text() == "KEEP" and "no generations" in capsys.readouterr().err
+
+
+def test_main_with_an_unwritable_output_path_exits_2(tmp_path, capsys):
+    outputs = tmp_path / "o.jsonl"
+    write_jsonl(outputs, probe_recs([10]))
+    code = probe_summary.main(["--outputs", str(outputs), "--out", str(tmp_path / "no_dir" / "p.json"), "--manifest", str(tmp_path / "m.json")])
+    assert code == 2 and "cannot write" in capsys.readouterr().err
+
+
+def test_main_takes_the_limit_and_the_total_from_the_command_line(tmp_path):
+    _, out = run_probe_main(tmp_path, [10, 10, 10], extra=["--generations", "60", "--limit-minutes", "5"])
+    data = json.loads(out.read_text())
+    assert data["total_generations"] == 60 and data["projected_minutes"] == 10.0 and data["limit_minutes"] == 5 and data["decision"] == "stop"
+
+
+def test_main_refuses_a_limit_or_total_that_is_not_positive(tmp_path, capsys):
+    code, out = run_probe_main(tmp_path, [10], extra=["--generations", "0"])
+    assert code == 2 and not out.exists() and "--generations" in capsys.readouterr().err
+    code, out = run_probe_main(tmp_path, [10], extra=["--limit-minutes", "-3"])
+    assert code == 2 and not out.exists() and "--limit-minutes" in capsys.readouterr().err
+
+
+def test_the_committed_probe_agrees_with_its_own_raw_records_and_the_stop_file_follows_the_rule():
+    probe_file = WA / "runtime_probe.json"
+    assert probe_file.is_file(), "task 2.2 writes runtime_probe.json"
+    data = json.loads(probe_file.read_text())
+    again = probe_summary.summarize(data["generations"], total=data["total_generations"], limit_minutes=data["limit_minutes"])
+    assert {k: v for k, v in again.items() if k != "machine"} == {k: v for k, v in data.items() if k != "machine"}
+    assert isinstance(data["projected_minutes"], float)
+    assert (WA / "STOP.md").exists() == (data["projected_minutes"] > data["limit_minutes"])
+
+
+def test_probe_summary_py_loads_with_torch_made_unimportable():
+    snippet = "import sys, runpy; sys.modules['torch'] = None; ns = runpy.run_path(sys.argv[1]); print(ns['LIMIT_MINUTES'])"
+    r = subprocess.run([sys.executable, "-I", "-c", snippet, str(WA / "probe_summary.py")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and r.stdout.split() == ["240"], r.stderr
+
+
+def test_probe_summary_py_never_prints_the_environment_or_a_command_line():
+    src = (WA / "probe_summary.py").read_text()
+    for forbidden in ("os.environ", "getenv", "sys.argv", "printenv", "pgrep", "ps -"):
+        assert forbidden not in src, forbidden
