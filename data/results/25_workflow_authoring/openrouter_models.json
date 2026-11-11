@@ -1,0 +1,27 @@
+{
+  "source": "https://openrouter.ai/api/v1/models",
+  "date": "2026-11-11",
+  "fetched_utc": "2026-11-11T05:59:19Z",
+  "count": 12,
+  "models": [
+    "cohere/north-mini-code:free",
+    "dots-studio/dots-3-note-preview:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-31b-it:free",
+    "liquid/lfm-2.5-2.6b:free",
+    "liquid/lfm-3-1.7b:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "recursive/flint-v1.0:free",
+    "thinkingmachines/inkling-2-small:free"
+  ],
+  "dropped": [
+    {
+      "id": "openrouter/free",
+      "reason": "router: each request may be served by a different model, so no fixed model answers a case"
+    }
+  ],
+  "earlier": []
+}
