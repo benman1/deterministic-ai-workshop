@@ -1,0 +1,86 @@
+# 25_workflow_authoring: an LLM drafts the refund flow, a program runs it
+
+Plan: `docs/workflow_authoring_plan.md`. Results and what they do and do not show: `data/results/RESULTS_workflow_authoring.md`. This file says what is in the folder, which commit holds each file, how to run each step, and where the run departed from the plan.
+
+## Status
+
+| Phase | Task | State |
+|---|---|---|
+| 1 Protocol, validator, authoring, exhaustive check | 1.1 to 1.4 | done: the frozen flow differs from the policy function on 0 of 2928 states |
+| 2 Runtime baseline | 2.1, 2.2 | done: the 9-generation probe projected 1143.8 minutes, above the 240-minute limit, so `STOP.md` was written and the full run never started |
+| 2 Runtime baseline | 2.3 | `[~]` dropped by the stop rule of 2.2: no `runtime_outputs.jsonl`, no `analyze.py`, no `results.json` |
+| 3 The 49-rule policy | 3.1 | `[~]` dropped by the same rule: no `policy_big.md`, no `flow_big_final.json`, no `big_results.json` |
+| 4 Record | 4.1 | this file and the results summary |
+
+The authoring model is `claude-sonnet-5-5`, exactly as the tool returned it in `author_log.jsonl` (`model_ids`). The log shows 1 call, `num_turns` 1 and no permission denials, so the call made no tool use.
+
+## Files and the commit that last changed each
+
+| File | Last commit | What it is |
+|---|---|---|
+| `protocol.md` | `25b6adc` | the rules fixed before any code: policy, state domain, flow schema, attempt limit, what counts as a pass |
+| `policy_small.md` | `25b6adc` | the five refund rules in prose, shown to the authoring model |
+| `wordings.py` | `25b6adc` | three ways to write one case (sentence, short, terse) for the runtime baseline |
+| `flow.py` | `4c13d79` | the loader, interpreter and validator for flows, and the list of 2928 states |
+| `author.py` | `bde9273` | calls `claude-sonnet-5-5` through `claude -p`, validates the reply, revises up to 2 times, freezes the flow |
+| `flow_final.json` | `bde9273` | the frozen flow; it does not change |
+| `author_log.jsonl` | `bde9273` | every prompt, reply, usage and model id of the authoring calls (1 line) |
+| `evaluate_flow.py` | `0a440cf` | the exhaustive check of the frozen flow on every state, with the mutation check |
+| `flow_results.json` | `0a440cf` | its output: disagreements, validator findings, 16 boundary combinations, mutation check |
+| `runtime_baseline.py` | `9934268` | asks `Qwen/Qwen3-1.7B` to apply the policy to 516 cases in 3 wordings, resumable |
+| `probe_summary.py` | `4db34c4` | projects the full run's minutes from the 3-case probe and applies the 240-minute rule |
+| `runtime_probe.json` | `fe40986` | the projection and the 9 raw probe records |
+| `runtime_probe.log` | `8bafe40` | the probe's log, one line per generation |
+| `runtime_manifest.json` | `e3df72c` | settings, versions, swap and load average of the probe run |
+| `STOP.md` | `fd183c2` | why the full run was not launched and what would reopen it |
+
+The tests are `test_workflow_authoring.py` in the repository root. They import no torch, call no model and run no `claude` command. The tests at the end of the file check this folder's write-up: the model id, the numbers and the commit hashes in the table above.
+
+## How to run each step
+
+Run every command from the repository root with the project's virtual environment.
+
+1. **Tests.** `.venv/bin/python -m pytest -q test_workflow_authoring.py`. No other step is needed first.
+2. **Exhaustive check.** `.venv/bin/python data/results/25_workflow_authoring/evaluate_flow.py`. It reads `flow_final.json`, never changes it, and rewrites `flow_results.json` with the same bytes. It exits 0 when the mutation check changed a state, 1 when it did not (the comparison is then not shown able to fail), and 2 when a file cannot be read or written.
+3. **Authoring.** `.venv/bin/python data/results/25_workflow_authoring/author.py --policy small` needs the `claude` command on the path. Today it stops at once with exit code 13 and makes no call, because `flow_final.json` exists. The log holds 1 of the 8 calls allowed.
+4. **Runtime probe.** `.venv/bin/python data/results/25_workflow_authoring/runtime_baseline.py --limit 3` needs the Hugging Face cache folder `models--Qwen--Qwen3-1.7B` and about 8 GB of free memory, because the model runs in float32. It took about 7 minutes on 2026-11-11. It appends 9 lines to `runtime_outputs.jsonl`, which was deleted after `probe_summary.py` copied them into `runtime_probe.json`, so run `probe_summary.py` right after it. Do not run two torch jobs at once, and read `sysctl vm.swapusage` first: above 95% swap the script waits up to 30 minutes. This step was not repeated when this file was written.
+5. **Full runtime baseline.** Not run. Its launch line is in task 2.2 of the plan, and it needs a decision from the author first (see `STOP.md`).
+
+To re-measure two numbers that no result file stores (the development-set counts of the mutation table and the interpreter's time per 1000 decisions), run this from the repository root:
+
+```
+.venv/bin/python - <<'EOF'
+import random, sys, time
+sys.path.insert(0, "data/results/25_workflow_authoring")
+import flow
+frozen = flow.load_flow("data/results/25_workflow_authoring/flow_final.json")
+dev = random.Random(11).sample(flow.DOMAIN, 500)
+for node in ("d14", "d2"):
+    for delta in (-1, 1):
+        copy = flow.mutate_threshold(frozen, node, delta)
+        print(node, delta, "development:", flow.compare(copy, dev)["disagreements"],
+              "all states:", flow.compare(copy, flow.DOMAIN)["disagreements"])
+start = time.perf_counter()
+for _ in range(20):
+    for state in flow.DOMAIN:
+        flow.run(frozen, state)
+seconds = time.perf_counter() - start
+print(f"{seconds / (20 * len(flow.DOMAIN)) * 1000:.4f} s per 1000 decisions")
+EOF
+```
+
+It printed 0 and 1, 1 and 1, 0 and 2, 0 and 2 (development and all states) for the four moves, and 0.0135 s to 0.0205 s per 1000 decisions over four runs on 2026-11-11 (the last run printed 0.0135 s), with the machine at load average 27.
+
+## Where the run departed from the plan and the protocol
+
+No rule of `protocol.md` turned out to be wrong, so none was edited. These are the departures and surprises:
+
+* **The runtime baseline was stopped by the plan's own rule.** The plan stops the run when the projection is above 240 minutes. The probe measured 44.332 s per generation, so the 1548 generations would need 1143.8 minutes. Tasks 2.3 and 3.1 are marked `[~]` for that reason.
+* **The plan's line citation was corrected.** Task 2.1 said "about line 775" of `05_langgraph_cascade.ipynb`; line 775 is exactly the `from_pretrained` call, in cell 33.
+* **A provenance line was shown to the model.** `policy_small.md` contains "The rule names are copied from `07_policy_check.ipynb`". The protocol fixes that file, so it was left as it is. With tools disabled the line cannot lead the model to the notebook, and the authoring log shows no tool use.
+* **The development set cannot see a boundary error.** Moving the 14-day line by 1 changes 0 or 1 of the 500 development states and 1 of the 2928 in all. A flow can pass the revision loop with an off-by-one error, and only the check on every state finds it. This is why the plan checks every state.
+* **The probe replies cannot be read as accuracy.** All 9 were `full`, from 3 cases at one day count.
+
+## Not done
+
+The 1548 generations never ran, so no interval, McNemar test or wording-agreement figure exists, and no other authoring model was tried. There is no result for the 49-rule policy. The results summary lists what that leaves open.
