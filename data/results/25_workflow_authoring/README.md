@@ -36,6 +36,21 @@ The authoring model is `claude-sonnet-5-5`, exactly as the tool returned it in `
 
 The tests are `test_workflow_authoring.py` in the repository root. They import no torch, call no model and run no `claude` command. The tests at the end of the file check this folder's write-up: the model id, the numbers and the commit hashes in the table above.
 
+## Free-model runtime baseline (`docs/openrouter_baseline_plan.md`)
+
+A second runtime baseline: free models served by OpenRouter apply the same policy to the same cases and wordings, in rotation, because the 1.7B model above is a weak opponent. The files below belong to that plan. They are not in the table above because the table lists the commit of each file, and these have none yet. Their tests are `test_openrouter_baseline.py` in the repository root; they use a fake transport and send nothing.
+
+| File | What it is |
+|---|---|
+| `openrouter_client.py` | lists the free text models, rotates over them by case, retries an empty reply once, benches a model after 3 failed calls in a row, spaces requests 3.5 s apart, counts the day's requests in the log |
+| `openrouter_run.py` | the runner: 16 boundary cases and the first 150 random cases from `runtime_baseline.py`, in 3 wordings, 498 pairs; resumable; `--limit N` runs the first N pairs |
+| `openrouter_models.json` | the free models listed on the day of the run, the router left out and why, and the lists it replaced |
+| `openrouter_outputs.jsonl` | one line per (case, wording) pair: expected outcome, the model's outcome or a recorded failure, which model answered, how many requests it took |
+| `openrouter_log.jsonl` | one line per request: model, status, seconds, tokens, outcome, reason and the last 80 characters of the reply; no header and no key |
+| `openrouter_probe1_outputs.jsonl`, `openrouter_probe1_log.jsonl` | the first 10-pair probe, run with 16 and 256 tokens: it took 50 requests, and 3 of 10 pairs failed with 6 requests each (two of the four models asked ran out of tokens while reasoning, and two returned 429). The budgets were raised and these files were set aside as evidence. They are not part of the baseline |
+
+Run, from the repository root: `.venv/bin/python data/results/25_workflow_authoring/openrouter_run.py --limit 10` for a probe, and `--daily-limit 1000` for the full run (the default of 50 is for an account under 10 credits). The key is read from `.env` by parsing the file and is never printed. If it is missing the script stops naming `.env` and sends nothing.
+
 ## How to run each step
 
 Run every command from the repository root with the project's virtual environment.
