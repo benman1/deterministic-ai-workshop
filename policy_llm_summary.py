@@ -32,9 +32,10 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import statistics
 import sys
-from collections import Counter
+from collections import Counter, deque
 from pathlib import Path
 from typing import Mapping, NamedTuple, Sequence
 
@@ -58,6 +59,7 @@ FILES = {"cases": "cases.jsonl", "prompt": "prompt.txt", "meta": "cases.meta.jso
 BLOCKS = ("five-rule policy", "hosted models", "49-rule policy")
 KINDS = ("right", "wrong outcome on a threshold day", "wrong outcome on another day", "no outcome")
 NO_OUTCOME = "no outcome"
+READ_PER_MODEL = 20          # task 4.2: wrong replies selected for reading per model (all, if fewer are wrong)
 
 
 def begin_marker(name: str) -> str:
@@ -396,6 +398,110 @@ def not_full_sentence(rows: Mapping[int, dict], cases: Sequence[dict]) -> str:
             "always-`full` rule is right on none of them.")
 
 
+def pick_for_reading(rows: Mapping[int, dict], cases: Sequence[dict], k: int) -> list[int]:
+    """The case ids of up to `k` wrong replies to read (task 4.2), in case-id order.
+
+    The wrong replies are grouped by what the case requires and where the error falls (`error_kind`). The groups are
+    visited in turn, one reply per visit, until `k` are picked or none is left. Inside a group the first replies are one
+    per distinct case sentence (the lowest case id of each), then the repeats of a sentence, so a group shows its different
+    prompts before it shows one twice. Greedy decoding gives the same reply to the same prompt, so a repeat adds a row, not
+    a new reply. The pick is not a random sample: it shows every group before any group twice."""
+    if k < 1:
+        raise ValueError(f"k must be at least one, got {k}")
+    groups: dict[tuple[str, str], list[int]] = {}
+    for i in sorted(rows):
+        if not rows[i]["correct"]:
+            groups.setdefault((cases[i]["plain"], error_kind(rows[i], cases[i])), []).append(i)
+    queues = []
+    for key in sorted(groups, key=lambda g: (OUTCOMES.index(g[0]), KINDS.index(g[1]))):
+        seen: set[str] = set()
+        first, repeats = [], []
+        for i in groups[key]:
+            (repeats if cases[i]["case_text"] in seen else first).append(i)
+            seen.add(cases[i]["case_text"])
+        queues.append(deque(first + repeats))
+    picked: list[int] = []
+    while len(picked) < k and any(queues):
+        for queue in queues:
+            if queue and len(picked) < k:
+                picked.append(queue.popleft())
+    return sorted(picked)
+
+
+def code_span(text: str) -> str:
+    """`text` as a Markdown code span that stays on one line inside a table cell: a newline is shown as \\n, a pipe is
+    escaped, and the fence is one backtick longer than the longest run of backticks inside."""
+    flat = text.replace("\r", "").replace("\n", "\\n").replace("|", "\\|")
+    runs = [len(r) for r in re.findall(r"`+", flat)]
+    fence = "`" * (max(runs, default=0) + 1)
+    pad = " " if flat.startswith("`") or flat.endswith("`") else ""
+    return f"{fence}{pad}{flat}{pad}{fence}"
+
+
+def reply_cell(reply: str) -> str:
+    return code_span(reply) if reply else "(empty reply)"
+
+
+def words_given(rows: Mapping[int, dict], ids: Sequence[int]) -> str:
+    """The outcome words of the replies `ids`, as "`full` 3, `deny` 1, no outcome word 2" (words in the plan's order)."""
+    counts = Counter(NO_OUTCOME if rows[i]["parsed"] is None else rows[i]["parsed"] for i in ids)
+    return ", ".join(f"{'no outcome word' if w == NO_OUTCOME else f'`{w}`'} {counts[w]}" for w in (*OUTCOMES, NO_OUTCOME) if counts[w])
+
+
+def reading_lines(data: Data, per_model: int = READ_PER_MODEL) -> list[str]:
+    """The block of task 4.2: how many wrong replies were selected of how many, how they were picked, and each selected
+    reply verbatim with its case. What an AI saw in them is written by hand, outside the markers."""
+    n = data.cases_run
+    cases = data.five.cases[:n]
+    systems = (SMALL, LARGE)
+    wrong = {s: sorted(i for i, r in data.qwen[s].items() if not r["correct"]) for s in systems}
+    picked = {s: pick_for_reading(data.qwen[s], cases, per_model) if wrong[s] else [] for s in systems}
+    lines = ["### Wrong replies selected for an AI to read (task 4.2)", "",
+             "How they were picked. The wrong replies of a model are grouped by what the case requires and where the error "
+             "falls. The groups are visited in turn, one reply per visit, until "
+             f"{per_model} are picked or none is left. Inside a group the first replies are one per distinct case "
+             "sentence (the lowest case id of each), then repeats of a sentence already picked. The case ids are already in "
+             "shuffled order (task 1.1). The pick is not a random sample: it shows every group before it shows any group "
+             "twice, so the counts in the table below, not the examples, say how often each group occurs. The same prompt "
+             "gets the same reply under greedy decoding, so a repeated sentence repeats its reply.", ""]
+    for s in systems:
+        rows = data.qwen[s]
+        longer = [i for i in wrong[s] if len(rows[i]["reply"].split()) != 1]
+        sentences = {cases[i]["case_text"] for i in wrong[s]}
+        read_sentences = {cases[i]["case_text"] for i in picked[s]}
+        more = len(longer)
+        lines.append(f"* {LABELS[s]}: {len(picked[s])} of {len(wrong[s])} wrong replies selected for reading. In all "
+                     f"{len(wrong[s])}: {len(wrong[s]) - more} {'is' if len(wrong[s]) - more == 1 else 'are'} a single word, "
+                     f"{more} {'has' if more == 1 else 'have'} more words ({sum(rows[i]['hit_token_limit'] for i in wrong[s])} cut at "
+                     f"the token limit); the word given: {words_given(rows, wrong[s]) or 'none'}; they come from {len(sentences)} different "
+                     f"case sentences, of which the "
+                     f"{len(picked[s])} selected cover {len(read_sentences)}.")
+    lines.append("")
+    kinds = [k for k in KINDS if k != "right"]
+    group = lambda s, req, kind: [i for i in wrong[s] if cases[i]["plain"] == req and error_kind(data.qwen[s][i], cases[i]) == kind]  # noqa: E731
+    body = []
+    for req in OUTCOMES:
+        for kind in kinds:
+            counts = [len(group(s, req, kind)) for s in systems]
+            if not any(counts):
+                continue
+            chosen = [sum(1 for i in picked[s] if i in set(group(s, req, kind))) for s in systems]
+            body.append([f"`{req}`", kind, counts[0], chosen[0], counts[1], chosen[1]])
+    body.append(["All", "every kind", len(wrong[SMALL]), len(picked[SMALL]), len(wrong[LARGE]), len(picked[LARGE])])
+    lines += table(["Required", "Where the error falls", f"{LABELS[SMALL]} wrong", f"{LABELS[SMALL]} selected",
+                    f"{LABELS[LARGE]} wrong", f"{LABELS[LARGE]} selected"], body)
+    for s in systems:
+        lines += ["", f"#### {LABELS[s]}: {len(picked[s])} wrong replies selected, in case-id order", ""]
+        if not picked[s]:
+            lines.append("No wrong reply to read.")
+            continue
+        lines += table(["Case", "Required", "Where the error falls", "Case sentence", "Reply", "Cut at the token limit"],
+                       [[i, f"`{cases[i]['plain']}`", error_kind(data.qwen[s][i], cases[i]), cases[i]["case_text"],
+                         reply_cell(data.qwen[s][i]["reply"]), "yes" if data.qwen[s][i]["hit_token_limit"] else "no"]
+                        for i in picked[s]])
+    return lines
+
+
 def render_five(data: Data) -> str:
     n = data.cases_run
     cases = data.five.cases[:n]
@@ -404,7 +510,7 @@ def render_five(data: Data) -> str:
     systems = [("Plain function (by construction)", plain), ("Always `full` (not a model)", always),
                (LABELS[SMALL], small), (LABELS[LARGE], large)]
     modelled = {SMALL: small, LARGE: large}
-    lines = [begin_marker(BLOCKS[0]), "", "## Accuracy on the five-rule policy (tasks 4.1 and 4.1b)", "",
+    lines = [begin_marker(BLOCKS[0]), "", "## Accuracy on the five-rule policy (tasks 4.1, 4.1b and 4.2)", "",
              f"Cases analysed: ids 0 to {n - 1} of `cases.jsonl`, the {n} that task 2.2 chose and task 3.1 ran, {n} per model. "
              f"Rows: the lines of `policy_llm_results.jsonl` without a `provider` field ({sum(len(r) for r in data.qwen.values())} "
              "rows, two models); the hosted models are in the next block and are never pooled with these. Each row was "
@@ -486,7 +592,7 @@ def render_five(data: Data) -> str:
     lines += table(["System", "Wrong on threshold-day cases", "Wrong on other cases", "Fisher exact p (two-sided)"],
                    [[name, share(c.adj_wrong, c.adj_n), share(c.other_wrong, c.other_n), fmt_p(c.p)]
                     for name, c in ((name, cluster(rows, cases, True)) for name, rows in systems[1:])])
-    lines += ["", end_marker(BLOCKS[0])]
+    lines += [""] + reading_lines(data) + ["", end_marker(BLOCKS[0])]
     return "\n".join(lines)
 
 
