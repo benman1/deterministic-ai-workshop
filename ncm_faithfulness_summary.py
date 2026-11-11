@@ -61,7 +61,7 @@ from typing import Callable, NamedTuple, Sequence, TextIO
 import score_faithfulness as sf
 import score_summaries as ss
 from ncm_generate import NCM_PYTHON, UserError, emit, one_line
-from qwen_generate import article_hash
+from qwen_generate import article_hash, quiet_tokenizers
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_RESULTS = ROOT / "data" / "results" / "RESULTS_ncm_faithfulness.md"
@@ -184,6 +184,7 @@ def load_rouge_and_tokenizer() -> tuple[Callable[[str, str], float], str, Callab
         label = f"rouge_score {version('rouge-score')}"
     except ImportError as e:
         raise UserError(f"cannot import {e.name}; run this script with {NCM_PYTHON}") from None
+    quiet_tokenizers()                  # script_commits runs git after the tokenizer has been used: no fork warning
     try:
         from transformers import AutoTokenizer
         tok = AutoTokenizer.from_pretrained("gpt2")
