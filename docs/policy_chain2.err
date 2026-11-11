@@ -1,0 +1,21 @@
+Loading config from .wiggumrc
+=== WIGGUM CHAIN MODE (queue: docs/queue.txt) ===
+
+=== Chain plan 1 (queued): docs/policy_llm_plan.md ===
+Warning: this looks like a Python project but no virtualenv/conda env is active -- activate the project's virtualenv BEFORE launching, or the verify steps (pytest/ruff) run against the wrong interpreter and thrash.
+=== WIGGUM EXECUTE MODE ===
+Input files: docs/policy_llm_plan.md
+Model: claude default
+Max iterations: 20
+Summary output: docs/policy_llm_plan_summary.md
+Verification steps:
+  - .venv/bin/python -m pytest -q
+
+--- Phase 1: Diagnostic & Status Sync ---
+  session: 5cd20160-479b-4bad-bb24-4c43c4cb4282
+  session: 6a71b047-8a7a-4994-822f-23bf059b1b9e
+
+--- Phase 2: Iteration 1 of 20 (7 tasks remaining, 0 dropped) ---
+  session: 29d55a6c-5a9b-42a5-8c02-a58af51ce869 (resumed from 6a71b047-8a7a-4994-822f-23bf059b1b9e)
+Committing changes...
+  session: b5cbaa49-0270-4982-bc75-18fd5d7bf73e
