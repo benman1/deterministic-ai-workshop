@@ -1074,3 +1074,716 @@ def test_the_committed_results_are_what_the_script_gives_for_the_frozen_flow_and
     assert res["flow_sha256"] == hashlib.sha256(FROZEN.read_bytes()).hexdigest() and res["flow_file"] == "flow_final.json"
     assert {k: v for k, v in res.items() if k not in ("flow_file", "flow_sha256")} == fresh
     assert res["states"] == 2928 and isinstance(res["disagreements"], int) and res["mutation_disagreements"] > 0
+
+
+# ---------------------------------------------------------------- runtime_baseline.py: the small-model baseline (task 2.1)
+# Nothing here loads the Qwen model or the torch library: the model is a fake that records the prompts it is given.
+
+import contextlib
+import fcntl
+import io
+import shutil
+import types
+
+import numpy as np
+
+rb = load("wa_runtime", "runtime_baseline.py")
+
+TOTAL_PAIRS = 516 * 3
+SNAPSHOT_NAME = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+
+
+def jsonl(path):
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+class FakeGenerate:
+    """Stands in for the model: records every prompt; `reply` is a string or a function of the prompt."""
+
+    def __init__(self, reply="full", fail_at=(), interrupt_at=None, on_call=None):
+        self.reply, self.fail_at, self.interrupt_at, self.on_call = reply, set(fail_at), interrupt_at, on_call
+        self.prompts = []
+
+    def __call__(self, prompt):
+        self.prompts.append(prompt)
+        n = len(self.prompts)
+        if self.on_call:
+            self.on_call(n)
+        if n == self.interrupt_at:
+            raise KeyboardInterrupt
+        if n in self.fail_at:
+            raise RuntimeError(f"boom {n}")
+        return rb.Generation(self.reply(prompt) if callable(self.reply) else self.reply, 450, 2, False)
+
+
+class Clock:
+    """Each call moves 0.5 s on, so a generation timed by two calls takes 0.5 s."""
+
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        self.t += 0.5
+        return self.t
+
+
+def run_rb(tmp_path, gen, *extra, swap=lambda: (1000.0, 4096.0), sleeps=None, info=None, preflight=None, loader=None):
+    out, manifest = tmp_path / "runtime_outputs.jsonl", tmp_path / "runtime_manifest.json"
+    log, loads = io.StringIO(), []
+
+    def default_loader(snapshot):
+        loads.append(snapshot)
+        return rb.Model(gen, info or {"torch": "0.0-fake", "transformers": "0.0-fake", "load_seconds": 1.5})
+
+    code = rb.main(["--out", str(out), "--manifest", str(manifest), *extra], loader=loader or default_loader,
+                   preflight=preflight or (lambda cache_dir: tmp_path / "snapshot"), swap_reader=swap,
+                   sleep=(sleeps.append if sleeps is not None else (lambda s: None)), clock=Clock(), log=log)
+    return types.SimpleNamespace(code=code, out=out, manifest=manifest, log=log.getvalue(), loads=loads)
+
+
+# -- the reply parser
+
+@pytest.mark.parametrize("reply, want", [
+    ("full", "full"), ("partial", "partial"), ("deny", "deny"),                    # a valid word
+    ("Full", "full"), ("  DENY\n", "deny"),                                         # case and white space
+    ("full.", "full"), ("**partial**", "partial"), ('"deny"', "deny"), ("deny!", "deny"),   # punctuation
+    ("Answer: partial", "partial"), ("full refund", "full"), ("full full", "full"),
+    ("<think>\n\n</think>\n\nfull", "full"),                                        # the empty think block of the chat template
+])
+def test_parse_outcome_reads_exactly_one_of_the_three_words(reply, want):
+    assert rb.parse_outcome(reply) == want
+
+
+@pytest.mark.parametrize("reply", [
+    "", "   ", "maybe", "denied", "escalate", "fullest", "undeny", "no refund",     # none of the three words
+    "full or partial", "partial, not full", "deny deny full",                       # more than one word: not an answer
+    "<think>\nThe policy says deny",                                                # reasoning cut by the token limit is not an answer
+])
+def test_parse_outcome_gives_none_for_an_invalid_reply(reply):
+    assert rb.parse_outcome(reply) is None
+
+
+@pytest.mark.parametrize("bad", [None, 3, b"full", ["full"]])
+def test_parse_outcome_refuses_a_reply_that_is_not_text(bad):
+    with pytest.raises(TypeError, match="text"):
+        rb.parse_outcome(bad)
+
+
+# -- the cases
+
+def test_516_cases_the_16_boundary_combinations_first_then_500_random_ones():
+    cases = rb.build_cases()
+    assert len(cases) == 516 and len({c.id for c in cases}) == 516
+    assert [c.kind for c in cases] == ["boundary"] * 16 + ["random"] * 500
+    assert [(c.days, c.flex, c.airline) for c in cases[:16]] == [
+        (d, f, a) for d in (1, 2, 13, 14) for f in (False, True) for a in (False, True)]
+
+
+def test_random_cases_are_seed_23_of_the_verified_non_boundary_states_in_domain_order():
+    boundary = {(d, f, a) for d in (1, 2, 13, 14) for f in (False, True) for a in (False, True)}
+    population = [(d, f, a) for d in range(366) for f in (False, True) for a in (False, True) if (d, f, a) not in boundary]
+    assert len(population) == 1448
+    want = random.Random(23).sample(population, 500)
+    assert [(c.days, c.flex, c.airline) for c in rb.build_cases()[16:]] == want
+
+
+def test_the_random_cases_reproduce_the_outcome_counts_the_protocol_measured():
+    cases = rb.build_cases()
+    count = lambda cs: {o: sum(1 for c in cs if rb.expected(c) == o) for o in ("full", "partial", "deny")}  # noqa: E731
+    assert count(cases[16:]) == {"full": 493, "partial": 6, "deny": 1}
+    assert count(cases[:16]) == {"full": 12, "partial": 2, "deny": 2}
+    assert count(cases) == {"full": 505, "partial": 8, "deny": 3}   # always "full" scores 505 of 516
+
+
+def test_expected_is_the_policy_function_for_a_verified_customer():
+    for c in rb.build_cases():
+        assert rb.expected(c) == gate.refund_outcome(c.days, c.flex, c.airline)
+
+
+def test_case_ids_name_the_state_and_building_the_cases_twice_gives_the_same_list():
+    first = rb.build_cases()
+    assert first == rb.build_cases()
+    assert first[0].id == "boundary-d1-std-customer" and first[7].id == "boundary-d2-flex-airline"
+    assert all(c.id.startswith(c.kind + "-d") for c in first)
+
+
+def test_a_case_id_can_be_rebuilt_from_its_state():
+    for c in rb.build_cases()[:40]:
+        assert rb.case_id(c.kind, c.days, c.flex, c.airline) == c.id
+
+
+# -- the prompt
+
+def test_the_prompt_holds_the_policy_the_case_in_the_wording_and_asks_for_one_word():
+    policy = (WA / "policy_small.md").read_text()
+    case = rb.build_cases()[3]   # days 1, flexible, airline canceled
+    for name in wordings.WORDINGS:
+        p = rb.build_prompt(policy, case, name)
+        assert policy.strip() in p and wordings.render(name, case.days, case.flex, case.airline) in p
+        assert "full, partial or deny" in p and "one word" in p
+
+
+def test_the_three_prompts_of_one_case_differ_only_in_the_wording():
+    policy = (WA / "policy_small.md").read_text()
+    case = rb.build_cases()[20]
+    prompts = {n: rb.build_prompt(policy, case, n) for n in wordings.WORDINGS}
+    assert len(set(prompts.values())) == 3
+    masked = {n: p.replace(wordings.render(n, case.days, case.flex, case.airline), "<CASE>") for n, p in prompts.items()}
+    assert len(set(masked.values())) == 1 and "<CASE>" in next(iter(masked.values()))
+
+
+def test_the_prompt_says_nothing_about_verification_beyond_the_policy_and_names_no_outcome_for_the_case():
+    policy = (WA / "policy_small.md").read_text()
+    p = rb.build_prompt(policy, rb.build_cases()[0], "short")
+    assert p.replace(policy.strip(), "").lower().count("verif") == 0
+    assert "expected" not in p.lower()
+
+
+def test_an_unknown_wording_fails_with_a_clear_error():
+    with pytest.raises(ValueError, match="wording"):
+        rb.build_prompt("policy", rb.build_cases()[0], "verbose")
+
+
+# -- the generator around the model (fake tokenizer and network: the settings are what the plan fixes)
+
+class FakeTok:
+    pad_token_id, eos_token_id = 7, 9
+    VOCAB = {1: "full", 2: "partial", 3: "deny"}
+
+    def __init__(self, n_prompt=5):
+        self.n_prompt, self.template_calls = n_prompt, []
+
+    def apply_chat_template(self, messages, **kw):
+        self.template_calls.append((messages, kw))
+        return "<chat>" + messages[0]["content"]
+
+    def __call__(self, text, return_tensors=None):
+        self.encoded, self.return_tensors = text, return_tensors
+        return {"input_ids": np.zeros((1, self.n_prompt), dtype=int), "attention_mask": np.ones((1, self.n_prompt), dtype=int)}
+
+    def decode(self, ids, skip_special_tokens=False):
+        self.decoded = (list(ids), skip_special_tokens)
+        return "".join(self.VOCAB.get(i, "?") for i in ids)
+
+
+class FakeNet:
+    def __init__(self, new, eos=(9, 8)):
+        self.new, self.generation_config = new, types.SimpleNamespace(eos_token_id=list(eos))
+
+    def generate(self, **kw):
+        self.kw = kw
+        return np.array([[0] * kw["input_ids"].shape[1] + list(self.new)])
+
+
+FAKE_TORCH = types.SimpleNamespace(inference_mode=contextlib.nullcontext)
+
+
+def test_the_generator_asks_for_greedy_decoding_without_thinking_and_at_most_8_new_tokens():
+    tok, net = FakeTok(), FakeNet([1, 9])
+    rb.make_generator(tok, net, FAKE_TORCH)("USER TEXT")
+    messages, kw = tok.template_calls[0]
+    assert messages == [{"role": "user", "content": "USER TEXT"}]
+    assert kw == {"tokenize": False, "add_generation_prompt": True, "enable_thinking": False}
+    assert tok.encoded == "<chat>USER TEXT" and tok.return_tensors == "pt"
+    g = net.kw
+    assert (g["do_sample"], g["max_new_tokens"], g["pad_token_id"]) == (False, 8, 7)
+    assert g["temperature"] is None and g["top_p"] is None and g["top_k"] is None
+    assert rb.MAX_NEW_TOKENS == 8
+
+
+def test_the_generator_reports_text_prompt_tokens_new_tokens_and_a_stop():
+    tok = FakeTok(n_prompt=444)
+    g = rb.make_generator(tok, FakeNet([2, 9]), FAKE_TORCH)("x")
+    assert g == rb.Generation("partial", 444, 2, False)
+    assert tok.decoded == ([2], True)   # the stop token is cut and special tokens are skipped
+
+
+def test_the_generator_stops_on_any_of_the_stop_tokens_the_model_names():
+    assert rb.make_generator(FakeTok(), FakeNet([3, 8]), FAKE_TORCH)("x").text == "deny"
+
+
+def test_the_generator_flags_an_answer_cut_by_the_token_limit():
+    g = rb.make_generator(FakeTok(), FakeNet([1, 4, 4, 4, 4, 4, 4, 4]), FAKE_TORCH)("x")
+    assert g.new_tokens == 8 and g.hit_limit is True and g.text.startswith("full")
+
+
+def test_a_stop_on_exactly_the_eighth_token_is_not_counted_as_hitting_the_limit():
+    g = rb.make_generator(FakeTok(), FakeNet([1, 4, 4, 4, 4, 4, 4, 9]), FAKE_TORCH)("x")
+    assert (g.new_tokens, g.hit_limit) == (8, False) and g.text.startswith("full")
+
+
+def test_the_generator_handles_a_model_that_stops_at_once():
+    g = rb.make_generator(FakeTok(), FakeNet([9]), FAKE_TORCH)("x")
+    assert (g.text, g.new_tokens, g.hit_limit) == ("", 1, False)
+
+
+# -- the offline cache
+
+def make_cache(root, *, shards=("model-00001-of-00002.safetensors", "model-00002-of-00002.safetensors"), commit=SNAPSHOT_NAME,
+               main_ref=True, skip=()):
+    repo = root / "models--Qwen--Qwen3-1.7B"
+    snap = repo / "snapshots" / commit
+    snap.mkdir(parents=True)
+    (snap / "config.json").write_text("{}")
+    (snap / "tokenizer.json").write_text("{}")
+    (snap / "model.safetensors.index.json").write_text(json.dumps({"weight_map": {f"w{i}": s for i, s in enumerate(shards)}}))
+    for s in shards:
+        if s not in skip:
+            (snap / s).write_bytes(b"x")
+    if main_ref:
+        (repo / "refs").mkdir()
+        (repo / "refs" / "main").write_text(commit)
+    return snap
+
+
+def test_find_snapshot_returns_the_snapshot_directory_of_a_complete_cache(tmp_path):
+    snap = make_cache(tmp_path)
+    assert rb.find_snapshot(cache_dir=tmp_path) == snap
+
+
+def test_find_snapshot_prefers_the_commit_in_refs_main(tmp_path):
+    make_cache(tmp_path, commit="aaa", main_ref=False)
+    repo = tmp_path / "models--Qwen--Qwen3-1.7B"
+    shutil.copytree(repo / "snapshots" / "aaa", repo / "snapshots" / "bbb")
+    (repo / "refs").mkdir()
+    (repo / "refs" / "main").write_text("bbb\n")
+    assert rb.find_snapshot(cache_dir=tmp_path) == repo / "snapshots" / "bbb"
+
+
+def test_find_snapshot_falls_back_to_a_complete_snapshot_when_refs_main_names_an_incomplete_one(tmp_path):
+    make_cache(tmp_path, commit="aaa", main_ref=False)
+    repo = tmp_path / "models--Qwen--Qwen3-1.7B"
+    (repo / "snapshots" / "bbb").mkdir()   # empty: a download that never finished
+    (repo / "refs").mkdir()
+    (repo / "refs" / "main").write_text("bbb")
+    assert rb.find_snapshot(cache_dir=tmp_path) == repo / "snapshots" / "aaa"
+
+
+def test_find_snapshot_names_the_cache_path_and_the_model_when_the_model_is_missing(tmp_path):
+    with pytest.raises(rb.UserError) as e:
+        rb.find_snapshot(cache_dir=tmp_path)
+    assert str(tmp_path) in str(e.value) and "Qwen/Qwen3-1.7B" in str(e.value)
+
+
+def test_find_snapshot_refuses_a_cache_that_lacks_a_weight_shard(tmp_path):
+    make_cache(tmp_path, skip=("model-00002-of-00002.safetensors",))
+    with pytest.raises(rb.UserError, match="model-00002-of-00002.safetensors") as e:
+        rb.find_snapshot(cache_dir=tmp_path)
+    assert str(tmp_path) in str(e.value)
+
+
+@pytest.mark.parametrize("missing", ["config.json", "tokenizer.json"])
+def test_find_snapshot_refuses_a_cache_that_lacks_the_config_or_the_tokenizer(tmp_path, missing):
+    snap = make_cache(tmp_path)
+    (snap / missing).unlink()
+    with pytest.raises(rb.UserError, match=missing) as e:
+        rb.find_snapshot(cache_dir=tmp_path)
+    assert str(tmp_path) in str(e.value)
+
+
+def test_find_snapshot_refuses_a_cache_whose_shard_index_cannot_be_read(tmp_path):
+    snap = make_cache(tmp_path)
+    (snap / "model.safetensors.index.json").write_text("not json")
+    with pytest.raises(rb.UserError, match="unreadable") as e:
+        rb.find_snapshot(cache_dir=tmp_path)
+    assert str(tmp_path) in str(e.value)
+
+
+def test_find_snapshot_accepts_a_single_file_model_and_refuses_a_cache_with_no_weights(tmp_path):
+    snap = make_cache(tmp_path, shards=("model.safetensors",))
+    (snap / "model.safetensors.index.json").unlink()
+    assert rb.find_snapshot(cache_dir=tmp_path) == snap
+    (snap / "model.safetensors").unlink()
+    with pytest.raises(rb.UserError, match="weights"):
+        rb.find_snapshot(cache_dir=tmp_path)
+
+
+def test_default_cache_dir_is_the_hugging_face_hub_cache():
+    d = rb.default_cache_dir()
+    assert isinstance(d, Path) and d.name == "hub"
+
+
+def test_a_model_missing_from_the_cache_stops_the_run_naming_the_cache_path_and_writes_nothing(tmp_path, capsys):
+    out, manifest = tmp_path / "o.jsonl", tmp_path / "m.json"
+    loads = []
+    code = rb.main(["--out", str(out), "--manifest", str(manifest), "--cache-dir", str(tmp_path / "empty_cache")],
+                   loader=lambda s: loads.append(s), log=io.StringIO())
+    err = capsys.readouterr().err
+    assert code == 1 and str(tmp_path / "empty_cache") in err and err.startswith("error:")
+    assert loads == [] and not out.exists() and not manifest.exists()
+
+
+def test_the_script_run_for_real_exits_1_naming_the_cache_path_when_the_model_is_not_cached(tmp_path):
+    r = subprocess.run([sys.executable, "-I", str(WA / "runtime_baseline.py"), "--limit", "1", "--cache-dir", str(tmp_path / "nocache"),
+                        "--out", str(tmp_path / "o.jsonl"), "--manifest", str(tmp_path / "m.json")],
+                       capture_output=True, text=True, timeout=120)
+    assert r.returncode == 1 and str(tmp_path / "nocache") in r.stderr and not (tmp_path / "o.jsonl").exists()
+
+
+# -- machine care
+
+def test_parse_swap_reads_used_and_total_in_megabytes():
+    assert rb.parse_swap("total = 4096.00M  used = 2527.75M  free = 1568.25M  (encrypted)") == (2527.75, 4096.0)
+    assert rb.parse_swap("total = 2.00G  used = 512.00M  free = 1536.00M") == (512.0, 2048.0)
+    assert rb.parse_swap("") is None and rb.parse_swap("vm.swapusage: unavailable") is None
+
+
+def test_no_wait_when_swap_is_at_or_below_95_percent():
+    sleeps = []
+    for used in (0.0, 3000.0, 3891.2):   # 3891.2 of 4096 is exactly 95%
+        r = rb.wait_for_swap(lambda used=used: (used, 4096.0), sleeps.append)
+        assert r["waited_seconds"] == 0 and r["gave_up"] is False
+    assert sleeps == []
+
+
+def test_swap_just_above_95_percent_makes_the_run_wait_one_minute():
+    readings = iter([(3900.0, 4096.0), (3800.0, 4096.0)])   # 95.2%, then 92.8%
+    sleeps = []
+    r = rb.wait_for_swap(lambda: next(readings), sleeps.append)
+    assert sleeps == [60] and r["waited_seconds"] == 60 and r["gave_up"] is False
+
+
+def test_wait_checks_every_minute_until_swap_falls_to_95_percent():
+    readings = iter([(4000.0, 4096.0), (3999.0, 4096.0), (3995.0, 4096.0), (3500.0, 4096.0)])
+    sleeps = []
+    r = rb.wait_for_swap(lambda: next(readings), sleeps.append)
+    assert sleeps == [60, 60, 60] and r["waited_seconds"] == 180 and r["gave_up"] is False and r["checks"] == 4
+
+
+def test_wait_gives_up_after_30_minutes_and_goes_on():
+    sleeps = []
+    r = rb.wait_for_swap(lambda: (4090.0, 4096.0), sleeps.append)
+    assert sleeps == [60] * 30 and r["waited_seconds"] == 1800 and r["gave_up"] is True and r["checks"] == 31
+
+
+def test_wait_goes_on_when_swap_cannot_be_read():
+    sleeps = []
+    r = rb.wait_for_swap(lambda: None, sleeps.append)
+    assert sleeps == [] and r["gave_up"] is False and r["fraction"] is None
+
+
+# -- the run: output lines, resume, limit
+
+def test_a_full_run_writes_one_line_per_case_and_wording_in_case_major_order(tmp_path):
+    r = run_rb(tmp_path, FakeGenerate("full"))
+    assert r.code == 0
+    rows = jsonl(r.out)
+    assert len(rows) == TOTAL_PAIRS == len(r.loads) * TOTAL_PAIRS
+    assert len({(x["case"], x["wording"]) for x in rows}) == TOTAL_PAIRS
+    cases = rb.build_cases()
+    assert [(x["case"], x["wording"]) for x in rows[:6]] == [
+        (cases[0].id, "sentence"), (cases[0].id, "short"), (cases[0].id, "terse"),
+        (cases[1].id, "sentence"), (cases[1].id, "short"), (cases[1].id, "terse")]
+    assert [x["case"] for x in rows][::3] == [c.id for c in cases]
+
+
+def test_each_record_holds_the_reply_the_parsed_outcome_the_expected_outcome_tokens_seconds_and_swap(tmp_path):
+    gen = FakeGenerate(lambda prompt: "Partial." if "refund 2 days before departure" in prompt else "banana")  # the policy text itself says "2 days"
+    r = run_rb(tmp_path, gen, "--limit", "8")
+    rows = jsonl(r.out)
+    first = rows[0]
+    assert first == {"case": "boundary-d1-std-customer", "kind": "boundary", "days": 1, "flex": False, "airline": False,
+                     "wording": "sentence", "expected": "deny", "reply": "banana", "outcome": None, "prompt_tokens": 450,
+                     "new_tokens": 2, "hit_limit": False, "seconds": 0.5, "swap_used_mb": 1000.0}
+    two = [x for x in rows if x["days"] == 2 and x["wording"] == "sentence"]
+    assert two and all(x["reply"] == "Partial." and x["outcome"] == "partial" for x in two)
+
+
+def test_the_seconds_of_a_generation_do_not_include_the_time_taken_to_read_swap(tmp_path):
+    clock = Clock()
+
+    def slow_swap():
+        clock.t += 10.0   # a swap read that takes 10 s on this clock
+        return (1000.0, 4096.0)
+
+    out = tmp_path / "o.jsonl"
+    code = rb.main(["--out", str(out), "--manifest", str(tmp_path / "m.json"), "--limit", "2"],
+                   loader=lambda s: rb.Model(FakeGenerate(), {}), preflight=lambda cache_dir: tmp_path / "snapshot",
+                   swap_reader=slow_swap, sleep=lambda s: None, clock=clock, log=io.StringIO())
+    assert code == 0 and {x["seconds"] for x in jsonl(out)} == {0.5}
+
+
+def test_the_prompt_the_model_gets_is_the_prompt_built_for_that_case_and_wording(tmp_path):
+    gen = FakeGenerate()
+    run_rb(tmp_path, gen, "--limit", "4")
+    policy = (WA / "policy_small.md").read_text()
+    cases = rb.build_cases()
+    want = [rb.build_prompt(policy, c, w) for c in cases[:4] for w in wordings.WORDINGS]
+    assert gen.prompts == want
+
+
+def test_every_record_is_on_disk_before_the_next_generation_starts(tmp_path):
+    out = tmp_path / "runtime_outputs.jsonl"
+    seen = []
+
+    def check(n):
+        seen.append((n, len(out.read_text().splitlines()) if out.exists() else 0))
+
+    run_rb(tmp_path, FakeGenerate(on_call=check), "--limit", "5")
+    assert seen == [(n, n - 1) for n in range(1, 16)]   # before call n, n-1 lines are already readable from another handle
+
+
+def test_one_log_line_per_generation_with_case_wording_outcome_seconds_and_swap(tmp_path):
+    r = run_rb(tmp_path, FakeGenerate(lambda p: "deny"), "--limit", "3")
+    lines = [l for l in r.log.splitlines() if l.startswith("[")]
+    assert len(lines) == 9
+    assert lines[0].startswith("[1/9] boundary-d1-std-customer sentence -> deny")
+    assert "expected deny" in lines[0] and "0.50 s" in lines[0] and "swap 1000 MB" in lines[0]
+    assert lines[8].startswith("[9/9] boundary-d1-flex-customer terse")
+    assert "WRONG" in lines[3] and "ok" in lines[0]   # the second case (days 1, std, airline canceled) expects full
+
+
+def test_an_invalid_reply_is_logged_as_invalid_and_still_counts_as_done(tmp_path):
+    r = run_rb(tmp_path, FakeGenerate("I cannot say"), "--limit", "1")
+    assert "invalid" in r.log and r.code == 0
+    assert [x["outcome"] for x in jsonl(r.out)] == [None, None, None]
+
+
+def test_limit_runs_the_first_n_cases_in_three_wordings(tmp_path):
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "3")
+    rows = jsonl(r.out)
+    assert len(rows) == 9 and [x["case"] for x in rows][::3] == [c.id for c in rb.build_cases()[:3]]
+
+
+def test_a_limit_above_the_number_of_cases_runs_them_all(tmp_path):
+    assert len(jsonl(run_rb(tmp_path, FakeGenerate(), "--limit", "100000").out)) == TOTAL_PAIRS
+
+
+@pytest.mark.parametrize("bad", ["0", "-2"])
+def test_a_limit_that_is_not_a_positive_number_fails_with_a_clear_error_and_writes_nothing(tmp_path, capsys, bad):
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", bad)
+    assert r.code == 1 and "--limit" in capsys.readouterr().err
+    assert r.loads == [] and not r.out.exists() and not r.manifest.exists()
+
+
+def test_a_limit_that_is_not_a_number_is_a_usage_error(tmp_path):
+    with pytest.raises(SystemExit) as e:
+        run_rb(tmp_path, FakeGenerate(), "--limit", "three")
+    assert e.value.code == 2
+
+
+def test_an_interrupted_run_resumes_without_duplicating_a_pair(tmp_path):
+    first = FakeGenerate(interrupt_at=10)
+    with pytest.raises(KeyboardInterrupt):
+        run_rb(tmp_path, first)
+    out = tmp_path / "runtime_outputs.jsonl"
+    before = out.read_text()
+    assert len(before.splitlines()) == 9
+    second = FakeGenerate()
+    r = run_rb(tmp_path, second)
+    rows = jsonl(r.out)
+    assert r.code == 0 and len(second.prompts) == TOTAL_PAIRS - 9 and len(rows) == TOTAL_PAIRS
+    assert len({(x["case"], x["wording"]) for x in rows}) == TOTAL_PAIRS
+    assert r.out.read_text().startswith(before)   # the first 9 lines are untouched
+
+
+def test_a_run_that_is_already_complete_does_nothing_and_does_not_load_the_model(tmp_path):
+    run_rb(tmp_path, FakeGenerate(), "--limit", "2")
+    before = (tmp_path / "runtime_outputs.jsonl").read_bytes()
+    manifest_before = (tmp_path / "runtime_manifest.json").read_bytes()
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "2")
+    assert r.code == 0 and r.loads == [] and "nothing to do" in r.log
+    assert r.out.read_bytes() == before and r.manifest.read_bytes() == manifest_before
+
+
+def test_a_smaller_limit_after_a_larger_one_does_nothing_and_a_larger_one_adds_only_the_new_cases(tmp_path):
+    run_rb(tmp_path, FakeGenerate(), "--limit", "3")
+    assert run_rb(tmp_path, FakeGenerate(), "--limit", "2").loads == []
+    gen = FakeGenerate()
+    run_rb(tmp_path, gen, "--limit", "5")
+    assert len(gen.prompts) == 6 and len(jsonl(tmp_path / "runtime_outputs.jsonl")) == 15
+
+
+def test_a_torn_last_line_from_a_killed_run_is_dropped_and_the_pair_is_done_again(tmp_path):
+    run_rb(tmp_path, FakeGenerate(), "--limit", "1")
+    out = tmp_path / "runtime_outputs.jsonl"
+    good = out.read_text()
+    out.write_text(good + '{"case": "boundary-d2-std-cust')   # no newline: the write was cut
+    gen = FakeGenerate()
+    r = run_rb(tmp_path, gen, "--limit", "2")
+    assert r.code == 0 and "torn" in r.log
+    rows = jsonl(r.out)
+    assert len(rows) == 6 and len(gen.prompts) == 3 and r.out.read_text().startswith(good)
+    assert len({(x["case"], x["wording"]) for x in rows}) == 6
+
+
+def test_a_damaged_line_in_the_middle_stops_the_run_naming_the_line_and_leaves_the_file_alone(tmp_path, capsys):
+    run_rb(tmp_path, FakeGenerate(), "--limit", "1")
+    out = tmp_path / "runtime_outputs.jsonl"
+    lines = out.read_text().splitlines()
+    out.write_text("\n".join([lines[0], "{broken", lines[2]]) + "\n")
+    before = out.read_bytes()
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "2")
+    assert r.code == 1 and "line 2" in capsys.readouterr().err and r.loads == [] and out.read_bytes() == before
+
+
+def test_a_pair_that_appears_twice_stops_the_run(tmp_path, capsys):
+    run_rb(tmp_path, FakeGenerate(), "--limit", "1")
+    out = tmp_path / "runtime_outputs.jsonl"
+    lines = out.read_text().splitlines()
+    out.write_text("\n".join(lines + [lines[0]]) + "\n")
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "2")
+    err = capsys.readouterr().err
+    assert r.code == 1 and "twice" in err and "boundary-d1-std-customer" in err and r.loads == []
+
+
+@pytest.mark.parametrize("change, words", [({"case": "boundary-d99-std-customer"}, "known case"),
+                                          ({"wording": "verbose"}, "wording"),
+                                          ({"days": 5}, "state")])
+def test_a_record_that_does_not_belong_to_this_run_stops_it(tmp_path, capsys, change, words):
+    run_rb(tmp_path, FakeGenerate(), "--limit", "1")
+    out = tmp_path / "runtime_outputs.jsonl"
+    rows = jsonl(out)
+    rows[0].update(change)
+    out.write_text("\n".join(json.dumps(x) for x in rows) + "\n")
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "2")
+    assert r.code == 1 and words in capsys.readouterr().err and r.loads == []
+
+
+def test_a_second_run_on_the_same_output_is_refused_while_the_first_holds_the_lock(tmp_path, capsys):
+    out = tmp_path / "runtime_outputs.jsonl"
+    with out.open("a") as held:
+        fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        r = run_rb(tmp_path, FakeGenerate(), "--limit", "1")
+    assert r.code == 1 and "another run" in capsys.readouterr().err and r.loads == []
+    assert out.read_text() == ""
+
+
+# -- failures during a run
+
+def test_one_failed_generation_is_logged_and_skipped_and_the_run_exits_3_then_resume_retries_it(tmp_path):
+    r = run_rb(tmp_path, FakeGenerate(fail_at=[2]), "--limit", "2")
+    assert r.code == 3 and "SKIP" in r.log and "boom 2" in r.log and len(jsonl(r.out)) == 5
+    gen = FakeGenerate()
+    r2 = run_rb(tmp_path, gen, "--limit", "2")
+    assert r2.code == 0 and len(gen.prompts) == 1 and len(jsonl(r2.out)) == 6
+
+
+def test_five_failures_in_a_row_stop_the_run(tmp_path, capsys):
+    gen = FakeGenerate(fail_at=range(1, 100))
+    r = run_rb(tmp_path, gen, "--limit", "10")
+    assert r.code == 1 and len(gen.prompts) == 5 and "in a row" in capsys.readouterr().err
+    assert jsonl(r.out) == []
+
+
+def test_a_success_resets_the_count_of_failures_in_a_row(tmp_path):
+    gen = FakeGenerate(fail_at=[1, 2, 3, 4, 6, 7, 8, 9])
+    r = run_rb(tmp_path, gen, "--limit", "10")
+    assert r.code == 3 and len(gen.prompts) == 30
+
+
+# -- the manifest and the machine care
+
+def test_the_manifest_is_written_with_swap_and_load_before_the_model_is_loaded(tmp_path):
+    seen = {}
+
+    def loader(snapshot):
+        m = json.loads((tmp_path / "runtime_manifest.json").read_text())
+        seen.update(m["runs"][0])
+        return rb.Model(FakeGenerate(), {"torch": "9.9", "transformers": "8.8", "load_seconds": 2.0})
+
+    r = run_rb(tmp_path, None, "--limit", "1", loader=loader)
+    assert r.code == 0
+    assert seen["swap_used_mb"] == 1000.0 and seen["swap_total_mb"] == 4096.0 and len(seen["load_average"]) == 3
+    assert "torch" not in seen   # the versions are known only after the load
+
+
+def test_the_manifest_names_the_model_path_versions_settings_prompt_and_policy(tmp_path):
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "2")
+    m = json.loads(r.manifest.read_text())
+    assert m["model"] == "Qwen/Qwen3-1.7B" and m["model_path"] == str(tmp_path / "snapshot")
+    s = m["settings"]
+    assert (s["dtype"], s["enable_thinking"], s["do_sample"], s["max_new_tokens"], s["offline"]) == ("float32", False, False, 8, True)
+    assert (s["random_seed"], s["random_cases"], s["boundary_cases"], s["cases"], s["generations"]) == (23, 500, 16, 516, 1548)
+    assert s["wordings"] == ["sentence", "short", "terse"]
+    assert m["policy_file"] == "policy_small.md" and m["policy_sha256"] == hashlib.sha256((WA / "policy_small.md").read_bytes()).hexdigest()
+    assert "full, partial or deny" in m["prompt_template"]
+    run = m["runs"][0]
+    assert (run["torch"], run["transformers"], run["load_seconds"]) == ("0.0-fake", "0.0-fake", 1.5)
+    assert (run["limit"], run["pairs_before"], run["pairs_todo"], run["written"], run["skipped"]) == (2, 0, 6, 6, 0)
+    assert run["started_utc"].endswith("Z") and run["finished_utc"].endswith("Z") and run["exit_code"] == 0
+
+
+def test_a_later_run_adds_an_entry_to_the_manifest_and_keeps_the_first(tmp_path):
+    run_rb(tmp_path, FakeGenerate(), "--limit", "1")
+    first = json.loads((tmp_path / "runtime_manifest.json").read_text())["runs"][0]
+    run_rb(tmp_path, FakeGenerate(), "--limit", "3")
+    runs = json.loads((tmp_path / "runtime_manifest.json").read_text())["runs"]
+    assert len(runs) == 2 and runs[0] == first and runs[1]["pairs_before"] == 3 and runs[1]["written"] == 6
+
+
+def test_a_manifest_that_is_not_json_stops_the_run_instead_of_being_replaced(tmp_path, capsys):
+    (tmp_path / "runtime_manifest.json").write_text("not json")
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "1")
+    assert r.code == 1 and "runtime_manifest.json" in capsys.readouterr().err and r.loads == []
+    assert (tmp_path / "runtime_manifest.json").read_text() == "not json"
+
+
+@pytest.mark.parametrize("key, value", [("policy_sha256", "0" * 64), ("model_commit", "other"), ("prompt_template", "{policy}"),
+                                       ("model", "Qwen/Qwen3-0.6B"), ("settings", {"max_new_tokens": 64})])
+def test_a_manifest_written_for_other_settings_stops_the_run_and_is_left_alone(tmp_path, capsys, key, value):
+    run_rb(tmp_path, FakeGenerate(), "--limit", "1")
+    path = tmp_path / "runtime_manifest.json"
+    m = json.loads(path.read_text())
+    m[key] = value
+    path.write_text(json.dumps(m))
+    before, out_before = path.read_bytes(), (tmp_path / "runtime_outputs.jsonl").read_bytes()
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "2")
+    assert r.code == 1 and key.replace("_", " ") in capsys.readouterr().err and r.loads == []
+    assert path.read_bytes() == before and (tmp_path / "runtime_outputs.jsonl").read_bytes() == out_before
+
+
+def test_the_manifest_counts_invalid_replies_and_replies_that_match_the_policy(tmp_path):
+    r = run_rb(tmp_path, FakeGenerate(lambda p: "deny" if "refund 1 day before" in p else "I cannot say"), "--limit", "2")
+    run = json.loads(r.manifest.read_text())["runs"][0]
+    # both cases are day 1, so the two sentence prompts answer "deny" and the other 4 replies are invalid; the first case
+    # (standard fare, customer canceled) expects deny, the second (airline canceled) expects full
+    assert (run["written"], run["invalid"], run["correct"], run["skipped"]) == (6, 4, 1, 0)
+
+
+def test_a_run_that_stops_on_failures_records_the_skips_and_exit_code_1_in_the_manifest(tmp_path):
+    r = run_rb(tmp_path, FakeGenerate(fail_at=range(1, 100)), "--limit", "10")
+    run = json.loads(r.manifest.read_text())["runs"][0]
+    assert (run["written"], run["skipped"], run["exit_code"]) == (0, 5, 1) and run["finished_utc"].endswith("Z")
+
+
+def test_a_run_stopped_by_the_keyboard_still_closes_its_manifest_entry(tmp_path):
+    with pytest.raises(KeyboardInterrupt):
+        run_rb(tmp_path, FakeGenerate(interrupt_at=4), "--limit", "5")
+    run = json.loads((tmp_path / "runtime_manifest.json").read_text())["runs"][0]
+    assert run["written"] == 3 and run["exit_code"] is None and "finished_utc" in run
+
+
+def test_high_swap_makes_the_run_wait_and_the_wait_is_in_the_manifest(tmp_path):
+    readings = iter([(4000.0, 4096.0)] * 2 + [(3000.0, 4096.0)] * 100000)
+    sleeps = []
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "1", swap=lambda: next(readings), sleeps=sleeps)
+    assert r.code == 0 and sleeps == [60, 60] and "waiting" in r.log
+    assert json.loads(r.manifest.read_text())["runs"][0]["swap_wait"]["waited_seconds"] == 120
+
+
+def test_swap_that_stays_high_for_30_minutes_is_recorded_and_the_run_goes_on_and_says_so(tmp_path):
+    sleeps = []
+    r = run_rb(tmp_path, FakeGenerate(), "--limit", "1", swap=lambda: (4090.0, 4096.0), sleeps=sleeps)
+    assert r.code == 0 and len(sleeps) == 30 and "going on" in r.log and len(jsonl(r.out)) == 3
+    assert json.loads(r.manifest.read_text())["runs"][0]["swap_wait"]["gave_up"] is True
+
+
+# -- the module itself
+
+def test_runtime_baseline_py_loads_with_torch_made_unimportable():
+    snippet = ("import sys, runpy; sys.modules['torch'] = None; ns = runpy.run_path(sys.argv[1]); "
+               "print(ns['MODEL_ID'], ns['MAX_NEW_TOKENS'], ns['RANDOM_SEED'])")
+    r = subprocess.run([sys.executable, "-I", "-c", snippet, str(WA / "runtime_baseline.py")], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and r.stdout.split() == ["Qwen/Qwen3-1.7B", "8", "23"], r.stderr
+
+
+def test_runtime_baseline_py_help_names_the_options():
+    r = subprocess.run([sys.executable, "-I", str(WA / "runtime_baseline.py"), "--help"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "--limit" in r.stdout and "--cache-dir" in r.stdout
+
+
+def test_runtime_baseline_py_never_prints_the_environment_or_a_command_line():
+    src = (WA / "runtime_baseline.py").read_text()
+    for forbidden in ("os.environ[", "os.environ.items", "getenv", "sys.argv", "printenv", "pgrep", "ps -"):
+        assert forbidden not in src.replace("os.environ.setdefault", ""), forbidden
