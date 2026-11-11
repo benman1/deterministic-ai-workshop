@@ -1,0 +1,17 @@
+policy_llm_run: cases 0..1 (2 of 100), systems qwen3-1.7b
+cases, prompt and hashes checked against long_cases.meta.json; output: data/results/26_policy_llm/long_policy_results.jsonl
+qwen3-1.7b: already done: 0; to do: 2
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:22<00:22, 22.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:27<00:00, 12.44s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:27<00:00, 13.94s/it]
+qwen3-1.7b: model: Qwen/Qwen3-1.7B (weights commit 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e), 1,720,574,976 parameters, float32, greedy, max 32 new tokens, thinking off, torch 2.2.2, transformers 4.55.4, 2 threads
+qwen3-1.7b: machine: load average 7.6, 7.9, 7.9; swap 3035.25M of 4096.00M
+[1/2] qwen3-1.7b case 0 (The case: fare class 4, 7 days before departure, flexible fare, loyalty tier 3, channel 0, region 9, claim of 495.): reply 'full' -> full, plain full, right; 1 tokens 40.8 s; 1/1 right so far
+[2/2] qwen3-1.7b case 1 (The case: fare class 5, 0 days before departure, standard fare, loyalty tier 3, channel 0, region 7, claim of 1999.): reply 'full' -> full, plain deny, WRONG; 1 tokens 31.6 s; 1/2 right so far
+qwen3-1.7b: rows written: 2
+qwen3-1.7b: right: 1 of 2 (50.0%)
+qwen3-1.7b: no outcome in the reply: 0
+qwen3-1.7b: cut at 32 tokens: 0
+qwen3-1.7b: median seconds per case: 36.20
+qwen3-1.7b: first 1 wrong replies:
+  case 1: 'full' -> full, plain deny
+qwen3-1.7b: skipped: 0
+qwen3-1.7b: peak memory so far: 7.63 GB resident; machine: load average 6.1, 7.4, 7.7; swap 2382.25M of 4096.00M
