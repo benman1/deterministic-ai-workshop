@@ -496,3 +496,70 @@ Documents 0 to 19 were run again with `ncm_generate.py --n 20 --out ~/ncm-study/
 | **Acceptance criterion** | each step's log shows the per-summary lines; one notes line per step (documents, minutes, swap); the NCM 20-document repeat compared word for word and the result stated | all three | **met**: the table above has one line per step with documents, wall minutes and swap; the logs have 20, 80, 80, 80 and 80 per-summary lines; the repeat is 20 of 20 identical |
 
 For task 4.1: all four systems hold documents 0 to 99 (400 rows, no skips), and the sentence rule has two more cases than the plan had (above). For 4.2: the per-system lengths, cut counts and medians above are the numbers the script must reproduce from the files; seconds are load-dependent and the results file says so.
+
+## 4.1 Scoring every summary (11 November 2026)
+
+`score_summaries.py` (new, with `test_score_summaries.py`) reads the three summary files, cuts each summary into sentences with the rule below, scores each sentence against the article NCM read with the scorer that task 2.2 validated (MiniCheck-RoBERTa-Large, the same `load_scorer`, `score_example` and chunking as the validation), and writes `data/results/26_ncm_faithfulness/scores.jsonl`: one row per (system, document), 400 rows (4 systems, documents 0 to 99), plus `scores.meta.json`. A row holds the summary, each sentence with its score (`p_max`, the highest probability over the article's chunks), `p_min` (the lowest sentence score), `unsupported` (p_min at or below the validated threshold 0.07) and `unsupported_at_0.5` (the sensitivity flag). A sentence counts as supported only when its score is strictly above the threshold, as `score_faithfulness.predict` decides for the validation, so a score exactly at the threshold is unsupported. Before anything is loaded the script runs `require_usable_scorer` and prints the decision line first (the line in section 2.3). It reads the threshold from `scorer_validation.json`, not from a constant, and refuses a Qwen or reference row whose `article_sha256` is not the hash of the text in `ncm_summaries.jsonl`. `python score_summaries.py --check` is the acceptance test in code: one row per (system, document) of the three summary files, the same article and summary, the sentences the rule gives, `p_min` equal to the lowest sentence score, and both flags following from it.
+
+### The sentence rule, as code
+
+`summary_sentences` cuts with `score_faithfulness.split_units`, which is left unchanged (the validated scores were made with it), and then joins a piece to the one before it when that one ends in a known abbreviation or in one capital letter and a full stop, when that one ends in `...`, or when the piece starts with a lowercase letter. This is the plan's rule, decided on 10 and 11 November before any generated summary was scored. Of the 400 summaries, 9 split under `split_units`; the rule fired as follows (the first rule that matches is named; two cases match two):
+
+| Rule that joined the pieces | Summaries |
+|---|---|
+| Abbreviation ("Dr.", "Mr.") | 4: Qwen3-0.6B documents 16, 57 and 64; Qwen3-1.7B document 16 |
+| Lowercase start (a stray full stop) | 3: NCM documents 32, 60 and 87 |
+| Ellipsis, and a lowercase start | 2: Qwen3-1.7B document 65 and the reference on document 65 |
+
+After the joins **0 of the 400 summaries have more than one sentence**, so the scorer's validation on one-sentence summaries covers every summary scored here. Two tests keep that true on the committed files. The rule looks at form only. It has limits that this sample does not reach, because the rule acts only on a cut that `split_units` made and the nine cuts above are the only ones in the 400: a sentence that ends in "I." or "Plan B." or "St." or "etc." would be joined to the next one, and a longer output would meet that.
+
+### The run, in steps
+
+The plan's rule is a probe first, then a medium step, then the full size, each after the previous output was read. Every step was a separate process through `~/ncm-study/out/run_stage.sh`; logs, stderr and stage files are in `~/ncm-study/out/` as `score_probe`, `scores_0_19`, `scores_20_99` and `score_rerun`. Each log has one flushed `[k/N]` line per summary, and a progress line every 50.
+
+| Step | Rows | Wall time | Seconds per summary | Swap, start to end | Load average (1 min), start to end | Peak memory (max resident) |
+|---|---|---|---|---|---|---|
+| Probe, documents 0 and 1 (scratch file) | 8 | 36 s including model load | 1.2 to 7.4; median of the 8 rows 3.3 | 2800.25 to 2736.25 of 4096 MB (68.4% to 66.8%) | 6.4 to 6.8 | 1.53 GB |
+| Medium, documents 0 to 19 | 80 | 386.6 s (6.4 min) | medians 4.4 (NCM), 4.9, 4.3, 3.9 (reference) | 2736.25 to 2704.25 of 4096 MB | 8.2 to 10.2 | 1.56 GB |
+| Full, documents 20 to 99 | 320 | 1492.2 s (24.9 min) | medians 3.3, 3.3, 3.2, 3.0; maximum 16.0 | 2704.25 to 2544.25 of 4096 MB (66.0% to 62.1%) | 10.1 to 6.2; highest reading 18.4 | 1.59 GB (footprint 257 MB) |
+| Re-score, documents 0 to 2 with the final script | 12 | 27 s including model load (02:30:00 to 02:30:27) | not tabulated | 2544.25 of 4096 MB (62.1%) | 3.1 to 3.7 | 1.53 GB |
+
+Swap stayed below the 90% line at every reading. Estimate against actual: the probe's median row (3.3 s) projected 400 rows at about 22 minutes; the run took 31.3 minutes (386.6 s plus 1492.2 s), 1.4 times the projection, with the load average between 6 and 18 (other jobs held the CPU). That is under the 2 times at which I would have stopped, so I did not stop. First outputs read before scaling: the probe's 8 rows (the reference scored 0.98 and 0.93, the NCM summary of document 0, which is garbled, 0.016), then the 80 rows of documents 0 to 19 and their per-system counts, before the 320 were started. Every input the model read was at most 463 tokens (limit 512); 196 of the 400 summaries needed one chunk and 204 needed two; the longest sentence is 51 scorer tokens. 0 rows skipped, 0 empty, 0 flagged.
+
+### What the file holds, stated as counts (no test, interval or decision here; that is task 4.2)
+
+| System | Rows | Unsupported at 0.07 | Unsupported at 0.5 | Median `p_min` | Sentences per summary | Empty | Skipped |
+|---|---|---|---|---|---|---|---|
+| NCM | 100 | 76 | 94 | 0.025 | 1 in all 100 | 0 | 0 |
+| Qwen3-0.6B | 100 | 11 | 46 | 0.533 | 1 in all 100 | 0 | 0 |
+| Qwen3-1.7B | 100 | 11 | 46 | 0.554 | 1 in all 100 | 0 | 0 |
+| Reference (control) | 100 | 55 | 77 | 0.041 | 1 in all 100 | 0 | 0 |
+
+A separate script (`python3` over the raw summary files, with its own checks; it shares no code with `score_summaries.py`) recomputed these from `scores.jsonl` and the three summary files: 400 of 400 rows match the summary text in the source files, hold one sentence whose `p_min` is its `p_max`, carry both flags as they follow from `p_min` at 0.07 and 0.5, and have a `p_max` equal to the maximum of the chunk probabilities to four decimals; the `article_sha256` of every Qwen and reference row in the source files equals the hash of the NCM text.
+
+* **The scorer marks 55 of the 100 human reference summaries unsupported at 0.07 (77 at 0.5).** I checked this was the scorer reading the text and not a defect in my code by reading the flagged reference rows against their articles. Document 3: the summary names "Nicky Hammond" and "his 20-year association with Reading"; none of "Hammond", "20-year" or "Reading" is in the 64-token article NCM read. Document 5: "since their impending merger was announced in January", and "January" is not in the 512-token text. Document 6: the quoted "medal at any cost" and "culture of fear" are not in the text. XSum builds each reference from the introductory sentence of the BBC article, which is removed from the body (the XSum paper's construction), so a reference often holds facts the body does not, and here the model also reads only the first 512 GPT-2 tokens. The consequence for task 4.2 and for the threats section is that the human summary is not a zero line: a system that writes in the style of the references, as NCM does since it is trained on them, can be marked unsupported for the same reason. NCM's share (76 of 100) is read against the reference's 55, and neither is a measure of hallucination on its own.
+* **The Qwen3-0.6B and Qwen3-1.7B counts are equal (11 and 46) by coincidence.** I checked: the two models share no summary text and no `p_min` value in the 100 documents; they agree on the 0.07 flag in 82 documents and each is unsupported alone in 9.
+* **Threshold dependence is large.** At 0.5 the counts are 94, 46, 46 and 77 against 76, 11, 11 and 55 at 0.07. Task 4.2 reports both, as the plan says; the primary is 0.07.
+* **The NCM median `p_min` is 0.025, which is below the threshold.** Whether the scorer marks a garbled sentence unsupported because it is garbled is the construct threat in the plan and is still untested. Task 4.3 says which kind each example is.
+
+### Deviations, and what was fixed
+
+* **A flaw in `check_scores`, found by the spot checks on the real file and fixed.** `--check --start 99 --n 1` on the full file reported the other 396 rows as "extra", so a range could not be checked on a complete file. Only a row that is in none of the summary files is extra now; rows outside the selected documents or systems are not looked at. Two tests failed on the old code (`test_check_of_a_range_or_a_system_ignores_rows_outside_it`, `test_check_of_a_range_still_finds_a_wrong_row_inside_it_and_a_missing_one`); the plural in the confirmation line ("1 systems") was fixed in the same edit.
+* **The recorded script hash is older than the file.** `scores.meta.json` was written by the runs of 01:56 and 02:03 and holds `script_sha256` `fa9f8f6c...` and the commit `edf6c35f80 (script modified since)`, because the script was not yet committed. After those runs I edited only `check_scores` (the fix above, which the runs do not call) and the confirmation line. To show that the scoring path did not change, I scored documents 0 to 2 again with the final script into a scratch file: **12 of 12 rows have the same `p_min` and the same chunk probabilities as the committed file.** Task 4.2 must record the commit that adds the script, not the `edf6c35f80` in the meta file.
+* **Fixture mistakes in my own tests, not in the script:** the first run of the new tests had 7 failures, all from the fixtures (an article that did not contain the claim text, lowercase test sentences that the new rule correctly joined, and a model length of 40 that left no room for any claim). I corrected the fixtures; none of the seven changed the script.
+
+### Acceptance check (task 4.1)
+
+| Check | Input | Expected | Actual |
+|---|---|---|---|
+| Happy path | `python score_summaries.py --check` on the committed files | exit 0; one row per (system, document) | exit 0: `scores.jsonl holds one row for each of 400 (system, document) pairs: 4 systems, 100 documents, 0 to 99`; the decision line is printed first |
+| Edge: nothing left | `score_summaries.py --resume` on the complete file | exit 0, no model loaded, files unchanged | exit 0, `already done: 400; to do: 0`, `nothing to do`; `cmp` shows `scores.jsonl` and `scores.meta.json` byte-identical |
+| Edge: a range of the full file | `--check --start 99 --n 1`; `--check --system reference`; `--check --start 20 --end 40` | each passes on its own rows | exit 0 with 4 pairs, 100 pairs and 80 pairs (this found the flaw above) |
+| Edge: boundary and empty | tests: a score exactly at the threshold; an empty summary; a claim too long for the model | at the threshold: unsupported; empty: flagged, unsupported at both thresholds, model not called; too long: skipped and named, exit 1 | pass |
+| Failure: a missing row | a copy of the file without its last line | exit 1, the pair named | `missing reference doc 99`, exit 1 |
+| Failure: a value edited by hand | `p_min` of one row set to 0.5 | exit 1, the row named | `qwen3-1.7b doc 2: p_min 0.5 is not the lowest sentence score 0.47772470116615295`, exit 1 |
+| Failure: unusable inputs | output exists without `--resume`; notes without the decision line; `--end 150`; `--end` with `--n`; a missing scores file | each exit 1 in one line, nothing written | exit 1 for all five: `already exists; add --resume...`, `has no line starting 'Decision 2.3:'`, `has no article for document(s) 100, 101, ... and 40 more; run ncm_generate.py...`, `give --end or --n, not both`, `scores file not found` |
+| Tests | `python -m pytest -q test_score_summaries.py`, then the whole suite, `ruff check` | new tests fail on the old code and pass on the new | 66 tests (the module did not exist: collection failed); eleven deliberate breaks of the code (abbreviation rule, initial-letter rule, ellipsis rule, lowercase rule, strict threshold, `p_min` as the maximum, article-hash check, flush, sentence check in `--check`, empty-summary flag, a splitter that does not split) and a twelfth for the range fix each made a test fail; 539 passed in 24.5 s; `ruff check` clean on the six scripts and test files this task touches or imports (`ruff check .` over the whole repository reports 1,112 findings in files this task did not touch) |
+| **Acceptance criterion** | `scores.jsonl` has one row per (system, document) with the sentence scores | `--check` exits 0 | **met**: 400 rows, 4 systems, documents 0 to 99, each with its sentence scores, `p_min` and both flags; two tests keep it true on the committed file |
+
+For task 4.2: the share per system is `unsupported` over the 100 rows of a system (primary) and `unsupported_at_0.5` (sensitivity); McNemar needs both systems' `unsupported` on the same `index`; the count of summaries with more than one sentence is `n_sentences > 1` (0 in all four) and should call `score_summaries.summary_sentences`, not `split_units`. ROUGE-L, lengths and cut counts come from the summary files; seconds come from the generators' own files, not from `scores.jsonl`, whose `seconds` is the scoring time. The control's floor (55 of 100) and the threshold dependence above belong beside the table.
