@@ -9,9 +9,16 @@ both exactly 0, `architecture.output_modalities` is exactly `["text"]` (so no im
 length is at least 8,000 tokens. The ids are sorted so that the order is the same on every run.
 
 `complete(prompt, case_index)` starts at model number `case_index` modulo the number of models still in play, so the three
-wordings of one case go to the same model. It sends a chat completion with temperature 0 and `max_tokens` 16. When the model
+wordings of one case go to the same model. It sends a chat completion with temperature 0 and `max_tokens` 1024. When the model
 answers with an empty text (a reasoning model that spent its tokens thinking), the same model gets the same prompt once more
-with `max_tokens` 256, and the last word of that text is the answer. The call moves on to the next model on HTTP 429, any
+with `max_tokens` 2048, and the last word of that text is the answer.
+
+Why 1024 and 2048 (measured on 2026-11-11, `docs/openrouter_baseline_plan.md` task 1.2): every free model that answered
+reasons before it answers, and `max_tokens` counts the hidden reasoning. With 16 tokens each of the 8 models that answered
+returned an empty text, so the first request of each call was wasted; with 256, 5 of the 8 models that can answer still ran out
+(they need 141 to 686 tokens for one boundary case), which scored a budget as a model failure. At 1024, 8 of the 12 listed
+models answered at the first request; the other 4 are a 429 from the provider (2), a 403 "not available in your region" (1) and
+a model still reasoning at 1024 tokens (1). The call moves on to the next model on HTTP 429, any
 5xx or other HTTP error, a timeout (30 seconds), a network error, an empty reply after the retry, or a reply that is not
 exactly one of `full`, `partial`, `deny`. It tries at most 4 models. If all 4 fail, `complete` returns a result with
 `outcome` None: that is a recorded failure and the caller carries on. A reply in prose counts as invalid for that model (its
@@ -35,7 +42,9 @@ Log: every request, including each retry, adds one JSON line to `openrouter_log.
     outcome                  `full`, `partial` or `deny`, or null
     reason                   ok, empty, unparseable, rate_limited, server_error, http_error, provider_error, timeout, network
     error                    the provider's short error message, cut to 200 characters, the key removed
-Headers, the request body and the reply text are not logged. The key is held only by the transport; the client never sees it.
+    reply                    the last 80 characters of the reply text, spaces collapsed, the key removed ("..." marks a cut);
+                             null when the answer had no text. It is there so that a prose answer can be read.
+Headers and the request body are not logged, and the reply is not logged in full. The key is held only by the transport; the client never sees it.
 
 The key is read from `.env` at the repository root by parsing its lines. It is never printed, logged or passed on the command
 line. If it is missing the script stops with a message naming `.env` and nothing is sent.
@@ -70,11 +79,12 @@ USER_AGENT = "workshop-baseline/1.0"  # a generic client name: nothing about the
 TIMEOUT_SECONDS = 30
 MIN_CONTEXT = 8_000
 TEMPERATURE = 0
-MAX_TOKENS, RETRY_MAX_TOKENS = 16, 256
+MAX_TOKENS, RETRY_MAX_TOKENS = 1024, 2048  # a ceiling, not a target: the reasoning counts against it
 MAX_MODELS_PER_CALL = 4
 BENCH_AFTER = 3  # failed calls in a row
 MIN_INTERVAL = 3.5  # seconds between two requests; the limit is 20 a minute
 ERROR_CHARS = 200
+REPLY_CHARS = 80
 _WORD = re.compile(r"[a-z]+")
 
 
@@ -221,6 +231,16 @@ def _short(text: object, secret: str) -> str | None:
     return " ".join(text.split())[:ERROR_CHARS]
 
 
+def _tail(text: object, secret: str) -> str | None:
+    """The last REPLY_CHARS characters of a reply with spaces collapsed and the key removed; None when there is no text."""
+    if not isinstance(text, str):
+        return None
+    if secret:
+        text = text.replace(secret, "[removed]")
+    text = " ".join(text.split())
+    return text if len(text) <= REPLY_CHARS else "..." + text[-(REPLY_CHARS - 3):]
+
+
 class _Sent(NamedTuple):
     """One request as it came back, before the reply is judged."""
     ts: str
@@ -231,6 +251,7 @@ class _Sent(NamedTuple):
     prompt_tokens: object
     completion_tokens: object
     error: str | None
+    reply: str | None  # the tail of `text`, ready for the log
     reason: str  # ok, rate_limited, server_error, http_error, provider_error, timeout, network
 
 
@@ -333,12 +354,13 @@ class OpenRouterClient:
             reason = "ok"
         returned = body.get("model") if isinstance(body.get("model"), str) else None
         return _Sent(ts, seconds, response.status, returned, text, usage.get("prompt_tokens"), usage.get("completion_tokens"),
-                     error, reason)
+                     error, _tail(text, self.secret), reason)
 
     def _log(self, sent: _Sent, base: dict, model: str, max_tokens: int, outcome: str | None, reason: str) -> None:
         row = {"ts": sent.ts, **base, "try": self._tries, "requested": model, "returned": sent.returned, "status": sent.status,
                "seconds": sent.seconds, "max_tokens": max_tokens, "prompt_tokens": sent.prompt_tokens,
-               "completion_tokens": sent.completion_tokens, "outcome": outcome, "reason": reason, "error": sent.error}
+               "completion_tokens": sent.completion_tokens, "outcome": outcome, "reason": reason, "error": sent.error,
+               "reply": sent.reply}
         with self.log_path.open("a", encoding="utf-8") as log:
             log.write(json.dumps(row, ensure_ascii=False) + "\n")
             log.flush()
