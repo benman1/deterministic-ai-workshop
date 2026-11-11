@@ -45,6 +45,11 @@ The output, one JSON object per line
     prompt_sha256    first 16 hex digits of the SHA-256 of the filled prompt, to show that all systems
                      read the same input and that a resumed run uses the same prompt
 
+The output file is shared
+    `policy_llm_hosted.py` (task 3.2) appends rows of hosted models to the same file. They carry `"provider": "openrouter"`
+    and the model id as `system`; `read_done` accepts them and this script never asks for them. Qwen rows are the rows
+    without a `provider` field.
+
 Failures
     A case that raises is logged as `SKIP <system> case <id>: <error>` and left out. The exit code is 1
     when a system had cases to do and produced no row, or when the files are unusable (`error: ...`).
@@ -170,7 +175,8 @@ def read_done(path: Path) -> dict[tuple[str, int], str]:
             try:
                 row = json.loads(line)
                 system, case_id, digest = row["system"], int(row["case_id"]), row["prompt_sha256"]
-                if system not in SYSTEMS or not isinstance(digest, str):
+                hosted = row.get("provider") == "openrouter"   # task 3.2 rows (policy_llm_hosted.py), made with the same prompt
+                if (system not in SYSTEMS and not (hosted and isinstance(system, str))) or not isinstance(digest, str):
                     raise ValueError(system)
                 done[(system, case_id)] = digest
             except (ValueError, KeyError, TypeError):
