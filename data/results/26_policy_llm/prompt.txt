@@ -1,0 +1,11 @@
+A travel company decides refunds for cancelled bookings with these rules:
+- R1 airline cancelled: refund in full
+- R2 flexible fare, 2+ days out: refund in full
+- R3 standard fare, 14+ days out: refund in full
+- R4 standard fare, 2 to 13 days out: half
+- R5 under 2 days out, customer cancelled: none
+Outcomes: full is a full refund, partial is half the fare, deny is no refund.
+
+{case}
+
+Answer with one word: full, partial or deny.
