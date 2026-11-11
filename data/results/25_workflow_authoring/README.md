@@ -47,6 +47,7 @@ A second runtime baseline: free models served by OpenRouter apply the same polic
 | `openrouter_models.json` | the free models listed on the day of the run, the router left out and why, and the lists it replaced |
 | `openrouter_outputs.jsonl` | one line per (case, wording) pair: expected outcome, the model's outcome or a recorded failure, which model answered, how many requests it took |
 | `openrouter_log.jsonl` | one line per request: model, status, seconds, tokens, outcome, reason and the last 80 characters of the reply; no header and no key |
+| `openrouter.log` | the runner's own progress output from the full run on 2026-11-11: the settings, one line per pair from number 11 on (pairs 1 to 10 came from the probe) with the answering model, the requests, the seconds and the running totals, and a closing summary line |
 | `openrouter_probe1_outputs.jsonl`, `openrouter_probe1_log.jsonl` | the first 10-pair probe, run with 16 and 256 tokens: it took 50 requests, and 3 of 10 pairs failed with 6 requests each (two of the four models asked ran out of tokens while reasoning, and two returned 429). The budgets were raised and these files were set aside as evidence. They are not part of the baseline |
 
 Run, from the repository root: `.venv/bin/python data/results/25_workflow_authoring/openrouter_run.py --limit 10` for a probe, and `--daily-limit 1000` for the full run (the default of 50 is for an account under 10 credits). The key is read from `.env` by parsing the file and is never printed. If it is missing the script stops naming `.env` and sends nothing.
