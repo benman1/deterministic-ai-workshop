@@ -181,6 +181,15 @@ def test_read_cases_refuses_a_prompt_that_no_longer_matches_its_hash(tmp_path):
     assert "prompt.txt" in str(e.value) and "SHA-256" in str(e.value)
 
 
+def test_the_hash_mismatch_error_names_the_builder_of_either_case_set(tmp_path):
+    """The long-policy cases (task 3.3) come from policy_llm_long.py, so a hint naming only policy_llm_cases.py misleads."""
+    cases, prompt, meta = make_files(tmp_path)
+    prompt.write_text(TEMPLATE.replace("one word", "two words"))
+    with pytest.raises(pr.UserError) as e:
+        pr.read_cases(cases, prompt, meta)
+    assert "policy_llm_cases.py --check" in str(e.value) and "policy_llm_long.py --check" in str(e.value)
+
+
 def test_read_cases_refuses_cases_that_no_longer_match_their_hash(tmp_path):
     cases, prompt, meta = make_files(tmp_path)
     cases.write_text(cases.read_text().replace('"full"', '"deny"', 1))
@@ -217,6 +226,27 @@ def test_read_cases_names_the_line_of_a_bad_row(tmp_path):
     rows[2]["plain"] = "refund"
     cases, prompt, meta = make_files(tmp_path, rows)
     with pytest.raises(pr.UserError, match="line 3"):
+        pr.read_cases(cases, prompt, meta)
+
+
+def long_case_rows(n=3):
+    """Cases of the 49-rule policy (task 3.3): facts the five-rule cases do not have, and no `airline`."""
+    return [{"id": i, "fare": 1, "days": 5 + i, "flex": False, "loyalty": 0, "channel": 1, "region": 2, "amount": 100,
+             "plain": "full", "rule": "G1.1.0", "source": "rule-cell",
+             "case_text": f"The case: fare class 1, {5 + i} days before departure."} for i in range(n)]
+
+
+def test_read_cases_accepts_cases_of_another_policy_that_have_no_airline_fact(tmp_path):
+    cases, prompt, meta = make_files(tmp_path, long_case_rows())
+    template, rows = pr.read_cases(cases, prompt, meta)
+    assert [r["id"] for r in rows] == [0, 1, 2] and template == TEMPLATE
+
+
+def test_read_cases_still_wants_a_case_sentence(tmp_path):
+    rows = long_case_rows(2)
+    del rows[1]["case_text"]
+    cases, prompt, meta = make_files(tmp_path, rows)
+    with pytest.raises(pr.UserError, match="line 2"):
         pr.read_cases(cases, prompt, meta)
 
 
@@ -297,6 +327,19 @@ def test_run_cases_logs_the_running_count_and_the_reply_as_it_goes():
     assert "1/1 right so far" in log.lines[0] and "reply 'full' -> full, plain full, right" in log.lines[0]
     assert "WRONG" in log.lines[1] and "1/2 right so far" in log.lines[1]
     assert log.lines[3].startswith("[4/4] qwen3-0.6b case 3")
+
+
+def test_run_cases_logs_the_facts_of_a_five_rule_case_as_days_fare_and_who_cancelled():
+    log = Recorder()
+    pr.run_cases(fake_model(), TEMPLATE, case_rows(1), Recorder(), log)
+    assert "case 0 (days 20, standard, customer):" in log.lines[0]
+
+
+def test_run_cases_logs_the_case_sentence_for_cases_that_have_no_airline_fact():
+    sink, log = Recorder(), Recorder()
+    res = pr.run_cases(fake_model(), TEMPLATE, long_case_rows(2), sink, log)
+    assert [r["case_id"] for r in res.records] == [0, 1] and not res.skipped
+    assert "case 0 (The case: fare class 1, 5 days before departure.):" in log.lines[0]
 
 
 def test_run_cases_skips_a_case_that_raises_and_goes_on():
