@@ -45,6 +45,12 @@ The output, one JSON object per line
     prompt_sha256    first 16 hex digits of the SHA-256 of the filled prompt, to show that all systems
                      read the same input and that a resumed run uses the same prompt
 
+Other policies
+    Task 3.3 runs the 49-rule policy through this script with `--system qwen3-1.7b --cases .../long_cases.jsonl --prompt
+    .../long_prompt.txt --meta .../long_cases.meta.json --out .../long_policy_results.jsonl` (files from `policy_llm_long.py`).
+    A case needs `id`, `plain` and `case_text`; the other fields are for the person reading the cases file. The log line
+    names the facts as "days 20, standard, customer" for the five-rule cases and prints the case sentence otherwise.
+
 The output file is shared
     `policy_llm_hosted.py` (task 3.2) appends rows of hosted models to the same file. They carry `"provider": "openrouter"`
     and the model id as `system`; `read_done` accepts them and this script never asks for them. Qwen rows are the rows
@@ -110,6 +116,14 @@ def fill_prompt(template: str, case_text: str) -> str:
     return template.replace("{case}", case_text)
 
 
+def facts_label(row: dict) -> str:
+    """The facts of a case for the log line: days, fare type and who cancelled for the five-rule cases of
+    `policy_llm_cases.py`, the case sentence for cases of another policy (task 3.3 has no `airline` fact)."""
+    if all(k in row for k in ("days", "flex", "airline")):
+        return f"days {row['days']}, {'flex' if row['flex'] else 'standard'}, {'airline' if row['airline'] else 'customer'}"
+    return row["case_text"]
+
+
 def _listed(ids: Sequence[int]) -> str:
     shown = ", ".join(str(i) for i in ids[:LISTED])
     return shown + (f" and {len(ids) - LISTED} more" if len(ids) > LISTED else "")
@@ -130,7 +144,8 @@ def read_cases(cases: Path, prompt: Path, meta: Path) -> tuple[str, list[dict]]:
     for what, data, path in (("cases", cases_bytes, cases), ("prompt", prompt_bytes, prompt)):
         if sha256_hex(data) != want[what]:
             raise UserError(f"{path.name} differs from the file {meta.name} describes (SHA-256 mismatch); the cases and "
-                            f"the prompt are fixed before any run, so rebuild with policy_llm_cases.py --check to see why")
+                            f"the prompt are fixed before any run, so run the script that built them to see why: "
+                            f"policy_llm_cases.py --check (five rules) or policy_llm_long.py --check (49 rules)")
     template = prompt_bytes.decode("utf-8")
     if template.count("{case}") != 1:
         raise UserError(f"{prompt.name} must hold the placeholder {{case}} exactly once, found {template.count('{case}')}")
@@ -141,8 +156,7 @@ def read_cases(cases: Path, prompt: Path, meta: Path) -> tuple[str, list[dict]]:
         try:
             row = json.loads(line)
             ok = (isinstance(row["id"], int) and not isinstance(row["id"], bool) and row["id"] == len(rows)
-                  and row["plain"] in OUTCOMES and isinstance(row["case_text"], str) and row["case_text"].strip()
-                  and all(k in row for k in ("days", "flex", "airline")))
+                  and row["plain"] in OUTCOMES and isinstance(row["case_text"], str) and row["case_text"].strip())
         except (ValueError, KeyError, TypeError):
             ok = False
         if not ok:
@@ -226,7 +240,7 @@ def run_cases(model: Model, template: str, rows: Sequence[dict], sink: TextIO, l
         right += rec["correct"]
         verdict = "right" if rec["correct"] else ("WRONG (no outcome)" if parsed is None else "WRONG")
         cut = "+" if rec["hit_token_limit"] else ""
-        facts = f"days {row['days']}, {'flex' if row['flex'] else 'standard'}, {'airline' if row['airline'] else 'customer'}"
+        facts = facts_label(row)
         emit(log, f"[{len(records) + len(skipped)}/{total}] {model.system} case {case_id} ({facts}): "
                   f"reply {one_line(reply) or '(empty)'!r} -> {parsed or 'no outcome'}, plain {row['plain']}, {verdict}; "
                   f"{rec['new_tokens']}{cut} tokens {rec['seconds']:.1f} s; {right}/{len(records)} right so far")
