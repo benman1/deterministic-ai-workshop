@@ -1,0 +1,15 @@
+runtime_baseline: 3 cases x 3 wordings = 9 generations; already done: 0; to do: 9
+machine: load average 15.4, 24.6, 25.5; swap 2400 of 4096 MB
+loading Qwen/Qwen3-1.7B offline from /Users/ben/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+model loaded: torch 2.2.2, transformers 4.57.6, threads 2, parameters 1720574976, load_seconds 38.8
+[1/9] boundary-d1-std-customer sentence -> full (expected deny, WRONG) 66.72 s, 444+2 tokens, swap 4438 MB
+[2/9] boundary-d1-std-customer short -> full (expected deny, WRONG) 41.60 s, 438+2 tokens, swap 4234 MB
+[3/9] boundary-d1-std-customer terse -> full (expected deny, WRONG) 33.36 s, 429+2 tokens, swap 4106 MB
+[4/9] boundary-d1-std-airline sentence -> full (expected full, ok) 36.75 s, 444+2 tokens, swap 3978 MB
+[5/9] boundary-d1-std-airline short -> full (expected full, ok) 44.21 s, 438+2 tokens, swap 3818 MB
+[6/9] boundary-d1-std-airline terse -> full (expected full, ok) 44.93 s, 429+2 tokens, swap 3786 MB
+[7/9] boundary-d1-flex-customer sentence -> full (expected deny, WRONG) 45.20 s, 444+2 tokens, swap 3786 MB
+[8/9] boundary-d1-flex-customer short -> full (expected deny, WRONG) 43.08 s, 438+2 tokens, swap 3690 MB
+[9/9] boundary-d1-flex-customer terse -> full (expected deny, WRONG) 43.14 s, 429+2 tokens, swap 3690 MB
+done: written 9, skipped 0, invalid replies 0, matching the policy 3 of 9
+exit 0
