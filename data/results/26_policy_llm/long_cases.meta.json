@@ -1,0 +1,46 @@
+{
+  "seed": 20261030,
+  "n_cases": 100,
+  "n_rules": 49,
+  "sources": {
+    "band-edge": 24,
+    "g49-near": 7,
+    "rule-cell": 48,
+    "uniform": 20,
+    "g49-exact": 1
+  },
+  "plain_outcomes": {
+    "full": 26,
+    "partial": 38,
+    "deny": 36
+  },
+  "rule_outcomes": {
+    "full": 15,
+    "partial": 18,
+    "deny": 16
+  },
+  "rules_deciding": 48,
+  "edge_days": [
+    1,
+    2,
+    6,
+    7,
+    13,
+    14
+  ],
+  "last_rule": "G49",
+  "last_rule_never_decides": true,
+  "last_rule_overlaps": [
+    [
+      "G5.0.0",
+      "deny"
+    ]
+  ],
+  "order": "the first listed rule that applies decides (notebook 07, outcome_fn)",
+  "z3_agrees_on": 100,
+  "z3_version": "4.12.2",
+  "cases_sha256": "83d2c3e0b17967cd1151ff84828d8b678807222521f91375a23bd0f7053757d5",
+  "prompt_sha256": "d8460f3db92b97b03522d210a4b7c5f5b81c320442f1b09df50dad7ce6966331",
+  "notebook_sha256": "2f11a1fcd44805f57acf1794c3cfc28700a9cbcbb36d92fb20019efdfd7f8d81",
+  "notebook": "07_policy_check.ipynb"
+}
