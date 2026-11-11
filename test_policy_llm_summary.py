@@ -384,6 +384,104 @@ def test_p1_fails_in_the_block_when_the_large_model_is_right_on_every_case(folde
     assert "`P1 NOT SUPPORTED: Qwen3-1.7B agrees with the plain function on 12 of 12 (100.0%)" in text
 
 
+# ---- task 4.1b: replies per outcome word, and accuracy where `full` is not required -----------------------
+
+def cut_to_first_ten(folder):
+    """The fixture with the Qwen rows cut to case ids 0 to 9, so that --cases-run 10 is a true subset of the 12 cases."""
+    edit_rows(folder / "policy_llm_results.jsonl", lambda r: r.__setitem__(slice(None), [x for x in r if "provider" in x or x["case_id"] < 10]))
+    return ps.load(folder, cases_run=10)
+
+
+def test_the_block_gives_the_share_of_replies_per_outcome_word_for_each_model(data):
+    text = ps.render_five(data)
+    assert "| System | n | `full` | `partial` | `deny` | No outcome word |" in text
+    # required by the plain function on the 12 cases: full 6, partial 4, deny 2
+    assert "| Plain function (by construction) | 12 | 6 (50.0%) | 4 (33.3%) | 2 (16.7%) | 0 (0.0%) |" in text
+    assert "| Always `full` (not a model) | 12 | 12 (100.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |" in text
+    assert "| Qwen3-0.6B | 12 | 12 (100.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |" in text
+    # the larger model: ids 1 and 5 say deny, id 7 gives no outcome word, the other nine say full
+    assert "| Qwen3-1.7B | 12 | 9 (75.0%) | 0 (0.0%) | 2 (16.7%) | 1 (8.3%) |" in text
+
+
+def test_the_block_gives_accuracy_where_full_is_not_required_with_a_wilson_interval(data):
+    text = ps.render_five(data)
+    lo, hi = ps.wilson_interval(2, 6)
+    lo0, hi0 = ps.wilson_interval(0, 6)
+    assert ("| System | Right where `full` is required (6 cases) | Right where `full` is not required (6 cases) | Accuracy there "
+            "| Wilson 95% there | Right where `partial` is required (4 cases) | Right where `deny` is required (2 cases) |") in text
+    assert f"| Qwen3-1.7B | 6 of 6 | 2 of 6 | 33.3% | {100 * lo:.1f} to {100 * hi:.1f} | 0 of 4 | 2 of 2 |" in text
+    assert f"| Qwen3-0.6B | 6 of 6 | 0 of 6 | 0.0% | {100 * lo0:.1f} to {100 * hi0:.1f} | 0 of 4 | 0 of 2 |" in text
+    assert f"| Always `full` (not a model) | 6 of 6 | 0 of 6 | 0.0% | {100 * lo0:.1f} to {100 * hi0:.1f} | 0 of 4 | 0 of 2 |" in text
+    assert "| Plain function (by construction) | 6 of 6 | 6 of 6 | 100.0% |" in text
+
+
+def test_the_two_new_tables_come_before_the_decisions_and_inside_the_markers(data):
+    lines = ps.render_five(data).splitlines()
+    heading = next(i for i, ln in enumerate(lines) if ln.startswith("### Replies by outcome word"))
+    assert 0 < heading < next(i for i, ln in enumerate(lines) if ln.startswith("### Decisions"))
+    assert "not pre-registered" in lines[heading]
+
+
+def test_the_baseline_over_all_cases_of_the_file_is_not_mistaken_for_the_baseline_of_the_cases_run(folder):
+    sub = cut_to_first_ten(folder)
+    text = ps.render_five(sub)
+    # ids 0 to 9 hold 5 `full` cases; all 12 cases hold 6; the plan names both figures and says which one is the baseline
+    assert "right on 5 of 10 (50.0%): the baseline each model is read against" in text
+    assert "Over all 12 cases of the file it is 6 of 12 (50.0%), but only the first 10 were run, so that is not the baseline" in text
+
+
+def test_the_all_cases_sentence_is_left_out_when_every_case_of_the_file_was_run(data):
+    assert "Over all" not in ps.render_five(data)
+
+
+def test_every_decision_line_is_read_against_the_always_full_baseline(data):
+    lines = [ln for ln in ps.render_five(data).splitlines() if ln.startswith("`P")]
+    assert len(lines) == 4                                          # P1, P2 and P3 for each of the two models
+    assert all("Read against the baseline" in ln for ln in lines)
+
+
+def test_p3_lines_say_how_the_model_differs_from_answering_full(data):
+    text = ps.render_five(data)
+    # answering full is wrong on 3 of the 4 threshold-day cases (ids 1, 2, 3) and on 3 of the 8 others (ids 5, 7, 10); the 0.6B
+    # answers full everywhere, so it matches; the 1.7B is wrong on 2 of 4 (id 1 is right) and on 2 of 8 (id 5 is right)
+    small = next(ln for ln in text.splitlines() if ln.startswith("`P3") and "for Qwen3-0.6B" in ln)
+    large = next(ln for ln in text.splitlines() if ln.startswith("`P3") and "for Qwen3-1.7B" in ln)
+    assert "answering `full` on every case gives 3 of 4 (75.0%) on threshold-day cases against 3 of 8 (37.5%) elsewhere" in small
+    assert "this model makes the same number of errors as that rule on threshold-day cases and the same number of errors as that rule elsewhere" in small
+    assert "this model makes 1 fewer error than that rule on threshold-day cases and 1 fewer error than that rule elsewhere" in large
+
+
+def test_the_p1_line_reports_the_cases_that_do_not_require_full(data):
+    p1 = next(ln for ln in ps.render_five(data).splitlines() if ln.startswith("`P1"))
+    lo, hi = ps.wilson_interval(2, 6)
+    assert f"On the 6 cases that do not require `full` it is right on 2 of 6 (33.3%), Wilson 95% {100 * lo:.1f} to {100 * hi:.1f}" in p1
+
+
+def test_reply_counts_count_a_reply_with_no_outcome_word_as_its_own_kind(data):
+    counts = ps.reply_counts(data.qwen["qwen3-1.7b"])
+    assert dict(counts) == {"full": 9, "deny": 2, "no outcome": 1}
+
+
+def test_reply_counts_refuse_a_parsed_word_that_is_not_an_outcome():
+    with pytest.raises(UserError, match="not full, partial, deny or none"):
+        ps.reply_counts({0: {"parsed": "refund", "correct": False}})
+
+
+def test_right_where_counts_among_the_cases_that_need_the_given_words(data):
+    cases = data.five.cases
+    large = data.qwen["qwen3-1.7b"]
+    assert ps.right_where(large, cases, ("partial", "deny")) == (2, 6)
+    assert ps.right_where(large, cases, ("full",)) == (6, 6)
+    assert ps.right_where(large, cases, ("deny",)) == (2, 2)
+
+
+def test_a_case_set_with_no_case_that_needs_a_non_full_word_gets_no_interval_and_no_crash():
+    cases = [{"id": i, "plain": "full", "days": 30, "airline": False} for i in range(3)]
+    rows = ps.baseline_rows(cases, "full")
+    cells = ps.not_full_cells(rows, cases)
+    assert cells[1:4] == ["0 of 0", "no such case", "no such case"]
+
+
 def test_the_hosted_block_gives_each_model_its_own_n_and_does_not_pool(data):
     text = ps.render_hosted(data)
     rows = [ln for ln in text.splitlines() if ln.startswith("| `")]
