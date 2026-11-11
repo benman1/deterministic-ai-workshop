@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-11",
+  "daily_limit": 950,
+  "models": {
+    "cohere/north-mini-code:free": {
+      "n": 33,
+      "right": 33,
+      "state": "ran",
+      "reason": null
+    },
+    "dots-studio/dots-3-note-preview:free": {
+      "n": 32,
+      "right": 32,
+      "state": "ran",
+      "reason": null
+    },
+    "google/gemma-4-26b-a4b-it:free": {
+      "n": 0,
+      "right": 0,
+      "state": "skipped",
+      "reason": "benched after 3 failed calls in a row; last was HTTP 429 (rate_limited): Provider returned error"
+    },
+    "google/gemma-4-31b-it:free": {
+      "n": 0,
+      "right": 0,
+      "state": "skipped",
+      "reason": "benched after 3 failed calls in a row; last was HTTP 429 (rate_limited): Provider returned error"
+    },
+    "liquid/lfm-2.5-2.6b:free": {
+      "n": 33,
+      "right": 33,
+      "state": "ran",
+      "reason": null
+    },
+    "liquid/lfm-3-1.7b:free": {
+      "n": 33,
+      "right": 33,
+      "state": "ran",
+      "reason": null
+    },
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "n": 33,
+      "right": 33,
+      "state": "ran",
+      "reason": null
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "n": 33,
+      "right": 9,
+      "state": "ran",
+      "reason": null
+    },
+    "nvidia/nemotron-3.5-lightning:free": {
+      "n": 33,
+      "right": 33,
+      "state": "ran",
+      "reason": null
+    },
+    "nvidia/nemotron-3.5-super-vl:free": {
+      "n": 15,
+      "right": 15,
+      "state": "ran",
+      "reason": "benched after 3 failed calls in a row; last was HTTP 0 (timeout): timeout"
+    },
+    "recursive/flint-v1.0:free": {
+      "n": 33,
+      "right": 33,
+      "state": "ran",
+      "reason": null
+    },
+    "thinkingmachines/inkling-2-small:free": {
+      "n": 0,
+      "right": 0,
+      "state": "skipped",
+      "reason": "benched after 3 failed calls in a row; last was HTTP 403 (http_error): This model is not available in your region."
+    }
+  }
+}
