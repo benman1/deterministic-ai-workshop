@@ -1996,3 +1996,152 @@ def test_probe_summary_py_never_prints_the_environment_or_a_command_line():
     src = (WA / "probe_summary.py").read_text()
     for forbidden in ("os.environ", "getenv", "sys.argv", "printenv", "pgrep", "ps -"):
         assert forbidden not in src, forbidden
+
+
+# ---------------------------------------------------------------- the write-up (task 4.1)
+
+RESULTS_MD = ROOT / "data" / "results" / "RESULTS_workflow_authoring.md"
+README_MD = WA / "README.md"
+BRITISH_SPELLING = re.compile(
+    r"\b(?:generalis|normalis|optimis|recognis|summaris|organis|analys|minimis|maximis)(?:e|es|ed|ing|ation)\b|"
+    r"behaviour|colour|labelled|favour|\bcentre\b|\bprogramme\b|\bgrey\b",
+    re.IGNORECASE,
+)
+# Numbers the summary must carry exactly as the result files write them: (file, key path).
+CHECKED_NUMBERS = [
+    ("flow_results.json", ("states",)),
+    ("flow_results.json", ("flow_sha256",)),
+    ("runtime_probe.json", ("seconds_per_generation", "mean")),
+    ("runtime_probe.json", ("seconds_per_generation", "median")),
+    ("runtime_probe.json", ("seconds_per_generation", "min")),
+    ("runtime_probe.json", ("seconds_per_generation", "max")),
+    ("runtime_probe.json", ("projected_minutes",)),
+    ("runtime_probe.json", ("projected_minutes_at_fastest",)),
+    ("runtime_probe.json", ("seconds_per_generation_allowed",)),
+]
+
+
+def wa_json(name, *path):
+    value = json.loads((WA / name).read_text(encoding="utf-8"))
+    for key in path:
+        value = value[key]
+    return value
+
+
+def write_up_texts():
+    return {"RESULTS_workflow_authoring.md": RESULTS_MD.read_text(encoding="utf-8"),
+            "README.md": README_MD.read_text(encoding="utf-8")}
+
+
+def test_the_results_summary_and_the_readme_exist_and_are_not_empty():
+    for path in (RESULTS_MD, README_MD):
+        assert path.is_file(), f"{path} is missing"
+        assert len(path.read_text(encoding="utf-8")) > 2000, f"{path} is too short to be the write-up"
+
+
+def test_both_files_name_the_model_id_exactly_as_the_authoring_log_returned_it():
+    ids = set()
+    for line in (WA / "author_log.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            ids.update(json.loads(line)["model_ids"])
+    assert ids, "author_log.jsonl names no model id"
+    for name, text in write_up_texts().items():
+        for model_id in ids:
+            assert f"`{model_id}`" in text, f"{name} does not name `{model_id}`"
+
+
+@pytest.mark.parametrize("name,path", CHECKED_NUMBERS, ids=lambda v: v if isinstance(v, str) else ".".join(v))
+def test_a_number_in_the_results_file_appears_verbatim_in_the_summary(name, path):
+    value = wa_json(name, *path)
+    text = RESULTS_MD.read_text(encoding="utf-8")
+    assert re.search(rf"(?<![\w.]){re.escape(str(value))}(?![\w])", text), f"{name} {'.'.join(path)} = {value!r} is not in the summary"
+
+
+def test_at_least_five_distinct_numbers_of_at_least_three_digits_are_checked():
+    values = {str(wa_json(n, *p)) for n, p in CHECKED_NUMBERS}
+    assert len([v for v in values if sum(c.isdigit() for c in v) >= 3]) >= 5
+
+
+def test_the_summary_reports_the_exhaustive_result_with_its_denominator_and_the_mutation_check():
+    text = RESULTS_MD.read_text(encoding="utf-8")
+    flow_results = wa_json("flow_results.json")
+    assert f"{flow_results['disagreements']} of {flow_results['states']}" in text
+    assert f"{flow_results['boundary']['disagreements']} of {flow_results['boundary']['combinations']}" in text
+    assert flow_results["mutation_disagreements"] > 0 and "d14" in text and "13" in text
+
+
+def test_the_dropped_tasks_are_reported_with_their_reason_not_omitted():
+    text = RESULTS_MD.read_text(encoding="utf-8")
+    plan = (ROOT / "docs" / "workflow_authoring_plan.md").read_text(encoding="utf-8")
+    for task in ("2.3", "3.1"):
+        assert re.search(rf"^- \[~\] {re.escape(task)} ", plan, re.MULTILINE), f"plan no longer drops {task}"
+        assert task in text, f"the summary does not mention dropped task {task}"
+    assert "240" in text and str(wa_json("runtime_probe.json", "projected_minutes")) in text
+    assert "STOP.md" in text and "has no result" in text.lower()
+
+
+def test_the_summary_says_the_runtime_baseline_is_the_small_model_tier_and_the_probe_is_no_accuracy_result():
+    text = " ".join(RESULTS_MD.read_text(encoding="utf-8").split())
+    assert "small-model tier" in text and "not an LLM-tier model" in text
+    assert "not an accuracy result" in text
+
+
+def test_the_summary_lists_each_limit_the_plan_names():
+    text = " ".join(RESULTS_MD.read_text(encoding="utf-8").split()).lower()
+    for phrase in ("one policy", "five rules", "one authoring model", "one run", "1.7-billion-parameter",
+                   "wordings written by us", "business's intent"):
+        assert phrase in text, f"the limit '{phrase}' is missing"
+
+
+def test_the_summary_gives_a_status_to_each_of_the_three_benefits():
+    text = RESULTS_MD.read_text(encoding="utf-8")
+    for n in (1, 2, 3):
+        assert re.search(rf"^#+ .*Result {n}\b", text, re.MULTILINE), f"no heading for result {n}"
+
+
+def test_the_readme_commit_table_names_real_commits_that_touched_the_files():
+    rows = re.findall(r"^\| `([\w./-]+)` \| `([0-9a-f]{7,40})` \|", README_MD.read_text(encoding="utf-8"), re.MULTILINE)
+    assert len(rows) >= 10, rows
+    for name, sha in rows:
+        assert (WA / name).is_file(), f"{name} is not in the folder"
+        log = subprocess.run(["git", "log", "--format=%H", "--", str(WA / name)], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        assert any(h.startswith(sha) for h in log), f"{sha} did not touch {name}"
+
+
+def test_the_readme_lists_every_tracked_file_of_the_folder():
+    tracked = subprocess.run(["git", "ls-files", str(WA)], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    text = README_MD.read_text(encoding="utf-8")
+    missing = [Path(t).name for t in tracked if Path(t).name != "README.md" and f"`{Path(t).name}`" not in text]
+    assert not missing, f"README.md does not name {missing}"
+
+
+def test_the_write_up_has_no_em_dash_no_british_spelling_and_no_home_path():
+    for name, text in write_up_texts().items():
+        assert "—" not in text and "–" not in text, f"{name} holds a dash that is not a hyphen"
+        assert not BRITISH_SPELLING.search(text), f"{name}: {BRITISH_SPELLING.search(text).group(0)}"
+        assert "/Users/" not in text, f"{name} holds a home-directory path"
+
+
+def test_the_write_up_never_asks_for_git_add_all_and_prints_no_command_line_flag():
+    for name, text in write_up_texts().items():
+        for forbidden in ("git add -A", "git add .", "pgrep -lf", "pgrep -f", "ps aux", "printenv"):
+            assert forbidden not in text, f"{name}: {forbidden}"
+
+
+def test_the_mutation_table_rows_equal_mutations_tried_in_flow_results():
+    text = RESULTS_MD.read_text(encoding="utf-8")
+    tries = wa_json("flow_results.json", "mutations_tried")
+    assert len(tries) == 4
+    for m in tries:
+        row = f"| `{m['node']}`, {m['threshold_before']} days | {m['threshold_after']} | {m['disagreements']} |"
+        assert row in text, f"the summary has no row {row!r}"
+    assert wa_json("flow_results.json", "mutation_disagreements") == 1 and "1 differing state" in text
+
+
+def test_every_commit_hash_in_the_summary_is_a_real_commit():
+    hashes = re.findall(r"`([0-9a-f]{7,40})`", RESULTS_MD.read_text(encoding="utf-8"))
+    hashes = [h for h in hashes if len(h) < 64]  # the 64-character SHA-256 of the flow is a file hash, not a commit
+    assert len(hashes) >= 6, hashes
+    for h in hashes:
+        out = subprocess.run(["git", "cat-file", "-t", h], cwd=ROOT, capture_output=True, text=True)
+        assert out.returncode == 0 and out.stdout.strip() == "commit", f"{h} is not a commit"
