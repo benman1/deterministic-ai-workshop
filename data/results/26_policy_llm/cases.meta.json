@@ -1,0 +1,28 @@
+{
+  "seed": 20261030,
+  "n_cases": 300,
+  "min_per_threshold": 10,
+  "generator_cases": 231,
+  "top_up_cases": 69,
+  "threshold_counts": {
+    "days=1,flex=false": 10,
+    "days=1,flex=true": 10,
+    "days=2,flex=false": 10,
+    "days=2,flex=true": 10,
+    "days=13,flex=false": 10,
+    "days=13,flex=true": 10,
+    "days=14,flex=false": 10,
+    "days=14,flex=true": 10
+  },
+  "plain_outcomes": {
+    "full": 234,
+    "partial": 44,
+    "deny": 22
+  },
+  "z3_agrees_on": 300,
+  "z3_version": "4.12.2",
+  "cases_sha256": "5a18a9c20db74c444af37f03293c17ad8ca6a309a08c3f98d26ad2d9aa0d6919",
+  "prompt_sha256": "47a41d3333c43e670264edf8b70bc0e20cf564e58a673ad5fee0a5f23f864cb8",
+  "notebook_sha256": "2f11a1fcd44805f57acf1794c3cfc28700a9cbcbb36d92fb20019efdfd7f8d81",
+  "notebook": "07_policy_check.ipynb"
+}
