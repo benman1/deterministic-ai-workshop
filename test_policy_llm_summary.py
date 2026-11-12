@@ -3,9 +3,12 @@
 The fixture is a small policy world written to a temporary folder: 12 five-rule cases, two Qwen models, three hosted
 models (one skipped), and 6 cases of a longer policy. The counts are small enough to check by hand.
 """
+import fcntl
 import itertools
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -841,6 +844,50 @@ def test_what_the_reading_notes_quote_is_in_the_replies_of_the_cases_they_cite(f
         assert re.search(rf"\b{cid}\b", notes), f"the notes do not cite case {cid}"
 
 
+def another_process_is_writing(path):
+    """True while another process holds the exclusive lock that `policy_llm_hosted.py` takes on the results file for
+    the whole of its run. The script rewrites `policy_llm_hosted_models.json` only when the run ends, so until then the
+    status file is behind the rows and `ps.main(["--check"])` correctly reports the disagreement: the invariant it
+    checks has no meaning mid-run, and the check must not be read as a failure of the code under test."""
+    with path.open("rb") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(f, fcntl.LOCK_UN)
+        return False
+
+
+def test_another_process_is_writing_sees_the_lock_the_hosted_script_takes(tmp_path):
+    results = tmp_path / "policy_llm_results.jsonl"
+    results.write_text("{}\n")
+    assert another_process_is_writing(results) is False
+    with results.open("a") as writer:                      # what policy_llm_hosted.main does for the length of a run
+        fcntl.flock(writer, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        assert another_process_is_writing(results) is True
+    assert another_process_is_writing(results) is False    # released when the run ends, and the check applies again
+    assert results.read_text() == "{}\n"                   # looking does not change the file
+
+
+def test_another_process_is_writing_is_a_separate_process_not_this_one(tmp_path):
+    """flock locks belong to the open file, so a lock this test process holds through another descriptor is seen too."""
+    results = tmp_path / "policy_llm_results.jsonl"
+    results.write_text("")
+    holder = subprocess.Popen([sys.executable, "-c", "import fcntl, sys, time\n"
+                               f"f = open({str(results)!r}, 'a'); fcntl.flock(f, fcntl.LOCK_EX); print('locked', flush=True); time.sleep(30)"],
+                              stdout=subprocess.PIPE, text=True)
+    try:
+        assert holder.stdout.readline().strip() == "locked"
+        assert another_process_is_writing(results) is True
+    finally:
+        holder.kill()
+        holder.wait()
+    assert another_process_is_writing(results) is False
+
+
 def test_the_committed_results_file_is_current():
     """The blocks in data/results/RESULTS_policy_llm.md are what the committed rows give."""
+    if another_process_is_writing(ps.DATA_DIR / "policy_llm_results.jsonl"):
+        pytest.skip("policy_llm_hosted.py is writing policy_llm_results.jsonl and rewrites policy_llm_hosted_models.json "
+                    "only when its run ends; run this check again after it ends")
     assert ps.main(["--check"]) == 0
