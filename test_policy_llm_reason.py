@@ -184,6 +184,35 @@ def test_read_reason_inputs_accepts_the_real_files():
     assert len(rows) == 300 and reason.count("{case}") == 1 and reason != template
 
 
+LONG_FILES = ("long_cases.jsonl", "long_prompt.txt", "long_cases.meta.json", "long_reason_prompt.txt")
+
+
+def test_the_saved_long_reason_prompt_is_the_long_prompt_with_its_last_line_replaced():
+    """Task 2.3: the same change to `long_prompt.txt` (49 rules) as `reason_prompt.txt` makes to `prompt.txt`."""
+    base = (CASE_DIR / "long_prompt.txt").read_text(encoding="utf-8")
+    saved = (CASE_DIR / "long_reason_prompt.txt").read_text(encoding="utf-8")
+    assert saved == prs.reason_template(base) and saved.count("{case}") == 1
+    assert saved.splitlines()[:-1] == base.splitlines()[:-1] and saved.splitlines()[-1] == prs.REASON_LINE
+
+
+def test_read_reason_inputs_accepts_the_real_long_files():
+    template, reason, rows = prs.read_reason_inputs(*(CASE_DIR / name for name in LONG_FILES))
+    assert len(rows) == 100 and reason.count("{case}") == 1 and reason != template and template.count("- G") == 49
+
+
+def test_main_refuses_the_long_cases_resumed_into_the_five_rule_results(tmp_path, capsys):
+    """Task 2.3 runs without `--out` by mistake: the rows of the five-rule study must not be extended with 49-rule rows."""
+    out = tmp_path / "copy.jsonl"
+    out.write_text("".join((CASE_DIR / "policy_reason_results.jsonl").read_text(encoding="utf-8").splitlines(keepends=True)[:3]),
+                   encoding="utf-8")
+    before = out.read_text()
+    loaded = []
+    argv = ["--cases", str(CASE_DIR / LONG_FILES[0]), "--prompt", str(CASE_DIR / LONG_FILES[1]), "--meta", str(CASE_DIR / LONG_FILES[2]),
+            "--reason-prompt", str(CASE_DIR / LONG_FILES[3]), "--out", str(out), "--resume", "--system", "qwen3-1.7b", "--end", "40"]
+    assert prs.main(argv, loader=lambda a, s: loaded.append(s), log=Recorder()) == 1
+    assert loaded == [] and out.read_text() == before and "different prompt" in capsys.readouterr().err
+
+
 def test_read_reason_inputs_refuses_a_changed_prompt_txt(tmp_path):
     cases, prompt, meta, reason = make_files(tmp_path)
     prompt.write_text(TEMPLATE.replace("Rules.", "Other rules."))
