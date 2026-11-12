@@ -36,21 +36,23 @@ def read_cases() -> dict[int, dict]:
     return {r["id"]: r for r in map(json.loads, (CASE_DIR / "cases.jsonl").read_text(encoding="utf-8").splitlines())}
 
 
-def results_problems(rows: list[dict], cases: dict[int, dict], template: str) -> list[str]:
-    """Everything wrong with the rows against the acceptance of task 2.2, one sentence each; an empty list means it holds."""
+def results_problems(rows: list[dict], cases: dict[int, dict], template: str,
+                     systems: tuple[str, ...] = SYSTEMS, n: int = N) -> list[str]:
+    """Everything wrong with the rows against the acceptance of task 2.2, one sentence each; an empty list means it holds.
+    `systems` and `n` are the models and the number of cases the task names (task 2.3 passes one model and 40 cases)."""
     problems: list[str] = []
-    for system in SYSTEMS:
+    for system in systems:
         mine = [r for r in rows if r["system"] == system]
         ids = [r["case_id"] for r in mine]
-        missing = [i for i in range(N) if i not in ids]
+        missing = [i for i in range(n) if i not in ids]
         repeated = sorted({i for i in ids if ids.count(i) > 1})
-        outside = sorted({i for i in ids if not 0 <= i < N})
+        outside = sorted({i for i in ids if not 0 <= i < n})
         if missing:
             problems.append(f"{system}: no row for case id(s) {missing}")
         if repeated:
             problems.append(f"{system}: more than one row for case id(s) {repeated}")
         if outside:
-            problems.append(f"{system}: row(s) for case id(s) {outside}, outside 0 to {N - 1}")
+            problems.append(f"{system}: row(s) for case id(s) {outside}, outside 0 to {n - 1}")
         for r in mine:
             cid = r["case_id"]
             if cid not in cases:
@@ -65,7 +67,7 @@ def results_problems(rows: list[dict], cases: dict[int, dict], template: str) ->
                 problems.append(f"{tag}: parsed {r['parsed']!r} is not what the reading rule takes from the reply")
             if r["correct"] != (r["parsed"] == r["plain"]):
                 problems.append(f"{tag}: correct is {r['correct']} but parsed is {r['parsed']!r} and plain {r['plain']!r}")
-    unknown = sorted({r["system"] for r in rows} - set(SYSTEMS))
+    unknown = sorted({r["system"] for r in rows} - set(systems))
     if unknown:
         problems.append(f"rows of system(s) {unknown}, which this study does not run")
     return problems
