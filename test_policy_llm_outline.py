@@ -1,8 +1,13 @@
-"""Tests for task 4.3 of docs/policy_llm_plan.md: the result passage in section 4.3 of the book outline.
+"""Tests for the result passages in section 4.3 of the book outline.
 
-The passage is in `/Users/ben/Dropbox/projects/deterministic_ai/DETAILED-OUTLINE.md`, outside this repository, so the
-tests that read it are skipped on a machine without that file. They check the passage against
-`data/results/RESULTS_policy_llm.md` (the figures it quotes) and against the raw rows (what it says the longer replies cite).
+Task 4.3 of docs/policy_llm_plan.md: the passage on the one-word prompt. Task 3.2 of docs/policy_followup_plan.md: the
+passage on the reason-first prompt and the first-token probabilities, at the end of the same line.
+
+The passages are in `/Users/ben/Dropbox/projects/deterministic_ai/DETAILED-OUTLINE.md`, outside this repository, so the
+tests that read it are skipped on a machine without that file. They check the first passage against
+`data/results/RESULTS_policy_llm.md` (the figures it quotes) and against the raw rows (what it says the longer replies cite),
+and the second against `data/results/RESULTS_policy_reason.md`: every number in it must be a number of that file, and each
+figure must be the one its table gives for that model and arm.
 """
 import json
 import re
@@ -11,9 +16,11 @@ from pathlib import Path
 import pytest
 
 import policy_llm_summary as ps
+import policy_reason_summary as pr
 
 OUTLINE = Path("/Users/ben/Dropbox/projects/deterministic_ai/DETAILED-OUTLINE.md")
 RESULTS = ps.DEFAULT_OUT
+REASON_RESULTS = pr.DEFAULT_OUT
 needs_outline = pytest.mark.skipif(not OUTLINE.exists(), reason="the book outline is not on this machine")
 
 PASSAGE_START = "We also wrote the same five rules into a prompt"
@@ -210,3 +217,199 @@ def test_what_the_passage_says_each_longer_reply_cites_is_in_the_reply(days, rul
         assert r["reply"].split()[0].lower().strip(".,") == "full" and r["parsed"] == "full"
         assert fragment in r["reply"] and c["plain"] == required
         assert r["hit_token_limit"] is True
+
+
+# ---- task 3.2 of docs/policy_followup_plan.md: the reason-first and first-token passage ---------------------
+
+REASON_START = "We then ran two follow-ups on the same 150 cases"
+REASON_END = "no human check]"
+NUMBER = re.compile(r"\d+(?:\.\d+)?(?:e-\d+)?")
+MODEL = r"(Qwen3-[\d.]+B)"
+SMALL, LARGE = "Qwen3-0.6B", "Qwen3-1.7B"
+HEADING_4_3 = "   - 4.3 Checking the rules with a solver (companion notebook 07)"
+
+
+def reason_passage(text):
+    """The passage task 3.2 added at the end of heading 4.3; an empty string when it is not there."""
+    start = text.find(REASON_START)
+    end = text.find(REASON_END, start) if start >= 0 else -1
+    return text[start:end + len(REASON_END)] if end >= 0 else ""
+
+
+def reason_figures(results_text):
+    """The figures of `RESULTS_policy_reason.md` that the passage quotes, read out of its tables and lines. A part that
+    is not there is left out, so that a changed file is one clear problem and not an exception."""
+    fig = {"acc150": {}, "acc36": {}, "oneword36": {}, "oneword150": {}, "pairs": {}, "sentence_pairs": {}, "first": {}}
+    for m in re.finditer(rf"^\| {MODEL}, reason first \| 150 \| (\d+) \| ([\d.]+%) \| ([\d.]+ to [\d.]+) \| \d+ \| \d+ \| "
+                         rf"[\d.]+% \| [\d.]+ to [\d.]+ \| (\d+ of \d+) \|$", results_text, re.M):
+        fig["acc150"][m[1]] = {"right": m[2], "acc": m[3], "wilson": m[4], "full_required": m[5]}
+    for m in re.finditer(rf"^\| {MODEL}, reason first \| 36 \| (\d+) \| ([\d.]+%) \| ([\d.]+ to [\d.]+) \|", results_text, re.M):
+        fig["acc36"][m[1]] = {"right": m[2], "acc": m[3], "wilson": m[4]}
+    for m in re.finditer(rf"^\| {MODEL}, one word \| 36 \| (\d+) \|", results_text, re.M):
+        fig["oneword36"][m[1]] = m[2]
+    for m in re.finditer(rf"^\| {MODEL}, one word \| 150 \| (\d+) \|", results_text, re.M):
+        fig["oneword150"][m[1]] = m[2]
+    m = re.search(r"^\| Always `full` \(not a model\) \| 150 \| (\d+) \| ([\d.]+%) \|", results_text, re.M)
+    fig["always"] = {"right": m[1], "acc": m[2]} if m else None
+    for m in re.finditer(rf"^\| {MODEL} \| 36 cases \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| ([\d.]+(?:e-\d+)?) \|$", results_text, re.M):
+        fig["pairs"][m[1]] = {"only_reason": m[3], "only_oneword": m[4], "p": m[6]}
+    for m in re.finditer(rf"^\| {MODEL} \| 10 sentences \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| ([\d.]+) \|$", results_text, re.M):
+        fig["sentence_pairs"][m[1]] = {"only_reason": int(m[3]), "only_oneword": int(m[4])}
+    fig["decided_over_cases"] = re.findall(r"^\*\*(P[456]) (NOT SUPPORTED|SUPPORTED)\.\*\*", results_text, re.M)
+    fig["decided_over_sentences"] = re.findall(r"\(not pre-registered\): (NOT SUPPORTED|SUPPORTED)", results_text)
+    m = re.search(r"cannot give a p below ([\d.]+)", results_text)
+    fig["smallest_p"] = m[1] if m else None
+    m = re.search(rf"{LARGE} names the deciding rule on (\d+) of (\d+)", results_text)
+    fig["named_rule"] = {"named": m[1], "read": m[2]} if m else None
+    for m in re.finditer(rf"^\| {MODEL} \| (original|reversed) \| ([\d.]+) \| [\d.]+ \| [\d.]+ \| (\d+) of 36 \([\d.]+%\) \| "
+                         rf"(\d+) of 36 \([\d.]+%\) \| \d+ of 36 \([\d.]+%\) \| [\d.]+ \|$", results_text, re.M):
+        fig["first"][(m[1], m[2])] = {"p_full": m[3], "full_top": m[4], "partial_or_deny_top": m[5]}
+    return fig
+
+
+def reason_problems(outline_text, results_text):
+    """What is wrong with the reason-first passage compared with `RESULTS_policy_reason.md`; an empty list when it holds."""
+    passage = reason_passage(outline_text)
+    if not passage:
+        return [f"the outline has no passage that starts '{REASON_START}' and ends '{REASON_END}'"]
+    problems = []
+    known = set(NUMBER.findall(results_text))
+    for number in NUMBER.findall(passage):
+        if number not in known:
+            problems.append(f"number {number} is in the outline passage and not in the results file")
+    fig = reason_figures(results_text)
+    first = fig["first"]
+    complete = (all(set(fig[k]) == {SMALL, LARGE} for k in ("acc150", "acc36", "oneword36", "oneword150", "pairs", "sentence_pairs"))
+                and fig["always"] and fig["smallest_p"] and fig["named_rule"] and len(fig["decided_over_cases"]) == 3
+                and len(fig["decided_over_sentences"]) == 3
+                and set(first) == {(m, o) for m in (SMALL, LARGE) for o in ("original", "reversed")})
+    if not complete:
+        return problems + ["the results file no longer has the tables and lines the reason-first passage is checked against"]
+    a06, a17, b06, b17 = fig["acc150"][SMALL], fig["acc150"][LARGE], fig["acc36"][SMALL], fig["acc36"][LARGE]
+    lower_end = a17["wilson"].split(" to ")[0]
+    over_cases = [d for _, d in fig["decided_over_cases"]]
+    if [p for p, _ in fig["decided_over_cases"]] != ["P4", "P5", "P6"] or over_cases != ["SUPPORTED"] * 3:
+        problems.append("the results file no longer says that P4, P5 and P6 are all supported over cases, which the passage says")
+    if fig["decided_over_sentences"] != ["SUPPORTED", "NOT SUPPORTED", "SUPPORTED"]:
+        problems.append("the results file no longer says P4 and P6 hold and P5 does not over distinct sentences, which the passage says")
+    if not float(lower_end) > float(fig["always"]["acc"].rstrip("%")):
+        problems.append(f"the lower end {lower_end} is not above the always-`full` rate {fig['always']['acc']}, which the passage says")
+    if not float(first[(LARGE, "reversed")]["p_full"]) >= float(first[(LARGE, "original")]["p_full"]):
+        problems.append("Qwen3-1.7B's mean p(`full`) is lower when `full` is listed last, which the passage says it is not")
+    if any(first[(SMALL, o)]["partial_or_deny_top"] != "0" for o in ("original", "reversed")):
+        problems.append("Qwen3-0.6B has `partial` or `deny` as the top token on some case, which the passage says it never does")
+    discordant = fig["sentence_pairs"][SMALL]["only_reason"] + fig["sentence_pairs"][SMALL]["only_oneword"]
+    wanted = [
+        f"right on {a17['right']} of 150 cases ({a17['acc']}, 95% Wilson interval {a17['wilson']})",
+        f"and on {b17['right']} of the 36 that need `partial` or `deny` ({b17['acc']}, {b17['wilson']}), "
+        f"where the one-word prompt was right on {fig['oneword36'][LARGE]}",
+        f"p = {fig['pairs'][LARGE]['p']}), and Qwen3-0.6B was right on {b06['right']} of those 36 ({b06['acc']}, {b06['wilson']}), "
+        f"where the one-word prompt was right on {fig['oneword36'][SMALL]} (p = {fig['pairs'][SMALL]['p']})",
+        "so the three predictions we wrote before the run held when counted over cases",
+        f"beats the {fig['always']['acc']} of a rule that always answers `full`, because the lower end of its interval, "
+        f"{lower_end}, is above it",
+        "the 36 cases are only 10 different sentences, and counted over those 10, P4 and P6 still hold and P5 does not",
+        f"({discordant} sentences differ between the prompts, too few to give p below {fig['smallest_p']})",
+        f"(right on {a06['full_required']}, and on {a06['right']} of 150 overall, against {fig['oneword150'][SMALL]} of 150 with one word)",
+        f"named the deciding rule in {fig['named_rule']['named']} of the {fig['named_rule']['read']} replies read in full",
+        f"a mean probability of `full` of {first[(LARGE, 'original')]['p_full']} listed first and {first[(LARGE, 'reversed')]['p_full']} "
+        f"listed last for Qwen3-1.7B (listing it last did not lower it) and {first[(SMALL, 'original')]['p_full']} and "
+        f"{first[(SMALL, 'reversed')]['p_full']} for Qwen3-0.6B, whose most likely first token is never `partial` or `deny`",
+    ]
+    for phrase in wanted:
+        if phrase not in passage:
+            problems.append(f"the outline does not quote '{phrase}' from the results file")
+    for needed in ("5-case probe whose cases are among the 150", "not a blind test", "(P4)", "(P5)", "(P6)",
+                   "descriptive, no test", "[A: our run, `RESULTS_policy_reason.md`", "no human check]"):
+        if needed not in passage:
+            problems.append(f"the outline passage does not say '{needed}'")
+    if "—" in passage:
+        problems.append("the outline passage holds an em-dash")
+    if outline_text.count(REASON_START) != 1:
+        problems.append("the passage is in the outline more than once")
+    return problems
+
+
+@needs_outline
+def test_the_reason_first_passage_quotes_the_results_file():
+    assert reason_problems(OUTLINE.read_text(encoding="utf-8"), REASON_RESULTS.read_text(encoding="utf-8")) == []
+
+
+@needs_outline
+def test_the_reason_first_passage_ends_the_4_3_line_after_the_one_word_passage():
+    holder = [ln for ln in OUTLINE.read_text(encoding="utf-8").splitlines() if REASON_START in ln]
+    assert len(holder) == 1 and holder[0].startswith(HEADING_4_3)
+    assert holder[0].index(PASSAGE_END) < holder[0].index(REASON_START)
+    assert holder[0].rstrip().endswith(REASON_END)
+
+
+@needs_outline
+@pytest.mark.parametrize("old,new,expected", [
+    ("84.9 to 94.4", "84.9 to 94.5", "94.5"),                  # an interval end edited: a number the results file lacks
+    ("p = 2.38e-07", "p = 2.38e-06", "2.38e-06"),              # a p-value edited
+    ("right on 136 of 150", "right on 137 of 150", "right on 136 of 150"),   # a count edited to another count of the file
+    ("and on 24 of the 36", "and on 23 of the 36", "and on 24 of the 36"),  # the larger model's count given the smaller's
+    ("0.9993 listed last", "0.9353 listed last", "0.9993 listed last"),     # a first-token figure swapped for another
+    ("2 of the 5 replies", "3 of the 5 replies", "2 of the 5 replies"),
+    ("P4 and P6 still hold and P5 does not", "P4, P5 and P6 still hold", "P4 and P6 still hold and P5 does not"),
+    ("5-case probe whose cases are among the 150", "9-case probe", "5-case probe whose cases are among the 150"),
+    ("not a blind test", "a blind test", "not a blind test"),
+    ("(listing it last did not lower it)", "(listing it last lowered it)", "listing it last did not lower it"),
+])
+def test_one_edited_figure_in_the_reason_first_passage_is_found(old, new, expected):
+    outline = OUTLINE.read_text(encoding="utf-8")
+    passage = reason_passage(outline)
+    assert old in passage, f"{old!r} is not in the reason-first passage"
+    problems = reason_problems(outline.replace(passage, passage.replace(old, new, 1)), REASON_RESULTS.read_text(encoding="utf-8"))
+    assert any(expected in p for p in problems), problems
+
+
+@needs_outline
+def test_an_em_dash_in_the_reason_first_passage_is_found():
+    outline = OUTLINE.read_text(encoding="utf-8")
+    passage = reason_passage(outline)
+    problems = reason_problems(outline.replace(passage, passage.replace("not a blind test", "not a blind test —", 1)),
+                               REASON_RESULTS.read_text(encoding="utf-8"))
+    assert any("em-dash" in p for p in problems), problems
+
+
+def test_an_outline_without_the_reason_first_passage_is_one_clear_problem():
+    problems = reason_problems("   - 4.3 Checking the rules with a solver ...", REASON_RESULTS.read_text(encoding="utf-8"))
+    assert problems == [f"the outline has no passage that starts '{REASON_START}' and ends '{REASON_END}'"]
+
+
+def test_a_reason_first_results_file_without_the_tables_is_a_clear_problem_and_not_an_error():
+    problems = reason_problems(f"{REASON_START} 1.0 {REASON_END}", "no tables, only 2.0")
+    assert "number 1.0 is in the outline passage and not in the results file" in problems
+    assert "the results file no longer has the tables and lines the reason-first passage is checked against" in problems
+
+
+def test_a_results_file_that_no_longer_supports_p5_over_cases_is_a_problem():
+    text = REASON_RESULTS.read_text(encoding="utf-8")
+    changed = text.replace("**P5 SUPPORTED.**", "**P5 NOT SUPPORTED.**", 1)
+    assert changed != text
+    outline = f"{REASON_START} 1 {REASON_END}"
+    assert any("P4, P5 and P6 are all supported" in p for p in reason_problems(outline, changed))
+
+
+def test_the_reason_first_figures_are_read_from_the_committed_results_file():
+    fig = reason_figures(REASON_RESULTS.read_text(encoding="utf-8"))
+    assert fig["acc150"][LARGE] == {"right": "136", "acc": "90.7%", "wilson": "84.9 to 94.4", "full_required": "112 of 114"}
+    assert fig["acc150"][SMALL]["right"] == "110" and fig["oneword150"][SMALL] == "114"
+    assert fig["acc36"][LARGE]["right"] == "24" and fig["acc36"][SMALL]["right"] == "23"
+    assert fig["oneword36"] == {LARGE: "2", SMALL: "0"}
+    assert fig["always"] == {"right": "114", "acc": "76.0%"}
+    assert fig["pairs"][LARGE]["p"] == "2.38e-07" and fig["pairs"][SMALL]["p"] == "1.19e-07"
+    assert fig["decided_over_cases"] == [("P4", "SUPPORTED"), ("P5", "SUPPORTED"), ("P6", "SUPPORTED")]
+    assert fig["decided_over_sentences"] == ["SUPPORTED", "NOT SUPPORTED", "SUPPORTED"]
+    assert fig["sentence_pairs"][SMALL] == {"only_reason": 4, "only_oneword": 0} and fig["smallest_p"] == "0.0625"
+    assert fig["named_rule"] == {"named": "2", "read": "5"}
+    assert fig["first"][(LARGE, "reversed")]["p_full"] == "0.9993" and fig["first"][(SMALL, "reversed")]["full_top"] == "30"
+
+
+def test_no_two_tests_in_this_file_share_a_name():
+    """A second `def` with the same name replaces the first, so the first test silently never runs."""
+    import ast
+    names = [n.name for n in ast.parse(Path(__file__).read_text(encoding="utf-8")).body
+             if isinstance(n, ast.FunctionDef) and n.name.startswith("test_")]
+    assert len(names) == len(set(names)), sorted({n for n in names if names.count(n) > 1})
