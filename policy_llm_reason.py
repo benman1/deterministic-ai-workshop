@@ -43,7 +43,16 @@ plain, correct, new_tokens, hit_token_limit, seconds, prompt_sha256 of the fille
 
 Other policies
     Task 2.3 uses `--cases`, `--prompt`, `--meta` and `--reason-prompt` for the 49-rule files (`long_cases.jsonl`,
-    `long_prompt.txt`, `long_cases.meta.json`, and a `long_reason_prompt.txt` made with `reason_template`).
+    `long_prompt.txt`, `long_cases.meta.json`, and a `long_reason_prompt.txt` made with `reason_template`), and always
+    `--out`, because the default `--out` is the five-rule file (a resume into it is refused: other prompt hash):
+
+        D=data/results/26_policy_llm
+        ~/ncm-study/.venv/bin/python policy_llm_reason.py --system qwen3-1.7b --end 40 \
+            --cases $D/long_cases.jsonl --prompt $D/long_prompt.txt --meta $D/long_cases.meta.json \
+            --reason-prompt $D/long_reason_prompt.txt --out $D/policy_reason_long_results.jsonl [--resume]
+
+    The plan's stop rule (median above 150 s per case) was read after the first 5 cases (`--end 5`), as the first step of
+    that command, and it applied: see `policy_reason_long_run.log`.
 
 Failures
     A case that raises is logged as `SKIP <system> case <id>: <error>` and left out. The exit code is 1 when a
