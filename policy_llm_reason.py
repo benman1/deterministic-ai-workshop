@@ -5,7 +5,9 @@
 same cases with the reason-first prompt, to see whether reading the rules before answering changes that.
 
     ~/ncm-study/.venv/bin/python policy_llm_reason.py --n 20 --system qwen3-1.7b    # task 2.1: ids 0 to 19
-    ~/ncm-study/.venv/bin/python policy_llm_reason.py --resume                     # task 2.2: the rest, both models
+    ~/ncm-study/.venv/bin/python policy_llm_reason.py --system qwen3-1.7b --start 20 --end 150 --resume    # task 2.2, part 1
+    ~/ncm-study/.venv/bin/python policy_llm_reason.py --system qwen3-0.6b --start 0 --end 150 --resume     # task 2.2, part 2
+    Always pass --end 150: without it the range runs to the end of cases.jsonl (300 cases), twice the plan's 150.
 
 Results go to `data/results/26_policy_llm/policy_reason_results.jsonl` (`--out`). Run it under the interpreter of
 `~/ncm-study/.venv` (torch 2.2.2, transformers 4.55). The module imports only the standard library at the top, so
