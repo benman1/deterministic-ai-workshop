@@ -135,7 +135,7 @@ def test_the_passage_sits_in_heading_4_3_of_the_policy_chapter():
     ("p = 0.500", "p = 0.050", "p = 0.500"),                  # the test's p edited: the phrase the file gives is missing
     ("0 of the 36", "1 of the 36", "0 of the 36"),            # the right answers outside `full` edited
     ("20 of the 36 wrong", "21 of the 36 wrong", "read 20 of the 36"),
-    ("8 of which", "9 of which", "8 of which"),               # the hosted count edited
+    ("7 of which", "8 of which", "7 of which"),               # the hosted count edited
 ])
 def test_one_edited_figure_in_the_outline_passage_is_found(old, new, expected):
     outline = OUTLINE.read_text(encoding="utf-8")
@@ -176,7 +176,7 @@ def test_the_figures_are_read_from_the_committed_results_file():
     assert fig["always"]["right"] == "114" and fig["mcnemar"] == "0.500"
     assert fig["reading"]["Qwen3-0.6B"] == {"read": "20", "wrong": "36", "longer": "0"}
     assert fig["reading"]["Qwen3-1.7B"] == {"read": "20", "wrong": "34", "longer": "16"}
-    assert fig["hosted"] == {"total": 9, "perfect": 8, "nmin": 15, "nmax": 33}
+    assert fig["hosted"] == {"total": 9, "perfect": 7, "nmin": 134, "nmax": 135}
 
 
 # ---- what the passage says about the longer replies holds in the raw rows ------------------------------------
