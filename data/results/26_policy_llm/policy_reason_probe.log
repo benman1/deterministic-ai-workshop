@@ -1,0 +1,107 @@
+policy_reason_probe: task 2.1 of docs/policy_followup_plan.md, Qwen3-1.7B, reason-first prompt, ids 0 to 19
+Run 2026-11-12 with ~/ncm-study/.venv/bin/python policy_llm_reason.py --system qwen3-1.7b --start 0 --end 20, as a tracked
+background task (exit 0). Rows: data/results/26_policy_llm/policy_reason_results.jsonl (20 rows, ids 0 to 19, `plain` equal to
+cases.jsonl on all 20). Machine before the run: load average 8.3, 36.9, 43.8; swap 1209 MB of 2048 MB (59%).
+
+RESULT
+  right 19 of 20 (95.0%). Replies without an Answer line: 0 of 20. Cut at 256 tokens: 0 of 20.
+  Seconds per case: median 41.22, mean 42.57, min 20.9, max 77.8 (case 0, the first pass after
+  the load). New tokens per reply: 39 to 78, median 57.5. About 0.75 s per new token.
+  The first word of the reply (policy_llm_run.parse_outcome) equals the word after the last `Answer:` on all 20.
+  The five cases among ids 0 to 19 that need `partial` or `deny` are 6, 9, 10, 14, 15: reason-first is right on 4 of them (6, 9, 10,
+  14); the one-word run of the same model answered `full` on all 20 of these ids (15 right) and is right on 0 of the 5.
+  Cases 6, 9 and 10 are among the probe cases of the plan's disclosure, so the cases that were not seen before are 14 (right) and
+  15 (wrong): 1 of 2. Four right of five is a description of 20 cases, not a test.
+
+STOP RULE (task 2.1)
+  Median seconds per case 41.22, limit 120: not met. Replies without an Answer line 0 of 20, limit 5: not met.
+  The stop rule does not apply, so task 2.2 may run.
+  Estimate for 2.2, from this timing and not measured: 130 cases at about 41 s is about 90 minutes for Qwen3-1.7B;
+  Qwen3-0.6B was not timed with this prompt.
+
+WHAT THE 20 REPLIES SHOW (all 20 read in full, in policy_reason_results.jsonl)
+  Every reply has the same shape: `Rule that applies: Rx`, a one or two line check of the condition, then an answer line.
+  Rule named, against the rule that decides the case in the plain function (airline, then under 2 days, then flex or 14+ days):
+    named the deciding rule:                                  14 of 20 (cases 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17, 18)
+    named another rule whose condition holds, same outcome:  4 of 20 (cases 1, 2, 13, 19: all four airline cases; the
+                                                              model named R3 or R2 and never R1, and `full` is right)
+    named a rule whose condition does not hold:               2 of 20
+      case 14 (flex, 1 day, customer): named R2 ("2+ days out"), wrote that the booking is 1 day out, "less than 2 days out", and
+        answered `deny`. The word is right (R5 decides it); the rule named is not, so this right answer does not show the rule was applied.
+      case 15 (standard, 11 days, customer): named R3 ("14+ days out"), wrote that 11 days is "less than 14 days out", did not go on to
+        R4, and answered `deny`. Wrong: `partial` is right (R4). The model rejected the rule it had named and did not look for the next.
+  Case 9 and 10 (the same sentence): "R5 applies to 'under 2 days out' and specifies 'customer cancelled: none'", then `deny`. The
+    paraphrase of R5 is garbled (the rule says customer cancelled: none, meaning no refund); the conclusion is right.
+  Answer line formats seen, all read by the rule: `**Final line:** Answer: x` 15, `**Answer: x**` 3, `**Final line:** Answer: x.` 1,
+    `**Answer:** x` 1. The reading rule (asterisks removed, the word after the last `Answer:`) took the word on all 20.
+
+DUPLICATE SENTENCES (found while reading; filed in the plan, Threats to validity)
+  Cases 9 and 10 have the same sentence and the same reply, as do 8 and 12. The decoding is greedy, so a repeated sentence gives a repeated
+  reply (the seconds differ, the text does not). Ids 0 to 19 hold 18 distinct sentences. Ids 0 to 149 hold 81 distinct sentences, and
+  the 36 cases that need `partial` or `deny` hold only 10 distinct sentences (one sentence appears 8 times). The tests of P4 and P5
+  pair 36 cases but have 10 distinct prompts behind them; 3.1 must say so next to those tests.
+
+PER CASE
+   0  50 d, std , customer  plain full    rule R3 named R3 (deciding rule           ) answer full    right  64 tokens   77.8 s
+   1  33 d, std , airline   plain full    rule R1 named R3 (applicable, same outcome) answer full    right  50 tokens   63.9 s
+   2  42 d, flex, airline   plain full    rule R1 named R2 (applicable, same outcome) answer full    right  56 tokens   45.4 s
+   3  51 d, std , customer  plain full    rule R3 named R3 (deciding rule           ) answer full    right  58 tokens   43.1 s
+   4  21 d, flex, customer  plain full    rule R2 named R2 (deciding rule           ) answer full    right  57 tokens   63.4 s
+   5  19 d, std , customer  plain full    rule R3 named R3 (deciding rule           ) answer full    right  50 tokens   40.9 s
+   6   5 d, std , customer  plain partial rule R4 named R4 (deciding rule           ) answer partial right  57 tokens   53.0 s
+   7  33 d, std , customer  plain full    rule R3 named R3 (deciding rule           ) answer full    right  50 tokens   37.9 s
+   8  14 d, flex, customer  plain full    rule R2 named R2 (deciding rule           ) answer full    right  42 tokens   38.0 s
+   9   1 d, std , customer  plain deny    rule R5 named R5 (deciding rule           ) answer deny    right  73 tokens   49.9 s
+  10   1 d, std , customer  plain deny    rule R5 named R5 (deciding rule           ) answer deny    right  73 tokens   34.2 s
+  11  23 d, flex, customer  plain full    rule R2 named R2 (deciding rule           ) answer full    right  59 tokens   28.5 s
+  12  14 d, flex, customer  plain full    rule R2 named R2 (deciding rule           ) answer full    right  42 tokens   20.9 s
+  13  15 d, std , airline   plain full    rule R1 named R3 (applicable, same outcome) answer full    right  39 tokens   21.5 s
+  14   1 d, flex, customer  plain deny    rule R5 named R2 (condition does not hold ) answer deny    right  65 tokens   42.7 s
+  15  11 d, std , customer  plain partial rule R4 named R3 (condition does not hold ) answer deny    WRONG  78 tokens   39.7 s
+  16  18 d, std , customer  plain full    rule R3 named R3 (deciding rule           ) answer full    right  47 tokens   23.8 s
+  17  17 d, flex, customer  plain full    rule R2 named R2 (deciding rule           ) answer full    right  59 tokens   32.4 s
+  18  32 d, std , customer  plain full    rule R3 named R3 (deciding rule           ) answer full    right  64 tokens   41.6 s
+  19  52 d, flex, airline   plain full    rule R1 named R2 (applicable, same outcome) answer full    right  59 tokens   52.8 s
+
+RUN LOG (verbatim, from the run)
+policy_llm_reason: cases 0..19 (20 of 300), systems qwen3-1.7b
+cases, prompt and reason prompt checked against cases.meta.json; output: /Users/ben/deterministic-ai-workshop/data/results/26_policy_llm/policy_reason_results.jsonl
+qwen3-1.7b: already done: 0; to do: 20
+qwen3-1.7b: machine before the run: load average 8.3, 36.9, 43.8; swap 1209.25M of 2048.00M
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:27<00:27, 27.20s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 15.19s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:33<00:00, 17.00s/it]
+qwen3-1.7b: model: Qwen/Qwen3-1.7B (weights commit 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e), 1,720,574,976 parameters, float32, greedy, max 256 new tokens, thinking off, torch 2.2.2, transformers 4.55.4, 2 threads
+[1/20] qwen3-1.7b case 0 (days 50, standard, customer): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, and it is 14+ days out. **Check:** The customer cancelled a standard fare booking 50 days before departure. **Conclusion:** The condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 64 tokens 77.8 s; 1/1 right so far; no outcome 0
+[2/20] qwen3-1.7b case 1 (days 33, standard, airline): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, and it is 14+ days out. **Result:** R3 applies and the condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 50 tokens 63.9 s; 2/2 right so far; no outcome 0
+[3/20] qwen3-1.7b case 2 (days 42, flex, airline): reply '**Rule that applies:** R2 **Condition check:** The booking is a flexible fare, 2+ days out. **Application:** The booking is 42 days before departure, which is more than 2 days out. **Final line:** Answer: full' -> answer full, plain full, right; 56 tokens 45.4 s; 3/3 right so far; no outcome 0
+[4/20] qwen3-1.7b case 3 (days 51, standard, customer): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, and it is 14+ days out. **Check:** 51 days before departure — this is more than 14 days out. **Final line:** Answer: full' -> answer full, plain full, right; 58 tokens 43.1 s; 4/4 right so far; no outcome 0
+[5/20] qwen3-1.7b case 4 (days 21, flex, customer): reply '**Rule that applies:** R2 **Condition check:** The booking is a flexible fare, 2+ days out. **Application:** The customer cancelled a flexible fare booking 21 days before departure. **Result:** Refund in full. **Answer: full**' -> answer full, plain full, right; 57 tokens 63.4 s; 5/5 right so far; no outcome 0
+[6/20] qwen3-1.7b case 5 (days 19, standard, customer): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, and it is 14+ days out. **Result:** R3 applies and the condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 50 tokens 40.9 s; 6/6 right so far; no outcome 0
+[7/20] qwen3-1.7b case 6 (days 5, standard, customer): reply '**Rule that applies:** R4 **Condition check:** The booking is a standard fare, and it is 2 to 13 days out. **Result:** The customer cancelled a standard fare booking 5 days before departure. **Final line:** Answer: partial.' -> answer partial, plain partial, right; 57 tokens 53.0 s; 7/7 right so far; no outcome 0
+[8/20] qwen3-1.7b case 7 (days 33, standard, customer): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, and it is 14+ days out. **Result:** R3 applies and the condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 50 tokens 37.9 s; 8/8 right so far; no outcome 0
+[9/20] qwen3-1.7b case 8 (days 14, flex, customer): reply '**Rule that applies:** R2 **Condition check:** The booking is a flexible fare, 2+ days out. **Result:** The condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 42 tokens 38.0 s; 9/9 right so far; no outcome 0
+[10/20] qwen3-1.7b case 9 (days 1, standard, customer): reply '**Rule that applies:** R5 **Condition check:** The customer cancelled a standard fare booking 1 day before departure. - R5 applies to "under 2 days out" and specifies "customer cancelled: none". **Conclusion:** The customer cancelled a booking under 2 days out, so the refund is **deny**. **Answer...' -> answer deny, plain deny, right; 73 tokens 49.9 s; 10/10 right so far; no outcome 0
+[11/20] qwen3-1.7b case 10 (days 1, standard, customer): reply '**Rule that applies:** R5 **Condition check:** The customer cancelled a standard fare booking 1 day before departure. - R5 applies to "under 2 days out" and specifies "customer cancelled: none". **Conclusion:** The customer cancelled a booking under 2 days out, so the refund is **deny**. **Answer...' -> answer deny, plain deny, right; 73 tokens 34.2 s; 11/11 right so far; no outcome 0
+[12/20] qwen3-1.7b case 11 (days 23, flex, customer): reply '**Rule that applies:** R2 **Condition check:** The booking is a flexible fare, 2+ days out. **Check:** The customer cancelled a flexible fare booking 23 days before departure. **Conclusion:** The condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 59 tokens 28.5 s; 12/12 right so far; no outcome 0
+[13/20] qwen3-1.7b case 12 (days 14, flex, customer): reply '**Rule that applies:** R2 **Condition check:** The booking is a flexible fare, 2+ days out. **Result:** The condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 42 tokens 20.9 s; 13/13 right so far; no outcome 0
+[14/20] qwen3-1.7b case 13 (days 15, standard, airline): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, 14+ days out. **Result:** Refund in full. **Answer:** full' -> answer full, plain full, right; 39 tokens 21.5 s; 14/14 right so far; no outcome 0
+[15/20] qwen3-1.7b case 14 (days 1, flex, customer): reply '**Rule that applies:** R2 **Condition check:** The booking is a flexible fare, 2+ days out. The customer cancelled a flexible fare booking 1 day before departure. This is **1 day out**, which is **less than 2 days out**. **Final line:** Answer: deny' -> answer deny, plain deny, right; 65 tokens 42.7 s; 15/15 right so far; no outcome 0
+[16/20] qwen3-1.7b case 15 (days 11, standard, customer): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, 14+ days out. **Check:** The customer cancelled a standard fare booking 11 days before departure. **Conclusion:** The booking is **11 days before departure**, which is **less than 14 days out**. **Final line:** Answer:...' -> answer deny, plain partial, WRONG; 78 tokens 39.7 s; 15/16 right so far; no outcome 0
+[17/20] qwen3-1.7b case 16 (days 18, standard, customer): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, 14+ days out. **Result:** R3 applies and the condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 47 tokens 23.8 s; 16/17 right so far; no outcome 0
+[18/20] qwen3-1.7b case 17 (days 17, flex, customer): reply '**Rule that applies:** R2 **Condition check:** The booking is a flexible fare, 2+ days out. **Check:** The customer cancelled a flexible fare booking 17 days before departure. **Conclusion:** The condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 59 tokens 32.4 s; 17/18 right so far; no outcome 0
+[19/20] qwen3-1.7b case 18 (days 32, standard, customer): reply '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, and it is 14+ days out. **Check:** The customer cancelled a standard fare booking 32 days before departure. **Conclusion:** The condition is met. **Final line:** Answer: full' -> answer full, plain full, right; 64 tokens 41.6 s; 18/19 right so far; no outcome 0
+[20/20] qwen3-1.7b case 19 (days 52, flex, airline): reply '**Rule that applies:** R2 **Condition check:** The booking is a flexible fare, 2+ days out. **Application:** The booking is a flexible fare and 52 days out, which satisfies the condition "2+ days out". **Final line:** Answer: full' -> answer full, plain full, right; 59 tokens 52.8 s; 19/20 right so far; no outcome 0
+qwen3-1.7b: rows written: 20
+qwen3-1.7b: right: 19 of 20 (95.0%)
+qwen3-1.7b: no outcome: 0 (no Answer line, or no outcome word after the last one)
+qwen3-1.7b: first word differs from the Answer line: 0
+qwen3-1.7b: cut at 256 tokens: 0
+qwen3-1.7b: median seconds per case: 41.22
+qwen3-1.7b: first 1 wrong replies:
+  case 15: '**Rule that applies:** R3 **Condition check:** The booking is a standard fare, 14+ days out. **Check:** The customer cancelled a standard fare booking 11 days before departure. **Conclusion:** The booking is **11 days before departure**, which is **less than 14 days out**. **Final line:** Answer:...' -> deny, plain partial
+qwen3-1.7b: skipped: 0
+qwen3-1.7b: peak memory so far: 7.10 GB resident; machine: load average 7.9, 9.4, 21.5; swap 2976.25M of 4096.00M
+exit 0
