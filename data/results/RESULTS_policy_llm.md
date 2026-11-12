@@ -208,19 +208,19 @@ How they were picked. The wrong replies of a model are grouped by what the case 
 
 ## Hosted models (task 3.2, a partial run)
 
-Rows: the lines of `policy_llm_results.jsonl` with `"provider": "openrouter"`, 278 rows for 9 models, each row checked as the Qwen rows are. **Each model has its own n**: the daily limit of the request client stopped the run part-way, so the models saw different case ids. They are not pooled with the Qwen rows and not with each other, and no test between hosted models is made. The last three columns give the two Qwen models and the always-`full` rule on the same case ids as that model, which is the only like-for-like reading here.
+Rows: the lines of `policy_llm_results.jsonl` with `"provider": "openrouter"`, 1213 rows for 9 models, each row checked as the Qwen rows are. **Each model has its own n**: the daily limit of the request client stopped the run part-way, so the models saw different case ids. They are not pooled with the Qwen rows and not with each other, and no test between hosted models is made. The last three columns give the two Qwen models and the always-`full` rule on the same case ids as that model, which is the only like-for-like reading here.
 
 | Model | n | Right | Accuracy | Wilson 95% | No outcome | Case ids | Right where `full` is not required | Qwen3-0.6B same ids | Qwen3-1.7B same ids | Always `full` same ids |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `cohere/north-mini-code:free` | 33 | 33 | 100.0% | 89.6 to 100.0 | 0 | 0 to 32 | 8 of 8 (100.0%) | 25 of 33 | 25 of 33 | 25 of 33 |
-| `dots-studio/dots-3-note-preview:free` | 32 | 32 | 100.0% | 89.3 to 100.0 | 0 | 0 to 32 (1 missing: 26) | 8 of 8 (100.0%) | 24 of 32 | 24 of 32 | 24 of 32 |
-| `liquid/lfm-2.5-2.6b:free` | 33 | 33 | 100.0% | 89.6 to 100.0 | 0 | 0 to 32 | 8 of 8 (100.0%) | 25 of 33 | 25 of 33 | 25 of 33 |
-| `liquid/lfm-3-1.7b:free` | 33 | 33 | 100.0% | 89.6 to 100.0 | 0 | 0 to 32 | 8 of 8 (100.0%) | 25 of 33 | 25 of 33 | 25 of 33 |
-| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | 33 | 33 | 100.0% | 89.6 to 100.0 | 0 | 0 to 32 | 8 of 8 (100.0%) | 25 of 33 | 25 of 33 | 25 of 33 |
-| `nvidia/nemotron-3-ultra-550b-a55b:free` | 33 | 9 | 27.3% | 15.1 to 44.2 | 24 (24 empty) | 0 to 32 | 2 of 8 (25.0%) | 25 of 33 | 25 of 33 | 25 of 33 |
-| `nvidia/nemotron-3.5-lightning:free` | 33 | 33 | 100.0% | 89.6 to 100.0 | 0 | 0 to 32 | 8 of 8 (100.0%) | 25 of 33 | 25 of 33 | 25 of 33 |
-| `nvidia/nemotron-3.5-super-vl:free` | 15 | 15 | 100.0% | 79.6 to 100.0 | 0 | 0 to 16 (2 missing: 7, 13) | 5 of 5 (100.0%) | 10 of 15 | 10 of 15 | 10 of 15 |
-| `recursive/flint-v1.0:free` | 33 | 33 | 100.0% | 89.6 to 100.0 | 0 | 0 to 32 | 8 of 8 (100.0%) | 25 of 33 | 25 of 33 | 25 of 33 |
+| `cohere/north-mini-code:free` | 135 | 135 | 100.0% | 97.2 to 100.0 | 0 | 0 to 134 | 31 of 31 (100.0%) | 104 of 135 | 105 of 135 | 104 of 135 |
+| `dots-studio/dots-3-note-preview:free` | 134 | 134 | 100.0% | 97.2 to 100.0 | 0 | 0 to 134 (1 missing: 72) | 31 of 31 (100.0%) | 103 of 134 | 104 of 134 | 103 of 134 |
+| `liquid/lfm-2.5-2.6b:free` | 134 | 128 | 95.5% | 90.6 to 97.9 | 0 | 0 to 134 (1 missing: 127) | 24 of 30 (80.0%) | 104 of 134 | 105 of 134 | 104 of 134 |
+| `liquid/lfm-3-1.7b:free` | 135 | 135 | 100.0% | 97.2 to 100.0 | 0 | 0 to 134 | 31 of 31 (100.0%) | 104 of 135 | 105 of 135 | 104 of 135 |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | 135 | 135 | 100.0% | 97.2 to 100.0 | 0 | 0 to 134 | 31 of 31 (100.0%) | 104 of 135 | 105 of 135 | 104 of 135 |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | 135 | 111 | 82.2% | 74.9 to 87.8 | 24 (24 empty) | 0 to 134 | 25 of 31 (80.6%) | 104 of 135 | 105 of 135 | 104 of 135 |
+| `nvidia/nemotron-3.5-lightning:free` | 135 | 135 | 100.0% | 97.2 to 100.0 | 0 | 0 to 134 | 31 of 31 (100.0%) | 104 of 135 | 105 of 135 | 104 of 135 |
+| `nvidia/nemotron-3.5-super-vl:free` | 135 | 135 | 100.0% | 97.2 to 100.0 | 0 | 0 to 134 | 31 of 31 (100.0%) | 104 of 135 | 105 of 135 | 104 of 135 |
+| `recursive/flint-v1.0:free` | 135 | 135 | 100.0% | 97.2 to 100.0 | 0 | 0 to 134 | 31 of 31 (100.0%) | 104 of 135 | 105 of 135 | 104 of 135 |
 
 A reply with no outcome word is an error of kind "no outcome" by the plan's rule. For a hosted model an empty reply is the service's answer (the text came back empty), not a misreading of the policy; the table counts them apart.
 
