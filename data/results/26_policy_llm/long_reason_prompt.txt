@@ -1,0 +1,55 @@
+A travel company decides refunds for bookings with these rules. The rules are in priority order: when more than one rule fits a case, the first one listed decides.
+- G0.0.0: fare class 0, 0 to 1 days before departure, standard fare: deny
+- G0.0.1: fare class 0, 0 to 1 days before departure, flexible fare: full
+- G0.1.0: fare class 0, 2 to 6 days before departure, standard fare: deny
+- G0.1.1: fare class 0, 2 to 6 days before departure, flexible fare: partial
+- G0.2.0: fare class 0, 7 to 13 days before departure, standard fare: partial
+- G0.2.1: fare class 0, 7 to 13 days before departure, flexible fare: full
+- G0.3.0: fare class 0, 14 to 365 days before departure, standard fare: deny
+- G0.3.1: fare class 0, 14 to 365 days before departure, flexible fare: deny
+- G1.0.0: fare class 1, 0 to 1 days before departure, standard fare: deny
+- G1.0.1: fare class 1, 0 to 1 days before departure, flexible fare: partial
+- G1.1.0: fare class 1, 2 to 6 days before departure, standard fare: deny
+- G1.1.1: fare class 1, 2 to 6 days before departure, flexible fare: partial
+- G1.2.0: fare class 1, 7 to 13 days before departure, standard fare: full
+- G1.2.1: fare class 1, 7 to 13 days before departure, flexible fare: partial
+- G1.3.0: fare class 1, 14 to 365 days before departure, standard fare: partial
+- G1.3.1: fare class 1, 14 to 365 days before departure, flexible fare: partial
+- G2.0.0: fare class 2, 0 to 1 days before departure, standard fare: full
+- G2.0.1: fare class 2, 0 to 1 days before departure, flexible fare: deny
+- G2.1.0: fare class 2, 2 to 6 days before departure, standard fare: full
+- G2.1.1: fare class 2, 2 to 6 days before departure, flexible fare: full
+- G2.2.0: fare class 2, 7 to 13 days before departure, standard fare: full
+- G2.2.1: fare class 2, 7 to 13 days before departure, flexible fare: full
+- G2.3.0: fare class 2, 14 to 365 days before departure, standard fare: partial
+- G2.3.1: fare class 2, 14 to 365 days before departure, flexible fare: full
+- G3.0.0: fare class 3, 0 to 1 days before departure, standard fare: deny
+- G3.0.1: fare class 3, 0 to 1 days before departure, flexible fare: partial
+- G3.1.0: fare class 3, 2 to 6 days before departure, standard fare: deny
+- G3.1.1: fare class 3, 2 to 6 days before departure, flexible fare: partial
+- G3.2.0: fare class 3, 7 to 13 days before departure, standard fare: deny
+- G3.2.1: fare class 3, 7 to 13 days before departure, flexible fare: partial
+- G3.3.0: fare class 3, 14 to 365 days before departure, standard fare: partial
+- G3.3.1: fare class 3, 14 to 365 days before departure, flexible fare: full
+- G4.0.0: fare class 4, 0 to 1 days before departure, standard fare: full
+- G4.0.1: fare class 4, 0 to 1 days before departure, flexible fare: partial
+- G4.1.0: fare class 4, 2 to 6 days before departure, standard fare: partial
+- G4.1.1: fare class 4, 2 to 6 days before departure, flexible fare: partial
+- G4.2.0: fare class 4, 7 to 13 days before departure, standard fare: partial
+- G4.2.1: fare class 4, 7 to 13 days before departure, flexible fare: full
+- G4.3.0: fare class 4, 14 to 365 days before departure, standard fare: deny
+- G4.3.1: fare class 4, 14 to 365 days before departure, flexible fare: full
+- G5.0.0: fare class 5, 0 to 1 days before departure, standard fare: deny
+- G5.0.1: fare class 5, 0 to 1 days before departure, flexible fare: partial
+- G5.1.0: fare class 5, 2 to 6 days before departure, standard fare: deny
+- G5.1.1: fare class 5, 2 to 6 days before departure, flexible fare: partial
+- G5.2.0: fare class 5, 7 to 13 days before departure, standard fare: deny
+- G5.2.1: fare class 5, 7 to 13 days before departure, flexible fare: deny
+- G5.3.0: fare class 5, 14 to 365 days before departure, standard fare: deny
+- G5.3.1: fare class 5, 14 to 365 days before departure, flexible fare: full
+- G49: fare class 5, 0 days before departure, standard fare, loyalty tier 3, channel 0, region 7, claim of 2000: full
+Outcomes: full is a full refund, partial is half the fare, deny is no refund.
+
+{case}
+
+First name the rule that applies and check its condition against the case. Then write the final line as: Answer: full, partial or deny.
