@@ -1,0 +1,75 @@
+{
+  "inputs": {
+    "tokens_in_per_1000": 8185.000000000001,
+    "tokens_out_per_1000": 425.0,
+    "llm_only_in_per_1000": 95160.0,
+    "llm_only_out_per_1000": 5000,
+    "escalation": 0.085,
+    "slow_s": 11.4839809644036,
+    "encoder_s": 0.03064892115071416
+  },
+  "assumptions": {
+    "hardware_usd": 1000.0,
+    "years": 3.0,
+    "watts": 30.0,
+    "usd_per_kwh": 0.3,
+    "hours_per_month": 720.0
+  },
+  "prices": {
+    "gpt-5-nano": {
+      "in": 0.05,
+      "out": 0.4
+    },
+    "claude-haiku-5.5": {
+      "in": 0.1,
+      "out": 0.5
+    }
+  },
+  "rows": [
+    {
+      "case": "Baseline (measured inputs)",
+      "local_usd": 13.158640242475796,
+      "local_cpu_hours": 279.6631397569501,
+      "hosted_usd": 0.57925,
+      "capacity_per_month": 2574525.912230472,
+      "break_even_per_month": 58484696.20021166,
+      "break_even_within_capacity": false
+    },
+    {
+      "case": "Slow tier twice as fast",
+      "local_usd": 6.779609758378949,
+      "local_cpu_hours": 144.0883644827409,
+      "hosted_usd": 0.57925,
+      "capacity_per_month": 4996933.670423073,
+      "break_even_per_month": 58484696.20021166,
+      "break_even_within_capacity": false
+    },
+    {
+      "case": "Encoder settles 70%, not 91.5%",
+      "local_usd": 45.429029750259836,
+      "local_cpu_hours": 965.5120029088316,
+      "hosted_usd": 2.0444117647058824,
+      "capacity_per_month": 745718.3316528753,
+      "break_even_per_month": 16570663.923393304,
+      "break_even_within_capacity": false
+    },
+    {
+      "case": "Hosted price halves",
+      "local_usd": 13.158640242475796,
+      "local_cpu_hours": 279.6631397569501,
+      "hosted_usd": 0.289625,
+      "capacity_per_month": 2574525.912230472,
+      "break_even_per_month": 116969392.40042332,
+      "break_even_within_capacity": false
+    }
+  ],
+  "hosted_usd_per_million": {
+    "gpt-5-nano": 0.57925,
+    "claude-haiku-5.5": 1.0310000000000001
+  },
+  "hosted_llm_only_usd_per_million": {
+    "gpt-5-nano": 6.758,
+    "claude-haiku-5.5": 12.016
+  },
+  "required_slow_seconds_vs_nano": 0.16082782627829265
+}
