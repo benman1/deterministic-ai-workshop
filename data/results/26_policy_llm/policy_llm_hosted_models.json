@@ -1,16 +1,16 @@
 {
-  "date": "2026-11-11",
+  "date": "2026-11-12",
   "daily_limit": 950,
   "models": {
     "cohere/north-mini-code:free": {
-      "n": 33,
-      "right": 33,
+      "n": 135,
+      "right": 135,
       "state": "ran",
       "reason": null
     },
     "dots-studio/dots-3-note-preview:free": {
-      "n": 32,
-      "right": 32,
+      "n": 134,
+      "right": 134,
       "state": "ran",
       "reason": null
     },
@@ -27,44 +27,44 @@
       "reason": "benched after 3 failed calls in a row; last was HTTP 429 (rate_limited): Provider returned error"
     },
     "liquid/lfm-2.5-2.6b:free": {
-      "n": 33,
-      "right": 33,
+      "n": 134,
+      "right": 128,
       "state": "ran",
       "reason": null
     },
     "liquid/lfm-3-1.7b:free": {
-      "n": 33,
-      "right": 33,
+      "n": 135,
+      "right": 135,
       "state": "ran",
       "reason": null
     },
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
-      "n": 33,
-      "right": 33,
+      "n": 135,
+      "right": 135,
       "state": "ran",
       "reason": null
     },
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "n": 33,
-      "right": 9,
+      "n": 135,
+      "right": 111,
       "state": "ran",
       "reason": null
     },
     "nvidia/nemotron-3.5-lightning:free": {
-      "n": 33,
-      "right": 33,
+      "n": 135,
+      "right": 135,
       "state": "ran",
       "reason": null
     },
     "nvidia/nemotron-3.5-super-vl:free": {
-      "n": 15,
-      "right": 15,
+      "n": 135,
+      "right": 135,
       "state": "ran",
-      "reason": "benched after 3 failed calls in a row; last was HTTP 0 (timeout): timeout"
+      "reason": null
     },
     "recursive/flint-v1.0:free": {
-      "n": 33,
-      "right": 33,
+      "n": 135,
+      "right": 135,
       "state": "ran",
       "reason": null
     },
