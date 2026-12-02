@@ -63,8 +63,9 @@ for a, label in names.items():
     rows.append((label, "fine-tuned bge-small + head", r["acc"], r["wilson_lo"], r["wilson_hi"], r["macro_f1"], r["ece"]))
 r = R("teacher"); ok["teacher"] = LG("teacher").argmax(1) == yte
 rows.append(("the teacher itself, trained on the 2,000 gold messages", "fine-tuned bge-base + head", r["acc"], r["wilson_lo"], r["wilson_hi"], r["macro_f1"], r["ece"]))
-print(f"{'labels the student trained on':<52}{'student':<42}{'accuracy [Wilson 95%]':<26}{'macro-F1':>9}{'ECE':>7}")
-for name, st, acc, lo, hi, f1, e in rows: print(f"{name:<52}{st:<42}{acc:.3f} [{lo:.3f}, {hi:.3f}]   {f1:>8.3f}{e:>7.3f}")"""))
+rows_all = list(rows)
+print(f"{'labels the student trained on':<54}{'student':<42}{'accuracy [Wilson 95%]':<26}{'macro-F1':>9}{'ECE':>7}")
+for name, st, acc, lo, hi, f1, e in rows: print(f"{name:<54}{st:<42}{acc:.3f} [{lo:.3f}, {hi:.3f}]   {f1:>8.3f}{e:>7.3f}")"""))
 
 new.append(CODE("""def mc(a, b, la, lb):
     n10, n01, p = de.mcnemar(a, b); print(f"{la} vs {lb}: only first right {n10}, only second right {n01}, exact McNemar p = {p:.3g}")
@@ -117,7 +118,17 @@ for a in ("gold", "soft"):
     print(f"  int8 minus fp32 {r['diff_int8_minus_fp32']:+.4f}; only fp32 right {d['only_fp32_right']}, only int8 right {d['only_int8_right']}, McNemar p = {d['p']:.3g}; same label on {r['agreement']:.1%}")
     print(f"  file {r['fp32_mb']:.0f} MB -> {r['int8_mb']:.0f} MB | batch 1 median {r['fp32_batch1_ms']['median']:.1f} -> {r['int8_batch1_ms']['median']:.1f} ms (p95 {r['fp32_batch1_ms']['p95']:.1f} -> {r['int8_batch1_ms']['p95']:.1f}) | batch 32 {r['fp32_batch32_msgs_per_s']:.0f} -> {r['int8_batch32_msgs_per_s']:.0f} messages per second | load average at run {r['load_avg'][0]:.1f}")
     cpu_h = MILLION * (r['int8_batch1_ms']['median'] / 1000) / 3600
-    print(f"  CPU cost per million decisions at batch 1 (cost_sheet assumptions): ${cpu_h * cpu_usd_h:,.2f} ({cpu_h:,.0f} CPU hours)")"""))
+    print(f"  CPU cost per million decisions at batch 1 (cost_sheet assumptions): ${cpu_h * cpu_usd_h:,.2f} ({cpu_h:,.1f} CPU hours)")"""))
+
+new.append(CODE("""import matplotlib.pyplot as plt
+order = [(r[0] + " | " + r[1].replace("frozen embeddings + logistic regression", "frozen+LR").replace("fine-tuned ", ""), r[2], r[3], r[4]) for r in rows_all]
+fig, ax = plt.subplots(figsize=(10, 4.4))
+ys = np.arange(len(order))[::-1]
+for y_, (n, a, lo, hi) in zip(ys, order):
+    ax.errorbar(a, y_, xerr=[[a - lo], [hi - a]], fmt="o", color="#1f5f99", capsize=3)
+ax.set_yticks(ys); ax.set_yticklabels([o[0] for o in order], fontsize=8); ax.set_xlabel("test accuracy, 3,080 messages (Wilson 95% interval)", fontsize=9)
+ax.axvline(order[0][1], color="grey", lw=0.6, ls=":"); ax.grid(axis="x", alpha=0.3); plt.tight_layout()
+plt.savefig(REC / "part2_accuracy.png", dpi=150); plt.show()"""))
 
 takeaways = Path("part2_takeaways.md")
 if takeaways.exists():
