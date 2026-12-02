@@ -1,0 +1,154 @@
+gold 2000, validation 500, pool 7503, test 3080, classes 77
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[gold] BAAI/bge-small-en-v1.5: 33M parameters, 2000 examples, 8 epochs, 504 steps, lr 0.0001 (head 0.003), hard labels, threads 4
+[gold]   step 25/504 loss 4.252 (1.39 s/step)
+[gold]   step 50/504 loss 3.426 (1.32 s/step)
+[gold] epoch 1/8: loss 3.914, 83 s, val acc 0.474, peak RSS 2000 MB
+[gold]   step 75/504 loss 2.015 (1.28 s/step)
+[gold]   step 100/504 loss 1.424 (1.30 s/step)
+[gold]   step 125/504 loss 1.090 (1.29 s/step)
+[gold] epoch 2/8: loss 1.705, 81 s, val acc 0.786, peak RSS 2000 MB
+[gold]   step 150/504 loss 0.753 (1.26 s/step)
+[gold]   step 175/504 loss 0.464 (1.28 s/step)
+[gold] epoch 3/8: loss 0.708, 81 s, val acc 0.856, peak RSS 2000 MB
+[gold]   step 200/504 loss 0.422 (1.30 s/step)
+[gold]   step 225/504 loss 0.424 (1.24 s/step)
+[gold]   step 250/504 loss 0.208 (1.21 s/step)
+[gold] epoch 4/8: loss 0.337, 76 s, val acc 0.868, peak RSS 2000 MB
+[gold]   step 275/504 loss 0.120 (1.21 s/step)
+[gold]   step 300/504 loss 0.122 (1.20 s/step)
+[gold] epoch 5/8: loss 0.168, 76 s, val acc 0.890, peak RSS 2000 MB
+[gold]   step 325/504 loss 0.121 (1.29 s/step)
+[gold]   step 350/504 loss 0.153 (1.26 s/step)
+[gold]   step 375/504 loss 0.083 (1.24 s/step)
+[gold] epoch 6/8: loss 0.089, 77 s, val acc 0.886, peak RSS 2000 MB
+[gold]   step 400/504 loss 0.043 (1.26 s/step)
+[gold]   step 425/504 loss 0.032 (1.22 s/step)
+[gold] epoch 7/8: loss 0.051, 76 s, val acc 0.886, peak RSS 2000 MB
+[gold]   step 450/504 loss 0.040 (1.21 s/step)
+[gold]   step 475/504 loss 0.037 (1.21 s/step)
+[gold]   step 500/504 loss 0.037 (1.23 s/step)
+[gold] epoch 8/8: loss 0.036, 77 s, val acc 0.882, peak RSS 2000 MB
+ARM gold: test accuracy 0.887 (Wilson 0.876 to 0.898), macro-F1 0.887, ECE 0.019, trained in 10.8 min
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[haiku] BAAI/bge-small-en-v1.5: 33M parameters, 1999 examples, 8 epochs, 504 steps, lr 0.0001 (head 0.003), hard labels, threads 4
+[haiku]   step 25/504 loss 4.269 (1.37 s/step)
+[haiku]   step 50/504 loss 3.437 (1.59 s/step)
+[haiku] epoch 1/8: loss 3.893, 95 s, val acc 0.380, peak RSS 2040 MB
+[haiku]   step 75/504 loss 1.840 (1.24 s/step)
+[haiku]   step 100/504 loss 1.415 (1.24 s/step)
+[haiku]   step 125/504 loss 1.047 (1.22 s/step)
+[haiku] epoch 2/8: loss 1.698, 76 s, val acc 0.696, peak RSS 2040 MB
+[haiku]   step 150/504 loss 0.573 (1.22 s/step)
+[haiku]   step 175/504 loss 0.457 (1.22 s/step)
+[haiku] epoch 3/8: loss 0.667, 77 s, val acc 0.804, peak RSS 2040 MB
+[haiku]   step 200/504 loss 0.314 (1.08 s/step)
+[haiku]   step 225/504 loss 0.243 (1.16 s/step)
+[haiku]   step 250/504 loss 0.252 (1.17 s/step)
+[haiku] epoch 4/8: loss 0.303, 73 s, val acc 0.790, peak RSS 2040 MB
+[haiku]   step 275/504 loss 0.189 (1.19 s/step)
+[haiku]   step 300/504 loss 0.118 (1.20 s/step)
+[haiku] epoch 5/8: loss 0.148, 76 s, val acc 0.812, peak RSS 2040 MB
+[haiku]   step 325/504 loss 0.130 (1.23 s/step)
+[haiku]   step 350/504 loss 0.089 (1.20 s/step)
+[haiku]   step 375/504 loss 0.116 (1.21 s/step)
+[haiku] epoch 6/8: loss 0.079, 76 s, val acc 0.806, peak RSS 2040 MB
+[haiku]   step 400/504 loss 0.029 (1.27 s/step)
+[haiku]   step 425/504 loss 0.140 (1.24 s/step)
+[haiku] epoch 7/8: loss 0.047, 76 s, val acc 0.804, peak RSS 2040 MB
+[haiku]   step 450/504 loss 0.029 (1.22 s/step)
+[haiku]   step 475/504 loss 0.031 (1.20 s/step)
+[haiku]   step 500/504 loss 0.031 (1.19 s/step)
+[haiku] epoch 8/8: loss 0.034, 75 s, val acc 0.804, peak RSS 2040 MB
+ARM haiku: test accuracy 0.797 (Wilson 0.783 to 0.811), macro-F1 0.789, ECE 0.121, trained in 10.8 min
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[larger_llm] BAAI/bge-small-en-v1.5: 33M parameters, 2000 examples, 8 epochs, 504 steps, lr 0.0001 (head 0.003), hard labels, threads 4
+[larger_llm]   step 25/504 loss 4.240 (1.26 s/step)
+[larger_llm]   step 50/504 loss 3.395 (1.22 s/step)
+[larger_llm] epoch 1/8: loss 3.901, 76 s, val acc 0.452, peak RSS 2040 MB
+[larger_llm]   step 75/504 loss 1.874 (1.17 s/step)
+[larger_llm]   step 100/504 loss 1.377 (1.21 s/step)
+[larger_llm]   step 125/504 loss 1.152 (1.21 s/step)
+[larger_llm] epoch 2/8: loss 1.658, 76 s, val acc 0.740, peak RSS 2040 MB
+[larger_llm]   step 150/504 loss 0.504 (1.17 s/step)
+[larger_llm]   step 175/504 loss 0.438 (1.20 s/step)
+[larger_llm] epoch 3/8: loss 0.618, 76 s, val acc 0.814, peak RSS 2040 MB
+[larger_llm]   step 200/504 loss 0.276 (1.28 s/step)
+[larger_llm]   step 225/504 loss 0.258 (1.24 s/step)
+[larger_llm]   step 250/504 loss 0.118 (1.19 s/step)
+[larger_llm] epoch 4/8: loss 0.255, 75 s, val acc 0.840, peak RSS 2040 MB
+[larger_llm]   step 275/504 loss 0.174 (1.21 s/step)
+[larger_llm]   step 300/504 loss 0.095 (1.19 s/step)
+[larger_llm] epoch 5/8: loss 0.118, 76 s, val acc 0.840, peak RSS 2040 MB
+[larger_llm]   step 325/504 loss 0.090 (1.18 s/step)
+[larger_llm]   step 350/504 loss 0.040 (1.17 s/step)
+[larger_llm]   step 375/504 loss 0.042 (1.18 s/step)
+[larger_llm] epoch 6/8: loss 0.060, 74 s, val acc 0.840, peak RSS 2040 MB
+[larger_llm]   step 400/504 loss 0.028 (1.24 s/step)
+[larger_llm]   step 425/504 loss 0.022 (1.21 s/step)
+[larger_llm] epoch 7/8: loss 0.033, 75 s, val acc 0.846, peak RSS 2040 MB
+[larger_llm]   step 450/504 loss 0.022 (1.21 s/step)
+[larger_llm]   step 475/504 loss 0.026 (1.17 s/step)
+[larger_llm]   step 500/504 loss 0.029 (1.19 s/step)
+[larger_llm] epoch 8/8: loss 0.025, 75 s, val acc 0.846, peak RSS 2040 MB
+ARM larger_llm: test accuracy 0.846 (Wilson 0.833 to 0.858), macro-F1 0.842, ECE 0.079, trained in 10.4 min
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-base-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[teacher] BAAI/bge-base-en-v1.5: 110M parameters, 2000 examples, 8 epochs, 504 steps, lr 0.0001 (head 0.003), hard labels, threads 4
+[teacher]   step 25/504 loss 3.820 (4.09 s/step)
+[teacher]   step 50/504 loss 2.080 (3.96 s/step)
+[teacher] epoch 1/8: loss 3.292, 247 s, val acc 0.590, peak RSS 3914 MB
+[teacher]   step 75/504 loss 0.905 (3.87 s/step)
+[teacher]   step 100/504 loss 0.745 (3.95 s/step)
+[teacher]   step 125/504 loss 0.653 (3.90 s/step)
+[teacher] epoch 2/8: loss 0.890, 244 s, val acc 0.856, peak RSS 3914 MB
+[teacher]   step 150/504 loss 0.340 (3.77 s/step)
+[teacher]   step 175/504 loss 0.384 (3.91 s/step)
+[teacher] epoch 3/8: loss 0.313, 246 s, val acc 0.886, peak RSS 3914 MB
+[teacher]   step 200/504 loss 0.078 (4.07 s/step)
+[teacher]   step 225/504 loss 0.384 (4.01 s/step)
+[teacher]   step 250/504 loss 0.059 (3.88 s/step)
+[teacher] epoch 4/8: loss 0.148, 243 s, val acc 0.858, peak RSS 3914 MB
+[teacher]   step 275/504 loss 0.069 (3.89 s/step)
+[teacher]   step 300/504 loss 0.015 (3.80 s/step)
+[teacher] epoch 5/8: loss 0.058, 241 s, val acc 0.882, peak RSS 3914 MB
+[teacher]   step 325/504 loss 0.012 (3.81 s/step)
+[teacher]   step 350/504 loss 0.015 (3.75 s/step)
+[teacher]   step 375/504 loss 0.005 (3.81 s/step)
+[teacher] epoch 6/8: loss 0.023, 238 s, val acc 0.900, peak RSS 3914 MB
+[teacher]   step 400/504 loss 0.005 (3.97 s/step)
+[teacher]   step 425/504 loss 0.006 (3.86 s/step)
+[teacher] epoch 7/8: loss 0.011, 241 s, val acc 0.898, peak RSS 3914 MB
+[teacher]   step 450/504 loss 0.004 (3.87 s/step)
+[teacher]   step 475/504 loss 0.006 (3.82 s/step)
+[teacher]   step 500/504 loss 0.002 (3.82 s/step)
+[teacher] epoch 8/8: loss 0.004, 240 s, val acc 0.902, peak RSS 3914 MB
+teacher labeled 7503 pool messages in 128 s (17.0 ms each); accuracy against the hidden gold labels 0.895
+ARM teacher: test accuracy 0.903 (Wilson 0.892 to 0.913), macro-F1 0.903, ECE 0.050, trained in 33.6 min
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[soft] BAAI/bge-small-en-v1.5: 33M parameters, 7503 examples, 3 epochs, 705 steps, lr 0.0001 (head 0.003), soft labels at T=2.0, threads 4
+[soft]   step 25/705 loss 13.156 (1.19 s/step)
+[soft]   step 50/705 loss 12.039 (1.19 s/step)
+[soft]   step 75/705 loss 9.962 (1.17 s/step)
+[soft]   step 100/705 loss 7.141 (1.17 s/step)
+[soft]   step 125/705 loss 5.559 (1.18 s/step)
+[soft]   step 150/705 loss 4.247 (1.17 s/step)
+[soft]   step 175/705 loss 3.281 (1.16 s/step)
+[soft]   step 200/705 loss 2.770 (1.16 s/step)
+[soft]   step 225/705 loss 2.285 (1.15 s/step)
+[soft] epoch 1/3: loss 7.009, 270 s, val acc 0.868, peak RSS 3914 MB
+[soft]   step 250/705 loss 1.952 (1.21 s/step)
+[soft]   step 275/705 loss 1.555 (1.18 s/step)
+[soft]   step 300/705 loss 1.255 (1.18 s/step)
+[soft]   step 325/705 loss 1.165 (1.19 s/step)
+[soft]   step 350/705 loss 1.272 (1.18 s/step)
+[soft]   step 375/705 loss 1.140 (1.17 s/step)
+[soft]   step 400/705 loss 0.959 (1.16 s/step)
+[soft]   step 425/705 loss 1.019 (1.16 s/step)
+[soft]   step 450/705 loss 0.931 (1.16 s/step)
+[soft] epoch 2/3: loss 1.138, 272 s, val acc 0.896, peak RSS 3914 MB
+[soft]   step 475/705 loss 0.670 (1.10 s/step)
