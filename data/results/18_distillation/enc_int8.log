@@ -1,0 +1,17 @@
+gold: exported fp32 ONNX in 4 s, 134 MB
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+gold: int8 made in 3 s, 34 MB
+gold fp32: accuracy 0.887 (Wilson 0.876 to 0.898), ECE 0.019
+gold int8: accuracy 0.880 (Wilson 0.868 to 0.891), ECE 0.024
+gold: int8 minus fp32 -0.0075; only fp32 right 57, only int8 right 34, McNemar p 0.021; same label on 95.7%
+gold fp32: batch 1 median 6.6 ms (p95 10.1); batch 32 209 messages per second
+gold int8: batch 1 median 5.1 ms (p95 8.0); batch 32 283 messages per second
+soft: exported fp32 ONNX in 3 s, 134 MB
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+soft: int8 made in 3 s, 34 MB
+soft fp32: accuracy 0.893 (Wilson 0.881 to 0.903), ECE 0.052
+soft int8: accuracy 0.888 (Wilson 0.877 to 0.899), ECE 0.052
+soft: int8 minus fp32 -0.0042; only fp32 right 35, only int8 right 22, McNemar p 0.111; same label on 97.1%
+soft fp32: batch 1 median 7.2 ms (p95 12.1); batch 32 210 messages per second
+soft int8: batch 1 median 5.1 ms (p95 7.9); batch 32 288 messages per second
+INT8 DONE
