@@ -62,3 +62,13 @@ One seed. English only. bge-base teacher (bge-large did not fit the server disk)
 | hard (teacher argmax labels, same pool) | 0.894 | 0.894 | 0.894 | 0.894 | 0.034 |
 
 Per-seed soft vs gold on the same test messages (only soft right / only gold right, exact McNemar): seed 0 112 / 96, p = 0.30; seed 1 106 / 79, p = 0.056; seed 2 106 / 81, p = 0.079. Each seed's p exceeds 0.05, but all three point the same way (soft ahead by 0.5 to 0.8 points), so the single-seed "no difference" reading is weaker than it looked: the soft arm is 0.8 points ahead of gold on the three-seed mean, and the three tests are not independent (same teacher, same test set). Seed spread is 0.3 to 0.5 points within an arm; the soft-minus-gold gap is about 0.8, about twice that spread, from one teacher.
+
+## Quantization-aware training (gold student, 3 more epochs on the same 2,000 messages, lr 2e-5, head 3e-4; one seed; `enc_qat_*.json`)
+
+| Arm | fp32 acc | int8 acc | int8 minus fp32 | McNemar only-fp32 / only-int8, p | same label |
+|---|---|---|---|---|---|
+| reference: gold student, no extra epochs | 0.887 | 0.880 | -0.0075 | 57 / 34, p = 0.021 | 95.7% |
+| ctrl: 3 more fp32 epochs | 0.885 [0.874, 0.896] | 0.881 [0.870, 0.892] | -0.0039 | 53 / 41, p = 0.256 | 95.7% |
+| qat: 3 more epochs, int8 rounding of weights and inputs | 0.885 [0.874, 0.896] | 0.881 [0.870, 0.892] | -0.0039 | 51 / 39, p = 0.246 | 95.9% |
+
+QAT and control end at the same accuracy (fp32 logits differ, max abs 1.0, so they are different models). Int8 accuracy did not move from the reference (0.880 to 0.881); the smaller gap comes from a lower fp32 score. QAT in this form buys nothing measurable here. PyTorch's simulated-int8 forward scored 0.886. Limits: one seed, hand-written fake quantization that approximates ONNX Runtime's dynamic int8, three epochs only.

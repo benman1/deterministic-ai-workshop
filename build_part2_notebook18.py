@@ -120,6 +120,25 @@ for a in ("gold", "soft"):
     cpu_h = MILLION * (r['int8_batch1_ms']['median'] / 1000) / 3600
     print(f"  CPU cost per million decisions at batch 1 (cost_sheet assumptions): ${cpu_h * cpu_usd_h:,.2f} ({cpu_h:,.1f} CPU hours)")"""))
 
+new.append(MD("""**Goal.** Repeat the three students that decide the main comparison (gold labels, teacher soft labels, teacher hard labels) with two more student seeds. The teacher and its pool labels stay fixed, so this measures how much the student's initialization and batch order matter, not the teacher's. Script: `exp_enc_seeds.py`."""))
+
+new.append(CODE("""print(f"{'student':<8}{'seed 0':>8}{'seed 1':>8}{'seed 2':>8}{'mean':>8}{'ECE mean':>10}")
+ok_s = {}
+for a in ("gold", "soft", "hard"):
+    ns = [a, a + "_seed1", a + "_seed2"]; rs = [R(n) for n in ns]; ok_s[a] = [LG(n).argmax(1) == yte for n in ns]
+    print(f"{a:<8}" + "".join(f"{r['acc']:>8.3f}" for r in rs) + f"{np.mean([r['acc'] for r in rs]):>8.3f}{np.mean([r['ece'] for r in rs]):>10.3f}")
+for i, sd in enumerate((0, 1, 2)):
+    de_ = de.mcnemar(ok_s["soft"][i], ok_s["gold"][i]); print(f"seed {sd}: soft vs gold, only soft right {de_[0]}, only gold right {de_[1]}, exact McNemar p = {de_[2]:.3f}")"""))
+
+new.append(MD("""**Goal.** Test whether quantization-aware training (QAT) shrinks the int8 loss. Both arms continue the gold student for three more epochs on the same 2,000 messages. The control arm trains in plain fp32. The QAT arm rounds each linear layer's weights (per output channel, int8) and inputs (per tensor, dynamic uint8) in the forward pass and passes gradients through the rounding (a straight-through estimator). Both are then exported and quantized with ONNX Runtime's dynamic int8, the same path as before. Script: `exp_enc_qat.py`."""))
+
+new.append(CODE("""for a, label in (("ctrl", "3 more fp32 epochs (control)"), ("qat", "3 more epochs with int8 rounding (QAT)")):
+    r = json.load(open(REC / f"enc_qat_{a}.json")); d = r["mcnemar_fp32_vs_int8"]
+    print(f"{label}: fp32 {r['fp32']['acc']:.3f} [{r['fp32']['wilson_lo']:.3f}, {r['fp32']['wilson_hi']:.3f}], int8 {r['int8']['acc']:.3f} [{r['int8']['wilson_lo']:.3f}, {r['int8']['wilson_hi']:.3f}], "
+          f"int8 minus fp32 {r['diff_int8_minus_fp32']:+.4f}, only fp32 right {d['only_fp32_right']}, only int8 right {d['only_int8_right']}, McNemar p = {d['p']:.3f}, same label {r['agreement']:.1%}")
+g = json.load(open(REC / "enc_int8_gold.json"))
+print(f"reference, gold student quantized after training, no extra epochs: fp32 {g['fp32']['acc']:.3f}, int8 {g['int8']['acc']:.3f}, diff {g['diff_int8_minus_fp32']:+.4f}, McNemar p = {g['mcnemar_fp32_vs_int8']['p']:.3f}")"""))
+
 new.append(CODE("""import matplotlib.pyplot as plt
 order = [(r[0] + " | " + r[1].replace("frozen embeddings + logistic regression", "frozen+LR").replace("fine-tuned ", ""), r[2], r[3], r[4]) for r in rows_all]
 fig, ax = plt.subplots(figsize=(10, 4.4))
