@@ -33,3 +33,173 @@ ARM gold_seed1: test accuracy 0.890 (Wilson 0.878 to 0.900), ECE 0.018, 12.9 min
 Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
 You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
 [soft_seed1] BAAI/bge-small-en-v1.5: 33M parameters, 7503 examples, 3 epochs, 705 steps, lr 0.0001 (head 0.003), soft labels at T=2.0, threads 4
+[soft_seed1]   step 25/705 loss 13.138 (1.26 s/step)
+[soft_seed1]   step 50/705 loss 12.201 (1.27 s/step)
+[soft_seed1]   step 75/705 loss 9.086 (1.25 s/step)
+[soft_seed1]   step 100/705 loss 6.761 (1.25 s/step)
+[soft_seed1]   step 125/705 loss 4.660 (1.25 s/step)
+[soft_seed1]   step 150/705 loss 3.644 (1.24 s/step)
+[soft_seed1]   step 175/705 loss 3.409 (1.23 s/step)
+[soft_seed1]   step 200/705 loss 2.182 (1.23 s/step)
+[soft_seed1]   step 225/705 loss 1.881 (1.22 s/step)
+[soft_seed1] epoch 1/3: loss 6.922, 288 s, val acc 0.860, peak RSS 2298 MB
+[soft_seed1]   step 250/705 loss 1.832 (1.22 s/step)
+[soft_seed1]   step 275/705 loss 1.726 (1.24 s/step)
+[soft_seed1]   step 300/705 loss 1.015 (1.24 s/step)
+[soft_seed1]   step 325/705 loss 0.892 (1.22 s/step)
+[soft_seed1]   step 350/705 loss 0.969 (1.22 s/step)
+[soft_seed1]   step 375/705 loss 0.776 (1.22 s/step)
+[soft_seed1]   step 400/705 loss 0.715 (1.22 s/step)
+[soft_seed1]   step 425/705 loss 0.889 (1.22 s/step)
+[soft_seed1]   step 450/705 loss 0.802 (1.22 s/step)
+[soft_seed1] epoch 2/3: loss 1.136, 285 s, val acc 0.894, peak RSS 2298 MB
+[soft_seed1]   step 475/705 loss 1.000 (1.14 s/step)
+[soft_seed1]   step 500/705 loss 0.668 (1.22 s/step)
+[soft_seed1]   step 525/705 loss 0.656 (1.20 s/step)
+[soft_seed1]   step 550/705 loss 0.396 (1.20 s/step)
+[soft_seed1]   step 575/705 loss 0.597 (1.19 s/step)
+[soft_seed1]   step 600/705 loss 0.802 (1.19 s/step)
+[soft_seed1]   step 625/705 loss 0.523 (1.20 s/step)
+[soft_seed1]   step 650/705 loss 0.531 (1.20 s/step)
+[soft_seed1]   step 675/705 loss 0.439 (1.19 s/step)
+[soft_seed1]   step 700/705 loss 0.628 (1.19 s/step)
+[soft_seed1] epoch 3/3: loss 0.575, 279 s, val acc 0.906, peak RSS 2298 MB
+ARM soft_seed1: test accuracy 0.898 (Wilson 0.887 to 0.909), ECE 0.046, 14.3 min
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[hard_seed1] BAAI/bge-small-en-v1.5: 33M parameters, 7503 examples, 3 epochs, 705 steps, lr 0.0001 (head 0.003), hard labels, threads 4
+[hard_seed1]   step 25/705 loss 4.259 (1.25 s/step)
+[hard_seed1]   step 50/705 loss 3.748 (1.23 s/step)
+[hard_seed1]   step 75/705 loss 2.619 (1.23 s/step)
+[hard_seed1]   step 100/705 loss 1.532 (1.24 s/step)
+[hard_seed1]   step 125/705 loss 1.237 (1.24 s/step)
+[hard_seed1]   step 150/705 loss 0.905 (1.24 s/step)
+[hard_seed1]   step 175/705 loss 0.810 (1.23 s/step)
+[hard_seed1]   step 200/705 loss 0.378 (1.23 s/step)
+[hard_seed1]   step 225/705 loss 0.520 (1.23 s/step)
+[hard_seed1] epoch 1/3: loss 1.947, 288 s, val acc 0.874, peak RSS 2298 MB
+[hard_seed1]   step 250/705 loss 0.265 (1.23 s/step)
+[hard_seed1]   step 275/705 loss 0.435 (1.24 s/step)
+[hard_seed1]   step 300/705 loss 0.236 (1.21 s/step)
+[hard_seed1]   step 325/705 loss 0.121 (1.22 s/step)
+[hard_seed1]   step 350/705 loss 0.160 (1.21 s/step)
+[hard_seed1]   step 375/705 loss 0.238 (1.21 s/step)
+[hard_seed1]   step 400/705 loss 0.155 (1.22 s/step)
+[hard_seed1]   step 425/705 loss 0.129 (1.21 s/step)
+[hard_seed1]   step 450/705 loss 0.195 (1.21 s/step)
+[hard_seed1] epoch 2/3: loss 0.299, 284 s, val acc 0.904, peak RSS 2298 MB
+[hard_seed1]   step 475/705 loss 0.193 (1.18 s/step)
+[hard_seed1]   step 500/705 loss 0.078 (1.23 s/step)
+[hard_seed1]   step 525/705 loss 0.226 (1.21 s/step)
+[hard_seed1]   step 550/705 loss 0.037 (1.21 s/step)
+[hard_seed1]   step 575/705 loss 0.053 (1.20 s/step)
+[hard_seed1]   step 600/705 loss 0.175 (1.21 s/step)
+[hard_seed1]   step 625/705 loss 0.097 (1.21 s/step)
+[hard_seed1]   step 650/705 loss 0.103 (1.21 s/step)
+[hard_seed1]   step 675/705 loss 0.113 (1.20 s/step)
+[hard_seed1]   step 700/705 loss 0.188 (1.20 s/step)
+[hard_seed1] epoch 3/3: loss 0.121, 282 s, val acc 0.906, peak RSS 2298 MB
+ARM hard_seed1: test accuracy 0.894 (Wilson 0.883 to 0.905), ECE 0.034, 14.4 min
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[gold_seed2] BAAI/bge-small-en-v1.5: 33M parameters, 2000 examples, 8 epochs, 504 steps, lr 0.0001 (head 0.003), hard labels, threads 4
+[gold_seed2]   step 25/504 loss 4.214 (1.19 s/step)
+[gold_seed2]   step 50/504 loss 3.456 (1.19 s/step)
+[gold_seed2] epoch 1/8: loss 3.907, 74 s, val acc 0.466, peak RSS 2298 MB
+[gold_seed2]   step 75/504 loss 2.194 (1.33 s/step)
+[gold_seed2]   step 100/504 loss 1.534 (1.22 s/step)
+[gold_seed2]   step 125/504 loss 1.195 (1.21 s/step)
+[gold_seed2] epoch 2/8: loss 1.652, 76 s, val acc 0.828, peak RSS 2298 MB
+[gold_seed2]   step 150/504 loss 0.711 (1.19 s/step)
+[gold_seed2]   step 175/504 loss 0.639 (1.19 s/step)
+[gold_seed2] epoch 3/8: loss 0.660, 76 s, val acc 0.864, peak RSS 2298 MB
+[gold_seed2]   step 200/504 loss 0.247 (1.25 s/step)
+[gold_seed2]   step 225/504 loss 0.309 (1.17 s/step)
+[gold_seed2]   step 250/504 loss 0.284 (1.17 s/step)
+[gold_seed2] epoch 4/8: loss 0.322, 73 s, val acc 0.902, peak RSS 2298 MB
+[gold_seed2]   step 275/504 loss 0.086 (1.23 s/step)
+[gold_seed2]   step 300/504 loss 0.084 (1.21 s/step)
+[gold_seed2] epoch 5/8: loss 0.161, 76 s, val acc 0.908, peak RSS 2298 MB
+[gold_seed2]   step 325/504 loss 0.083 (1.22 s/step)
+[gold_seed2]   step 350/504 loss 0.080 (1.19 s/step)
+[gold_seed2]   step 375/504 loss 0.052 (1.18 s/step)
+[gold_seed2] epoch 6/8: loss 0.090, 74 s, val acc 0.910, peak RSS 2298 MB
+[gold_seed2]   step 400/504 loss 0.037 (1.15 s/step)
+[gold_seed2]   step 425/504 loss 0.077 (1.15 s/step)
+[gold_seed2] epoch 7/8: loss 0.053, 73 s, val acc 0.914, peak RSS 2298 MB
+[gold_seed2]   step 450/504 loss 0.039 (1.25 s/step)
+[gold_seed2]   step 475/504 loss 0.026 (1.23 s/step)
+[gold_seed2]   step 500/504 loss 0.027 (1.45 s/step)
+[gold_seed2] epoch 8/8: loss 0.036, 90 s, val acc 0.912, peak RSS 2298 MB
+ARM gold_seed2: test accuracy 0.888 (Wilson 0.876 to 0.899), ECE 0.019, 10.6 min
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[soft_seed2] BAAI/bge-small-en-v1.5: 33M parameters, 7503 examples, 3 epochs, 705 steps, lr 0.0001 (head 0.003), soft labels at T=2.0, threads 4
+[soft_seed2]   step 25/705 loss 13.563 (1.29 s/step)
+[soft_seed2]   step 50/705 loss 11.673 (1.27 s/step)
+[soft_seed2]   step 75/705 loss 9.204 (1.26 s/step)
+[soft_seed2]   step 100/705 loss 6.988 (1.26 s/step)
+[soft_seed2]   step 125/705 loss 5.571 (1.23 s/step)
+[soft_seed2]   step 150/705 loss 4.063 (1.23 s/step)
+[soft_seed2]   step 175/705 loss 2.870 (1.23 s/step)
+[soft_seed2]   step 200/705 loss 2.673 (1.22 s/step)
+[soft_seed2]   step 225/705 loss 2.115 (1.22 s/step)
+[soft_seed2] epoch 1/3: loss 6.933, 287 s, val acc 0.860, peak RSS 2298 MB
+[soft_seed2]   step 250/705 loss 1.781 (1.17 s/step)
+[soft_seed2]   step 275/705 loss 1.484 (1.19 s/step)
+[soft_seed2]   step 300/705 loss 1.143 (1.19 s/step)
+[soft_seed2]   step 325/705 loss 1.147 (1.21 s/step)
+[soft_seed2]   step 350/705 loss 1.291 (1.21 s/step)
+[soft_seed2]   step 375/705 loss 1.462 (1.21 s/step)
+[soft_seed2]   step 400/705 loss 0.827 (1.22 s/step)
+[soft_seed2]   step 425/705 loss 0.756 (1.22 s/step)
+[soft_seed2]   step 450/705 loss 0.676 (1.21 s/step)
+[soft_seed2] epoch 2/3: loss 1.083, 284 s, val acc 0.900, peak RSS 2298 MB
+[soft_seed2]   step 475/705 loss 0.739 (1.36 s/step)
+[soft_seed2]   step 500/705 loss 0.758 (1.17 s/step)
+[soft_seed2]   step 525/705 loss 0.644 (1.17 s/step)
+[soft_seed2]   step 550/705 loss 0.503 (1.19 s/step)
+[soft_seed2]   step 575/705 loss 0.544 (1.19 s/step)
+[soft_seed2]   step 600/705 loss 0.483 (1.19 s/step)
+[soft_seed2]   step 625/705 loss 0.462 (1.19 s/step)
+[soft_seed2]   step 650/705 loss 0.518 (1.19 s/step)
+[soft_seed2]   step 675/705 loss 0.468 (1.19 s/step)
+[soft_seed2]   step 700/705 loss 0.591 (1.19 s/step)
+[soft_seed2] epoch 3/3: loss 0.571, 280 s, val acc 0.910, peak RSS 2298 MB
+ARM soft_seed2: test accuracy 0.896 (Wilson 0.885 to 0.906), ECE 0.048, 14.3 min
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at BAAI/bge-small-en-v1.5 and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[hard_seed2] BAAI/bge-small-en-v1.5: 33M parameters, 7503 examples, 3 epochs, 705 steps, lr 0.0001 (head 0.003), hard labels, threads 4
+[hard_seed2]   step 25/705 loss 4.261 (1.28 s/step)
+[hard_seed2]   step 50/705 loss 3.747 (1.25 s/step)
+[hard_seed2]   step 75/705 loss 2.548 (1.25 s/step)
+[hard_seed2]   step 100/705 loss 1.531 (1.24 s/step)
+[hard_seed2]   step 125/705 loss 1.292 (1.22 s/step)
+[hard_seed2]   step 150/705 loss 0.970 (1.22 s/step)
+[hard_seed2]   step 175/705 loss 0.545 (1.22 s/step)
+[hard_seed2]   step 200/705 loss 0.614 (1.22 s/step)
+[hard_seed2]   step 225/705 loss 0.621 (1.22 s/step)
+[hard_seed2] epoch 1/3: loss 1.962, 288 s, val acc 0.870, peak RSS 2298 MB
+[hard_seed2]   step 250/705 loss 0.443 (1.24 s/step)
+[hard_seed2]   step 275/705 loss 0.320 (1.21 s/step)
+[hard_seed2]   step 300/705 loss 0.478 (1.21 s/step)
+[hard_seed2]   step 325/705 loss 0.298 (1.22 s/step)
+[hard_seed2]   step 350/705 loss 0.380 (1.21 s/step)
+[hard_seed2]   step 375/705 loss 0.567 (1.21 s/step)
+[hard_seed2]   step 400/705 loss 0.306 (1.22 s/step)
+[hard_seed2]   step 425/705 loss 0.151 (1.21 s/step)
+[hard_seed2]   step 450/705 loss 0.302 (1.21 s/step)
+[hard_seed2] epoch 2/3: loss 0.309, 283 s, val acc 0.908, peak RSS 2298 MB
+[hard_seed2]   step 475/705 loss 0.322 (1.21 s/step)
+[hard_seed2]   step 500/705 loss 0.145 (1.18 s/step)
+[hard_seed2]   step 525/705 loss 0.195 (1.19 s/step)
+[hard_seed2]   step 550/705 loss 0.092 (1.21 s/step)
+[hard_seed2]   step 575/705 loss 0.049 (1.20 s/step)
+[hard_seed2]   step 600/705 loss 0.110 (1.20 s/step)
+[hard_seed2]   step 625/705 loss 0.044 (1.20 s/step)
+[hard_seed2]   step 650/705 loss 0.052 (1.19 s/step)
+[hard_seed2]   step 675/705 loss 0.054 (1.19 s/step)
+[hard_seed2]   step 700/705 loss 0.139 (1.20 s/step)
+[hard_seed2] epoch 3/3: loss 0.127, 281 s, val acc 0.902, peak RSS 2298 MB
+ARM hard_seed2: test accuracy 0.894 (Wilson 0.883 to 0.905), ECE 0.035, 14.3 min
+SEEDS DONE

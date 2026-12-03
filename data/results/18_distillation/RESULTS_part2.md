@@ -52,3 +52,13 @@ One seed. English only. bge-base teacher (bge-large did not fit the server disk)
 
 ## Extra seeds (student seed varies; teacher and pool labels fixed), interim
 - gold_seed1: 0.890 [0.878, 0.900], ECE 0.018, 12.9 min (seed 0: 0.887, ECE 0.019)
+
+## Extra seeds, final (student seed 0, 1, 2; the teacher and its pool labels are the seed-0 run, so this varies the student only)
+
+| Arm | Seed 0 | Seed 1 | Seed 2 | Mean | ECE mean |
+|---|---|---|---|---|---|
+| gold (2,000 gold labels) | 0.887 | 0.890 | 0.888 | 0.888 | 0.019 |
+| soft (teacher soft labels, 7,503 pool messages) | 0.893 | 0.898 | 0.896 | 0.896 | 0.049 |
+| hard (teacher argmax labels, same pool) | 0.894 | 0.894 | 0.894 | 0.894 | 0.034 |
+
+Per-seed soft vs gold on the same test messages (only soft right / only gold right, exact McNemar): seed 0 112 / 96, p = 0.30; seed 1 106 / 79, p = 0.056; seed 2 106 / 81, p = 0.079. Each seed's p exceeds 0.05, but all three point the same way (soft ahead by 0.5 to 0.8 points), so the single-seed "no difference" reading is weaker than it looked: the soft arm is 0.8 points ahead of gold on the three-seed mean, and the three tests are not independent (same teacher, same test set). Seed spread is 0.3 to 0.5 points within an arm; the soft-minus-gold gap is about 0.8, about twice that spread, from one teacher.
