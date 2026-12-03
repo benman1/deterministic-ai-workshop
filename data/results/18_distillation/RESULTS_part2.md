@@ -49,3 +49,6 @@ Cost table; notebook cells in `18_distillation_and_self_training.ipynb` (script 
 
 ## Limits
 One seed. English only. bge-base teacher (bge-large did not fit the server disk). CPU server without VNNI. Hyperparameters tuned once on the gold arm and reused, which favors it slightly.
+
+## Extra seeds (student seed varies; teacher and pool labels fixed), interim
+- gold_seed1: 0.890 [0.878, 0.900], ECE 0.018, 12.9 min (seed 0: 0.887, ECE 0.019)
