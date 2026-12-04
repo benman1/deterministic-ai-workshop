@@ -1,0 +1,79 @@
+312 answers scored of 312
+
+== all rounds (claims reused across rounds, so intervals are too narrow): 156 answers with an unsupported claim, 156 fully supported ==
+method                                                 caught          false flags   AUROC
+whole answer, one pass                   151/156 0.968 (0.93-0.99) 103/156 0.660 (0.58-0.73)   0.873
+sentence split, one pass each            156/156 1.000 (0.98-1.00)  76/156 0.487 (0.41-0.56)   0.946
+Qwen3-1.7B claim list, one pass each     155/156 0.994 (0.96-1.00)  64/156 0.410 (0.34-0.49)   0.949
+true claims (oracle), one pass each      156/156 1.000 (0.98-1.00)  64/156 0.410 (0.34-0.49)   0.954
+
+== round 1 only (no claim reused; the conservative table): 39 answers with an unsupported claim, 39 fully supported ==
+method                                                 caught          false flags   AUROC
+whole answer, one pass                    39/39 1.000 (0.91-1.00)  24/39 0.615 (0.46-0.75)   0.926
+sentence split, one pass each             39/39 1.000 (0.91-1.00)  19/39 0.487 (0.34-0.64)   0.940
+Qwen3-1.7B claim list, one pass each      38/39 0.974 (0.87-1.00)  17/39 0.436 (0.29-0.59)   0.926
+true claims (oracle), one pass each       39/39 1.000 (0.91-1.00)  17/39 0.436 (0.29-0.59)   0.949
+
+== exact McNemar on answer-level correctness (all rounds; Bonferroni threshold for 3 main comparisons 0.0167) ==
+whole vs rule : only whole right   0, only rule right  32, p = 0.0000 | round 1: 0, 5, p = 0.0625
+whole vs llm  : only whole right   1, only llm right  44, p = 0.0000 | round 1: 1, 7, p = 0.0703
+ rule vs llm  : only rule right   1, only llm right  12, p = 0.0034 | round 1: 1, 2, p = 1.0000
+whole vs gold : only whole right   0, only gold right  44, p = 0.0000 | round 1: 0, 7, p = 0.0156
+ rule vs gold : only rule right   0, only gold right  12, p = 0.0005 | round 1: 0, 2, p = 0.5000
+
+== AUROC with a bootstrap over groups of claims (1,000 resamples), and differences ==
+whole answer, one pass                   AUROC 0.873 (95% 0.834 to 0.909)
+sentence split, one pass each            AUROC 0.946 (95% 0.924 to 0.966)
+Qwen3-1.7B claim list, one pass each     AUROC 0.949 (95% 0.927 to 0.968)
+true claims (oracle), one pass each      AUROC 0.954 (95% 0.933 to 0.972)
+difference rule-whole  +0.073 (95% +0.045 to +0.104)
+difference llm-whole   +0.076 (95% +0.045 to +0.107)
+difference llm-rule    +0.003 (95% -0.008 to +0.012)
+difference gold-whole  +0.081 (95% +0.052 to +0.113)
+
+== where each method misses (bad answers caught, all rounds) ==
+claim stale (contradicted by the old passage)  n= 81 whole 1.00 | rule 1.00 | llm 1.00 | gold 1.00
+claim absent from the context                  n= 75 whole 0.93 | rule 1.00 | llm 0.99 | gold 1.00
+bad claim in a joined (semicolon) sentence     n= 62 whole 1.00 | rule 1.00 | llm 1.00 | gold 1.00
+bad claim in its own sentence                  n= 94 whole 0.95 | rule 1.00 | llm 0.99 | gold 1.00
+2 claims                                       n= 52 whole 0.98 | rule 1.00 | llm 1.00 | gold 1.00
+3 claims                                       n= 52 whole 0.98 | rule 1.00 | llm 0.98 | gold 1.00
+4 claims                                       n= 52 whole 0.94 | rule 1.00 | llm 1.00 | gold 1.00
+clean answers with a joined sentence           n= 80 false flags whole 0.66 | rule 0.54 | llm 0.39 | gold 0.39
+clean answers, all separate                    n= 76 false flags whole 0.66 | rule 0.43 | llm 0.43 | gold 0.43
+
+== how well each splitter splits ==
+rule: right number of claims on 152/312, too few on 160, too many on 0
+llm: right number of claims on 254/312, too few on 54, too many on 4
+llm: every number of the answer kept in the claim list on 312/312
+
+== seconds per answer on 4 cores (median, 95th percentile) ==
+whole answer, one pass                   median 0.58 s, p95 0.95 s
+sentence split, one pass each            median 1.22 s, p95 3.16 s
+Qwen3-1.7B claim list, one pass each     median 8.15 s, p95 14.61 s
+true claims (oracle), one pass each      median 1.48 s, p95 3.17 s
+  of which the language model's generation: median 6.60 s
+
+== false flags on fully supported answers, by number of claims (a flag needs only one claim below 0.5, so the rate compounds) ==
+2 claims: n= 52 whole 0.48 | rule 0.44 | llm 0.33 | gold 0.33
+3 claims: n= 52 whole 0.75 | rule 0.52 | llm 0.42 | gold 0.44
+4 claims: n= 52 whole 0.75 | rule 0.50 | llm 0.48 | gold 0.46
+single supported claims scored one by one against their answer's context: 81/468 below 0.5 (0.173, Wilson 0.14 to 0.21)
+
+== catch rate at a matched false-flag rate (threshold = score that lets 90% of fully supported answers through; descriptive, same answers) ==
+whole answer, one pass                   threshold 0.063: catches 103/156 = 0.660 (Wilson 0.58 to 0.73)
+sentence split, one pass each            threshold 0.041: catches 121/156 = 0.776 (Wilson 0.70 to 0.83)
+Qwen3-1.7B claim list, one pass each     threshold 0.041: catches 130/156 = 0.833 (Wilson 0.77 to 0.88)
+true claims (oracle), one pass each      threshold 0.042: catches 130/156 = 0.833 (Wilson 0.77 to 0.88)
+
+== threshold set on rounds 1 and 2 (90% of supported answers pass), applied to rounds 3 and 4 (claims overlap across rounds; a descriptive check) ==
+whole answer, one pass                   thr 0.079: catches 55/78 = 0.705 (0.60-0.79); false flags 11/78 = 0.141 (0.08-0.24)
+sentence split, one pass each            thr 0.073: catches 70/78 = 0.897 (0.81-0.95); false flags 14/78 = 0.179 (0.11-0.28)
+Qwen3-1.7B claim list, one pass each     thr 0.042: catches 67/78 = 0.859 (0.76-0.92); false flags 10/78 = 0.128 (0.07-0.22)
+true claims (oracle), one pass each      thr 0.042: catches 67/78 = 0.859 (0.76-0.92); false flags 10/78 = 0.128 (0.07-0.22)
+
+== each round alone (no claim reused inside a round): AUROC and exact McNemar of whole against each splitter ==
+round 1 (78 answers): AUROC whole 0.926 | rule 0.940 | llm 0.926 | gold 0.949 | McNemar whole vs rule: 0/5 p=0.062, llm: 1/7 p=0.070, gold: 0/7 p=0.016
+round 2 (78 answers): AUROC whole 0.887 | rule 0.972 | llm 0.970 | gold 0.970 | McNemar whole vs rule: 0/9 p=0.004, llm: 0/15 p=0.000, gold: 0/16 p=0.000
+round 3 (78 answers): AUROC whole 0.842 | rule 0.938 | llm 0.949 | gold 0.950 | McNemar whole vs rule: 0/9 p=0.004, llm: 0/10 p=0.002, gold: 0/10 p=0.002
+round 4 (78 answers): AUROC whole 0.843 | rule 0.941 | llm 0.950 | gold 0.949 | McNemar whole vs rule: 0/9 p=0.004, llm: 0/12 p=0.000, gold: 0/11 p=0.001
