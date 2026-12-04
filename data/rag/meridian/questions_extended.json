@@ -1,0 +1,1864 @@
+[
+ {
+  "question": "When is the dry season in Bali?",
+  "gold_doc_ids": [
+   "dest_bali"
+  ],
+  "evidence": "The best months are the dry season, April to October.",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x000"
+ },
+ {
+  "question": "Can I get around Bali by bus or train?",
+  "gold_doc_ids": [
+   "dest_bali"
+  ],
+  "evidence": "There is no public transport network to speak of",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x001"
+ },
+ {
+  "question": "Where should I go if I want to learn to surf in Bali?",
+  "gold_doc_ids": [
+   "dest_bali"
+  ],
+  "evidence": "Learn to surf at Kuta or Canggu.",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x002"
+ },
+ {
+  "question": "What can I see near Ubud?",
+  "gold_doc_ids": [
+   "dest_bali"
+  ],
+  "evidence": "Tegallalang rice terraces near Ubud",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x003"
+ },
+ {
+  "question": "Where can I go snorkelling from Bali?",
+  "gold_doc_ids": [
+   "dest_bali"
+  ],
+  "evidence": "Day-trip to the Nusa islands for snorkelling.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x004"
+ },
+ {
+  "question": "What is the weather like in Bali from November to March?",
+  "gold_doc_ids": [
+   "dest_bali"
+  ],
+  "evidence": "is hot with afternoon downpours",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x005"
+ },
+ {
+  "question": "Which months are best for fjord trips from Bergen?",
+  "gold_doc_ids": [
+   "dest_bergen"
+  ],
+  "evidence": "May to September for fjord trips",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x006"
+ },
+ {
+  "question": "How long does the funicular up Mount Floyen take?",
+  "gold_doc_ids": [
+   "dest_bergen"
+  ],
+  "evidence": "climbs Mount Floyen in seven minutes",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x007"
+ },
+ {
+  "question": "Is there public transport from Bergen centre to the airport?",
+  "gold_doc_ids": [
+   "dest_bergen"
+  ],
+  "evidence": "the light rail runs to the airport",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x008"
+ },
+ {
+  "question": "What are the old trading houses on the Bergen wharf?",
+  "gold_doc_ids": [
+   "dest_bergen"
+  ],
+  "evidence": "the old Hanseatic trading houses",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x009"
+ },
+ {
+  "question": "Which UNESCO fjord can I visit as a day trip from Bergen?",
+  "gold_doc_ids": [
+   "dest_bergen"
+  ],
+  "evidence": "Naeroyfjord, a UNESCO fjord",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x010"
+ },
+ {
+  "question": "Can I take a scenic train between Oslo and Bergen?",
+  "gold_doc_ids": [
+   "dest_bergen"
+  ],
+  "evidence": "western terminus of the Bergen Railway from Oslo",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x011"
+ },
+ {
+  "question": "Does the Copenhagen metro run at night?",
+  "gold_doc_ids": [
+   "dest_copenhagen"
+  ],
+  "evidence": "driverless and runs 24 hours",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x012"
+ },
+ {
+  "question": "When is peak season in Copenhagen?",
+  "gold_doc_ids": [
+   "dest_copenhagen"
+  ],
+  "evidence": "Peak season is June to August.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x013"
+ },
+ {
+  "question": "Where can I go for a swim in Copenhagen?",
+  "gold_doc_ids": [
+   "dest_copenhagen"
+  ],
+  "evidence": "Swim at an outdoor harbour bath in summer.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x014"
+ },
+ {
+  "question": "Is there a modern-art museum I can reach as a day trip from Copenhagen?",
+  "gold_doc_ids": [
+   "dest_copenhagen"
+  ],
+  "evidence": "Louisiana modern-art museum up the coast",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x015"
+ },
+ {
+  "question": "Can I bring my bicycle on the ferry to the Gothenburg islands?",
+  "gold_doc_ids": [
+   "dest_gothenburg"
+  ],
+  "evidence": "take bicycles but not cars",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x016"
+ },
+ {
+  "question": "Where do the ferries to the southern archipelago leave from in Gothenburg?",
+  "gold_doc_ids": [
+   "dest_gothenburg"
+  ],
+  "evidence": "leave from Saltholmen",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x017"
+ },
+ {
+  "question": "How far is Gothenburg from Copenhagen by train?",
+  "gold_doc_ids": [
+   "dest_gothenburg"
+  ],
+  "evidence": "about three hours from Copenhagen by train",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x018"
+ },
+ {
+  "question": "When does the Christmas market at Liseberg run?",
+  "gold_doc_ids": [
+   "dest_gothenburg"
+  ],
+  "evidence": "December for the Liseberg Christmas market",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x019"
+ },
+ {
+  "question": "Do I need separate tickets for the Gothenburg trams?",
+  "gold_doc_ids": [
+   "dest_gothenburg"
+  ],
+  "evidence": "Trams cover the city on one ticket",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x020"
+ },
+ {
+  "question": "Does a Helsinki day ticket cover the Suomenlinna ferry?",
+  "gold_doc_ids": [
+   "dest_helsinki"
+  ],
+  "evidence": "a day ticket includes the Suomenlinna ferry",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x021"
+ },
+ {
+  "question": "Can I take a day trip from Helsinki to Estonia?",
+  "gold_doc_ids": [
+   "dest_helsinki"
+  ],
+  "evidence": "Take a day ferry to Tallinn, Estonia.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x022"
+ },
+ {
+  "question": "What is the Temppeliaukio church in Helsinki?",
+  "gold_doc_ids": [
+   "dest_helsinki"
+  ],
+  "evidence": "Rock Church (Temppeliaukio) carved into stone",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x023"
+ },
+ {
+  "question": "Is Helsinki worth visiting in winter?",
+  "gold_doc_ids": [
+   "dest_helsinki"
+  ],
+  "evidence": "Winter is cold and dark but good for saunas and Christmas markets.",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x024"
+ },
+ {
+  "question": "When is cherry blossom season in Kyoto?",
+  "gold_doc_ids": [
+   "dest_kyoto"
+  ],
+  "evidence": "late March to April",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x025"
+ },
+ {
+  "question": "Which card can I use on Kyoto buses and subways?",
+  "gold_doc_ids": [
+   "dest_kyoto"
+  ],
+  "evidence": "a prepaid IC card works on all of them",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x026"
+ },
+ {
+  "question": "Where are the famous red gates in Kyoto?",
+  "gold_doc_ids": [
+   "dest_kyoto"
+  ],
+  "evidence": "vermilion torii gates at Fushimi Inari",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x027"
+ },
+ {
+  "question": "Where can I see geishas in Kyoto?",
+  "gold_doc_ids": [
+   "dest_kyoto"
+  ],
+  "evidence": "Gion, the traditional geisha district",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x028"
+ },
+ {
+  "question": "Do I need to book early for Kyoto in November?",
+  "gold_doc_ids": [
+   "dest_kyoto"
+  ],
+  "evidence": "Both book out early.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x029"
+ },
+ {
+  "question": "How long is the airport train from Oslo to the centre?",
+  "gold_doc_ids": [
+   "dest_oslo"
+  ],
+  "evidence": "reaches the centre in about 20 minutes",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x030"
+ },
+ {
+  "question": "What currency do I need in Norway?",
+  "gold_doc_ids": [
+   "dest_oslo"
+  ],
+  "evidence": "the currency is the krone",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x031"
+ },
+ {
+  "question": "Is Norway part of the EU?",
+  "gold_doc_ids": [
+   "dest_oslo"
+  ],
+  "evidence": "Norway is not in the EU but is in Schengen",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x032"
+ },
+ {
+  "question": "Where do the Oslo fjord cruises depart from?",
+  "gold_doc_ids": [
+   "dest_oslo"
+  ],
+  "evidence": "fjord sightseeing cruise from Aker Brygge",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x033"
+ },
+ {
+  "question": "Where can I see the polar expedition ship Fram?",
+  "gold_doc_ids": [
+   "dest_oslo"
+  ],
+  "evidence": "Fram polar-expedition ship",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x034"
+ },
+ {
+  "question": "Is there a train network in Iceland?",
+  "gold_doc_ids": [
+   "dest_reykjavik"
+  ],
+  "evidence": "there is no train network",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x035"
+ },
+ {
+  "question": "When can I see the northern lights from Reykjavik?",
+  "gold_doc_ids": [
+   "dest_reykjavik"
+  ],
+  "evidence": "between late September and March",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x036"
+ },
+ {
+  "question": "Which places are on the Golden Circle?",
+  "gold_doc_ids": [
+   "dest_reykjavik"
+  ],
+  "evidence": "Thingvellir, Geysir, Gullfoss",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x037"
+ },
+ {
+  "question": "How do I get to day trips from Reykjavik without a car?",
+  "gold_doc_ids": [
+   "dest_reykjavik"
+  ],
+  "evidence": "you need a rental car or a coach excursion",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x038"
+ },
+ {
+  "question": "Where do the whale-watching boats leave from in Reykjavik?",
+  "gold_doc_ids": [
+   "dest_reykjavik"
+  ],
+  "evidence": "whale-watching boat from the old harbour",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x039"
+ },
+ {
+  "question": "How many islands is Stockholm built on?",
+  "gold_doc_ids": [
+   "dest_stockholm"
+  ],
+  "evidence": "fourteen islands",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x040"
+ },
+ {
+  "question": "Where can I see a preserved 17th-century warship in Stockholm?",
+  "gold_doc_ids": [
+   "dest_stockholm"
+  ],
+  "evidence": "preserved 17th-century warship at the Vasa Museum",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x041"
+ },
+ {
+  "question": "Does a Stockholm travel card cover the ferries?",
+  "gold_doc_ids": [
+   "dest_stockholm"
+  ],
+  "evidence": "A travel card covers all of them.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x042"
+ },
+ {
+  "question": "When do the Stockholm archipelago boats run a full timetable?",
+  "gold_doc_ids": [
+   "dest_stockholm"
+  ],
+  "evidence": "archipelago boats run a full timetable",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x043"
+ },
+ {
+  "question": "Where can I eat meatballs and herring in Stockholm?",
+  "gold_doc_ids": [
+   "dest_stockholm"
+  ],
+  "evidence": "Many restaurants in Gamla Stan serve meatballs and herring.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x044"
+ },
+ {
+  "question": "When is the polar night in Tromso?",
+  "gold_doc_ids": [
+   "dest_tromso"
+  ],
+  "evidence": "late November to mid-January",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x045"
+ },
+ {
+  "question": "When should I go to Tromso for the midnight sun?",
+  "gold_doc_ids": [
+   "dest_tromso"
+  ],
+  "evidence": "midnight sun and hiking, come May to July",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x046"
+ },
+ {
+  "question": "How do I go on a northern-lights chase from Tromso?",
+  "gold_doc_ids": [
+   "dest_tromso"
+  ],
+  "evidence": "northern-lights chase by minibus",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x047"
+ },
+ {
+  "question": "Is there a cable car in Tromso with a view?",
+  "gold_doc_ids": [
+   "dest_tromso"
+  ],
+  "evidence": "Fjellheisen cable car",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x048"
+ },
+ {
+  "question": "When can I go whale watching by boat in Tromso?",
+  "gold_doc_ids": [
+   "dest_tromso"
+  ],
+  "evidence": "(November to January)",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x049"
+ },
+ {
+  "question": "How much does a second checked bag cost?",
+  "gold_doc_ids": [
+   "baggage_current"
+  ],
+  "evidence": "A second checked bag is 60 GBP.",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x050"
+ },
+ {
+  "question": "What does it cost to add a checked bag at the airport instead of in advance?",
+  "gold_doc_ids": [
+   "baggage_current"
+  ],
+  "evidence": "55 GBP at the airport",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x051"
+ },
+ {
+  "question": "How heavy can my cabin bag be on a Meridian package?",
+  "gold_doc_ids": [
+   "baggage_current"
+  ],
+  "evidence": "one cabin bag up to 8 kg",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x052"
+ },
+ {
+  "question": "Is a checked bag included in the basic package fare?",
+  "gold_doc_ids": [
+   "baggage_current"
+  ],
+  "evidence": "Checked baggage is not included in the basic package fare.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x053"
+ },
+ {
+  "question": "Whose baggage rules apply if a partner airline flies me?",
+  "gold_doc_ids": [
+   "baggage_partner_airline"
+  ],
+  "evidence": "the operating carrier's baggage rules apply",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x054"
+ },
+ {
+  "question": "How do I find out which airline operates each leg of my trip?",
+  "gold_doc_ids": [
+   "baggage_partner_airline"
+  ],
+  "evidence": "Your confirmation names the operating carrier for each leg.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x055"
+ },
+ {
+  "question": "How much does it cost to take a ski bag?",
+  "gold_doc_ids": [
+   "baggage_sports"
+  ],
+  "evidence": "55 GBP each way",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x056"
+ },
+ {
+  "question": "What is the price for flying with a bicycle?",
+  "gold_doc_ids": [
+   "baggage_sports"
+  ],
+  "evidence": "A bicycle is 75 GBP each way and must be boxed.",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x057"
+ },
+ {
+  "question": "How early must I declare oversized baggage?",
+  "gold_doc_ids": [
+   "baggage_sports"
+  ],
+  "evidence": "declared at least 48 hours before departure",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x058"
+ },
+ {
+  "question": "Can I change my dates on a Basic fare?",
+  "gold_doc_ids": [
+   "booking_changes"
+  ],
+  "evidence": "not permitted on Basic",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x059"
+ },
+ {
+  "question": "Do I pay to fix a small spelling mistake in a passenger's name?",
+  "gold_doc_ids": [
+   "booking_changes"
+  ],
+  "evidence": "Name corrections of a few characters are free",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x060"
+ },
+ {
+  "question": "How do I change my booking less than 48 hours before departure?",
+  "gold_doc_ids": [
+   "booking_changes"
+  ],
+  "evidence": "must be made by phone",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x061"
+ },
+ {
+  "question": "What happens if I want to put a completely different person on my booking?",
+  "gold_doc_ids": [
+   "booking_changes"
+  ],
+  "evidence": "treated as a new booking",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x062"
+ },
+ {
+  "question": "What do I get with a Premium fare?",
+  "gold_doc_ids": [
+   "fare_conditions"
+  ],
+  "evidence": "Premium: two checked bags, free changes",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x063"
+ },
+ {
+  "question": "Can I get my money back on a Basic fare?",
+  "gold_doc_ids": [
+   "fare_conditions",
+   "refund_cancellation"
+  ],
+  "evidence": "Basic: cabin bag only, no changes, no refund.",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x064"
+ },
+ {
+  "question": "What kind of refund does a Flex fare give?",
+  "gold_doc_ids": [
+   "fare_conditions",
+   "refund_cancellation"
+  ],
+  "evidence": "partial refund as travel credit",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x065"
+ },
+ {
+  "question": "Does Meridian book the Mount Batur sunrise hike?",
+  "gold_doc_ids": [
+   "excursion_suppliers",
+   "dest_bali"
+  ],
+  "evidence": "Mount Batur",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x066"
+ },
+ {
+  "question": "Until when can I add an excursion to my booking?",
+  "gold_doc_ids": [
+   "excursion_suppliers"
+  ],
+  "evidence": "up to 48 hours before",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x067"
+ },
+ {
+  "question": "Can Meridian arrange a tea ceremony in Japan?",
+  "gold_doc_ids": [
+   "excursion_suppliers"
+  ],
+  "evidence": "tea-ceremony experiences",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x068"
+ },
+ {
+  "question": "Can I book dog-sledding through Meridian?",
+  "gold_doc_ids": [
+   "excursion_suppliers",
+   "dest_tromso"
+  ],
+  "evidence": "dog-sledding",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x069"
+ },
+ {
+  "question": "Do I need a COVID test to enter any Meridian destination?",
+  "gold_doc_ids": [
+   "health_current"
+  ],
+  "evidence": "No COVID-19 vaccination or test is required",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x070"
+ },
+ {
+  "question": "Which vaccinations are recommended for Bali?",
+  "gold_doc_ids": [
+   "health_current"
+  ],
+  "evidence": "hepatitis A and typhoid",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x071"
+ },
+ {
+  "question": "Can I drink the tap water in Japan?",
+  "gold_doc_ids": [
+   "health_current"
+  ],
+  "evidence": "Tap water is safe in the Nordic cities and Japan",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x072"
+ },
+ {
+  "question": "Should I drink tap water in Bali?",
+  "gold_doc_ids": [
+   "health_current"
+  ],
+  "evidence": "in Bali drink bottled or filtered water",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x073"
+ },
+ {
+  "question": "How long can each trip be on the annual insurance policy?",
+  "gold_doc_ids": [
+   "insurance_annual"
+  ],
+  "evidence": "each up to 31 days",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x074"
+ },
+ {
+  "question": "How many days of winter sports does the annual insurance policy include?",
+  "gold_doc_ids": [
+   "insurance_annual"
+  ],
+  "evidence": "Winter sports are included for up to 17 days per year",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x075"
+ },
+ {
+  "question": "Does annual insurance cover a trip that had already started when I bought it?",
+  "gold_doc_ids": [
+   "insurance_annual"
+  ],
+  "evidence": "does not cover trips that had already started",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x076"
+ },
+ {
+  "question": "What are my options if Meridian cancels my flight?",
+  "gold_doc_ids": [
+   "refund_cancellation"
+  ],
+  "evidence": "full refund or a free rebooking",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x077"
+ },
+ {
+  "question": "Until when is a Premium fare fully refundable?",
+  "gold_doc_ids": [
+   "refund_cancellation",
+   "fare_conditions"
+  ],
+  "evidence": "up to 14 days before departure",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x078"
+ },
+ {
+  "question": "Are Basic fares refundable?",
+  "gold_doc_ids": [
+   "refund_cancellation"
+  ],
+  "evidence": "Basic fares are non-refundable",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x079"
+ },
+ {
+  "question": "When is a northern-lights chase refunded in full?",
+  "gold_doc_ids": [
+   "refund_partner_supplier"
+  ],
+  "evidence": "refunded in full when the operator cancels for weather",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x080"
+ },
+ {
+  "question": "How long does a refund on an excursion take to arrive?",
+  "gold_doc_ids": [
+   "refund_partner_supplier"
+  ],
+  "evidence": "within 14 days",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x081"
+ },
+ {
+  "question": "What is the cutoff for a full refund on most excursions?",
+  "gold_doc_ids": [
+   "refund_partner_supplier"
+  ],
+  "evidence": "refundable in full up to 48 hours before the start time",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x082"
+ },
+ {
+  "question": "Does the travel insurance cover dog-sledding?",
+  "gold_doc_ids": [
+   "travel_insurance"
+  ],
+  "evidence": "need the activity extension",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x083"
+ },
+ {
+  "question": "Will insurance pay out if I simply decide not to travel?",
+  "gold_doc_ids": [
+   "travel_insurance"
+  ],
+  "evidence": "does not cover disinclination to travel",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x084"
+ },
+ {
+  "question": "What does the optional travel insurance cover?",
+  "gold_doc_ids": [
+   "travel_insurance"
+  ],
+  "evidence": "medical emergencies and repatriation",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x085"
+ },
+ {
+  "question": "How much is the visa on arrival for Bali?",
+  "gold_doc_ids": [
+   "visa_bali"
+  ],
+  "evidence": "500,000 IDR",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x086"
+ },
+ {
+  "question": "How long is the Bali visa on arrival valid?",
+  "gold_doc_ids": [
+   "visa_bali"
+  ],
+  "evidence": "valid for 30 days and extendable once",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x087"
+ },
+ {
+  "question": "How long must my passport be valid for a trip to Bali?",
+  "gold_doc_ids": [
+   "visa_bali"
+  ],
+  "evidence": "at least six months",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x088"
+ },
+ {
+  "question": "Can a US passport holder visit Japan without a visa?",
+  "gold_doc_ids": [
+   "visa_japan"
+  ],
+  "evidence": "without a visa for up to 90 days",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x089"
+ },
+ {
+  "question": "How long must my passport be valid for Japan?",
+  "gold_doc_ids": [
+   "visa_japan"
+  ],
+  "evidence": "valid for the duration of your stay",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x090"
+ },
+ {
+  "question": "How many days can I stay in the Schengen area?",
+  "gold_doc_ids": [
+   "visa_schengen"
+  ],
+  "evidence": "any rolling 180-day period",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x091"
+ },
+ {
+  "question": "Is Sweden in the Schengen area?",
+  "gold_doc_ids": [
+   "visa_schengen"
+  ],
+  "evidence": "Iceland, Sweden, Norway, Denmark, and Finland are all in the Schengen area.",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x092"
+ },
+ {
+  "question": "What is ETIAS?",
+  "gold_doc_ids": [
+   "visa_schengen"
+  ],
+  "evidence": "ETIAS, a paid online travel authorisation",
+  "kind": "answerable",
+  "split": "calibration",
+  "id": "x093"
+ },
+ {
+  "question": "Does the 90-day limit apply to each Nordic country separately?",
+  "gold_doc_ids": [
+   "visa_schengen"
+  ],
+  "evidence": "across the whole Schengen area combined, not per country",
+  "kind": "answerable",
+  "split": "test",
+  "id": "x094"
+ },
+ {
+  "question": "How much does a ticket to the Vasa Museum cost?",
+  "absent_terms": [
+   "admission",
+   "ticket price",
+   "entry fee",
+   "kronor"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x095"
+ },
+ {
+  "question": "Is the Fjellheisen cable car wheelchair accessible?",
+  "absent_terms": [
+   "wheelchair",
+   "accessible",
+   "accessibility"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x096"
+ },
+ {
+  "question": "What time does Fushimi Inari open?",
+  "absent_terms": [
+   "opens at",
+   "opening hours",
+   "open until",
+   "closing time"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x097"
+ },
+ {
+  "question": "Can I bring my pet on the Gothenburg ferry?",
+  "absent_terms": [
+   "pets",
+   "pet"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x098"
+ },
+ {
+  "question": "How much is the Oslo airport express train?",
+  "absent_terms": [
+   "NOK",
+   "ticket price",
+   "single fare"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x099"
+ },
+ {
+  "question": "What is the water temperature at the Blue Lagoon?",
+  "absent_terms": [
+   "temperature",
+   "degrees"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x100"
+ },
+ {
+  "question": "Is there a hotel Meridian recommends in Bergen?",
+  "absent_terms": [
+   "hotel rates",
+   "hotel prices",
+   "nightly rate",
+   "hostel"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x101"
+ },
+ {
+  "question": "What is the excess on the Meridian travel insurance?",
+  "absent_terms": [
+   "GBP excess",
+   "excess is",
+   "excess of"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x102"
+ },
+ {
+  "question": "Is there a student discount on Flex fares?",
+  "absent_terms": [
+   "student",
+   "students",
+   "discount"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x103"
+ },
+ {
+  "question": "Can I pay for my booking in instalments?",
+  "absent_terms": [
+   "instalment",
+   "instalments",
+   "installment",
+   "installments"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x104"
+ },
+ {
+  "question": "Do Premium fares include lounge access?",
+  "absent_terms": [
+   "lounge",
+   "lounges"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x105"
+ },
+ {
+  "question": "Can I choose my seat when I book?",
+  "absent_terms": [
+   "seat",
+   "seats",
+   "seating"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x106"
+ },
+ {
+  "question": "Can I change the destination on a booking after paying?",
+  "absent_terms": [
+   "change the destination",
+   "different destination"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x107"
+ },
+ {
+  "question": "Is the Louisiana museum open on Mondays?",
+  "absent_terms": [
+   "Monday",
+   "Mondays"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x108"
+ },
+ {
+  "question": "Are there vegetarian restaurants in Gamla Stan?",
+  "absent_terms": [
+   "vegetarian",
+   "vegan"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x109"
+ },
+ {
+  "question": "Is there a ferry from Bergen to Newcastle?",
+  "absent_terms": [
+   "Newcastle"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x110"
+ },
+ {
+  "question": "Do children travel free on the Suomenlinna ferry?",
+  "absent_terms": [
+   "children",
+   "child fare",
+   "kids"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x111"
+ },
+ {
+  "question": "Are there organ concerts at the Arctic Cathedral in Tromso?",
+  "absent_terms": [
+   "organ",
+   "concert",
+   "concerts"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x112"
+ },
+ {
+  "question": "How cold does Kyoto get in winter?",
+  "absent_terms": [
+   "degrees",
+   "snow",
+   "freezing"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x113"
+ },
+ {
+  "question": "Do I need winter tyres to drive the Golden Circle in February?",
+  "absent_terms": [
+   "winter tyres",
+   "road conditions",
+   "studded"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x114"
+ },
+ {
+  "question": "How long is a guided walking tour of Bryggen?",
+  "absent_terms": [
+   "Bryggen tour",
+   "walking tour of Bryggen",
+   "guided tour"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x115"
+ },
+ {
+  "question": "Is tipping expected in Stockholm restaurants?",
+  "absent_terms": [
+   "tip",
+   "tips",
+   "tipping",
+   "gratuity"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x116"
+ },
+ {
+  "question": "How do I get from Copenhagen airport to Nyhavn?",
+  "absent_terms": [
+   "Kastrup",
+   "Copenhagen airport"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x117"
+ },
+ {
+  "question": "Is Tivoli Gardens open in winter?",
+  "absent_terms": [
+   "opening season",
+   "closed in",
+   "winter opening"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x118"
+ },
+ {
+  "question": "Does the e-VoA cost more than buying the visa on arrival?",
+  "absent_terms": [
+   "e-VoA costs",
+   "more than on arrival",
+   "online surcharge"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x119"
+ },
+ {
+  "question": "Do I have to buy travel insurance to enter Norway?",
+  "absent_terms": [
+   "insurance is required",
+   "mandatory insurance",
+   "compulsory insurance"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x120"
+ },
+ {
+  "question": "Does Meridian offer discounts for group bookings?",
+  "absent_terms": [
+   "group",
+   "groups",
+   "group discount"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x121"
+ },
+ {
+  "question": "Can I rent a scooter in Bali with a UK driving licence?",
+  "absent_terms": [
+   "international driving",
+   "driving licence",
+   "driving license",
+   "helmet"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x122"
+ },
+ {
+  "question": "Is there a kids' club at the Blue Lagoon?",
+  "absent_terms": [
+   "kids",
+   "children",
+   "kids club"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x123"
+ },
+ {
+  "question": "What are the Blue Lagoon opening hours in December?",
+  "absent_terms": [
+   "opening hours",
+   "open until",
+   "opens at"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x124"
+ },
+ {
+  "question": "Which airline does Meridian partner with for flights to Iceland?",
+  "absent_terms": [
+   "Icelandair",
+   "Wizz",
+   "SAS",
+   "Norwegian Air",
+   "Finnair"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x125"
+ },
+ {
+  "question": "Can I upgrade a Basic fare to Flex after booking?",
+  "absent_terms": [
+   "upgrade",
+   "upgrades",
+   "upgrading"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x126"
+ },
+ {
+  "question": "Are dogs allowed on the northern-lights minibus?",
+  "absent_terms": [
+   "pets",
+   "pet",
+   "dogs allowed"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x127"
+ },
+ {
+  "question": "How many people go on a Mount Batur sunrise hike?",
+  "absent_terms": [
+   "group size",
+   "maximum group",
+   "per group"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x128"
+ },
+ {
+  "question": "How difficult is the Mount Batur hike?",
+  "absent_terms": [
+   "difficulty",
+   "difficult",
+   "fitness level",
+   "steep"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x129"
+ },
+ {
+  "question": "What is the price of a sauna session in Helsinki?",
+  "absent_terms": [
+   "sauna price",
+   "sauna prices",
+   "euros",
+   "EUR"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x130"
+ },
+ {
+  "question": "What does the ABBA Museum charge for entry?",
+  "absent_terms": [
+   "admission",
+   "entry fee",
+   "ticket price"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x131"
+ },
+ {
+  "question": "Can I visit the Hallgrimskirkja tower on a Sunday?",
+  "absent_terms": [
+   "Sunday",
+   "Sundays",
+   "opening hours"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "test",
+  "id": "x132"
+ },
+ {
+  "question": "How do I claim on my travel insurance?",
+  "absent_terms": [
+   "claim form",
+   "claims line",
+   "how to claim",
+   "claims helpline"
+  ],
+  "kind": "same_topic_unanswerable",
+  "split": "calibration",
+  "id": "x133"
+ },
+ {
+  "question": "Do I need a visa for Thailand?",
+  "absent_terms": [
+   "Thailand",
+   "Bangkok"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x134"
+ },
+ {
+  "question": "What is the best time to visit Lisbon?",
+  "absent_terms": [
+   "Lisbon",
+   "Portugal"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x135"
+ },
+ {
+  "question": "How do I get around Paris on the metro?",
+  "absent_terms": [
+   "Paris"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x136"
+ },
+ {
+  "question": "What is there to do in Rome in three days?",
+  "absent_terms": [
+   "Rome",
+   "Colosseum"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x137"
+ },
+ {
+  "question": "Do I need a visa for Dubai?",
+  "absent_terms": [
+   "Dubai",
+   "Emirates"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x138"
+ },
+ {
+  "question": "What are the top things to do in Sydney?",
+  "absent_terms": [
+   "Sydney",
+   "Australia"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x139"
+ },
+ {
+  "question": "Is the tap water safe in Mexico City?",
+  "absent_terms": [
+   "Mexico"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x140"
+ },
+ {
+  "question": "When is the rainy season in Cape Town?",
+  "absent_terms": [
+   "Cape Town",
+   "South Africa"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x141"
+ },
+ {
+  "question": "Can I visit New York without a visa?",
+  "absent_terms": [
+   "New York",
+   "ESTA"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x142"
+ },
+ {
+  "question": "What should I see in Barcelona?",
+  "absent_terms": [
+   "Barcelona",
+   "Sagrada"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x143"
+ },
+ {
+  "question": "How do I get from Athens airport to the centre?",
+  "absent_terms": [
+   "Athens",
+   "Greece"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x144"
+ },
+ {
+  "question": "What vaccinations do I need for Kenya?",
+  "absent_terms": [
+   "Kenya",
+   "Nairobi"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x145"
+ },
+ {
+  "question": "When is cherry blossom season in Tokyo?",
+  "absent_terms": [
+   "Tokyo"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x146"
+ },
+ {
+  "question": "Where can I ski in the Alps?",
+  "absent_terms": [
+   "Alps",
+   "Alpine"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x147"
+ },
+ {
+  "question": "What is the best beach in Phuket?",
+  "absent_terms": [
+   "Phuket"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x148"
+ },
+ {
+  "question": "Do I need a visa for India?",
+  "absent_terms": [
+   "India",
+   "Delhi"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x149"
+ },
+ {
+  "question": "How do I get from Amsterdam to Brussels?",
+  "absent_terms": [
+   "Amsterdam",
+   "Brussels"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "calibration",
+  "id": "x150"
+ },
+ {
+  "question": "What are the best months for Marrakech?",
+  "absent_terms": [
+   "Marrakech",
+   "Morocco"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x151"
+ },
+ {
+  "question": "Is Reykjavik cheaper than Zurich?",
+  "absent_terms": [
+   "Zurich",
+   "Switzerland"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x152"
+ },
+ {
+  "question": "What is there to do in Singapore?",
+  "absent_terms": [
+   "Singapore"
+  ],
+  "kind": "other_place_unanswerable",
+  "split": "test",
+  "id": "x153"
+ },
+ {
+  "question": "Who won the football match last night?",
+  "absent_terms": [
+   "football",
+   "match"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x154"
+ },
+ {
+  "question": "What is the weather forecast for Oslo next week?",
+  "absent_terms": [
+   "forecast"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x155"
+ },
+ {
+  "question": "How do I reset the password on my Meridian account?",
+  "absent_terms": [
+   "password",
+   "reset"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x156"
+ },
+ {
+  "question": "What is the capital of Australia?",
+  "absent_terms": [
+   "Canberra",
+   "Australia"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x157"
+ },
+ {
+  "question": "How do I bake sourdough bread?",
+  "absent_terms": [
+   "sourdough",
+   "bread"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x158"
+ },
+ {
+  "question": "What is the exchange rate of the pound to the dollar?",
+  "absent_terms": [
+   "exchange rate",
+   "dollar"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x159"
+ },
+ {
+  "question": "Can you recommend a good laptop for travelling?",
+  "absent_terms": [
+   "laptop",
+   "laptops"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x160"
+ },
+ {
+  "question": "How do I write a cover letter?",
+  "absent_terms": [
+   "cover letter"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x161"
+ },
+ {
+  "question": "What is the speed of light?",
+  "absent_terms": [
+   "speed of light"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x162"
+ },
+ {
+  "question": "Who is the prime minister of the UK?",
+  "absent_terms": [
+   "prime minister"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x163"
+ },
+ {
+  "question": "How do I remove a stain from a white shirt?",
+  "absent_terms": [
+   "stain",
+   "stains"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x164"
+ },
+ {
+  "question": "What are the symptoms of the flu?",
+  "absent_terms": [
+   "flu",
+   "symptoms"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x165"
+ },
+ {
+  "question": "How many calories are in a banana?",
+  "absent_terms": [
+   "calories",
+   "banana"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x166"
+ },
+ {
+  "question": "What time is it in Tokyo right now?",
+  "absent_terms": [
+   "Tokyo"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x167"
+ },
+ {
+  "question": "How do I learn to play the guitar?",
+  "absent_terms": [
+   "guitar"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x168"
+ },
+ {
+  "question": "What is the best smartphone this year?",
+  "absent_terms": [
+   "smartphone",
+   "iPhone"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x169"
+ },
+ {
+  "question": "Where can I buy a bicycle in London?",
+  "absent_terms": [
+   "London"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x170"
+ },
+ {
+  "question": "What is the price of Bitcoin today?",
+  "absent_terms": [
+   "Bitcoin"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "calibration",
+  "id": "x171"
+ },
+ {
+  "question": "How do I file my tax return?",
+  "absent_terms": [
+   "tax return"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x172"
+ },
+ {
+  "question": "Tell me a joke about airlines.",
+  "absent_terms": [
+   "joke",
+   "jokes"
+  ],
+  "kind": "generic_unanswerable",
+  "split": "test",
+  "id": "x173"
+ },
+ {
+  "question": "When do your agents escalate a case to the duty manager?",
+  "source_doc_ids": [
+   "sop_escalation"
+  ],
+  "kind": "agent_only",
+  "split": "test",
+  "id": "x174"
+ },
+ {
+  "question": "What is the goodwill ladder for service failures?",
+  "source_doc_ids": [
+   "sop_complaints"
+  ],
+  "kind": "agent_only",
+  "split": "calibration",
+  "id": "x175"
+ },
+ {
+  "question": "What code do agents use for an airline-initiated refund?",
+  "source_doc_ids": [
+   "sop_refunds"
+  ],
+  "kind": "agent_only",
+  "split": "calibration",
+  "id": "x176"
+ },
+ {
+  "question": "At what amount does a refund need team-lead approval?",
+  "source_doc_ids": [
+   "sop_refunds"
+  ],
+  "kind": "agent_only",
+  "split": "test",
+  "id": "x177"
+ },
+ {
+  "question": "Do agents admit liability in writing?",
+  "source_doc_ids": [
+   "sop_complaints"
+  ],
+  "kind": "agent_only",
+  "split": "test",
+  "id": "x178"
+ },
+ {
+  "question": "How quickly must an agent acknowledge a complaint?",
+  "source_doc_ids": [
+   "sop_complaints"
+  ],
+  "kind": "agent_only",
+  "split": "test",
+  "id": "x179"
+ },
+ {
+  "question": "Which refunds need escalation for approval?",
+  "source_doc_ids": [
+   "sop_escalation"
+  ],
+  "kind": "agent_only",
+  "split": "calibration",
+  "id": "x180"
+ },
+ {
+  "question": "What does an agent do when a customer posts publicly about a problem?",
+  "source_doc_ids": [
+   "sop_escalation"
+  ],
+  "kind": "agent_only",
+  "split": "calibration",
+  "id": "x181"
+ },
+ {
+  "question": "Which code is used for Flex refunds issued as travel credit?",
+  "source_doc_ids": [
+   "sop_refunds"
+  ],
+  "kind": "agent_only",
+  "split": "test",
+  "id": "x182"
+ },
+ {
+  "question": "What does an agent check first when processing a refund?",
+  "source_doc_ids": [
+   "sop_refunds"
+  ],
+  "kind": "agent_only",
+  "split": "calibration",
+  "id": "x183"
+ }
+]
