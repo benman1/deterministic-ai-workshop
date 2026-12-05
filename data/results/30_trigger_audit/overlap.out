@@ -1,0 +1,4 @@
+consequential errors 197; confidence misses 15 (ambiguous 0, stated 15); of those the entailment checker flags 14
+union confidence(30%) or entailment(30%): recall 196/197 = 0.995; escalation rate on all test scenarios 0.463
+confidence of the missed errors (max class probability): [0.916, 0.919, 0.919, 0.932, 0.932, 0.938, 0.939, 0.94, 0.941, 0.942, 0.944, 0.945, 0.949, 0.951, 0.954]
+phrasings of the missed errors: ['c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11', 'c11']

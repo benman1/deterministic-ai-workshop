@@ -1,0 +1,59 @@
+AUTO-APPROVE LIMIT 1000
+scenarios: calibration 2000, test 6000
+test: wrong cancel reason 954; consequential (different refund outcome) 197; of those feed present (code can compare) 86, feed missing (code-blind) 111
+test: pay gold total 8523590, pay by the small model 8595060; consequential errors that overpay 138, underpay 59
+thresholds from calibration at 30%: confidence suspicion >= 0.086, entailment suspicion >= 0.011; union thresholds inf, inf
+calibration escalation rate of the code rules alone: 0.672
+
+Table: recall of consequential errors (95% Wilson), escalation rate, and the random baseline at the same rate
+
+trigger                                              escalates |          all consequential |   code-blind consequential | missed all / blind
+code rules (feed contradiction, amount over 1000)        0.665 |  0.777 (0.714 to 0.829) |  0.604 (0.511 to 0.690) | 44 / 44
+  feed contradiction only                                0.078 |  0.437 (0.369 to 0.506) |  0.000 (-0.000 to 0.033) | 111 / 111
+  amount over limit only                                 0.638 |  0.594 (0.524 to 0.660) |  0.604 (0.511 to 0.690) | 80 / 44
+classifier confidence                                    0.324 |  0.924 (0.878 to 0.953) |  0.910 (0.842 to 0.950) | 15 / 10
+entailment checker (disagrees with the model)            0.310 |  0.701 (0.633 to 0.760) |  0.712 (0.621 to 0.788) | 59 / 32
+code rules or confidence                                 0.665 |  0.777 (0.714 to 0.829) |  0.604 (0.511 to 0.690) | 44 / 44
+code rules or entailment checker                         0.665 |  0.777 (0.714 to 0.829) |  0.604 (0.511 to 0.690) | 44 / 44
+confidence or entailment checker                         0.277 |  0.843 (0.785 to 0.887) |  0.838 (0.758 to 0.895) | 31 / 18
+random escalation at 30%                                 0.300 |  0.300
+
+Gap between code-blind recall and the trigger's own escalation rate (positive means better than random at that rate), cluster bootstrap over 25 phrasings (95%)
+code rules (feed contradiction, amount over 1000)    gap -0.062 (-0.131 to +0.124)
+  feed contradiction only                            gap -0.078 (-0.139 to -0.016)
+  amount over limit only                             gap -0.035 (-0.097 to +0.132)
+classifier confidence                                gap +0.586 (+0.314 to +0.872)
+entailment checker (disagrees with the model)        gap +0.402 (+0.210 to +0.806)
+code rules or confidence                             gap -0.062 (-0.128 to +0.126)
+code rules or entailment checker                     gap -0.062 (-0.132 to +0.121)
+confidence or entailment checker                     gap +0.561 (+0.047 to +0.917)
+
+AUROC of each score for 'consequential error' (0.5 is chance), test split, cluster bootstrap (95%)
+all scenarios                            classifier confidence    0.844 (0.709 to 0.986)
+all scenarios                            entailment checker       0.729 (0.616 to 0.982)
+code-blind scenarios (feed missing)      classifier confidence    0.845 (0.714 to 0.972)
+code-blind scenarios (feed missing)      entailment checker       0.746 (0.636 to 0.978)
+
+Where the errors are: ambiguous messages (no reason stated) against messages that state one
+ambiguous      n 1256, wrong 582 (0.463), consequential 121, code-blind consequential 66
+stated reason  n 4744, wrong 372 (0.078), consequential 76, code-blind consequential 45
+
+Recall of consequential errors by whether the message states a reason (ambiguous: n consequential 121; stated: 76)
+code rules (feed contradiction, amount over 1000)    ambiguous 91/121 (0.752)   stated 62/76 (0.816, Wilson 0.714 to 0.887)
+  feed contradiction only                            ambiguous 55/121 (0.455)   stated 31/76 (0.408, Wilson 0.304 to 0.520)
+  amount over limit only                             ambiguous 64/121 (0.529)   stated 53/76 (0.697, Wilson 0.587 to 0.789)
+classifier confidence                                ambiguous 121/121 (1.000)   stated 61/76 (0.803, Wilson 0.700 to 0.877)
+entailment checker (disagrees with the model)        ambiguous 69/121 (0.570)   stated 69/76 (0.908, Wilson 0.822 to 0.955)
+code rules or confidence                             ambiguous 91/121 (0.752)   stated 62/76 (0.816, Wilson 0.714 to 0.887)
+code rules or entailment checker                     ambiguous 91/121 (0.752)   stated 62/76 (0.816, Wilson 0.714 to 0.887)
+confidence or entailment checker                     ambiguous 117/121 (0.967)   stated 49/76 (0.645, Wilson 0.533 to 0.743)
+
+Kill criterion (set before the run): a trigger beats random on code-blind errors only if the lower Wilson bound of its recall exceeds its escalation rate by 0.10
+code rules (feed contradiction, amount over 1000)    does not clear the bar (lower bound 0.511 vs rate+0.10 = 0.765)
+  feed contradiction only                            does not clear the bar (lower bound -0.000 vs rate+0.10 = 0.178)
+  amount over limit only                             does not clear the bar (lower bound 0.511 vs rate+0.10 = 0.738)
+classifier confidence                                BEATS random (lower bound 0.842 vs rate+0.10 = 0.424)
+entailment checker (disagrees with the model)        BEATS random (lower bound 0.621 vs rate+0.10 = 0.410)
+code rules or confidence                             does not clear the bar (lower bound 0.511 vs rate+0.10 = 0.765)
+code rules or entailment checker                     does not clear the bar (lower bound 0.511 vs rate+0.10 = 0.765)
+confidence or entailment checker                     BEATS random (lower bound 0.758 vs rate+0.10 = 0.377)
