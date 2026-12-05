@@ -1,0 +1,3 @@
+embedding, batch 1: median 61.6 ms, p95 178.6 ms
+entailment checker, batch 1: median 295.3 ms, p95 736.6 ms
+load average (6.96142578125, 34.6572265625, 82.412109375)

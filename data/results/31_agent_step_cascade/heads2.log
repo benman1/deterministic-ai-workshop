@@ -1,0 +1,7 @@
+embedded in 247 s
+cal head ref       accuracy 0.859 on 327
+cal head reason    accuracy 0.931 on 800
+cal head conflict  accuracy 0.974 on 800
+test head ref       accuracy 0.837 on 246
+test head reason    accuracy 0.925 on 600
+test head conflict  accuracy 0.960 on 600

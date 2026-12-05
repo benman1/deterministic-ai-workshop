@@ -1,0 +1,42 @@
+test scenarios 600; per-decision escalation rates of arm 4 on test: ref 0.228, reason 0.315, conflict 0.253
+thresholds (calibration): confidence suspicion {'ref': 0.181, 'reason': 0.096, 'conflict': 0.07}, entailment suspicion 0.122
+large model: ['claude-haiku-5-5']; mean reported cost per call $0.000157; median wall seconds per call (4 parallel) 5.3; 1446 answers recorded, 0 unparsed
+
+Table: task success, large-model calls and cost
+
+arm                                     success        Wilson 95%  calls/1000 tasks  share of read decisions escalated  LLM $/1000 tasks
+1 LLM only                                0.957    0.937 to 0.970              2090                              1.000              0.33
+2 small only                              0.915    0.890 to 0.935                 0                              0.000              0.00
+3 cascade, confidence                     0.933    0.910 to 0.951               463                              0.222              0.07
+4 cascade, confidence + entailment        0.935    0.912 to 0.952               532                              0.254              0.08
+6 POST HOC: arm 4, always escalate the reference decision    0.962    0.943 to 0.974               850                              0.406              0.13
+5 random escalation, arm 4 rates          0.924 (mean of 200 draws)               572
+
+Paired comparison with arm 1 (LLM only): difference in success, exact McNemar, and 95% bootstrap interval clustered by reason phrasing
+
+2 small only                           diff -0.042 (bootstrap -0.074 to -0.015); only LLM-only right 48, only this arm right 23, exact p 0.004
+3 cascade, confidence                  diff -0.023 (bootstrap -0.049 to -0.004); only LLM-only right 28, only this arm right 14, exact p 0.044
+4 cascade, confidence + entailment     diff -0.022 (bootstrap -0.045 to -0.004); only LLM-only right 27, only this arm right 14, exact p 0.060
+6 POST HOC: arm 4, always escalate the reference decision diff +0.005 (bootstrap -0.004 to +0.013); only LLM-only right 2, only this arm right 5, exact p 0.453
+
+Wrong small-model decisions (against gold) among decisions the plan reads, and how many each trigger escalated. 'Consequential' means the final outcome is wrong if only this decision is the small model's answer.
+
+ref       read  246, small wrong  40 (0.163), consequential  32; escalated by confidence 9/40 (consequential 6/32), by confidence+entailment 9/40 (consequential 6/32)
+reason    read  463, small wrong  36 (0.078), consequential   3; escalated by confidence 24/36 (consequential 0/3), by confidence+entailment 27/36 (consequential 2/3)
+conflict  read  543, small wrong  21 (0.039), consequential  17; escalated by confidence 19/21 (consequential 16/17), by confidence+entailment 19/21 (consequential 16/17)
+arm 6 (post hoc): consequential wrong small decisions not escalated 2 (0.038)
+all decisions: consequential wrong small decisions 52; not escalated by arm 3 30 (0.577); not escalated by arm 4 28 (0.538)
+
+Kill criteria of PROTOCOL.md for arm 4
+
+(a) success more than 3 points below LLM-only with the interval's upper end below 0: not fired
+(b) the large model handles more than 50% of read decisions: not fired
+(c) more than 10% of consequential wrong small decisions not escalated: FIRED
+(d) large-model calls per task above 60% of LLM-only: not fired
+
+The same four criteria for arm 6 (post hoc in the main run; the pre-registered target in confirm/)
+
+(a): not fired
+(b): not fired
+(c): not fired
+(d): not fired
