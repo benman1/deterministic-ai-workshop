@@ -1,0 +1,9 @@
+encoder bge-small + LR (C=1): 194/200
+
+Arm A: 185/200 = 0.925  Wilson [0.880, 0.954]  cluster bootstrap [0.865, 0.970]
+  failed requests 0, options outside the eight routes 0
+  latency per request: median 6.46 s, p95 6.85 s
+  against the encoder on the same 200: only encoder right 11, only Kev right 2, exact McNemar p 0.0225
+  mean top probability: right 0.98, wrong 0.85; wrong answers with top probability >= 0.7: 13 of 15
+  AUROC of top probability for telling right from wrong: 0.873
+  most common confusions (gold -> predicted): [(('cancellation_request', 'rebooking_request'), 4), (('refund_claim', 'payment_dispute'), 3), (('rebooking_request', 'out_of_scope'), 2), (('service_complaint', 'out_of_scope'), 2), (('baggage_claim', 'out_of_scope'), 1)]

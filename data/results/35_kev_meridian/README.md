@@ -6,7 +6,7 @@
 
 | Setup | Right of 200 | Accuracy (Wilson 95%) | Median latency per message | Only this setup right, against the encoder |
 |---|---|---|---|---|
-| bge-small + logistic regression (trained on 800 Meridian messages) | 194 | 97.0% (93.6 to 98.6) | 30.6 ms (notebook 06, laptop CPU) | |
+| bge-small + logistic regression (trained on 800 Meridian messages) | 194 | 97.0% (93.6 to 98.6) | 30.6 ms (notebook 06, Intel laptop); 35.7 ms on the same Hetzner box (probe 36) | |
 | Kev-0.8B, option descriptions (arm A) | 155 | 77.5% (71.2 to 82.7) | 6.55 s (p95 7.79 s) | Kev 3, encoder 42, exact McNemar p < 0.0001 |
 | Kev-0.8B, option names only (arm B) | 115 | 57.5% (50.6 to 64.1) | 4.42 s (p95 5.44 s) | Kev 1, encoder 80, exact McNemar p < 0.0001 |
 
@@ -24,3 +24,6 @@
 - Meridian messages are synthetic (Haiku-written), like the other probes.
 
 **Reproduce.** On a box with Python 3.12 and torch 2.6 to 2.8: clone the repo at 0588f85, `uv pip install -e ".[serve]"`, serve with the command above, then `python probe.py A 0 armA.jsonl` and `python probe.py B 0 armB.jsonl` from this folder (`test.jsonl` is the 200 test rows), then `analyze.py` from the companion repo root with the notebook environment.
+
+
+**Correction, 7 December 2026.** The first version of this table set Kev's latency on the Hetzner box beside the encoder's latency on the Intel laptop. Probe 36 measured the encoder on the Hetzner box: 35.7 ms median (p95 44.7 ms), so the fine-tuned Kev-0.8B at 6.46 s per message is about 180 times slower on the same machine. The ratio holds; the laptop figure alone was not a like-for-like comparison. Follow-up with fine-tuning and a footprint table: `../36_kev_finetune_meridian/README.md`.

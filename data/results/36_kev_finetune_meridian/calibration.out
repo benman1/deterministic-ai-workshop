@@ -1,0 +1,9 @@
+released temperature 2.35; best on the 200 calibration messages: 3.89 (calibration NLL 0.275 against 0.326 at the released value)
+calibration split:
+  fine-tuned, released T             acc 0.935  NLL 0.326  ECE 0.029  wrong with top prob >= 0.9: 4 of 13; >= 0.7: 6
+  fine-tuned, refit T=3.89           acc 0.935  NLL 0.275  ECE 0.037  wrong with top prob >= 0.9: 1 of 13; >= 0.7: 5
+test split (T fitted on calibration only):
+  fine-tuned, released T             acc 0.925  NLL 0.285  ECE 0.053  wrong with top prob >= 0.9: 7 of 15; >= 0.7: 13
+  fine-tuned, refit T=3.89           acc 0.925  NLL 0.228  ECE 0.038  wrong with top prob >= 0.9: 4 of 15; >= 0.7: 9
+untuned Kev-0.8B for reference (test, released T):
+  untuned, released T                acc 0.775  NLL 0.708  ECE 0.122  wrong with top prob >= 0.9: 0 of 45; >= 0.7: 8
