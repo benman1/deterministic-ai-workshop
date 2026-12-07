@@ -1,0 +1,17 @@
+encoder bge-small + LR (C=1): 194/200
+
+Arm A: 155/200 = 0.775  Wilson [0.712, 0.827]  cluster bootstrap [0.700, 0.845]
+  failed requests 0, options outside the eight routes 0
+  latency per request: median 6.55 s, p95 7.79 s
+  against the encoder on the same 200: only encoder right 42, only Kev right 3, exact McNemar p 0.0000
+  mean top probability: right 0.69, wrong 0.52; wrong answers with top probability >= 0.7: 8 of 45
+  AUROC of top probability for telling right from wrong: 0.786
+  most common confusions (gold -> predicted): [(('rebooking_request', 'out_of_scope'), 10), (('refund_claim', 'cancellation_request'), 6), (('visa_entry_question', 'out_of_scope'), 6), (('baggage_claim', 'out_of_scope'), 3), (('baggage_claim', 'service_complaint'), 2)]
+
+Arm B: 115/200 = 0.575  Wilson [0.506, 0.641]  cluster bootstrap [0.470, 0.685]
+  failed requests 0, options outside the eight routes 0
+  latency per request: median 4.42 s, p95 5.44 s
+  against the encoder on the same 200: only encoder right 80, only Kev right 1, exact McNemar p 0.0000
+  mean top probability: right 0.73, wrong 0.55; wrong answers with top probability >= 0.7: 20 of 85
+  AUROC of top probability for telling right from wrong: 0.791
+  most common confusions (gold -> predicted): [(('baggage_claim', 'service_complaint'), 16), (('visa_entry_question', 'out_of_scope'), 10), (('rebooking_request', 'out_of_scope'), 9), (('refund_claim', 'cancellation_request'), 7), (('payment_dispute', 'service_complaint'), 6)]

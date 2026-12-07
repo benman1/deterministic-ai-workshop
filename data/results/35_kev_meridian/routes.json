@@ -1,0 +1,8 @@
+{"baggage_claim": "Lost, delayed or damaged luggage",
+ "cancellation_request": "The customer wants to cancel a booking",
+ "out_of_scope": "Not about travel bookings with the company",
+ "payment_dispute": "A charge the customer disputes, such as a double or unknown charge",
+ "rebooking_request": "The customer wants to change dates or flights on an existing booking",
+ "refund_claim": "The customer asks for money back",
+ "service_complaint": "A complaint about staff, service or the experience",
+ "visa_entry_question": "A question about visas, passports or entry rules"}
