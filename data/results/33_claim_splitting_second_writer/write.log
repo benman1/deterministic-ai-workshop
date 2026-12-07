@@ -1,0 +1,118 @@
+1/117 g00 paraphrase ok=True attempts=1 dropped so far 0 | Passengers holding a Saver fare may choose their seats starting 24 hours before departure. For package booking
+2/117 g00 pronoun    ok=True attempts=1 dropped so far 0 | Saver fare passengers can pick seats from 24 hours before the flight. This is a separate rule: the balance on 
+3/117 g00 implied    ok=True attempts=1 dropped so far 0 | If you hold a Saver fare, you can choose your seats from 24 hours before the flight, so check the seat map at 
+4/117 g01 paraphrase ok=True attempts=1 dropped so far 0 | Premiums paid for Cover Plus can be cancelled within a 30-day cooling-off window that starts on the day of pur
+5/117 g01 pronoun    ok=True attempts=1 dropped so far 0 | The cooling-off period for Cover Plus premiums lasts 30 days from purchase. This cover reimburses lost baggage
+6/117 g01 implied    ok=True attempts=1 dropped so far 0 | If you are thinking of cancelling your Cover Plus premium, you will want to act within the cooling-off period,
+7/117 g02 paraphrase ok=True attempts=1 dropped so far 0 | Customers who cancel an excursion once it has departed are issued a credit. Every package booking may be amend
+8/117 g02 pronoun    ok=True attempts=1 dropped so far 0 | A guest who cancels an excursion after departure gets a credit. This also covers a package booking, where one 
+9/117 g02 implied    ok=True attempts=1 dropped so far 0 | If you cancel an excursion after departure, you will receive a credit. If you need to change your package book
+10/117 g03 paraphrase ok=True attempts=1 dropped so far 0 | Travelers who are 60 years old qualify for the Meridian senior discount. Package bookings may be canceled at n
+11/117 g03 pronoun    ok=True attempts=1 dropped so far 0 | A traveler of 60 qualifies for the Meridian senior discount. That traveler's package booking can be canceled f
+12/117 g03 implied    ok=True attempts=1 dropped so far 0 | Because a traveler of 60 qualifies for the Meridian senior discount, you will want to mention your age when yo
+13/117 g04 paraphrase ok=True attempts=1 dropped so far 0 | Our complaints team can take your case in Portuguese as well as Spanish on weekdays. Free changes to a Flex fa
+14/117 g04 pronoun    ok=True attempts=1 dropped so far 0 | Customers can speak Portuguese as well as Spanish to the complaints team on weekdays. It is possible to make f
+15/117 g04 implied    ok=True attempts=1 dropped so far 0 | If you would like to raise a complaint in Portuguese, you can contact the complaints team on weekdays, since t
+16/117 g05 paraphrase ok=True attempts=1 dropped so far 0 | Meridian guests staying at partner hotels cannot check in before noon. Canceling a package more than 70 days b
+17/117 g05 pronoun    ok=True attempts=1 dropped so far 0 | Meridian guests at partner hotels cannot check in before noon. Those guests who cancel a package more than 70 
+18/117 g05 implied    ok=True attempts=1 dropped so far 0 | If you plan to arrive at a Meridian partner hotel early, note that guests cannot check in before noon, so plan
+19/117 g06 paraphrase ok=True attempts=1 dropped so far 0 | Changing a Flex fare booking carries a charge of GBP 25 for each passenger. Any baggage allowance left unused 
+20/117 g06 pronoun    ok=True attempts=1 dropped so far 0 | Altering a Flex fare booking costs GBP 25 for each passenger. That booking also carries a rule: a baggage allo
+21/117 g06 implied    ok=True attempts=1 dropped so far 0 | If you alter your Flex fare booking, the change costs GBP 25 for each passenger, so you will want to confirm t
+22/117 g07 paraphrase ok=True attempts=1 dropped so far 0 | An airport transfer that has not been used is refunded at 60% of the amount paid for it. For tropical trips, M
+23/117 g07 pronoun    ok=True attempts=1 dropped so far 0 | Meridian refunds an unused airport transfer at 60% of what was paid for it. Its advice for tropical trips is t
+24/117 g07 implied    ok=True attempts=1 dropped so far 0 | If an airport transfer has not been used, the refund is 60% of what you paid for that transfer, so plan around
+25/117 g08 paraphrase ok=True attempts=1 dropped so far 0 | Ski insurance is compulsory at Alpine resorts for guests who rent equipment through Meridian partners. Cover P
+26/117 g08 pronoun    ok=True attempts=1 dropped so far 0 | Ski insurance is compulsory at Alpine resorts for guests who rent equipment through Meridian partners. That sa
+27/117 g08 implied    ok=True attempts=1 dropped so far 0 | If you rent ski equipment through a Meridian partner at an Alpine resort, you will need ski insurance, because
+28/117 g09 paraphrase ok=True attempts=1 dropped so far 0 | Codeshare passengers flying with a partner airline need to check in at that partner airline's own desk. Wallet
+29/117 g09 pronoun    ok=True attempts=1 dropped so far 0 | Codeshare passengers from partner airlines have to check in at the partner's own desk. Those check-in requirem
+30/117 g09 implied    ok=True attempts=1 dropped so far 0 | Because codeshare passengers from partner airlines have to check in at the partner's own desk, find that desk 
+31/117 g10 paraphrase ok=True attempts=1 dropped so far 0 | You can file a complaint at any point up to 90 days after your trip has ended. Meridian's visa assistance serv
+32/117 g10 pronoun    ok=True attempts=1 dropped so far 0 | A complaint can be lodged with Meridian up to 90 days after a trip ends. Its visa assistance service costs GBP
+33/117 g10 implied    ok=True attempts=1 dropped so far 0 | If you wish to raise a concern about your trip, you can lodge a complaint up to 90 days after the trip ends, s
+34/117 g11 paraphrase ok=True attempts=1 dropped so far 0 | Once you've booked a package, you won't be able to switch to a different hotel partway through your trip. Your
+35/117 g11 pronoun    ok=True attempts=1 dropped so far 0 | Guests on a Meridian package cannot swap hotels partway through the trip. That trip's return flight times must
+36/117 g11 implied    ok=True attempts=1 dropped so far 0 | If you are travelling on a package, choose your hotel carefully before you leave, since guests on a package ca
+37/117 g12 paraphrase ok=True attempts=1 dropped so far 0 | Payment for visa-on-arrival fees at Meridian destination desks cannot be made by card. Groups of eight travele
+38/117 g12 pronoun    ok=True attempts=1 dropped so far 0 | Visa-on-arrival fees at Meridian destination desks cannot be settled by card, and Meridian's group booking des
+39/117 g12 implied    ok=True attempts=1 dropped so far 0 | Because visa-on-arrival fees at Meridian destination desks cannot be settled by card, you should plan to pay t
+40/117 g13 paraphrase ok=True attempts=1 dropped so far 0 | A spelling mistake in a passenger's name on a Saver fare can be corrected after the booking is made. Passport 
+41/117 g13 pronoun    ok=True attempts=1 dropped so far 0 | On Meridian's Saver fare, a spelling mistake in a passenger name can be fixed after booking. Its visa assistan
+42/117 g13 implied    ok=True attempts=1 dropped so far 0 | If you notice a spelling mistake in a passenger name on a Saver fare, you can have it corrected after booking.
+43/117 g14 paraphrase ok=True attempts=1 dropped so far 0 | Any booking for eight passengers is treated as a group booking. A group excursion goes ahead as long as six gu
+44/117 g14 pronoun    ok=True attempts=1 dropped so far 0 | A booking for eight passengers is handled as a group booking. It is a group excursion that goes ahead once six
+45/117 g14 implied    ok=True attempts=1 dropped so far 0 | Because a booking for eight passengers is handled as a group booking, your party will be processed together un
+46/117 g15 paraphrase ok=True attempts=1 dropped so far 0 | Our rebooking guarantee for missed connections applies to flights operated by partner airlines, so you are cov
+47/117 g15 pronoun    ok=True attempts=1 dropped so far 0 | The rebooking guarantee for missed connections covers partner airline flights. That guarantee aside, a Gold me
+48/117 g15 implied    ok=True attempts=1 dropped so far 0 | Because the rebooking guarantee for missed connections covers partner airline flights, a missed connection on 
+49/117 g16 paraphrase ok=True attempts=1 dropped so far 0 | Choosing a specific seat on a Flex fare comes with a fee. Excursions booked for the following day can be arran
+50/117 g16 pronoun    ok=True attempts=1 dropped so far 0 | Seat selection on a Flex fare carries a charge. This cutoff is 8 pm, and bookings for next-day excursions are 
+51/117 g16 implied    ok=True attempts=1 dropped so far 0 | If you plan to choose your seat on a Flex fare, factor in that seat selection carries a charge. To secure a pl
+52/117 g17 paraphrase ok=True attempts=1 dropped so far 0 | A package booking can be handed to another traveler if Meridian is told 5 days beforehand. Bag drop on Meridia
+53/117 g17 pronoun    ok=True attempts=1 dropped so far 0 | A package booking with Meridian can be handed to another traveler if Meridian is told 5 days beforehand. Its b
+54/117 g17 implied    ok=True attempts=1 dropped so far 0 | If you want to hand your package booking to another traveler, Meridian must be told 5 days beforehand. If you 
+55/117 g18 paraphrase ok=True attempts=1 dropped so far 0 | Each sports item on a scheduled flight costs GBP 55 each way. An upheld complaint can earn a goodwill payment 
+56/117 g18 pronoun    ok=True attempts=2 dropped so far 0 | Each sports item on a scheduled flight costs GBP 55 each way. That fee aside, an upheld complaint can earn a g
+57/117 g18 implied    ok=True attempts=1 dropped so far 0 | If you are taking sports items on a scheduled flight, you should budget GBP 55 for each item, charged each way
+58/117 g19 paraphrase ok=True attempts=1 dropped so far 0 | Online check-in closes one hour before departure, so you have until that point to complete it. Travelers booke
+59/117 g19 pronoun    ok=True attempts=1 dropped so far 0 | Online check-in stays open until one hour before departure. It is open to passengers on scheduled flights, who
+60/117 g19 implied    ok=True attempts=1 dropped so far 0 | If you are travelling on a scheduled flight, you can check in online with Meridian, so use that option before 
+61/117 g20 paraphrase ok=True attempts=1 dropped so far 0 | Free cancellation on Flex fares covers every Meridian route, not just flights to the Atlantic Isles. Flight-on
+62/117 g20 pronoun    ok=True attempts=1 dropped so far 0 | Customers on Flex fares get free cancellation on every Meridian route, not just flights to the Atlantic Isles.
+63/117 g20 implied    ok=True attempts=1 dropped so far 0 | If you hold a Flex fare and need to cancel, you can do so for free on any Meridian route, not only on flights 
+64/117 g21 paraphrase ok=True attempts=1 dropped so far 0 | If your delay runs past 3 hours, Meridian will hold a seat for a lone traveler on a rebooked flight. Baggage t
+65/117 g21 pronoun    ok=True attempts=1 dropped so far 0 | Meridian holds a lone traveler's seat on a rebooked flight once the delay passes 3 hours. Those travelers with
+66/117 g21 implied    ok=True attempts=1 dropped so far 0 | If your flight is delayed past 3 hours, you can count on Meridian holding a lone traveler's seat for you on a 
+67/117 g22 paraphrase ok=True attempts=1 dropped so far 0 | A cancellation for illness under Cover Plus needs to be supported by a doctor's note. On a Meridian Economy fa
+68/117 g22 pronoun    ok=True attempts=1 dropped so far 0 | A cancellation for illness under Cover Plus must be backed by a doctor's note. This is a separate rule: a chec
+69/117 g22 implied    ok=True attempts=1 dropped so far 0 | If you cancel for illness under Cover Plus, a doctor's note must back up the cancellation. On a Meridian Econo
+70/117 g23 paraphrase ok=True attempts=1 dropped so far 0 | Each excursion guide can look after no more than 18 guests at a time. Refunds issued to Meridian Wallet arrive
+71/117 g23 pronoun    ok=True attempts=1 dropped so far 0 | No more than 18 guests are placed with one excursion guide. It is Meridian Wallet refunds that reach the custo
+72/117 g23 implied    ok=True attempts=1 dropped so far 0 | Because no more than 18 guests are placed with one excursion guide, a group larger than 18 will be divided amo
+73/117 g24 paraphrase ok=True attempts=1 dropped so far 0 | Meridian requires two weeks of notice for a passenger needing oxygen on board. A group leader travels at no ch
+74/117 g24 pronoun    ok=True attempts=1 dropped so far 0 | Meridian sets two conditions, the first of which is two weeks' notice for a passenger who needs oxygen on boar
+75/117 g24 implied    ok=True attempts=1 dropped so far 0 | If a passenger will need oxygen on board, you will want to give Meridian two weeks of notice before departure 
+76/117 g25 paraphrase ok=True attempts=1 dropped so far 0 | Prescription liquids over 100 ml are barred from cabin bags on Meridian charter flights. A transfer canceled 4
+77/117 g25 pronoun    ok=True attempts=1 dropped so far 0 | Prescription liquids over 100 ml are barred from cabin bags on Meridian charter flights. It is a separate case
+78/117 g25 implied    ok=True attempts=1 dropped so far 0 | If you are carrying prescription liquids over 100 ml, keep them out of your cabin bag, because on Meridian cha
+79/117 g26 paraphrase ok=True attempts=1 dropped so far 0 | Bookings of three nights qualify for the late-checkout waiver, and the Cover Plus winter sports cover extends 
+80/117 g26 pronoun    ok=True attempts=1 dropped so far 0 | Bookings of three nights qualify for the late-checkout waiver. That said, the Cover Plus winter sports cover e
+81/117 g26 implied    ok=True attempts=1 dropped so far 0 | If you want the late-checkout waiver, book three nights, since bookings of three nights qualify for it. If you
+82/117 g27 paraphrase ok=True attempts=1 dropped so far 0 | You have 30 days after coming home to file a Cover Plus claim. Hiking tours, as well as boat trips, are refund
+83/117 g27 pronoun    ok=True attempts=1 dropped so far 0 | Customers on hiking tours as well as boat trips can get refunds when weather stops them. They have 30 days aft
+84/117 g27 implied    ok=True attempts=1 dropped so far 0 | Because you have 30 days after coming home to file a Cover Plus claim, you will want to start the paperwork so
+85/117 g28 paraphrase ok=True attempts=1 dropped so far 0 | Gold members can get a lost boarding pass reissued at no charge. Guests who want a full refund for an excursio
+86/117 g28 pronoun    ok=True attempts=1 dropped so far 0 | Gold members reissue a lost boarding pass for free. That full excursion refund requires the guest to cancel th
+87/117 g28 implied    ok=True attempts=1 dropped so far 0 | If you hold Gold membership and lose your boarding pass, reissuing it is free of charge. To receive a full exc
+88/117 g29 paraphrase ok=True attempts=1 dropped so far 0 | The excess on a medical cancellation claim under Cover Plus is GBP 150 for each person. Proof of a malaria pre
+89/117 g29 pronoun    ok=True attempts=1 dropped so far 0 | The excess on a medical cancellation claim under Cover Plus is GBP 150 for each person. That excess is not the
+90/117 g29 implied    ok=True attempts=1 dropped so far 0 | If you make a medical cancellation claim under Cover Plus, the excess you will pay is GBP 150 for each person 
+91/117 g30 paraphrase ok=True attempts=1 dropped so far 0 | Meridian does not charge a handling fee when it refunds airport taxes on an unused ticket. Customers living in
+92/117 g30 pronoun    ok=True attempts=1 dropped so far 0 | Meridian charges no handling fee for refunding airport taxes on an unused ticket. Its customers living in Irel
+93/117 g30 implied    ok=True attempts=1 dropped so far 0 | If you want your airport taxes refunded on an unused ticket, you will not have a handling fee deducted, becaus
+94/117 g31 paraphrase ok=True attempts=1 dropped so far 0 | Unused hotel nights are refunded only if you tell Meridian before the first of them. A 14-year-old may join an
+95/117 g31 pronoun    ok=True attempts=1 dropped so far 0 | Unused hotel nights are refunded only if the customer tells Meridian before the first of them. This separate p
+96/117 g31 implied    ok=True attempts=1 dropped so far 0 | To receive a refund for unused hotel nights, you must tell Meridian before the first of those nights. A 14-yea
+97/117 g32 paraphrase ok=True attempts=1 dropped so far 0 | Miles you earn on Northwind Air flights booked through Meridian expire 24 months after they are earned. A trav
+98/117 g32 pronoun    ok=True attempts=1 dropped so far 0 | Partner miles earned on Northwind Air flights through Meridian lapse after 24 months. Those miles aside, a tra
+99/117 g32 implied    ok=True attempts=1 dropped so far 0 | Partner miles you earn on Northwind Air flights through Meridian lapse after 24 months, so use them within tha
+100/117 g33 paraphrase ok=True attempts=1 dropped so far 0 | Emergency medical costs incurred overseas are covered up to GBP 5 million per person. On Flex fares, seat sele
+101/117 g33 pronoun    ok=True attempts=1 dropped so far 0 | Overseas emergency medical costs are covered up to GBP 5 million per person. These fares make seat selection f
+102/117 g33 implied    ok=True attempts=1 dropped so far 0 | Because overseas emergency medical costs are covered up to GBP 5 million per person, you should check that thi
+103/117 g34 paraphrase ok=True attempts=1 dropped so far 0 | A pregnant traveler at 30 weeks does not need a medical certificate to fly with Meridian. If an excursion is s
+104/117 g34 pronoun    ok=True attempts=1 dropped so far 0 | A pregnant traveler at 30 weeks does not need a medical certificate to fly with Meridian. Its guests whose exc
+105/117 g34 implied    ok=True attempts=1 dropped so far 0 | Because a pregnant traveler at 30 weeks does not need a medical certificate to fly with Meridian, you can trav
+106/117 g35 paraphrase ok=True attempts=1 dropped so far 0 | Check-in for long-haul flights with Meridian requires an online health declaration along with a passport. A 12
+107/117 g35 pronoun    ok=True attempts=1 dropped so far 0 | Long-haul check-in with Meridian involves an online health declaration along with a passport. It charges a 12-
+108/117 g35 implied    ok=True attempts=1 dropped so far 0 | For long-haul check-in with Meridian, have your passport ready and complete the online health declaration, sin
+109/117 g36 paraphrase ok=True attempts=1 dropped so far 0 | Meridian needs a printed insurance certificate and will not accept a screen copy. To move a Wallet balance to 
+110/117 g36 pronoun    ok=True attempts=1 dropped so far 0 | Meridian has two requirements, the first being that it wants a printed insurance certificate and refuses a scr
+111/117 g36 implied    ok=True attempts=2 dropped so far 0 | If you need to show your insurance certificate to Meridian, bring a printed copy, because Meridian refuses a s
+112/117 g37 paraphrase ok=True attempts=1 dropped so far 0 | Travelers over 70 are not charged for a paper ticket. The lounge access add-on on a single booking can cover a
+113/117 g37 pronoun    ok=True attempts=2 dropped so far 0 | Travelers over 70 are not charged for a paper ticket. They can also be covered by a single booking's lounge ac
+114/117 g37 implied    ok=True attempts=2 dropped so far 0 | Because travelers over 70 are not charged for a paper ticket, you can request one at booking without adding an
+115/117 g38 paraphrase ok=True attempts=1 dropped so far 0 | Meridian rejects any excursion complaint that is filed for someone else. A guest who returns early for medical
+116/117 g38 pronoun    ok=True attempts=1 dropped so far 0 | Meridian rejects an excursion complaint filed for someone else. It gives a guest 45 days to request a refund f
+117/117 g38 implied    ok=True attempts=1 dropped so far 0 | Meridian rejects any excursion complaint that is filed for someone else, so the complaint must be filed by the
+WRITE DONE

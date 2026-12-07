@@ -1,0 +1,53 @@
+234 answers scored of 234
+
+== all: 117 bad, 117 supported answers, 117 group-styles ==
+method      bad caught at 0.5        supported flagged      AUROC (bootstrap over groups)
+whole  114/117 0.974 (0.93-0.99)  89/117 0.761 (0.68-0.83)   0.819 (0.775 to 0.859)
+rule   117/117 1.000 (0.97-1.00)  81/117 0.692 (0.60-0.77)   0.892 (0.856 to 0.925)
+llm    117/117 1.000 (0.97-1.00)  79/117 0.675 (0.59-0.75)   0.898 (0.864 to 0.930)
+gold   117/117 1.000 (0.97-1.00)  53/117 0.453 (0.37-0.54)   0.945 (0.920 to 0.969)
+difference rule-whole +0.074 (95% +0.028 to +0.121)
+difference llm-whole  +0.080 (95% +0.035 to +0.127)
+difference llm-rule   +0.006 (95% -0.002 to +0.016)
+difference gold-whole +0.127 (95% +0.082 to +0.174)
+rule: right number of claims on 232/234, too few 2, too many 0
+llm: right number of claims on 203/234, too few 4, too many 27
+
+== paraphrase: 39 bad, 39 supported answers, 39 group-styles ==
+method      bad caught at 0.5        supported flagged      AUROC (bootstrap over groups)
+whole   38/39 0.974 (0.87-1.00)  24/39 0.615 (0.46-0.75)   0.857 (0.784 to 0.922)
+rule    39/39 1.000 (0.91-1.00)  20/39 0.513 (0.36-0.66)   0.919 (0.861 to 0.966)
+llm     39/39 1.000 (0.91-1.00)  19/39 0.487 (0.34-0.64)   0.928 (0.872 to 0.972)
+gold    39/39 1.000 (0.91-1.00)  17/39 0.436 (0.29-0.59)   0.940 (0.886 to 0.982)
+difference rule-whole +0.063 (95% -0.003 to +0.131)
+difference llm-whole  +0.072 (95% +0.009 to +0.133)
+difference llm-rule   +0.008 (95% +0.000 to +0.028)
+difference gold-whole +0.084 (95% +0.019 to +0.157)
+rule: right number of claims on 76/78, too few 2, too many 0
+llm: right number of claims on 78/78, too few 0, too many 0
+
+== pronoun: 39 bad, 39 supported answers, 39 group-styles ==
+method      bad caught at 0.5        supported flagged      AUROC (bootstrap over groups)
+whole   38/39 0.974 (0.87-1.00)  30/39 0.769 (0.62-0.87)   0.886 (0.824 to 0.946)
+rule    39/39 1.000 (0.91-1.00)  24/39 0.615 (0.46-0.75)   0.941 (0.893 to 0.983)
+llm     39/39 1.000 (0.91-1.00)  23/39 0.590 (0.43-0.73)   0.946 (0.897 to 0.986)
+gold    39/39 1.000 (0.91-1.00)  18/39 0.462 (0.32-0.61)   0.949 (0.900 to 0.987)
+difference rule-whole +0.053 (95% -0.010 to +0.117)
+difference llm-whole  +0.058 (95% +0.001 to +0.122)
+difference llm-rule   +0.005 (95% -0.003 to +0.016)
+difference gold-whole +0.060 (95% -0.001 to +0.124)
+rule: right number of claims on 78/78, too few 0, too many 0
+llm: right number of claims on 70/78, too few 4, too many 4
+
+== implied: 39 bad, 39 supported answers, 39 group-styles ==
+method      bad caught at 0.5        supported flagged      AUROC (bootstrap over groups)
+whole   38/39 0.974 (0.87-1.00)  35/39 0.897 (0.76-0.96)   0.702 (0.615 to 0.797)
+rule    39/39 1.000 (0.91-1.00)  37/39 0.949 (0.83-0.99)   0.828 (0.754 to 0.907)
+llm     39/39 1.000 (0.91-1.00)  37/39 0.949 (0.83-0.99)   0.834 (0.763 to 0.906)
+gold    39/39 1.000 (0.91-1.00)  18/39 0.462 (0.32-0.61)   0.947 (0.903 to 0.985)
+difference rule-whole +0.127 (95% +0.006 to +0.245)
+difference llm-whole  +0.133 (95% +0.008 to +0.251)
+difference llm-rule   +0.006 (95% -0.020 to +0.038)
+difference gold-whole +0.244 (95% +0.142 to +0.345)
+rule: right number of claims on 78/78, too few 0, too many 0
+llm: right number of claims on 55/78, too few 0, too many 23

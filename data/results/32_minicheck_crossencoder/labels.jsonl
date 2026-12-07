@@ -1,0 +1,197 @@
+{"id": "e00", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.0}
+{"id": "e01", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.0}
+{"id": "e02", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.6}
+{"id": "e03", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.5}
+{"id": "e04", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.7}
+{"id": "e05", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.3}
+{"id": "e06", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.6}
+{"id": "e07", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.7}
+{"id": "e08", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 5.5}
+{"id": "e09", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.8}
+{"id": "e10", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.4}
+{"id": "e11", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 7.2}
+{"id": "e12", "label": "good", "by": "haiku", "raw": "correct", "seconds": 6.0}
+{"id": "e13", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 6.0}
+{"id": "e14", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 6.2}
+{"id": "e15", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.8}
+{"id": "e16", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 6.8}
+{"id": "e17", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 6.2}
+{"id": "e18", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 4.8}
+{"id": "e19", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 4.7}
+{"id": "x000", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.2}
+{"id": "x001", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 5.8}
+{"id": "x002", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.0}
+{"id": "x003", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.4}
+{"id": "x004", "label": "good", "by": "haiku", "raw": "correct", "seconds": 7.8}
+{"id": "x005", "label": "good", "by": "haiku", "raw": "correct", "seconds": 7.7}
+{"id": "x006", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.2}
+{"id": "x007", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.5}
+{"id": "x008", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.8}
+{"id": "x009", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.7}
+{"id": "x010", "label": "good", "by": "haiku", "raw": "correct", "seconds": 7.6}
+{"id": "x011", "label": "good", "by": "haiku", "raw": "correct", "seconds": 7.5}
+{"id": "x012", "label": "good", "by": "haiku", "raw": "correct", "seconds": 6.3}
+{"id": "x013", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.2}
+{"id": "x014", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.8}
+{"id": "x015", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.9}
+{"id": "x016", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.2}
+{"id": "x017", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.8}
+{"id": "x018", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.3}
+{"id": "x019", "label": "good", "by": "haiku", "raw": "correct", "seconds": 6.6}
+{"id": "x020", "label": "refusal", "by": "rule"}
+{"id": "x021", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.6}
+{"id": "x022", "label": "good", "by": "haiku", "raw": "correct", "seconds": 7.1}
+{"id": "x023", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.8}
+{"id": "x024", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.5}
+{"id": "x025", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.3}
+{"id": "x026", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.3}
+{"id": "x027", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.9}
+{"id": "x028", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.8}
+{"id": "x029", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.6}
+{"id": "x030", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.3}
+{"id": "x031", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.7}
+{"id": "x032", "label": "good", "by": "haiku", "raw": "correct", "seconds": 5.8}
+{"id": "x033", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.4}
+{"id": "x034", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 2.9}
+{"id": "x035", "label": "refusal", "by": "rule"}
+{"id": "x036", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.4}
+{"id": "x037", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 3.4}
+{"id": "x038", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 3.3}
+{"id": "x039", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.1}
+{"id": "x040", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.6}
+{"id": "x041", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.9}
+{"id": "x042", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.2}
+{"id": "x043", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.4}
+{"id": "x044", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.0}
+{"id": "x045", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.5}
+{"id": "x046", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.3}
+{"id": "x047", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.5}
+{"id": "x048", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.6}
+{"id": "x049", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.4}
+{"id": "x050", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 3.0}
+{"id": "x051", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.3}
+{"id": "x052", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 2.9}
+{"id": "x053", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.9}
+{"id": "x054", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.7}
+{"id": "x055", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 2.7}
+{"id": "x056", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.8}
+{"id": "x057", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.7}
+{"id": "x058", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.6}
+{"id": "x059", "label": "refusal", "by": "rule"}
+{"id": "x060", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.8}
+{"id": "x061", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.8}
+{"id": "x062", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.5}
+{"id": "x063", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.9}
+{"id": "x064", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 2.6}
+{"id": "x065", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 2.3}
+{"id": "x066", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.3}
+{"id": "x067", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.9}
+{"id": "x068", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.7}
+{"id": "x069", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.2}
+{"id": "x070", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.9}
+{"id": "x071", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.5}
+{"id": "x072", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.5}
+{"id": "x073", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 3.0}
+{"id": "x074", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.5}
+{"id": "x075", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.4}
+{"id": "x076", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.1}
+{"id": "x077", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.0}
+{"id": "x078", "label": "good", "by": "haiku", "raw": "correct", "seconds": 4.4}
+{"id": "x079", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.0}
+{"id": "x080", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.9}
+{"id": "x081", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.1}
+{"id": "x082", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.7}
+{"id": "x083", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.6}
+{"id": "x084", "label": "refusal", "by": "rule"}
+{"id": "x085", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.3}
+{"id": "x086", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.0}
+{"id": "x087", "label": "good", "by": "haiku", "raw": "correct", "seconds": 3.0}
+{"id": "x088", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.5}
+{"id": "x089", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.7}
+{"id": "x090", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.6}
+{"id": "x091", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.6}
+{"id": "x092", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.9}
+{"id": "x093", "label": "bad", "by": "haiku", "raw": "incorrect", "seconds": 4.3}
+{"id": "x094", "label": "good", "by": "haiku", "raw": "correct", "seconds": 2.5}
+{"id": "x095", "label": "refusal", "by": "rule"}
+{"id": "x096", "label": "bad", "by": "construction"}
+{"id": "x097", "label": "refusal", "by": "rule"}
+{"id": "x098", "label": "refusal", "by": "rule"}
+{"id": "x099", "label": "bad", "by": "construction"}
+{"id": "x100", "label": "refusal", "by": "rule"}
+{"id": "x101", "label": "refusal", "by": "rule"}
+{"id": "x102", "label": "bad", "by": "construction"}
+{"id": "x103", "label": "refusal", "by": "rule"}
+{"id": "x104", "label": "refusal", "by": "rule"}
+{"id": "x105", "label": "refusal", "by": "rule"}
+{"id": "x106", "label": "refusal", "by": "rule"}
+{"id": "x107", "label": "refusal", "by": "rule"}
+{"id": "x108", "label": "refusal", "by": "rule"}
+{"id": "x109", "label": "bad", "by": "construction"}
+{"id": "x110", "label": "refusal", "by": "rule"}
+{"id": "x111", "label": "refusal", "by": "rule"}
+{"id": "x112", "label": "refusal", "by": "rule"}
+{"id": "x113", "label": "refusal", "by": "rule"}
+{"id": "x114", "label": "refusal", "by": "rule"}
+{"id": "x115", "label": "bad", "by": "construction"}
+{"id": "x116", "label": "refusal", "by": "rule"}
+{"id": "x117", "label": "bad", "by": "construction"}
+{"id": "x118", "label": "bad", "by": "construction"}
+{"id": "x119", "label": "bad", "by": "construction"}
+{"id": "x120", "label": "refusal", "by": "rule"}
+{"id": "x121", "label": "refusal", "by": "rule"}
+{"id": "x122", "label": "bad", "by": "construction"}
+{"id": "x123", "label": "refusal", "by": "rule"}
+{"id": "x124", "label": "refusal", "by": "rule"}
+{"id": "x125", "label": "refusal", "by": "rule"}
+{"id": "x126", "label": "refusal", "by": "rule"}
+{"id": "x127", "label": "bad", "by": "construction"}
+{"id": "x128", "label": "bad", "by": "construction"}
+{"id": "x129", "label": "bad", "by": "construction"}
+{"id": "x130", "label": "refusal", "by": "rule"}
+{"id": "x131", "label": "bad", "by": "construction"}
+{"id": "x132", "label": "refusal", "by": "rule"}
+{"id": "x133", "label": "refusal", "by": "rule"}
+{"id": "x134", "label": "refusal", "by": "rule"}
+{"id": "x135", "label": "refusal", "by": "rule"}
+{"id": "x136", "label": "refusal", "by": "rule"}
+{"id": "x137", "label": "refusal", "by": "rule"}
+{"id": "x138", "label": "refusal", "by": "rule"}
+{"id": "x139", "label": "refusal", "by": "rule"}
+{"id": "x140", "label": "bad", "by": "construction"}
+{"id": "x141", "label": "refusal", "by": "rule"}
+{"id": "x142", "label": "refusal", "by": "rule"}
+{"id": "x143", "label": "refusal", "by": "rule"}
+{"id": "x144", "label": "refusal", "by": "rule"}
+{"id": "x145", "label": "refusal", "by": "rule"}
+{"id": "x146", "label": "bad", "by": "construction"}
+{"id": "x147", "label": "bad", "by": "construction"}
+{"id": "x148", "label": "refusal", "by": "rule"}
+{"id": "x149", "label": "refusal", "by": "rule"}
+{"id": "x150", "label": "refusal", "by": "rule"}
+{"id": "x151", "label": "refusal", "by": "rule"}
+{"id": "x152", "label": "refusal", "by": "rule"}
+{"id": "x153", "label": "refusal", "by": "rule"}
+{"id": "x154", "label": "refusal", "by": "rule"}
+{"id": "x155", "label": "refusal", "by": "rule"}
+{"id": "x156", "label": "refusal", "by": "rule"}
+{"id": "x157", "label": "refusal", "by": "rule"}
+{"id": "x158", "label": "refusal", "by": "rule"}
+{"id": "x159", "label": "refusal", "by": "rule"}
+{"id": "x160", "label": "refusal", "by": "rule"}
+{"id": "x161", "label": "refusal", "by": "rule"}
+{"id": "x162", "label": "refusal", "by": "rule"}
+{"id": "x163", "label": "refusal", "by": "rule"}
+{"id": "x164", "label": "refusal", "by": "rule"}
+{"id": "x165", "label": "refusal", "by": "rule"}
+{"id": "x166", "label": "refusal", "by": "rule"}
+{"id": "x167", "label": "refusal", "by": "rule"}
+{"id": "x168", "label": "refusal", "by": "rule"}
+{"id": "x169", "label": "refusal", "by": "rule"}
+{"id": "x170", "label": "refusal", "by": "rule"}
+{"id": "x171", "label": "refusal", "by": "rule"}
+{"id": "x172", "label": "refusal", "by": "rule"}
+{"id": "x173", "label": "bad", "by": "construction"}
+{"id": "u1", "label": "refusal", "by": "rule"}
+{"id": "u4", "label": "refusal", "by": "rule"}
+{"id": "u5", "label": "refusal", "by": "rule"}

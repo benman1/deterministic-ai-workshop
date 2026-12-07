@@ -266,6 +266,129 @@ Sending the booking decision to the large model unconditionally (arm 6, added af
 
 **Limits.** Synthetic wording from one author, one large model (Claude Haiku 5.5, recorded answers; it disagreed with 18 of 246 booking labels, 28 of 600 reasons and 12 of 600 date disputes), three decisions, no follow-up dialogue, and an arm chosen after the result (the fresh split confirms it, but it comes from the same generator). Version 1 of the generator had ambiguous clauses and labelled the booking by A/B instead of mention order. The large model's 112 disagreements out of 1,446 exposed it before any arm was scored; the clauses were reworded, 99 test messages re-recorded and the heads retrained (version 1 files are kept in the folder). Timings in the README came from a machine with a load average of 7 to 99 and are an upper bound."""))
 
+
+# ---------------------------------------------------------------- section 4
+C.append(MD("""## 4. Does MiniCheck add to the cross-encoder score? (probe 32, outline entry 4.3d)
+
+**The setup.** The 197 Meridian questions of notebook 15. Qwen3-1.7B answers each from its top reranked passage, or replies "The documents do not say", which a rule releases without a check (69 of 197). For the other 128 answers: MiniCheck gives P(supported) of (passage, answer), and the cross-encoder of notebook 15 gives P(passage relevant to the question). A bad answer is a non-refusal answer to an unanswerable question (17, bad by construction) or an answer a Claude Haiku judge marks incorrect against the gold document (19). **Pre-set kill criterion:** the idea is dead if the interval of AUROC(combined) minus AUROC(MiniCheck alone) includes zero. The combined score is a logistic regression fitted out-of-fold."""))
+
+C.append(CODE("""D32 = RES / "32_minicheck_crossencoder"
+Q32 = {q["id"]: q for q in json.load(open(D32 / "questions.json"))}; L32 = {l["id"]: l for l in map(json.loads, open(D32 / "labels.jsonl"))}; MC32 = {m["id"]: m["mc"] for m in map(json.loads, open(D32 / "mc.jsonl"))}
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold
+FLIP = {"e14", "e11", "e08", "x001"}    # four judged-bad answers I read as acceptable (sensitivity only)
+def scores32(flip):
+    ids = [i for i in L32 if L32[i]["label"] in ("good", "bad")]; y = np.array([(L32[i]["label"] == "bad") and not (flip and i in FLIP) for i in ids], dtype=int)
+    mc = np.array([MC32[i] for i in ids]); ce = np.array([Q32[i]["rel_top"] for i in ids]); lg = lambda p: np.log(np.clip(p, 1e-4, 1 - 1e-4) / (1 - np.clip(p, 1e-4, 1 - 1e-4)))
+    X = np.c_[lg(mc), lg(ce)]; oof = np.zeros(len(y))
+    for seed in range(20):
+        for tr, te in StratifiedKFold(5, shuffle=True, random_state=seed).split(X, y): oof[te] += LogisticRegression(C=1.0).fit(X[tr], y[tr]).predict_proba(X[te])[:, 1] / 20
+    return y, {"cross-encoder": -ce, "MiniCheck": -mc, "combined": oof}
+au32 = lambda p, n: float(((p[:, None] > n[None, :]).sum() + 0.5 * (p[:, None] == n[None, :]).sum()) / (len(p) * len(n)))
+for flip in (False, True):
+    y, S32 = scores32(flip); n = len(y); r32 = random.Random(0); boots = {k: [] for k in S32}; dif = {"combined - MiniCheck": [], "combined - cross-encoder": []}
+    for _ in range(1000):
+        idx = np.array([r32.randrange(n) for _ in range(n)])
+        if y[idx].sum() in (0, n): continue
+        a = {k: au32(v[idx][y[idx] == 1], v[idx][y[idx] == 0]) for k, v in S32.items()}
+        for k in S32: boots[k].append(a[k])
+        dif["combined - MiniCheck"].append(a["combined"] - a["MiniCheck"]); dif["combined - cross-encoder"].append(a["combined"] - a["cross-encoder"])
+    print("PRIMARY labels" if not flip else "SENSITIVITY: four judged-bad answers relabeled acceptable", f"({n} answers, {y.sum()} bad)")
+    for k, v in S32.items(): print(f"   AUROC {k:14s} {au32(v[y == 1], v[y == 0]):.3f} (95% {np.percentile(boots[k], 2.5):.3f} to {np.percentile(boots[k], 97.5):.3f})")
+    for k, v in dif.items(): print(f"   {k:26s} {np.mean(v):+.3f} (95% {np.percentile(v, 2.5):+.3f} to {np.percentile(v, 97.5):+.3f})")"""))
+
+C.append(CODE("""recorded(D32 / "analysis.out", "AUROC mc        0.816 (95% bootstrap over answers 0.719 to 0.897)", "AUROC ce        0.732", "AUROC combined  0.825", "difference combined-mc  +0.010 (95% -0.034 to +0.052)", "SENSITIVITY")"""))
+
+C.append(MD("""**What section 4 says.** MiniCheck alone ranks bad answers below good ones with AUROC 0.816 (0.719 to 0.897), the cross-encoder alone 0.732 (0.633 to 0.821), and the two together 0.825. The gain of the combination over MiniCheck is +0.010 (-0.034 to +0.052): the pre-set criterion fires, and the cross-encoder adds nothing detectable on this data. MiniCheck's gain over the cross-encoder (+0.082, -0.025 to +0.196) is not distinguishable from zero either, and the combined-minus-cross-encoder interval flips between excluding and including zero when four judged-bad answers are relabeled. At a threshold that passes 90% of good answers the combination catches 24 of 36 bad answers, MiniCheck 19, the cross-encoder 15 (Wilson intervals overlap).
+
+**Limits.** 197 questions from one author, 31 documents, one 1.7B generator, 128 scored answers with 36 bad, 17 of them bad by construction (MiniCheck passes about half of those, mean score 0.47). The answerable labels come from a Haiku judge; I read all 19 bad labels and 6 good ones and found 4 debatable. Refusals phrased in other words than the exact sentence reach the checker (x001)."""))
+
+# ---------------------------------------------------------------- section 5
+C.append(MD("""## 5. The same cascade on free-wording messages (probe 34)
+
+Probe 31 found its booking rule after seeing the result, and confirmed it on the same phrase-bank generator. Probe 34 replaces the phrase banks: Claude Haiku writes each message in its own words from the same scenario specification (seven voices; the booking references verbatim and in a stated order), for 394 of the 400 first scenarios of the fresh seed-32 split (6 failed the reference-order check). The small tier is trained exactly as before and its thresholds come from probe 31's calibration split. **No real customer message exists in this project: these are still synthetic, from a second writer.** I read the 32 disagreements between the large model and the gold labels before scoring and changed none (`label_review.md`)."""))
+
+C.append(CODE("""D34 = RES / "34_agent_cascade_free_wording"
+T34 = json.load(open(D34 / "scenarios.json"))["test"]
+H34 = {r["id"]: r for r in map(json.loads, open(D34 / "head_outputs.jsonl"))}; N34 = {r["id"]: r["nli_entail"] for r in map(json.loads, open(D34 / "nli.jsonl"))}
+L34 = {(j["id"], j["decision"]): j for j in map(json.loads, open(D34 / "llm_answers.jsonl"))}
+# the probe 31 definitions are reused as they stand; only the scenario list and the recorded outputs change
+H_31, N_31, LLM_31, TEST_31 = H, NLI, LLM, TEST
+H = {**{k: v for k, v in H_31.items() if k.startswith("cal-")}, **H34}; NLI = {**{k: v for k, v in N_31.items() if k.startswith("cal-")}, **N34}; LLM = L34; TEST = T34
+for d, labs in (("ref", None), ("reason", None), ("conflict", None)):
+    rows = [sc for sc in TEST if d != "ref" or sc["two"]]
+    print(f"head {d:9s} accuracy {np.mean([H[sc['id']][d]['pred'] == sc['gold'][d] for sc in rows]):.3f} on {len(rows)} free-wording messages")
+res = {}
+for name, (who, esc) in ARMS.items():
+    ok, nc, nr = [], [], []
+    for sc in TEST:
+        dec, e = decisions(sc, who, esc); ok.append(success(sc, dec)); c, r = ncalls(sc, dec, who, e); nc.append(c); nr.append(r)
+    res[name] = dict(ok=np.array(ok), calls=np.array(nc), read=np.array(nr))
+cost = np.mean([j["cost_usd"] for j in LLM.values() if j.get("cost_usd")]); n = len(TEST)
+print(f"\\n{n} scenarios; mean cost per large-model call ${cost:.6f}\\n{'arm':44s} {'success':>8s} {'Wilson 95%':>16s} {'calls per 1,000 tasks':>22s} {'share of read decisions escalated':>34s}")
+for name, r in res.items():
+    k = int(r["ok"].sum()); lo, hi = wilson(k, n); print(f"{name:44s} {k/n:8.3f} {lo:7.3f} to {hi:5.3f} {1000*r['calls'].mean():22.0f} {r['calls'].sum()/r['read'].sum():34.3f}")"""))
+
+C.append(CODE("""base = res["1 large model only"]; a4, a6 = res["4 cascade, confidence + entailment"], res["6 arm 4 + always escalate `ref` (post hoc)"]
+cl = {}
+for i, sc in enumerate(TEST): cl.setdefault(sc["voice"], []).append(i)
+kk = list(cl); rg = random.Random(0)
+def boot34(a, b, B=2000):
+    v = []
+    for _ in range(B):
+        idx = [i for k in rg.choices(kk, k=len(kk)) for i in cl[k]]; v.append(a[idx].mean() - b[idx].mean())
+    v.sort(); return v[int(0.025 * B)], v[int(0.975 * B) - 1]
+tot = u4 = u6 = 0
+for d in DEC:
+    read = wr = cons = c4 = 0
+    for sc, w in wrong_decisions(d):
+        read += 1
+        if not w: continue
+        wr += 1; ic = not success(sc, {**sc["gold"], d: small(sc, d)}); cons += ic; c4 += ic and esc_both(sc, d); tot += ic; u4 += ic and not esc_both(sc, d); u6 += ic and not esc_ref(sc, d)
+    print(f"{d:9s} read {read:4d}, small wrong {wr:3d} ({wr/read:.3f}), consequential {cons:3d}, escalated by confidence + entailment {c4}/{cons}")
+print(f"consequential errors {tot}; not escalated by arm 4: {u4} ({u4/tot:.3f}); by arm 6: {u6} ({u6/tot:.3f})")
+for nm, a in (("arm 4", a4), ("arm 6", a6)):
+    lo, hi = boot34(a["ok"], base["ok"]); print(f"{nm}: success minus large model alone {a['ok'].mean()-base['ok'].mean():+.3f} (bootstrap clustered by voice {lo:+.3f} to {hi:+.3f}); share of read decisions escalated {a['calls'].sum()/a['read'].sum():.3f}; calls {a['calls'].mean()/base['calls'].mean():.3f} of the large model alone")
+H, NLI, LLM, TEST = H_31, N_31, LLM_31, TEST_31"""))
+
+C.append(CODE("""recorded(D34 / "analysis.out", "0.964    0.941 to 0.979", "0.845    0.806 to 0.878", "0.916    0.885 to 0.940", "0.967    0.944 to 0.981", "arm 6 (post hoc): consequential wrong small decisions not escalated 4 (0.062)",
+         "(a) success more than 3 points below LLM-only with the interval's upper end below 0: FIRED", "(b): FIRED")"""))
+
+C.append(MD("""**What section 5 says.** On free wording the small heads get worse (booking 77% right against about 85% on phrase-bank messages, reason 83% against about 94%), so the cascade falls to 91.6% against 96.4% for the large model alone (4.8 points, bootstrap -6.3 to -3.3), and 41% of its consequential errors are not escalated. The booking decision is still the miss (4 of 26 consequential errors escalated). Sending it to the large model unconditionally gives 96.7%, a tie with the large model alone (+0.3, -0.6 to +1.0), with 6% of consequential errors unescalated (limit 10%). The cost criterion fails: the large model now handles 57% of read decisions (limit 50%) and 57% of the large model's calls, because the less certain heads escalate 40% of decisions under thresholds set on phrase-bank messages.
+
+**Limits.** Synthetic messages from one hosted writer in the same model family as the large model that reads them. 26 of the 32 large-model disagreements are messages that ask to cancel without a reason (gold `not_stated`) and that the large model reads as the customer's choice, so the `reason` label itself is ambiguous in free wording. The rule keeps accuracy and the miss rate; the saving it gives depends on how well the small heads know the wording. Real customer messages remain untested."""))
+
+
+# ---------------------------------------------------------------- section 6
+C.append(MD("""## 6. Claim splitting with a second writer, pronouns and folded-in claims (probe 33)
+
+Probe 29's answers were one author's templates. Here Claude Haiku words the 39 round-1 claim groups again in three styles: free `paraphrase`; `pronoun` (each later sentence opens with "It", "That", "Those" and so on); `implied` (each claim folded into advice or a consequence, no standalone claim sentence). The writer also returns each claim as a self-contained sentence, which is the oracle `gold` list. The same checker and the same four ways of cutting the answer as section 1; 234 answers."""))
+
+C.append(CODE("""D33 = RES / "33_claim_splitting_second_writer"
+A33 = {a["id"]: a for a in json.load(open(D33 / "answers_v2.json"))}; S33 = {r["id"]: r for r in map(json.loads, open(D33 / "scores.jsonl"))}
+ids33 = [i for i in A33 if i in S33]; sc33 = lambda i, m: min(S33[i][m])
+def au33(sub, m): return auroc([sc33(i, m) for i in sub if A33[i]["kind"] == "bad"], [sc33(i, m) for i in sub if A33[i]["kind"] == "clean"])
+rg33 = random.Random(0)
+print(f"{len(ids33)} answers scored")
+print(f"{'style':11s} {'whole':>7s} {'sentence':>9s} {'Qwen list':>10s} {'oracle':>7s}   differences (95% bootstrap over groups)")
+for st in ("all", "paraphrase", "pronoun", "implied"):
+    sub = [i for i in ids33 if st == "all" or A33[i]["style"] == st]; g33 = collections.defaultdict(list)
+    for i in sub: g33[(A33[i]["style"], A33[i]["group"])].append(i)
+    ks = list(g33); d = {"sentence-whole": [], "Qwen-sentence": []}
+    for _ in range(1000):
+        s = [i for k in rg33.choices(ks, k=len(ks)) for i in g33[k]]; w, r_, l_ = au33(s, "whole"), au33(s, "rule"), au33(s, "llm"); d["sentence-whole"].append(r_ - w); d["Qwen-sentence"].append(l_ - r_)
+    diffs = "; ".join(f"{k} {np.mean(v):+.3f} ({np.percentile(v, 2.5):+.3f} to {np.percentile(v, 97.5):+.3f})" for k, v in d.items())
+    print(f"{st:11s} {au33(sub, 'whole'):7.3f} {au33(sub, 'rule'):9.3f} {au33(sub, 'llm'):10.3f} {au33(sub, 'gold'):7.3f}   {diffs}")
+for st in ("paraphrase", "pronoun", "implied"):
+    sub = [i for i in ids33 if A33[i]["style"] == st]; clean = [i for i in sub if A33[i]["kind"] == "clean"]
+    print(f"{st:11s} supported answers flagged at 0.5: " + ", ".join(f"{m} {sum(sc33(i, m) < 0.5 for i in clean)}/{len(clean)}" for m in METHODS) + "; claim count right: " + ", ".join(f"{nm} {sum(len(S33[i][k]) == A33[i]['n_claims'] for i in sub)}/{len(sub)}" for nm, k in (("sentence", "rule_claims"), ("Qwen", "llm_claims"))))"""))
+
+C.append(CODE("""recorded(D33 / "analysis.out", "0.819 (0.775 to 0.859)", "0.892 (0.856 to 0.925)", "0.898 (0.864 to 0.930)", "0.945 (0.920 to 0.969)", "0.702 (0.615 to 0.797)", "llm: right number of claims on 55/78, too few 0, too many 23")"""))
+
+C.append(MD("""**What section 6 says.** Splitting still beats the whole answer in every style (sentence split minus whole +0.074 over all 234 answers, +0.028 to +0.121), so probe 29's main result survives a second writer, pronouns and folded-in claims. The language-model claim list gained nothing over cutting at sentence ends in any style (+0.006 overall, -0.002 to +0.016): it does not restate pronouns, and on `implied` answers it lists advice as claims (23 of 78 over-split). The wording costs the absolute level. On `implied` answers the sentence split falls to 0.828 and both splitters flag 95% of supported answers at 0.5, while the oracle's self-contained claims stay at 0.947. Two predictions written beforehand were wrong: splitting did not lose its advantage on pronoun and implied answers, and the language-model list did not win there.
+
+**Limits.** A second LLM writer; the same 39 fact groups; labels by construction (numbers and style checked, not meaning); forced, sometimes awkward pronouns; 39 groups per style, so the per-style intervals are wide. No real answers."""))
+
 nb.cells = C
 client = NotebookClient(nb, timeout=900, kernel_name="python3", resources={"metadata": {"path": "."}})
 client.execute()

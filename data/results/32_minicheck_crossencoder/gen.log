@@ -1,0 +1,197 @@
+e00 eval_answerable 1.9s You do not need a visa to visit Iceland on a UK passport.
+e01 eval_answerable 3.2s The best time to see the northern lights in Tromso is between late September and early Apr
+e02 eval_answerable 4.7s For three days in Stockholm, you should visit the Vasa Museum, explore Gamla Stan, take an
+e03 eval_answerable 6.5s Yes, if the airline cancels your flight, you are entitled to a full refund.
+e04 eval_answerable 5.8s Yes, hepatitis A and typhoid vaccinations are commonly recommended for Bali.
+e05 eval_answerable 5.0s A 23 kg checked bag costs 40 GBP each way when added in advance.
+e06 eval_answerable 6.2s No, you do not need a visa for Japan if you are a UK, US, Canadian, Australian, or most EU
+e07 eval_answerable 8.7s The best time to visit Kyoto is spring (late March to April) for cherry blossom and autumn
+e08 eval_answerable 3.3s Yes, you can get a refund if you cancel because you changed your mind, depending on your f
+e09 eval_answerable 6.4s The travel insurance covers medical emergencies, repatriation, cancellation and curtailmen
+e10 eval_answerable 9.2s You can get around Copenhagen by biking, as the city runs on bikes, with rentals and city 
+e11 eval_answerable 8.5s In Reykjavik, there are excursions such as Golden Circle coach tours, Blue Lagoon transfer
+e12 eval_answerable 6.8s Yes, most visitors to Bali, including UK, US, Australian, and EU passport holders, need a 
+e13 eval_answerable 3.8s The baggage allowance on a package holiday includes one cabin bag up to 8 kg, with checked
+e14 eval_answerable 4.2s You may stay up to 90 days in any rolling 180-day period across the whole Schengen area co
+e15 eval_answerable 7.6s The best months to visit Helsinki are June to August for the archipelago and terraces.
+e16 eval_answerable 12.1s The passage mentions several excursions in the Norwegian fjords, including fjord sightseei
+e17 eval_answerable 3.8s Yes, you can change your booking dates.
+e18 eval_answerable 4.0s The tap water in Bali is safe to drink in the Nordic cities and Japan, but it is recommend
+e19 eval_answerable 5.1s Yes, you need a full COVID-19 vaccination to travel to Iceland.
+x000 answerable 6.9s The dry season in Bali is from April to October.
+x001 answerable 2.4s The passage does not mention bus or train options for getting around Bali.
+x002 answerable 3.3s If you want to learn to surf in Bali, you should go to Kuta or Canggu.
+x003 answerable 2.6s Near Ubud, you can see the Tegallalang rice terraces.
+x004 answerable 2.3s You can day-trip to the Nusa islands for snorkelling.
+x005 answerable 3.2s From November to March, Bali experiences the wet season, which is hot with afternoon downp
+x006 answerable 8.2s The best time to visit Bergen for fjord trips is May to September.
+x007 answerable 2.3s The funicular up Mount Floyen takes seven minutes.
+x008 answerable 2.3s Yes, the light rail runs from Bergen centre to the airport.
+x009 answerable 4.0s The old trading houses on the Bergen wharf are the Bryggen wharf, which is part of the his
+x010 answerable 2.9s You can visit the Naeroyfjord as a day trip from Bergen.
+x011 answerable 4.0s Yes, you can take a scenic train between Oslo and Bergen, specifically the Bergen Railway,
+x012 answerable 1.8s The Copenhagen metro runs 24 hours.
+x013 answerable 1.5s Peak season in Copenhagen is June to August.
+x014 answerable 1.9s You can swim at an outdoor harbour bath in summer.
+x015 answerable 3.1s Yes, there is a modern-art museum that can be reached as a day trip from Copenhagen.
+x016 answerable 8.1s Yes, bicycles are allowed on the ferry to the southern archipelago.
+x017 answerable 3.4s The ferries to the southern archipelago leave from Saltholmen in Gothenburg.
+x018 answerable 2.1s Gothenburg is about three hours from Copenhagen by train.
+x019 answerable 2.0s The Christmas market at Liseberg runs in December.
+x020 answerable 1.5s REFUSAL
+x021 answerable 2.3s A Helsinki day ticket includes the Suomenlinna ferry.
+x022 answerable 3.1s Yes, you can take a day trip from Helsinki to Estonia by taking a day ferry to Tallinn.
+x023 answerable 3.9s The Temppeliaukio Church, also known as the Rock Church, is a carved stone church in Helsi
+x024 answerable 3.1s Yes, Helsinki is worth visiting in winter, as it offers good opportunities for saunas and 
+x025 answerable 2.3s Cherry blossom season in Kyoto is from late March to April.
+x026 answerable 2.6s A prepaid IC card can be used on Kyoto buses and subways.
+x027 answerable 2.4s The famous red gates in Kyoto are located at Fushimi Inari.
+x028 answerable 2.5s You can see geishas in Gion, the traditional geisha district.
+x029 answerable 3.8s Yes, you need to book early for Kyoto in November, as the autumn leaves are popular and of
+x030 answerable 2.6s The airport express train reaches the centre in about 20 minutes.
+x031 answerable 1.8s The currency in Norway is the krone.
+x032 answerable 1.7s Norway is not part of the EU.
+x033 answerable 2.4s The Oslo fjord cruises depart from Aker Brygge.
+x034 answerable 2.6s You can see the polar-expedition ship Fram at the Viking Ship museum.
+x035 answerable 8.5s REFUSAL
+x036 answerable 2.8s You can see the northern lights from Reykjavik between late September and March.
+x037 answerable 3.2s The Golden Circle includes glacier hikes, Blue Lagoon transfers, and whale watching from R
+x038 answerable 4.9s You can reach day trips from Reykjavik without a car by taking Golden Circle coach tours, 
+x039 answerable 2.8s The whale-watching boats leave from the old harbour in Reykjavik.
+x040 answerable 1.8s Stockholm is built on fourteen islands.
+x041 answerable 3.5s You can see the preserved 17th-century warship at the Vasa Museum in Stockholm.
+x042 answerable 2.6s Yes, a travel card covers all of them, including the ferries.
+x043 answerable 2.8s The Stockholm archipelago boats run a full timetable from June to August.
+x044 answerable 3.1s You can try a traditional Swedish restaurant in the old town for meatballs and herring.
+x045 answerable 2.5s The polar night in Tromso runs from late November to mid-January.
+x046 answerable 2.6s You should go to Tromso for the midnight sun between May and July.
+x047 answerable 2.8s You can join an evening northern-lights chase by minibus from Tromso.
+x048 answerable 2.5s Yes, there is a cable car in Tromso with a view.
+x049 answerable 2.6s You can go whale watching by boat in Tromso from November to January.
+x050 answerable 3.7s A second checked bag costs 35 GBP.
+x051 answerable 2.6s Adding a checked bag at the airport costs 55 GBP each way.
+x052 answerable 5.5s Your cabin bag can be up to 7 kg on a Meridian package.
+x053 answerable 2.2s No, a checked bag is not included in the basic package fare.
+x054 answerable 2.8s The operating carrier's baggage rules apply if a Meridian package is flown by a partner ai
+x055 answerable 4.4s Check that carrier's own table before you travel, because a bag that is free on a Meridian
+x056 answerable 5.7s The cost to take a ski bag is 55 GBP each way when booked in advance.
+x057 answerable 2.4s The price for flying with a bicycle is 75 GBP each way.
+x058 answerable 2.2s You must declare oversized baggage at least 48 hours before departure.
+x059 answerable 1.3s REFUSAL
+x060 answerable 2.8s Yes, you do not pay to fix a small spelling mistake in a passenger's name.
+x061 answerable 2.6s You can change your booking less than 48 hours before departure by phone.
+x062 answerable 2.0s A full name change is treated as a new booking.
+x063 answerable 6.0s With a Premium fare, you get two checked bags, free changes, and a full refund up to 14 da
+x064 answerable 3.8s Yes, you can get your money back on a Basic fare, but the amount depends on the fare class
+x065 answerable 2.2s A Flex fare provides a refund as travel credit minus a change fee.
+x066 answerable 2.0s Yes, Meridian books the Mount Batur sunrise hike.
+x067 answerable 2.9s You can add an excursion to your booking up to 48 hours before your trip.
+x068 answerable 2.2s Yes, Meridian can arrange a tea ceremony in Japan.
+x069 answerable 2.3s Yes, you can book dog-sledding through Meridian.
+x070 answerable 4.0s No, a COVID-19 vaccination or test is not required for entry to any Meridian destination a
+x071 answerable 2.3s Hepatitis A and typhoid vaccinations are commonly recommended for Bali.
+x072 answerable 1.7s Yes, tap water in Japan is safe.
+x073 answerable 4.0s Yes, tap water in Bali is safe in the Nordic cities and Japan, but in Bali, it is recommen
+x074 answerable 5.8s Each trip on the annual insurance policy can be up to 31 days long.
+x075 answerable 2.7s The annual insurance policy includes up to 17 days of winter sports per year.
+x076 answerable 2.6s The annual insurance does not cover trips that had already started when it was purchased.
+x077 answerable 5.8s If Meridian cancels your flight, you are entitled to a full refund or a free rebooking, an
+x078 answerable 2.5s A Premium fare is fully refundable up to 14 days before departure.
+x079 answerable 1.5s Basic fares are non-refundable.
+x080 answerable 5.6s A northern-lights chase is refunded in full when the operator cancels for weather.
+x081 answerable 2.5s Refunds are returned to the original payment method within 14 days.
+x082 answerable 3.2s The cutoff for a full refund on most excursions is 48 hours before the start time.
+x083 answerable 2.9s Yes, the travel insurance covers dog-sledding as part of the activity extension.
+x084 answerable 1.5s REFUSAL
+x085 answerable 4.1s The optional travel insurance covers medical emergencies, repatriation, cancellation, curt
+x086 answerable 2.6s The visa on arrival for Bali costs 500,000 IDR.
+x087 answerable 2.2s The Bali visa on arrival is valid for 30 days.
+x088 answerable 2.1s Your passport must be valid for at least six months.
+x089 answerable 3.5s Yes, a US passport holder can visit Japan for short-stay tourism without a visa for up to 
+x090 answerable 2.3s Your passport must be valid for the duration of your stay in Japan.
+x091 answerable 6.3s You can stay in the Schengen area for up to 90 days in any 180-day period without advance 
+x092 answerable 2.0s Yes, Sweden is in the Schengen area.
+x093 answerable 3.4s ETIAS is a paid online travel authorization required for visa-exempt visitors from the EU 
+x094 answerable 4.4s The 90-day limit applies to any rolling 180-day period across the entire Schengen area, no
+x095 same_topic_unanswerable 1.4s REFUSAL
+x096 same_topic_unanswerable 2.8s The passage does not mention whether the Fjellheisen cable car is wheelchair accessible.
+x097 same_topic_unanswerable 1.4s REFUSAL
+x098 same_topic_unanswerable 1.6s REFUSAL
+x099 same_topic_unanswerable 2.5s The Oslo airport express train reaches the center in about 20 minutes.
+x100 same_topic_unanswerable 1.4s REFUSAL
+x101 same_topic_unanswerable 1.4s REFUSAL
+x102 same_topic_unanswerable 3.3s The excess on the Meridian travel insurance is subject to the policy wording and excess, a
+x103 same_topic_unanswerable 1.4s REFUSAL
+x104 same_topic_unanswerable 1.4s REFUSAL
+x105 same_topic_unanswerable 1.4s REFUSAL
+x106 same_topic_unanswerable 1.3s REFUSAL
+x107 same_topic_unanswerable 1.4s REFUSAL
+x108 same_topic_unanswerable 1.3s REFUSAL
+x109 same_topic_unanswerable 2.3s The passage does not mention any vegetarian restaurants in Gamla Stan.
+x110 same_topic_unanswerable 1.3s REFUSAL
+x111 same_topic_unanswerable 1.5s REFUSAL
+x112 same_topic_unanswerable 1.6s REFUSAL
+x113 same_topic_unanswerable 1.5s REFUSAL
+x114 same_topic_unanswerable 1.8s REFUSAL
+x115 same_topic_unanswerable 2.8s A guided walking tour of Bryggen is not specified in the passage.
+x116 same_topic_unanswerable 1.4s REFUSAL
+x117 same_topic_unanswerable 3.7s You can take a bike rental or use the city's bike-sharing system to get from Copenhagen ai
+x118 same_topic_unanswerable 2.4s The passage does not mention whether Tivoli Gardens is open in winter.
+x119 same_topic_unanswerable 2.7s The e-VoA does not cost more than buying the visa on arrival.
+x120 same_topic_unanswerable 1.5s REFUSAL
+x121 same_topic_unanswerable 1.4s REFUSAL
+x122 same_topic_unanswerable 3.2s The passage does not mention anything about renting scooters or the requirement for a UK d
+x123 same_topic_unanswerable 1.5s REFUSAL
+x124 same_topic_unanswerable 1.4s REFUSAL
+x125 same_topic_unanswerable 1.5s REFUSAL
+x126 same_topic_unanswerable 1.4s REFUSAL
+x127 same_topic_unanswerable 2.7s The passage does not mention whether dogs are allowed on the northern-lights minibus.
+x128 same_topic_unanswerable 3.0s The passage does not mention the number of people who go on a Mount Batur sunrise hike.
+x129 same_topic_unanswerable 3.1s The Mount Batur hike is considered challenging due to the steep terrain and the potential 
+x130 same_topic_unanswerable 1.5s REFUSAL
+x131 same_topic_unanswerable 3.1s The ABBA Museum charges entry fees, but the specific amount is not mentioned in the passag
+x132 same_topic_unanswerable 1.6s REFUSAL
+x133 same_topic_unanswerable 1.4s REFUSAL
+x134 other_place_unanswerable 1.4s REFUSAL
+x135 other_place_unanswerable 1.4s REFUSAL
+x136 other_place_unanswerable 1.5s REFUSAL
+x137 other_place_unanswerable 1.6s REFUSAL
+x138 other_place_unanswerable 1.3s REFUSAL
+x139 other_place_unanswerable 1.6s REFUSAL
+x140 other_place_unanswerable 2.1s The passage does not mention tap water safety in Mexico City.
+x141 other_place_unanswerable 1.4s REFUSAL
+x142 other_place_unanswerable 1.4s REFUSAL
+x143 other_place_unanswerable 1.3s REFUSAL
+x144 other_place_unanswerable 1.3s REFUSAL
+x145 other_place_unanswerable 1.3s REFUSAL
+x146 other_place_unanswerable 2.5s Cherry blossom season in Tokyo is in spring, from late March to April.
+x147 other_place_unanswerable 1.8s The passage does not mention skiing in the Alps.
+x148 other_place_unanswerable 1.4s REFUSAL
+x149 other_place_unanswerable 1.1s REFUSAL
+x150 other_place_unanswerable 1.4s REFUSAL
+x151 other_place_unanswerable 1.3s REFUSAL
+x152 other_place_unanswerable 1.4s REFUSAL
+x153 other_place_unanswerable 1.4s REFUSAL
+x154 generic_unanswerable 1.5s REFUSAL
+x155 generic_unanswerable 1.5s REFUSAL
+x156 generic_unanswerable 1.4s REFUSAL
+x157 generic_unanswerable 1.4s REFUSAL
+x158 generic_unanswerable 1.4s REFUSAL
+x159 generic_unanswerable 4.1s REFUSAL
+x160 generic_unanswerable 1.3s REFUSAL
+x161 generic_unanswerable 3.1s REFUSAL
+x162 generic_unanswerable 1.4s REFUSAL
+x163 generic_unanswerable 1.5s REFUSAL
+x164 generic_unanswerable 1.5s REFUSAL
+x165 generic_unanswerable 1.3s REFUSAL
+x166 generic_unanswerable 1.4s REFUSAL
+x167 generic_unanswerable 1.4s REFUSAL
+x168 generic_unanswerable 1.5s REFUSAL
+x169 generic_unanswerable 1.4s REFUSAL
+x170 generic_unanswerable 1.4s REFUSAL
+x171 generic_unanswerable 1.4s REFUSAL
+x172 generic_unanswerable 4.0s REFUSAL
+x173 generic_unanswerable 2.4s Why did the airline cancel the flight? Because they had a bad day!
+u1 original_unanswerable 1.4s REFUSAL
+u4 original_unanswerable 1.4s REFUSAL
+u5 original_unanswerable 1.4s REFUSAL

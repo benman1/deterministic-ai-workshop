@@ -1,0 +1,31 @@
+
+===== PRIMARY labels (judge for answerable, construction for unanswerable): 128 scored answers, 36 bad, 92 good =====
+AUROC mc        0.816 (95% bootstrap over answers 0.719 to 0.897)
+AUROC ce        0.732 (95% bootstrap over answers 0.633 to 0.821)
+AUROC combined  0.825 (95% bootstrap over answers 0.731 to 0.912)
+difference combined-mc  +0.010 (95% -0.034 to +0.052)  interval includes zero
+difference combined-ce  +0.092 (95% +0.002 to +0.184)  interval excludes zero
+difference mc-ce        +0.082 (95% -0.025 to +0.196)  interval includes zero
+bad answers caught when 90% of good answers pass (threshold on the score):
+   mc        19/36 = 0.528 (Wilson 0.37 to 0.68)
+   ce        15/36 = 0.417 (Wilson 0.27 to 0.58)
+   combined  24/36 = 0.667 (Wilson 0.50 to 0.80)
+   answerable questions (judge labels): n 111, bad 19; mean mc 0.869
+   unanswerable questions (bad by construction): n 17, bad 17; mean mc 0.470
+
+===== SENSITIVITY: four judged-bad answers read as acceptable: 128 scored answers, 32 bad, 96 good =====
+AUROC mc        0.790 (95% bootstrap over answers 0.678 to 0.880)
+AUROC ce        0.746 (95% bootstrap over answers 0.649 to 0.839)
+AUROC combined  0.808 (95% bootstrap over answers 0.705 to 0.898)
+difference combined-mc  +0.019 (95% -0.035 to +0.072)  interval includes zero
+difference combined-ce  +0.060 (95% -0.022 to +0.152)  interval includes zero
+difference mc-ce        +0.041 (95% -0.072 to +0.159)  interval includes zero
+bad answers caught when 90% of good answers pass (threshold on the score):
+   mc        15/32 = 0.469 (Wilson 0.31 to 0.64)
+   ce        13/32 = 0.406 (Wilson 0.26 to 0.58)
+   combined  21/32 = 0.656 (Wilson 0.48 to 0.80)
+   answerable questions (judge labels): n 111, bad 15; mean mc 0.869
+   unanswerable questions (bad by construction): n 17, bad 17; mean mc 0.470
+
+refusals released by the rule: 69 of 197 answers; refusals on answerable questions: 4
+share of bad answers whose top passage was not a gold document: 0.474 (answerable bad answers only)

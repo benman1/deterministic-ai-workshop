@@ -1,0 +1,512 @@
+1/394 test-6 ok=True dropped so far 0 | Hi, I need to cancel my booking, MER-30448. I've decided I'm no longer going, for personal reasons. Also, the travel dat
+2/394 test-7 ok=True dropped so far 0 | Hi there, I'm calling about my booking MER-40405. I got an email this morning saying my flight has been cancelled by the
+3/394 test-8 ok=True dropped so far 0 | Hello, I hope you're well. I'm contacting you about my booking, MER-76896. My partner and I had been looking forward to 
+4/394 test-9 ok=True dropped so far 0 | Hi, I need to cancel my booking, MER-38737. My plans changed and I won't be travelling, so please cancel it for me. Also
+5/394 test-10 ok=True dropped so far 0 | Hi there, I need to cancel MER-10636 and get a refund for it. I've decided to cancel because my plans changed and I won'
+6/394 test-11 ok=True dropped so far 0 | Hello, thank you for taking my call. I'm reaching out about my trip, reference MER-43534. I booked this months ago for t
+7/394 test-12 ok=True dropped so far 0 | Hi, I'm calling about two bookings on my account, MER-68532 and MER-18134. Please leave MER-68532 exactly as it is. The 
+8/394 test-13 ok=True dropped so far 0 | Hi, my booking MER-20402 came up as cancelled. The carrier stopped running my flight, and I need to know what rebooking 
+9/394 test-14 ok=True dropped so far 0 | Hello, I need help with my bookings. Please cancel MER-45082 and refund me. I make this choice by my own, my plans chang
+10/394 test-15 ok=True dropped so far 0 | Hi, I am calling about my booking MER-15330. My flight was cancel by the airline yesterday and nobody send me new option
+11/394 test-16 ok=True dropped so far 0 | Dear Customer Support,
+
+I am writing about two of my bookings, MER-16076 and MER-31463. The carrier has stopped operatin
+12/394 test-17 ok=True dropped so far 0 | I've been on hold for forty minutes, and I'm not doing this again. The carrier stopped operating my flight, so I want a 
+13/394 test-18 ok=True dropped so far 0 | My flight was cancelled by the carrier, so I no longer need trip MER-58462 and MER-53001 is the one I want refunded. Ple
+14/394 test-19 ok=True dropped so far 0 | Hi, I'm calling about my booking, MER-89097. I've decided to cancel because my plans have changed and I won't be able to
+15/394 test-20 ok=True dropped so far 0 | Hello, I hope you are well. My name is Sarah, and I am writing about my booking, MER-29626. I have been planning this tr
+16/394 test-21 ok=True dropped so far 0 | Hello, I need help with two bookings. Please cancel MER-65310 and refund me. I am cancel this one because my plans are c
+17/394 test-22 ok=True dropped so far 0 | Hi, I need to cancel my booking, reference MER-46261. My plans have changed and I won't be able to travel. Please cancel
+18/394 test-23 ok=True dropped so far 0 | Hello, I'm writing about two of my bookings with you, MER-83137 and MER-17784. Please leave MER-83137 exactly as it is. 
+19/394 test-24 ok=True dropped so far 0 | Hi, I need to cancel MER-85936 and I want a refund. My plans changed and I'm not travelling anymore, so this is my decis
+20/394 test-25 ok=True dropped so far 0 | Hello, I need to cancel my booking, MER-58445. The reason is a change of plans on my side, and I have decided not to tra
+21/394 test-26 ok=True dropped so far 0 | Hi, I need help with two bookings. First one is MER-14578, please refund this one. The flight was stopped by the carrier
+22/394 test-27 ok=True dropped so far 0 | Hi, I need to cancel my booking, MER-46784. I've decided I no longer want to travel, so please cancel it and tell me wha
+23/394 test-28 ok=True dropped so far 0 | Hello, I'm writing about two of my bookings, MER-90176 and MER-98242. The carrier has cancelled the flight on booking ME
+24/394 test-29 ok=True dropped so far 0 | Hi, I'd like a refund for my booking MER-58070. Could you tell me how to proceed? Thanks.
+25/394 test-30 ok=True dropped so far 0 | Hi, I'm calling about two of my bookings. First, MER-64476: this is a trip I've been planning for months, and I'm glad t
+26/394 test-31 ok=True dropped so far 0 | Hello, thank you for taking my call. I'm hoping you can help me with something. I have two bookings with you, MER-92003 
+27/394 test-32 ok=True dropped so far 0 | hi, i need to cancel my booking MER-20694. i've decided i don't want to go anymore, it's just a change of mind on my end
+28/394 test-33 ok=True dropped so far 0 | Hi, I need help with two bookings. First one is MER-25133, please refund this one. The flight was stop by the carrier, t
+29/394 test-34 ok=True dropped so far 0 | hi, i need to cancel MER-48583 and get a refund for it. i decided to cancel because my plans changed and i can't travel 
+30/394 test-35 ok=True dropped so far 0 | Dear Customer Support Team,
+
+I hold one booking with you, MER-78438, and I would like to request a refund for it. Please
+31/394 test-36 ok=True dropped so far 0 | Hi, I have two bookings with you: MER-10188 and MER-33244. I'd like to cancel MER-33244 for a refund because my plans ch
+32/394 test-37 ok=True dropped so far 0 | Subject: Cancellation of Booking MER-23418
+
+Dear Customer Support Team,
+
+I am writing to cancel my booking, MER-23418. M
+33/394 test-38 ok=True dropped so far 0 | Hi there, I'm calling about my reservation MER-98045. Apparently the carrier has stopped running my flight altogether. I
+34/394 test-39 ok=True dropped so far 0 | Hi, I need to cancel and get a refund on MER-26788. Please do that. Leave MER-41610 alone, I don't want any changes to i
+35/394 test-40 ok=True dropped so far 0 | Hi, my name is Lukas. I have a trip with you under MER-75308 and the flight got cancelled by the carrier yesterday, nobo
+36/394 test-41 ok=True dropped so far 0 | Dear Customer Support Team,
+
+I am writing to cancel my reservation under MER-24383. My travel plans have changed, and I 
+37/394 test-42 ok=True dropped so far 0 | hi, i need to get my booking MER-75018 refunded. the flight got stopped by the carrier so i cant use it. please dont tou
+38/394 test-43 ok=True dropped so far 0 | Hello, I hope you're well. I'm calling about my trip, which I had been looking forward to for months. Unfortunately, the
+39/394 test-44 ok=True dropped so far 0 | Hi, I'm calling about my booking, MER-34699. Unfortunately I need to cancel it. My plans have changed and I won't be abl
+40/394 test-45 ok=True dropped so far 0 | Hi there, I'd like to request a refund for my booking, MER-32021. Could you let me know what the process is and how long
+41/394 test-46 ok=True dropped so far 0 | Hello, I'm calling about my reservation, MER-60339. My partner and I have been looking forward to this trip for months. 
+42/394 test-47 ok=True dropped so far 0 | Hi, I need MER-47348 cancelled and a full refund to my card. Leave MER-26113 alone, that one stays exactly as it is. Als
+43/394 test-48 ok=True dropped so far 0 | Hi, I need to cancel my booking MER-76926 and get a full refund. My plans changed and I'm not travelling anymore, so I d
+44/394 test-49 ok=True dropped so far 0 | Hi there, I'm hoping you can help me with something. I have two bookings with you, MER-11102 and MER-14853. I'd like to 
+45/394 test-50 ok=True dropped so far 0 | Hi, I am calling about my booking MER-71803. The flight was cancel by the airline yesterday and nobody send me any email
+46/394 test-51 ok=False dropped so far 1 | reference check failed
+47/394 test-52 ok=True dropped so far 1 | Hi, I am calling about my reservation MER-46868. My flight was cancel by the airline yesterday and nobody send me new op
+48/394 test-53 ok=True dropped so far 1 | Hi, I'm calling about my booking MER-61216. The airline has pulled my flight completely, it's not operating anymore, and
+49/394 test-54 ok=True dropped so far 1 | Hi, I am calling about my reservation MER-28207. The airline stop operating my flight so now I need new flight. I alread
+50/394 test-55 ok=True dropped so far 1 | hi, i need to request a refund for MER-89781. please process that one. i want MER-59288 left exactly as it is, don't can
+51/394 test-56 ok=True dropped so far 1 | Hi there, I need to cancel one of my trips and get a refund for it. The reservation is MER-99940. My plans changed and I
+52/394 test-57 ok=True dropped so far 1 | Hi, I am calling about my booking MER-31835. My flight was cancel by the airline yesterday, so I need to change it or ge
+53/394 test-58 ok=True dropped so far 1 | Hi there, I need some help with two of my bookings. Could you please refund MER-59188? Once that's done, please leave ME
+54/394 test-59 ok=True dropped so far 1 | Hi, I need to cancel my booking, MER-23448. My plans changed and I'm not going anymore, so I don't want any excuses abou
+55/394 test-60 ok=True dropped so far 1 | Hi, I need to sort out booking MER-31448 right now. The carrier has dropped my flight completely and nobody told me unti
+56/394 test-61 ok=True dropped so far 1 | hi, i need to cancel and get a refund on MER-60379 and MER-61159. wait sorry, only MER-61159 needs the refund, please le
+57/394 test-62 ok=True dropped so far 1 | Subject: Urgent: Flight No Longer Operating, Booking MER-35095
+
+Dear Customer Support,
+
+I am writing regarding my bookin
+58/394 test-63 ok=True dropped so far 1 | Hi, my booking MER-64461 shows the flight has been called off by the carrier, and nobody has contacted me about rebookin
+59/394 test-64 ok=True dropped so far 1 | Hi, my name is Daniel Weber. I am calling about my booking MER-32910. Today I got email that my flight is not operating 
+60/394 test-65 ok=True dropped so far 1 | hi, i need to cancel my booking MER-32544. i've decided i don't want to go anymore, it's just a change of mind on my end
+61/394 test-66 ok=True dropped so far 1 | hi, i need to request a refund for my booking MER-63722. can you help me with that? thanks
+62/394 test-67 ok=True dropped so far 1 | MER-66145. My flight got cancelled by the airline and I need to rebook or get a refund. Please tell me my options and ho
+63/394 test-68 ok=True dropped so far 1 | Hello, I'm writing to request a refund for my booking MER-97449. Please process this refund to the original payment meth
+64/394 test-69 ok=True dropped so far 1 | Hi there, I'm calling about my trip, reservation MER-44526. I just got an email saying my flight has been dropped from t
+65/394 test-70 ok=True dropped so far 1 | Hello, I hope you're doing well. I'm calling about two bookings under my name. My trip to Lisbon has been planned for mo
+66/394 test-71 ok=True dropped so far 1 | Hi, I need some help with two of my bookings. Please refund MER-16519, since the carrier stopped running that flight and
+67/394 test-72 ok=True dropped so far 1 | Hi, my flight on booking MER-24520 has been cancelled by the carrier, and I need to rebook. Also, the travel date on my 
+68/394 test-73 ok=True dropped so far 1 | Hi, I need to cancel my trip. My reference is MER-95494. My plans changed and I cant travel anymore, so I would like to 
+69/394 test-74 ok=True dropped so far 1 | Hello, thank you for taking my call. I'm calling about my booking, reference MER-15089. I'm sorry to do this, but I need
+70/394 test-75 ok=True dropped so far 1 | Hi, I need help with booking MER-60771. The airline just dropped my flight entirely, and nobody told me until I checked 
+71/394 test-76 ok=True dropped so far 1 | Dear Customer Support Team,
+
+I am writing to request a refund for my booking, MER-78954. Could you please confirm the am
+72/394 test-77 ok=True dropped so far 1 | Hi, I need help with my booking MER-51312. The airline has dropped my flight completely, so it's not going to operate at
+73/394 test-78 ok=True dropped so far 1 | Hi there, I'm calling about my trip, reference MER-71613. The airline has stopped running my flight altogether, so I nee
+74/394 test-79 ok=True dropped so far 1 | Subject: Refund request for MER-48071 and query on MER-92221
+
+Dear Support Team,
+
+I am writing to request a refund for b
+75/394 test-80 ok=True dropped so far 1 | Hello,
+
+I'm writing about two of my bookings, MER-34278 and MER-60400. I'd like a refund for MER-34278, as the carrier h
+76/394 test-81 ok=True dropped so far 1 | Hi, I'm calling about my trip, and I hope you can help me sort this out. My reference is MER-83858. I received a notice 
+77/394 test-82 ok=True dropped so far 1 | Hi, I'm calling about my reservation MER-34536. Unfortunately I need to cancel it. My plans changed and I won't be able 
+78/394 test-83 ok=True dropped so far 1 | Hello,
+
+I am writing regarding two of my bookings, MER-31116 and MER-23787. Please leave MER-31116 exactly as it is.
+
+Fo
+79/394 test-84 ok=True dropped so far 1 | Hi, I have two bookings, MER-19561 and MER-72190.
+Please refund MER-72190 and leave MER-19561 as it is.
+Thanks.
+80/394 test-85 ok=True dropped so far 1 | Hi, my name is Ali Rahmani. My trip is under MER-49232. The airline stop flying my flight from Lisbon to Berlin, so I ne
+81/394 test-86 ok=True dropped so far 1 | hi, i need to request a refund for my booking MER-50028. can u tell me how to do that or send me the form? thanks
+82/394 test-87 ok=True dropped so far 1 | Dear Customer Support Team,
+
+I am writing about two of my bookings. Please refund reservation MER-22354, as the carrier 
+83/394 test-88 ok=True dropped so far 1 | Hi there, I need to cancel my trip. My reference is MER-25928. I've decided not to go because my plans changed and I can
+84/394 test-89 ok=True dropped so far 1 | Hi there, I need to cancel and get a refund on my booking MER-18358. Please make sure it's the only one you touch. My ot
+85/394 test-90 ok=True dropped so far 1 | Subject: Cancellation of Reservation MER-17419
+
+Dear Customer Support,
+
+I am writing to request the cancellation of my r
+86/394 test-91 ok=True dropped so far 1 | Hi there, I'm calling about my reservation MER-28133. The carrier dropped my flight entirely, so I need to rebook. The t
+87/394 test-92 ok=True dropped so far 1 | Hello, I'm writing about my booking MER-41706. My husband and I planned this trip for months, and we were looking forwar
+88/394 test-93 ok=True dropped so far 1 | Hi, I need to cancel reservation MER-41104. My plans changed and I no longer need this trip, so this is my decision, not
+89/394 test-94 ok=True dropped so far 1 | Hi there, I need to cancel one of my trips because my plans changed and I can't travel after all. Please refund MER-7851
+90/394 test-95 ok=True dropped so far 1 | Hi there, thank you for taking my call. I have two bookings with you, MER-31731 and MER-29410. I'm writing about MER-317
+91/394 test-96 ok=True dropped so far 1 | Hi, I need to cancel my booking, MER-49286. I've decided I don't want the trip anymore, plans changed and that's my call
+92/394 test-97 ok=True dropped so far 1 | I want a refund for my booking, MER-85923, and I want it processed today. I've already waited long enough and I'm not in
+93/394 test-98 ok=True dropped so far 1 | Hi, I'm really annoyed. Leave MER-71978 alone, it's fine. The problem is MER-12729: the carrier has dropped that route a
+94/394 test-99 ok=True dropped so far 1 | Hello, thank you for taking my call. I'm writing about my reservation, MER-59313, which I booked a few months ago for a 
+95/394 test-100 ok=True dropped so far 1 | Hello, good morning, and thank you so much for taking my call. My name is Daniel, and I have one reservation with you, r
+96/394 test-101 ok=False dropped so far 2 | reference check failed
+97/394 test-102 ok=True dropped so far 2 | Hi there, I hope you're doing well today. My name is an existing customer and I'm reaching out about two of my recent tr
+98/394 test-103 ok=True dropped so far 2 | Hi, I need to cancel my booking, number MER-74375. I am sorry for the trouble. My plans changed and I will not be able t
+99/394 test-104 ok=True dropped so far 2 | Hi, I'd like a refund on MER-27026. The travel date on it is wrong and doesn't match my flight. Please confirm what you 
+100/394 test-105 ok=False dropped so far 3 | reference check failed
+101/394 test-106 ok=True dropped so far 3 | Hello, I need help with my bookings. Please look at MER-36398 and MER-48659. The flight on MER-48659 was cancelled by th
+102/394 test-107 ok=True dropped so far 3 | Hello, I hope you are well. I'm writing about the trip I had been looking forward to for months. Unfortunately, the carr
+103/394 test-108 ok=True dropped so far 3 | Hi there, I need to cancel one of my trips. I have two bookings with you, MER-64543 and MER-32167. Please leave MER-6454
+104/394 test-109 ok=True dropped so far 3 | Hi, I need to cancel MER-11193 and get a full refund. My plans changed and I've decided not to travel, so this is my cho
+105/394 test-110 ok=True dropped so far 3 | Hi there, I'm calling about my booking MER-26123. My flight was dropped by the carrier, so it's no longer running, and I
+106/394 test-111 ok=True dropped so far 3 | Hello,
+
+I'm writing about two of my bookings with you. Please refund MER-37187 in full. The carrier has stopped operatin
+107/394 test-112 ok=True dropped so far 3 | Hello, I hope you're well. I'm writing about my reservation, MER-73630. The carrier has informed me that it will no long
+108/394 test-113 ok=True dropped so far 3 | Hello, I'm writing to cancel my booking, reference MER-50567. I have decided to cancel for personal reasons, as my plans
+109/394 test-114 ok=True dropped so far 3 | Hi, my name is Daniel Ortega. I am calling about my booking MER-41644. The airline stop operating my flight on this book
+110/394 test-115 ok=True dropped so far 3 | hi, my booking MER-55005 says the flight was cancelled by the airline and i got no email about a rebooking?? also the tr
+111/394 test-116 ok=True dropped so far 3 | Dear Customer Support,
+
+I am writing about two of my bookings. Please refund reservation MER-14667 in full, as the carri
+112/394 test-117 ok=True dropped so far 3 | Hi there, I hope you're doing well today. I'm writing about two bookings I have with you, MER-98902 and MER-92516. I'm h
+113/394 test-118 ok=True dropped so far 3 | hi, i need to cancel my trip. my ref is MER-68284. i've decided i don't want to go anymore, it's just a change of mind, 
+114/394 test-119 ok=True dropped so far 3 | Hi, I need help with my bookings. Please refund MER-77424. Mention MER-77424 first and MER-43216 second, and please leav
+115/394 test-120 ok=True dropped so far 3 | Hello, I'm writing to request a refund for booking MER-40247. I've decided to cancel because my plans have changed and I
+116/394 test-121 ok=True dropped so far 3 | Subject: Urgent: Cancelled flight and incorrect travel date on MER-47051
+
+Hello,
+
+I am writing about my booking, MER-470
+117/394 test-122 ok=True dropped so far 3 | Hi there, I need to cancel MER-80348 and get a refund. My plans changed, so I won't be travelling after all. Please leav
+118/394 test-123 ok=True dropped so far 3 | Hi, I'd like a refund for my booking, MER-18915. Please let me know what you need from me to process it.
+119/394 test-124 ok=True dropped so far 3 | Hi, I need to cancel my booking, MER-50165. I've decided I no longer want to travel, so please cancel it and tell me wha
+120/394 test-125 ok=True dropped so far 3 | hi, my booking is MER-57499 and i just got an email that my flight has been cancelled by the carrier. i need to know wha
+121/394 test-126 ok=True dropped so far 3 | Hi, I need to cancel my booking, MER-24208. I've decided not to travel because my plans changed. Also, the travel date o
+122/394 test-127 ok=True dropped so far 3 | Hello, I hope you're doing well. I'm calling about my reservation, MER-96021. My partner and I had been looking forward 
+123/394 test-128 ok=True dropped so far 3 | Hi there, I need to cancel my booking, MER-67630. I've decided not to go after all. My work schedule got rearranged and 
+124/394 test-129 ok=True dropped so far 3 | Hello, thank you for taking my call. I'm reaching out about my booking, reference MER-64837. I'd booked this trip severa
+125/394 test-130 ok=True dropped so far 3 | Hi, I need to cancel my booking MER-65517 right away. My plans changed and I'm not travelling anymore, so please just pr
+126/394 test-131 ok=True dropped so far 3 | Hello, I'm writing about my booking MER-96003. I would like to request a refund for this booking. Could you please confi
+127/394 test-132 ok=True dropped so far 3 | Hi, I need to cancel a trip and I'd rather not waste time on this. I have two bookings, MER-74512 and MER-82413. Leave M
+128/394 test-133 ok=True dropped so far 3 | hi, my flight on MER-13057 got cancelled and nobody emailed me about it. i only found out when i checked the app this mo
+129/394 test-134 ok=True dropped so far 3 | Hi, I need to cancel my trip. My reference is MER-42999. I've decided I'm not going to travel after all, so I'd like to 
+130/394 test-135 ok=True dropped so far 3 | Hello, I'm calling to cancel my reservation, MER-26998. I'm sorry for the short notice. I had been looking forward to th
+131/394 test-136 ok=True dropped so far 3 | Hi there, I need some help with two of my bookings. First, MER-54637: my flight got cancelled by the carrier and they're
+132/394 test-137 ok=True dropped so far 3 | Hello, I hope you're well. I'm calling about my reservation, MER-95964. My partner and I have been looking forward to th
+133/394 test-138 ok=True dropped so far 3 | hi, i need to cancel and get a refund on my booking MER-44690. also the travel date on it looks wrong, it doesnt match m
+134/394 test-139 ok=True dropped so far 3 | Hi there, I hope you're having a good day. I'm reaching out about two bookings under my name. The first is MER-35552, wh
+135/394 test-140 ok=True dropped so far 3 | Hi, I'd like a refund on booking MER-21345. Please leave MER-44152 exactly as it is. Thank you.
+136/394 test-141 ok=True dropped so far 3 | hi i need to get a refund on my booking MER-71999. can u help me with that? thx
+137/394 test-142 ok=True dropped so far 3 | Hello, I need to cancel my trip. My reference is MER-81422. The reason is my own choice, I decided I don't want to trave
+138/394 test-143 ok=True dropped so far 3 | hi i need to request a refund for my booking MER-27971. can u tell me how to do that or send me the form? thx
+139/394 test-144 ok=True dropped so far 3 | Hello, thank you for taking my call. I'm writing about two bookings under my name. I'd like to cancel MER-17447 and requ
+140/394 test-145 ok=True dropped so far 3 | Hello, I need help with my bookings. Please refund booking MER-11460, I am cancel this one because my plans changed and 
+141/394 test-146 ok=True dropped so far 3 | Hello, I am calling about my booking MER-32988. I want to request a refund for this booking. Please tell me what steps I
+142/394 test-147 ok=True dropped so far 3 | Hello,
+
+I am writing to cancel my booking, reference MER-59978. I have decided to cancel because my plans have changed a
+143/394 test-148 ok=True dropped so far 3 | Hi, the carrier has stopped operating my flight on MER-22589, so I need a full refund for that one. Please leave MER-736
+144/394 test-149 ok=True dropped so far 3 | Hi, I'm really annoyed. The carrier has dropped the flight on MER-15098 completely, and I'm not going to sit around wait
+145/394 test-150 ok=True dropped so far 3 | Hello, I'm writing to request a refund for my booking MER-88796. My partner and I planned this trip for months, and we w
+146/394 test-151 ok=True dropped so far 3 | Hi, I'd like a refund for booking MER-66094. Please leave MER-97863 as it is. Thanks.
+147/394 test-152 ok=True dropped so far 3 | Hi, I need to cancel my trip. My reference is MER-21184. The reason is my own choice, my plans changed and I cant go any
+148/394 test-153 ok=True dropped so far 3 | Hello, I hope you're doing well. I'm writing to cancel my booking, MER-37363. I've been looking forward to the coastal t
+149/394 test-154 ok=True dropped so far 3 | Hi, I'd like to request a refund for my booking, MER-53513. Could you let me know the next steps?
+150/394 test-155 ok=True dropped so far 3 | Subject: Cancelled flight on reservation MER-43401
+
+Dear Support Team,
+
+I am writing about my reservation, MER-43401. I 
+151/394 test-156 ok=True dropped so far 3 | hi, i need to cancel and get a refund for MER-55157. the flight got cancelled by the carrier and they stopped running it
+152/394 test-157 ok=True dropped so far 3 | Hi, I need to cancel my trip. My reference is MER-91034. The reason is my own choice, my plans changed and I dont want t
+153/394 test-158 ok=True dropped so far 3 | Hi there, I'm calling about my booking, reference MER-44524. I'd like to request a refund for it, please. Could you let 
+154/394 test-159 ok=True dropped so far 3 | Hello, I'm calling about my booking, MER-87883. My plans have changed and I need to cancel this trip. I am choosing to c
+155/394 test-160 ok=True dropped so far 3 | Hi, I need a refund on reservation MER-66591. The carrier pulled that flight entirely, so I'm not flying it and I should
+156/394 test-161 ok=True dropped so far 3 | Hello, thank you for taking my call. I'm reaching out about my booking, MER-42497. My partner and I had planned this tri
+157/394 test-162 ok=True dropped so far 3 | hi, i need to cancel MER-97436 and get a refund for it. i changed my mind about the trip and don't want to go anymore, s
+158/394 test-163 ok=True dropped so far 3 | hi, i need to request a refund for my booking MER-37985. can u tell me how to do that or send me the form? thanks
+159/394 test-164 ok=False dropped so far 4 | reference check failed
+160/394 test-165 ok=True dropped so far 4 | Hi, I'm done waiting on this. The flight on MER-68648 got scrapped by the carrier, and nobody bothered to tell me until 
+161/394 test-166 ok=True dropped so far 4 | Hi, thanks for taking my call. I'm calling about my reservation MER-92540. I just got an email saying my flight has been
+162/394 test-167 ok=True dropped so far 4 | Hi, I need a refund on my booking, MER-36795. I want the full amount back to my original payment method. I don't want a 
+163/394 test-168 ok=True dropped so far 4 | hi, i need to cancel my booking MER-17477. i changed my mind and dont want to travel anymore so please cancel it for me.
+164/394 test-169 ok=True dropped so far 4 | Hello, I hope you're well. I'm contacting you about my booking, MER-74118. My partner and I had been looking forward to 
+165/394 test-170 ok=True dropped so far 4 | hi i need to cancel MER-42322 and MER-68905 but only MER-68905 should get refunded, leave MER-42322 alone. im cancelling
+166/394 test-171 ok=True dropped so far 4 | Subject: Cancelled flight on booking MER-67935
+
+Dear Support Team,
+
+I am writing regarding my booking MER-67935. I have 
+167/394 test-172 ok=True dropped so far 4 | Hi, I need to cancel a trip. The first one is MER-19654, and I'd like a refund on that one. Please leave MER-71770 alone
+168/394 test-173 ok=True dropped so far 4 | My booking is MER-97343 and the airline just dropped my flight. Nobody told me until I checked the app this morning, whi
+169/394 test-174 ok=True dropped so far 4 | Hi, I need a refund on MER-20645. The carrier stopped running that flight, so I'm not flying it. Please leave MER-44559 
+170/394 test-175 ok=True dropped so far 4 | Hi there, I'd like to cancel my booking MER-65106, please. My plans have changed and I won't be able to travel after all
+171/394 test-176 ok=True dropped so far 4 | Hello, thank you for taking my call. I'm hoping you can help with reservation MER-44044. We booked this trip months ago 
+172/394 test-177 ok=True dropped so far 4 | I need to cancel my trip. My reference is MER-13869. Can you please refund the money to my card? I want the full amount 
+173/394 test-178 ok=True dropped so far 4 | This is the third time I've had to call about this. My booking is MER-58153 and the carrier has pulled my flight complet
+174/394 test-179 ok=True dropped so far 4 | Hello,
+
+I'm writing to request a refund for my booking MER-35293. I have decided to cancel this trip because my plans ha
+175/394 test-180 ok=True dropped so far 4 | I want a refund on MER-55049, and I don't want anything touched on MER-33611. Why is this so hard to get done? I've been
+176/394 test-181 ok=True dropped so far 4 | Hello, I'm calling to cancel my reservation MER-77135. My partner and I had been looking forward to this trip for months
+177/394 test-182 ok=True dropped so far 4 | hi, i need a refund for MER-56835. please process that one. MER-29653 should stay as it is, dont cancel that one. can yo
+178/394 test-183 ok=True dropped so far 4 | Hello, I'm writing about two of my bookings with you. Please refund booking MER-68178 in full, as the carrier has stoppe
+179/394 test-184 ok=True dropped so far 4 | Hi there, I'd like to request a refund for my reservation, MER-81880. Could you let me know what the process is and how 
+180/394 test-185 ok=True dropped so far 4 | hi, my booking MER-77368 says the flight is still on but i just got an email that the carrier has stopped running this r
+181/394 test-186 ok=True dropped so far 4 | Hello,
+
+I'd like to request a refund for my booking MER-95908. Please process this and confirm once it has been submitte
+182/394 test-187 ok=True dropped so far 4 | Hello, I'm writing about my booking MER-83855. I received notice that my flight has been cancelled by the carrier, and I
+183/394 test-188 ok=True dropped so far 4 | Hello, I need help with my bookings. Please refund MER-21073. I have decided to cancel this trip because my plans change
+184/394 test-189 ok=True dropped so far 4 | hi, i need to cancel my booking MER-52872. i've decided i don't want to go anymore, it's just a change of mind on my end
+185/394 test-190 ok=True dropped so far 4 | Hello, I'm writing about my booking, reference MER-81597. I received notice that my flight has been cancelled by the car
+186/394 test-191 ok=True dropped so far 4 | Hello, I'm writing about two of my bookings. Please refund MER-84460, as the carrier has cancelled the flight and is no 
+187/394 test-192 ok=True dropped so far 4 | Hi, I need to cancel my trip. My reservation number is MER-99256. The reason is my own choice, my plans changed and I ca
+188/394 test-193 ok=True dropped so far 4 | Hello, I need to cancel one of my bookings. My reference number is MER-41709 and I want to keep this one, please don't c
+189/394 test-194 ok=True dropped so far 4 | Hi, I need help with two bookings, MER-91662 and MER-74333. The flight on MER-74333 was stopped by the carrier, so the f
+190/394 test-195 ok=True dropped so far 4 | Hi there, I'm hoping you can help. I need to cancel my trip under MER-66875 because my plans changed, and I'd like a ref
+191/394 test-196 ok=True dropped so far 4 | Hi, I need to cancel my booking, MER-92099. I've decided I no longer want to travel, so please cancel it and tell me wha
+192/394 test-197 ok=True dropped so far 4 | Hi, I need some help with two of my bookings. The first one, MER-79838, was for a flight that the carrier stopped runnin
+193/394 test-198 ok=True dropped so far 4 | Hello, I'm writing to cancel my booking, reference MER-86189. I've decided not to travel after all, as my plans have cha
+194/394 test-199 ok=True dropped so far 4 | Hi there, I need to cancel my trip under MER-81952 and get a refund for it. My plans changed and I won't be able to trav
+195/394 test-200 ok=True dropped so far 4 | Hi, I need to cancel my trip. My reference is MER-59229. The reason is my plans changed, I am not able to travel now. I 
+196/394 test-201 ok=True dropped so far 4 | Hi there, I need to cancel my trip. My reference is MER-80377. I've decided I don't want to go anymore, so I'd like to c
+197/394 test-202 ok=True dropped so far 4 | hi, my flight for booking MER-10471 got cancelled and nobody told me until i checked the app this morning. i need to get
+198/394 test-203 ok=True dropped so far 4 | Hi there, I'm calling about my trip, reference MER-37407. The carrier called off my flight last week and stopped running
+199/394 test-204 ok=True dropped so far 4 | Hi, I need help with booking MER-35057. The airline dropped my flight completely and nobody bothered to tell me until I 
+200/394 test-205 ok=True dropped so far 4 | Hi, I need a refund on my booking, MER-67895. I want the full amount returned to my original payment method. I've been w
+201/394 test-206 ok=True dropped so far 4 | Hi, my flight was cancelled by the carrier, so I need a refund on MER-48850. Please leave MER-53176 as it is. Thanks.
+202/394 test-207 ok=True dropped so far 4 | Hi there, thanks for picking up. I need some help with two of my bookings. My flight under MER-19537 is fine and I'm kee
+203/394 test-208 ok=True dropped so far 4 | Hi there, I'm calling about my booking MER-86294. I got an email yesterday saying my flight has been cancelled, and the 
+204/394 test-209 ok=True dropped so far 4 | Hello, I am calling about my reservation MER-12477. This morning I got an email that the carrier stop operating my fligh
+205/394 test-210 ok=True dropped so far 4 | Hello, I hope you are well. My name is Sarah and I am contacting you about my reservation, MER-48668. I booked this trip
+206/394 test-211 ok=True dropped so far 4 | Hi, I need help with my booking MER-77138. The airline pulled my flight completely, so it's not operating anymore, and n
+207/394 test-212 ok=True dropped so far 4 | Subject: Urgent: Flight cancellation on reservation MER-91808
+
+Dear Support Team,
+
+I am writing regarding my reservation
+208/394 test-213 ok=True dropped so far 4 | Hi, I need to cancel my trip. My reference is MER-93742. The reason is my own, I have decided I do not want to travel an
+209/394 test-214 ok=True dropped so far 4 | Hi there, I need to cancel my trip under MER-24663. Nothing went wrong on your end, I just decided I'm not going to make
+210/394 test-215 ok=True dropped so far 4 | Hi, I'm calling about my reservation, MER-40023, and I'd like to request a refund for it. Could you point me to the step
+211/394 test-216 ok=True dropped so far 4 | I need to cancel MER-92025. My plans changed and I don't want to travel anymore, so I expect a full refund. Also, the tr
+212/394 test-217 ok=True dropped so far 4 | Hi there, I need to cancel my reservation, MER-27201. Nothing went wrong with the trip itself. My plans changed and I wo
+213/394 test-218 ok=True dropped so far 4 | Hi, I need help with two of my bookings. First one is MER-22299, please keep this one as it is, no changes. Second one i
+214/394 test-219 ok=True dropped so far 4 | hi, my booking is MER-81126 and the flight got called off by the carrier, they stopped running it. i need to know what m
+215/394 test-220 ok=True dropped so far 4 | Hello, I am writing to cancel my upcoming trip under reservation MER-31595. I booked it months ago to visit the coastal 
+216/394 test-221 ok=True dropped so far 4 | Hi, I'm calling about two bookings, MER-57749 and MER-64278. The carrier stopped running the flight on MER-57749, so I'd
+217/394 test-222 ok=True dropped so far 4 | hi, i need to get a refund on MER-28014. the flight got cancelled by the carrier and they stopped running that route so 
+218/394 test-223 ok=True dropped so far 4 | Hello, I am writing to cancel my reservation MER-48554. I had been looking forward to this trip for months, having plann
+219/394 test-224 ok=True dropped so far 4 | Subject: Cancelled flight on booking MER-34626
+
+Dear Customer Support,
+
+I am writing regarding my booking MER-34626. I h
+220/394 test-225 ok=True dropped so far 4 | Hello, I want to ask for a refund on my trip. My ref is MER-54829. Can you please check it for me and tell me what I nee
+221/394 test-226 ok=True dropped so far 4 | Hello, I need help with my bookings. Please cancel and refund booking MER-15485. I am cancelling this one because my pla
+222/394 test-227 ok=True dropped so far 4 | Dear Customer Support,
+
+I am writing to request a cancellation and full refund for booking MER-27383. My travel plans ha
+223/394 test-228 ok=True dropped so far 4 | MER-36381 — my flight got cancelled by the carrier and I need to get rebooked or refunded. Can you help me today?
+224/394 test-229 ok=True dropped so far 4 | hi, i need to cancel MER-56540 and get a refund for it. i just decided i dont want to go on that trip anymore, its my ow
+225/394 test-230 ok=True dropped so far 4 | Look, I have two bookings with you, MER-14264 and MER-28454, and I'm sick of dealing with this. Leave MER-14264 alone, i
+226/394 test-231 ok=True dropped so far 4 | I'm calling about MER-60303. The airline has stopped running my flight altogether, so I need a replacement sorted today.
+227/394 test-232 ok=True dropped so far 4 | hi, i need to cancel MER-57099 and get the money back. its cancelling because i changed my mind about the trip, not beca
+228/394 test-233 ok=True dropped so far 4 | Hello, I want to ask about refund for my booking MER-78009. I am not happy with how this is going and I would like to kn
+229/394 test-234 ok=True dropped so far 4 | hey, my booking MER-14065 just got email saying the carrier stopped running my flight altogether so there's no seat on i
+230/394 test-235 ok=True dropped so far 4 | Hello, I have two bookings with you, MER-62568 and MER-31009. I would like to cancel MER-62568 and request a full refund
+231/394 test-236 ok=True dropped so far 4 | hi, i need to cancel and get a refund for MER-56354. the flight got cancelled by the carrier so i cant use it. please le
+232/394 test-237 ok=True dropped so far 4 | Hi, my flight was cancelled by the carrier, so I need a refund on MER-74786. Please leave MER-14142 as it is, since that
+233/394 test-238 ok=True dropped so far 4 | Hello, I'm calling about my reservation, MER-69792. I'm really sorry to bother you, but I wanted to ask for help. My par
+234/394 test-239 ok=True dropped so far 4 | Hi, my booking MER-75547 came up as cancelled by the carrier. The flight's been pulled, so I need to rebook or get a ref
+235/394 test-240 ok=True dropped so far 4 | Hi, I need to cancel my booking, reference MER-22939. It's a change of plans on my end, not a problem with the trip itse
+236/394 test-241 ok=True dropped so far 4 | Good afternoon,
+
+I am writing regarding my booking, MER-80711, and would like to request a refund. Could you please conf
+237/394 test-242 ok=True dropped so far 4 | Hi there, I'm calling about two bookings, MER-30373 and MER-17477. The carrier has stopped running my flight on MER-3037
+238/394 test-243 ok=True dropped so far 4 | Hi there, I need to cancel my booking, MER-93698. My plans have changed and I won't be able to travel after all, so this
+239/394 test-244 ok=True dropped so far 4 | Hi there, I need to cancel my booking, MER-71056. I've decided not to go after all. My plans changed and I just can't ma
+240/394 test-245 ok=True dropped so far 4 | Hello, I'm writing about my booking, reference MER-69662. I received notice that my flight has been cancelled by the car
+241/394 test-246 ok=True dropped so far 4 | Hi, I have two bookings with you, MER-53686 and MER-34745. Please refund MER-53686. Please do not change MER-34745, I wa
+242/394 test-247 ok=True dropped so far 4 | Hello, I hope you are well today. I am contacting you about my reservation MER-14873. My partner and I have been looking
+243/394 test-248 ok=True dropped so far 4 | I want a full refund on my booking MER-83787, and I want it processed today. I've been waiting on hold for ages, so plea
+244/394 test-249 ok=True dropped so far 4 | Hello, I am calling about my booking, MER-60782. I want to ask for a refund for this one. Can you please tell me how is 
+245/394 test-250 ok=True dropped so far 4 | Hi, I am calling about my bookings MER-54178 and MER-41814. My flight for MER-54178 was stopped by the carrier, so the t
+246/394 test-251 ok=True dropped so far 4 | Hello, I hope you're well. My name is Daniel Hart, and I'm writing about my booking, MER-95709. I booked this trip month
+247/394 test-252 ok=True dropped so far 4 | Hi, I'd like a refund for booking MER-97471. Please leave MER-44076 as it is. Thanks.
+248/394 test-253 ok=True dropped so far 4 | Hello, thank you very much for taking my call. I have one booking with you, MER-86614, and I'm hoping you can help me wi
+249/394 test-254 ok=True dropped so far 4 | Hi, I'm calling about my booking, MER-66514. I've been planning this trip for months, so I wanted to reach out as soon a
+250/394 test-255 ok=True dropped so far 4 | Hello, I need to cancel my reservation MER-47943 and have it refunded in full. Please leave my other booking, MER-63366,
+251/394 test-256 ok=True dropped so far 4 | Subject: Refund Request and Travel Date Correction for MER-43567
+
+Dear Customer Support Team,
+
+I am writing to request a
+252/394 test-257 ok=False dropped so far 5 | reference check failed
+253/394 test-258 ok=True dropped so far 5 | Hi there, thank you so much for taking my call. My name is a regular customer, and I'm reaching out about my one booking
+254/394 test-259 ok=True dropped so far 5 | Dear Customer Support Team,
+
+I am writing about my booking, MER-32486. The carrier has stopped operating my scheduled fl
+255/394 test-260 ok=True dropped so far 5 | Hello, thank you for taking my call. I'm writing about two of my trips with you. My first booking, MER-50315, was for a 
+256/394 test-261 ok=True dropped so far 5 | hi, i need to get a refund on MER-12357. please cancel and refund that one. MER-34275 is fine, leave that one as it is. 
+257/394 test-262 ok=True dropped so far 5 | hi, my booking MER-28987 says the flight is still on but i just got an email that the carrier stopped running that route
+258/394 test-263 ok=True dropped so far 5 | Hi, I need to cancel and get a refund for MER-21049. Please leave MER-83424 as it is. Thanks.
+259/394 test-264 ok=True dropped so far 5 | Hello, thank you for taking my call. My name is Daniel Hart, and I'm calling about my trip. I have one booking with you,
+260/394 test-265 ok=True dropped so far 5 | Hello, thank you for taking my call. I'm reaching out to cancel my upcoming trip under reference MER-10395. I've been lo
+261/394 test-266 ok=True dropped so far 5 | Hi, I need to cancel my booking MER-29086. My plans changed and I won't be travelling anymore, so I don't want to pay fo
+262/394 test-267 ok=True dropped so far 5 | Hi there, I'd like to request a refund for my booking, MER-12709. Could you let me know what the process is and how long
+263/394 test-268 ok=True dropped so far 5 | Hi, my name is Daniel Auffarth. I am calling about my booking MER-56015. The airline stop flying my flight on this booki
+264/394 test-269 ok=True dropped so far 5 | Hi, I'm calling about my trip, reference MER-61963. I got an email this morning saying the carrier has stopped running m
+265/394 test-270 ok=True dropped so far 5 | MER-47720 — I'd like a refund for my booking. Please confirm the amount and how long it will take to reach my card.
+266/394 test-271 ok=True dropped so far 5 | Hi, my flight on booking MER-81109 has been cancelled by the carrier, so I need to be rebooked or refunded. Can you tell
+267/394 test-272 ok=True dropped so far 5 | Hi, I need to cancel my booking, MER-35662. I'm cancelling because my plans changed. Also, the travel date on the bookin
+268/394 test-273 ok=True dropped so far 5 | hi, my flight on MER-74712 just got cancelled and nobody emailed me first. the carrier stopped running that route so i n
+269/394 test-274 ok=True dropped so far 5 | Hi, I need to cancel my booking, MER-71960. My plans have changed and I won't be travelling anymore. Please confirm the 
+270/394 test-275 ok=True dropped so far 5 | Hello, I need help with my bookings. Please refund booking MER-82026, I want to cancel this one because my plans changed
+271/394 test-276 ok=True dropped so far 5 | Dear Customer Support Team,
+
+I am writing to request a refund for my reservation, MER-15977. I also note that the travel
+272/394 test-277 ok=True dropped so far 5 | Hello, I need help with my bookings. Please refund MER-42442. The flight was stopped by the carrier, so the trip is not 
+273/394 test-278 ok=True dropped so far 5 | Hi, my name is Daniel Kowal. I need help with two bookings. Please refund MER-99920 in full, because the carrier stopped
+274/394 test-279 ok=True dropped so far 5 | Hi there, I'd like to cancel my trip under MER-73406 and get a refund. My plans changed, so this is my decision and not 
+275/394 test-280 ok=True dropped so far 5 | Hello, I'm calling about my booking, reference MER-52140. I received notice that my flight has been cancelled by the car
+276/394 test-281 ok=True dropped so far 5 | Hi, I need to cancel my booking, reference MER-84955. I've decided I no longer want to travel, so please cancel it and c
+277/394 test-282 ok=True dropped so far 5 | Hi, I need help with my account. I have two bookings, MER-58303 and MER-28448. Please refund MER-28448 to my card. Pleas
+278/394 test-283 ok=True dropped so far 5 | Good morning, thank you for reading my message. I have two bookings with your company. Please refund MER-15883 in full. 
+279/394 test-284 ok=True dropped so far 5 | Subject: Cancellation of MER-99628
+
+Dear Support Team,
+
+I am writing to cancel my booking, MER-99628. This is my own dec
+280/394 test-285 ok=True dropped so far 5 | Hi there, I'm calling about reservation MER-99386. The carrier emailed me saying my flight has been dropped from their s
+281/394 test-286 ok=True dropped so far 5 | Subject: Cancellation and Refund Request for MER-66219
+
+Dear Customer Support,
+
+I am writing to request the cancellation
+282/394 test-287 ok=True dropped so far 5 | Hello, I need help with my bookings. Please cancel and refund MER-94254. I want MER-94254 refunded to my card. Also, MER
+283/394 test-288 ok=True dropped so far 5 | MER-52127. I'd like a refund for my booking. Please confirm the amount and how long it will take to reach my card.
+284/394 test-289 ok=True dropped so far 5 | Hi, I need to sort out my bookings, MER-48458 and MER-10639. The airline stopped operating my flight on MER-10639, so I 
+285/394 test-290 ok=True dropped so far 5 | Dear Customer Support,
+
+I am writing about two of my bookings. Please leave MER-15602 unchanged, as it remains part of m
+286/394 test-291 ok=True dropped so far 5 | Hi there, I'm calling about two trips I've got with you. Please look at MER-28524 first and leave that one exactly as it
+287/394 test-292 ok=True dropped so far 5 | Hi there, thanks for picking up. I'm calling about my booking, MER-72996. I just got an email saying my flight has been 
+288/394 test-293 ok=True dropped so far 5 | MER-12153. My flight got cancelled by the carrier and I still have no replacement or refund. I need to know what you can
+289/394 test-294 ok=True dropped so far 5 | hi, i need to get a refund on MER-23267. please leave MER-93192 alone, i dont want anything changed on that one. also th
+290/394 test-295 ok=True dropped so far 5 | Hi there, I have two bookings to ask about. Please leave MER-86175 exactly as it is. I'd like MER-88261 refunded. Also, 
+291/394 test-296 ok=True dropped so far 5 | hey so i have two bookings with you guys, MER-93523 and MER-53419. the flight on MER-53419 got cancelled by the carrier 
+292/394 test-297 ok=True dropped so far 5 | Dear Customer Support Team,
+
+I hold one booking with you, MER-21386, and I would like to request a refund for it. Please
+293/394 test-298 ok=True dropped so far 5 | Hello, I'm hoping you can help me with two of my bookings today. I've been planning this trip for several months, so I w
+294/394 test-299 ok=True dropped so far 5 | hi, i need to cancel and get a refund on MER-18460. the flight got cancelled by the carrier so i cant use it anymore. pl
+295/394 test-300 ok=True dropped so far 5 | Hi, I need help with my booking MER-90767. The airline has stopped flying this route, so my flight is gone and I've had 
+296/394 test-301 ok=True dropped so far 5 | Hi, I need to cancel my booking, MER-79582. My plans have changed and I won't be able to travel after all. I'd like to k
+297/394 test-302 ok=True dropped so far 5 | Hi, I need to talk to someone about my booking, MER-46861. The airline just cancelled my flight without any proper notic
+298/394 test-303 ok=True dropped so far 5 | Hello, I need help with my trip. My reservation number is MER-84449. The flight was canceled by the carrier last night a
+299/394 test-304 ok=True dropped so far 5 | Dear Customer Support,
+
+I am writing to request the cancellation of my booking, reference MER-72832. My travel plans hav
+300/394 test-305 ok=True dropped so far 5 | hi, i need to cancel my booking MER-16560. its not a problem with the company, my plans just changed and i wont be able 
+301/394 test-306 ok=True dropped so far 5 | hi, i need to get a refund for my booking MER-78644. can you help me with that? thanks
+302/394 test-307 ok=True dropped so far 5 | Hi there, I need to cancel my trip under MER-65878 and get a refund for it. My plans changed and I won't be travelling a
+303/394 test-308 ok=True dropped so far 5 | Hi, I'm calling about my booking, reference MER-10150. Unfortunately I need to cancel it. My plans have changed and I wo
+304/394 test-309 ok=True dropped so far 5 | Dear Customer Support Team,
+
+I am writing regarding reservation MER-47783. I have been informed that the carrier has sto
+305/394 test-310 ok=True dropped so far 5 | Hi, I need to talk to someone about my booking, MER-95204. The airline cancelled my flight and nobody has told me what I
+306/394 test-311 ok=True dropped so far 5 | Hello, I am writing about my booking MER-80684. My partner and I had been looking forward to this trip for months, and w
+307/394 test-312 ok=True dropped so far 5 | Hello, I'm writing about two of my bookings, MER-42531 and MER-36442. Please leave MER-42531 as it is. For MER-36442, th
+308/394 test-313 ok=True dropped so far 5 | Hi, I need to cancel my booking, MER-47123. My plans have changed and I won't be travelling after all, so I'd like a ful
+309/394 test-314 ok=True dropped so far 5 | Subject: Cancellation of Booking MER-92168
+
+Dear Support Team,
+
+I am writing to request the cancellation of my booking, 
+310/394 test-315 ok=True dropped so far 5 | Hi there, I'm calling about MER-74922. The carrier has stopped operating my flight, so I need to find another one. I'm a
+311/394 test-316 ok=True dropped so far 5 | Hi, I need to cancel and get a refund on booking MER-15904. My plans changed and I won't be able to travel after all. Pl
+312/394 test-317 ok=True dropped so far 5 | I need to cancel booking MER-41168. My plans changed and I no longer need the trip, so I want the full refund. I've alre
+313/394 test-318 ok=True dropped so far 5 | Hi, I need a refund on my booking, MER-58330. I want the full amount back to my original payment method. Please don't se
+314/394 test-319 ok=True dropped so far 5 | hi, i need to cancel MER-47612 and get a refund for it. i changed my mind about the trip and don't want to go anymore. p
+315/394 test-320 ok=True dropped so far 5 | I need to cancel my booking MER-85978. My plans changed and I won't be travelling after all, so I want it cancelled toda
+316/394 test-321 ok=True dropped so far 5 | Hi, my reservation MER-16890 came up as cancelled. The airline stopped running this flight, and I need to rebook or get 
+317/394 test-322 ok=True dropped so far 5 | hi, i need to request a refund for my booking MER-13622. can you tell me how to go about it? thanks
+318/394 test-323 ok=True dropped so far 5 | Hi, I need help with my bookings. Please refund MER-73372, I decided to cancel this trip because my plans changed and I 
+319/394 test-324 ok=True dropped so far 5 | hi, i need to cancel my booking MER-79095. i've decided i don't want to go anymore, it's just a change of mind on my end
+320/394 test-325 ok=True dropped so far 5 | Dear Support Team,
+
+I am writing to cancel one of my bookings. My travel plans have changed, and I will no longer be abl
+321/394 test-326 ok=True dropped so far 5 | Hi, I need to cancel my booking, MER-71486, as soon as possible. My plans changed and I no longer need the trip. I don't
+322/394 test-327 ok=True dropped so far 5 | Hi, I'd like a refund for my booking MER-39174. Please let me know what you need from me to process it. Thank you.
+323/394 test-328 ok=True dropped so far 5 | hi, my flight on MER-76906 got cancelled by the carrier and nobody has emailed me yet. i need to know what my options ar
+324/394 test-329 ok=True dropped so far 5 | Hi, I need to cancel my booking, reference MER-42856. My plans have changed and I won't be able to travel, so I'd like t
+325/394 test-330 ok=True dropped so far 5 | Hello, I hope you are well. I am writing about my booking MER-74821. My partner and I had been looking forward to this t
+326/394 test-331 ok=True dropped so far 5 | Hi there, I hope you're well. I'm writing about my reservation, number MER-25525. My partner and I had planned this trip
+327/394 test-332 ok=True dropped so far 5 | Hi, I need help with my booking MER-91561. The airline has dropped my flight completely and nobody bothered to tell me u
+328/394 test-333 ok=True dropped so far 5 | Hello, I hope you are well. My name is Sarah and I am calling about my reservation MER-77168. My partner and I have been
+329/394 test-334 ok=True dropped so far 5 | Hi, my name is Daniel Okafor. I have two bookings with you, MER-49331 and MER-71553. Please do not change MER-49331, it 
+330/394 test-335 ok=True dropped so far 5 | Hello, thank you for taking my call. My name is Daniel Hart, and I'm calling about my trip. I have one booking with you,
+331/394 test-336 ok=True dropped so far 5 | Hello, I hope you are well. I am writing about two bookings under my name, MER-19701 and MER-48498. My family and I plan
+332/394 test-337 ok=True dropped so far 5 | Hello, I'm writing to request a refund for booking MER-13060. I've decided to cancel this trip because my work schedule 
+333/394 test-338 ok=True dropped so far 5 | Dear Customer Support Team,
+
+I am writing about my booking, MER-79630. The carrier has informed me that the flight on th
+334/394 test-339 ok=True dropped so far 5 | Hi there, I need some help with two of my bookings. My first one is MER-98960, and that one's fine, so please don't touc
+335/394 test-340 ok=True dropped so far 5 | Hello, I need some help with two of my bookings. My first reservation, MER-90409, was for a flight that the carrier has 
+336/394 test-341 ok=True dropped so far 5 | Hi, I need to cancel MER-51570 and get a full refund. My plans changed and I can't travel anymore, so please don't make 
+337/394 test-342 ok=True dropped so far 5 | Hi, my name is Daniel Berg. I need to ask for a refund on my booking MER-20032. Please can you process this for me as so
+338/394 test-343 ok=True dropped so far 5 | Hello, I'm writing to request a refund for booking MER-96439. Please process this refund to my original payment method.
+
+339/394 test-344 ok=True dropped so far 5 | Hello, I hope you're well. My partner and I have been looking forward to our trip to Lisbon for months, and we booked ev
+340/394 test-345 ok=True dropped so far 5 | Hello, I want to cancel my booking MER-64152 and ask for a full refund. My plans changed and I cannot travel anymore. Pl
+341/394 test-346 ok=True dropped so far 5 | Hi, I need to cancel one of my trips and I'm hoping you can help. I have two bookings with you, MER-44177 and MER-38542.
+342/394 test-347 ok=True dropped so far 5 | Hello, I am writing to cancel my reservation, MER-89684. My partner and I had been looking forward to our trip to Lisbon
+343/394 test-348 ok=True dropped so far 5 | Hi, my name is Lukas. I have one booking, MER-42467, and I just got email that my flight was canceled by the carrier. Th
+344/394 test-349 ok=True dropped so far 5 | hi, i need to cancel my booking MER-91381. i've decided i'm not going to take the trip anymore, it's just a change of mi
+345/394 test-350 ok=True dropped so far 5 | Hi, I need help with two of my bookings. Please refund MER-39257 for me. Then, MER-76381 should stay as it is, no change
+346/394 test-351 ok=True dropped so far 5 | hi there, i need help with two of my bookings. first is MER-28780, that one's fine and i just want it left alone. second
+347/394 test-352 ok=True dropped so far 5 | Hi, I need help with two of my bookings. Please refund MER-96459. I want that one cancelled and the money returned to my
+348/394 test-353 ok=True dropped so far 5 | Dear Support Team,
+
+I am writing about my booking, MER-20150. The carrier has informed me that my flight has been withdr
+349/394 test-354 ok=True dropped so far 5 | Hello, I'm hoping you can help me with a cancellation. I have two bookings with you, MER-36573 and MER-47381. I would li
+350/394 test-355 ok=True dropped so far 5 | Hello, I am contacting you about my booking MER-68773. I had been looking forward to this trip for months, and I spent a
+351/394 test-356 ok=True dropped so far 5 | Hi there, I need help with my bookings. Please refund MER-94547. The carrier stopped running that flight, so I can't use
+352/394 test-357 ok=True dropped so far 5 | Hi, I'm calling about booking MER-38925. The carrier has stopped running my flight, and nobody told me until I checked t
+353/394 test-358 ok=True dropped so far 5 | Hi, I need to cancel MER-20874 and get a refund for it. I'm cancelling because my plans changed. Please leave MER-53543 
+354/394 test-359 ok=True dropped so far 5 | Hi, I'd like a refund on my booking MER-47821. Can you tell me how to proceed and how long it will take?
+355/394 test-360 ok=True dropped so far 5 | hi, i need to cancel one of my bookings. its MER-69109 and MER-72582. please keep MER-69109 as it is, i only want MER-72
+356/394 test-361 ok=True dropped so far 5 | Hi, I need to cancel MER-57418 today. My plans changed and I'm not going anymore, so I don't see why this should be comp
+357/394 test-362 ok=True dropped so far 5 | MER-27273. My flight got cancelled and nobody from your company has told me anything about it. I've been on hold for for
+358/394 test-363 ok=True dropped so far 5 | Hello, I'm hoping you can help me with two bookings under my name. I'm writing about MER-14810 because my plans changed 
+359/394 test-364 ok=True dropped so far 5 | Hi there, I hope you're doing well today. I'm calling about two trips I have booked with you. The first is MER-58120, an
+360/394 test-365 ok=True dropped so far 5 | Hi there, I'd like to request a refund for my booking, MER-96868. Could you let me know what the next steps are and how 
+361/394 test-366 ok=True dropped so far 5 | Subject: Urgent: Cancelled flight and incorrect travel date on MER-93829
+
+Hello,
+
+I am writing regarding my booking, MER
+362/394 test-367 ok=True dropped so far 5 | Hi there, I need some help with two bookings. First, MER-28236: the carrier stopped running that flight altogether, so I
+363/394 test-368 ok=False dropped so far 6 | reference check failed
+364/394 test-369 ok=True dropped so far 6 | hi, i need to cancel MER-67112 and get the refund for it. please don't touch MER-68372, that one's still good. i'm cance
+365/394 test-370 ok=True dropped so far 6 | Hi, I need to cancel my booking, MER-35412. I've decided I'm not going anymore because my plans changed, so I want a ful
+366/394 test-371 ok=True dropped so far 6 | Hello, I am calling about my bookings. Please cancel MER-30542 and give me the refund for it. I am cancelling this one b
+367/394 test-372 ok=True dropped so far 6 | Hi there, I need some help with two of my bookings. Please refund MER-75926, since the carrier stopped running that flig
+368/394 test-373 ok=True dropped so far 6 | Hi, I need to cancel my booking, MER-50375, and I want it done today. My plans changed and I'm not travelling anymore, s
+369/394 test-374 ok=True dropped so far 6 | Dear Customer Support,
+
+I am writing to request a refund for booking MER-81700. My travel plans have changed, and I will
+370/394 test-375 ok=True dropped so far 6 | Good morning,
+
+I am writing regarding my booking, MER-44357, and would like to request a refund. Could you please confir
+371/394 test-376 ok=True dropped so far 6 | Hello, I hope you are well. I am writing about two bookings under my name. My husband and I have been planning our autum
+372/394 test-377 ok=True dropped so far 6 | hi, i need to cancel my booking MER-75026. i've decided i don't want to go anymore, it's just a change of mind, nothing 
+373/394 test-378 ok=True dropped so far 6 | Hi, I'm calling about MER-19173 and I'm not impressed. The carrier dropped my flight completely and nobody bothered to t
+374/394 test-379 ok=True dropped so far 6 | Hi, I need to cancel and get a refund for MER-79864. I've decided I don't want to travel after all, personal reasons, no
+375/394 test-380 ok=True dropped so far 6 | Hello,
+
+I'm writing about my booking, reference MER-74785. I received notice that my flight has been cancelled by the ca
+376/394 test-381 ok=True dropped so far 6 | Hi there, I need to cancel my trip. My reference is MER-27873. I've decided I'm not going to be able to make it, and it'
+377/394 test-382 ok=True dropped so far 6 | Hi, I need a refund on my booking, MER-17235. I want the full amount back to my original payment method. Please confirm 
+378/394 test-383 ok=True dropped so far 6 | hi, i need to get a refund on MER-92629. please just process that one. MER-93221 should stay exactly as it is, dont touc
+379/394 test-384 ok=True dropped so far 6 | Dear Customer Support,
+
+I am writing about two of my bookings. My flight under reservation MER-35743 has been cancelled 
+380/394 test-385 ok=True dropped so far 6 | Hello, I hope you are well. I am writing about two bookings on my account. My trip to the coast was planned for months, 
+381/394 test-386 ok=True dropped so far 6 | Hi, I need to ask about my booking, MER-68195. I want to request a refund for this booking. Can you tell me how to do it
+382/394 test-387 ok=True dropped so far 6 | Hello, I hope you're well. I'm writing to ask about cancelling my trip under reference MER-60808. I booked this trip bac
+383/394 test-388 ok=True dropped so far 6 | I'm calling about my booking MER-47531. I want to ask for a refund for this one. Can you tell me what I need to do to ge
+384/394 test-389 ok=True dropped so far 6 | Dear Customer Support,
+
+I am writing about my booking MER-51556. I have been informed that the carrier has stopped opera
+385/394 test-390 ok=True dropped so far 6 | Hi, I want to cancel my trip. My reference is MER-79595. The reason is my plans changed, it is my own choice and not bec
+386/394 test-391 ok=True dropped so far 6 | I need to cancel my booking, MER-81812. My plans changed and I'm not going to make the trip, so I want a full refund. I 
+387/394 test-392 ok=True dropped so far 6 | Hi, I'm calling about my reservation, MER-26811. I'm sorry to trouble you, but I need to cancel this trip. Nothing went 
+388/394 test-393 ok=True dropped so far 6 | Hi there, I'm calling about my reservation MER-43005. The airline dropped the flight entirely, so the seat I paid for is
+389/394 test-394 ok=True dropped so far 6 | Hi, my booking MER-29505 shows the flight was dropped by the carrier and the schedule no longer runs. I need to rebook o
+390/394 test-395 ok=True dropped so far 6 | Hello, I hope you're well. I'm writing about two of my bookings with you. I'm cancelling MER-76836 because I've come dow
+391/394 test-396 ok=True dropped so far 6 | Hi there, I need some help with two of my trips. First, please refund MER-66484, because the carrier stopped running tha
+392/394 test-397 ok=True dropped so far 6 | Hello, I'm calling about two of my bookings. Please refund MER-73257, as the carrier has stopped operating the flight an
+393/394 test-398 ok=True dropped so far 6 | Hi there, I'm calling about MER-64139. The carrier has stopped running my flight, so I need to sort out what happens nex
+394/394 test-399 ok=True dropped so far 6 | hi, my booking is MER-71508 and the airline just emailed me saying they've stopped running my flight altogether so it's 
+WRITE DONE

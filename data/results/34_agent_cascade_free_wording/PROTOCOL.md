@@ -1,0 +1,15 @@
+# Probe 34 protocol (written 6 December 2026, before any message was written or scored)
+
+Question: probe 31's rule "always send the booking decision to the large model" was found after seeing the result and confirmed only on scenarios from the same phrase-bank generator. Does it hold on messages worded by a different writer, in free wording?
+
+Honest scope: no real customer messages exist in this project, and none are invented here. A second writer (Claude Haiku, one call per message, empty working directory, no tools) writes each message in its own words from the same scenario specification. These are still synthetic messages; the test removes the phrase banks, not the synthesis.
+
+Scenarios: the first 400 test scenarios of the fresh seed-32 split of probe 31 (`../31_agent_step_cascade/confirm/scenarios.json`), keeping every booking, amount, feed and status field. Only the message text is replaced. The writer is told: the booking references (verbatim), the order in which to mention them, which of the two to refund, the reason class (airline cancelled, customer cancels for their own reasons, or no reason given at all), and whether the booking's date is wrong, plus a random voice (terse, annoyed, polite and long, chatty, non-native English, typos). The gold decisions of the scenario are unchanged (the reference decision is the mention order).
+
+Checks before any arm is scored: both references appear verbatim in the requested order; a message is rewritten once if not and dropped after that (drops reported). The large model's answers on all decisions are compared with the gold labels; every disagreement is read by hand and the label is changed only when the text clearly supports the other reading (the change is listed in `label_review.md`). The small tier is trained exactly as in probe 31 (bge-small embeddings, logistic regression per decision, seed-31 training split) and its thresholds are the probe 31 calibration thresholds, not refit on the new messages.
+
+Arms: large model only; small only; cascade by confidence; cascade by confidence plus entailment; arm 6 (cascade plus always escalate the booking decision, the rule under test). Success, large-model calls per 1,000 tasks, consequential errors unescalated, as in probe 31.
+
+Predictions, written now: (1) the small heads lose accuracy on free wording, most on the booking decision (more than the 15% error of probe 31); (2) the confidence trigger still misses most consequential booking errors; (3) arm 6 stays within 3 points of the large model alone. Kill criteria for the rule: arm 6 is dead if its success is more than 3 points below the large model alone with the bootstrap interval (clustered by writer voice) below zero, or if more than 10% of consequential small-model errors are unescalated, or if it uses more than 60% of the large model's calls.
+
+Limits stated in advance: synthetic messages from one hosted writer (the same model family as the large model that answers them, which may make the large model's reading easier than a real customer's), 400 scenarios, three decisions, no follow-up dialogue.
