@@ -1,0 +1,27 @@
+series year n with_abstract | topic share % (Wilson 95%)
+findings      2020 n=  447 abs=  447 | parsing   8.5 (6.3-11.5); ner   4.0 (2.6-6.3); sentiment   5.4 (3.6-7.9); mt  10.7 (8.2-14.0); llm   0.4 (0.1-1.6); pretrained  23.9 (20.2-28.1)
+findings      2021 n=  881 abs=  423 | parsing   5.9 (4.0-8.6); ner   3.8 (2.3-6.1); sentiment   5.0 (3.3-7.5); mt   9.0 (6.6-12.1); llm   1.4 (0.7-3.1); pretrained  21.7 (18.1-25.9)  [coverage<90%: title-only advised]
+findings      2022 n= 1088 abs= 1088 | parsing   5.1 (4.0-6.6); ner   4.5 (3.4-5.9); sentiment   4.5 (3.4-5.9); mt   6.6 (5.3-8.3); llm   3.0 (2.2-4.2); pretrained  21.1 (18.8-23.7)
+findings      2023 n= 2157 abs= 2155 | parsing   3.4 (2.7-4.2); ner   3.9 (3.1-4.7); sentiment   3.6 (2.9-4.4); mt   6.3 (5.3-7.4); llm  23.4 (21.7-25.3); pretrained  16.2 (14.7-17.8)
+findings      2024 n= 2432 abs= 2369 | parsing   2.3 (1.8-3.0); ner   1.4 (1.0-1.9); sentiment   2.9 (2.3-3.6); mt   4.8 (4.0-5.7); llm  63.4 (61.5-65.4); pretrained   7.2 (6.2-8.3)
+findings      2025 n= 3267 abs= 3242 | parsing   1.4 (1.0-1.9); ner   1.0 (0.7-1.4); sentiment   1.7 (1.3-2.2); mt   2.6 (2.1-3.2); llm  75.6 (74.1-77.0); pretrained   2.6 (2.1-3.2)
+findings      2026 n= 4995 abs= 4975 | parsing   0.9 (0.7-1.2); ner   0.7 (0.5-1.0); sentiment   1.1 (0.9-1.4); mt   1.5 (1.2-1.9); llm  72.3 (71.0-73.5); pretrained   1.1 (0.9-1.5)
+main          2016 n=  790 abs=    1 | parsing   0.0 (0.0-79.3); ner   0.0 (0.0-79.3); sentiment   0.0 (0.0-79.3); mt   0.0 (0.0-79.3); llm   0.0 (0.0-79.3); pretrained   0.0 (0.0-79.3)  [coverage<90%: title-only advised]
+main          2017 n=  864 abs=  863 | parsing  13.8 (11.6-16.3); ner   3.4 (2.3-4.8); sentiment   6.7 (5.2-8.6); mt  11.5 (9.5-13.8); llm   0.0 (0.0-0.4); pretrained   0.0 (0.0-0.4)
+main          2018 n= 1260 abs= 1257 | parsing  10.9 (9.3-12.7); ner   3.4 (2.5-4.6); sentiment   6.6 (5.4-8.1); mt  11.1 (9.4-12.9); llm   0.0 (0.0-0.3); pretrained   0.4 (0.2-0.9)
+main          2019 n= 1852 abs= 1851 | parsing   8.8 (7.5-10.1); ner   4.3 (3.5-5.3); sentiment   6.4 (5.3-7.6); mt  10.3 (9.0-11.8); llm   0.1 (0.0-0.4); pretrained   8.1 (6.9-9.4)
+main          2020 n= 1529 abs= 1527 | parsing   7.9 (6.6-9.3); ner   4.8 (3.8-6.0); sentiment   5.2 (4.2-6.4); mt   9.9 (8.5-11.5); llm   0.3 (0.1-0.8); pretrained  18.6 (16.7-20.6)
+main          2021 n= 2360 abs= 2359 | parsing   5.8 (5.0-6.9); ner   3.8 (3.1-4.7); sentiment   4.7 (4.0-5.7); mt   9.3 (8.2-10.5); llm   1.1 (0.8-1.6); pretrained  18.1 (16.6-19.7)
+main          2022 n= 1970 abs= 1965 | parsing   5.6 (4.7-6.8); ner   3.9 (3.1-4.8); sentiment   3.4 (2.6-4.3); mt   8.1 (7.0-9.4); llm   4.6 (3.8-5.7); pretrained  19.7 (18.0-21.6)
+main          2023 n= 2402 abs= 2400 | parsing   3.8 (3.1-4.7); ner   3.3 (2.6-4.1); sentiment   3.3 (2.7-4.1); mt   6.2 (5.3-7.3); llm  23.1 (21.5-24.9); pretrained  14.7 (13.3-16.1)
+main          2024 n= 2993 abs= 2960 | parsing   2.1 (1.7-2.7); ner   1.6 (1.2-2.1); sentiment   1.9 (1.4-2.4); mt   4.6 (3.9-5.4); llm  60.6 (58.8-62.4); pretrained   5.6 (4.9-6.5)
+main          2025 n= 4226 abs= 4197 | parsing   1.0 (0.7-1.3); ner   0.9 (0.7-1.2); sentiment   1.5 (1.2-1.9); mt   2.8 (2.3-3.3); llm  71.7 (70.3-73.0); pretrained   2.1 (1.7-2.6)
+main          2026 n= 5445 abs= 5437 | parsing   1.2 (0.9-1.5); ner   0.5 (0.3-0.7); sentiment   1.0 (0.8-1.3); mt   1.6 (1.3-1.9); llm  68.8 (67.6-70.1); pretrained   1.0 (0.7-1.3)
+main+findings 2020 n= 1976 abs= 1974 | parsing   8.0 (6.9-9.3); ner   4.6 (3.8-5.6); sentiment   5.2 (4.3-6.3); mt  10.1 (8.8-11.5); llm   0.4 (0.2-0.7); pretrained  19.8 (18.1-21.6)
+main+findings 2021 n= 3241 abs= 2782 | parsing   5.9 (5.0-6.8); ner   3.8 (3.2-4.6); sentiment   4.8 (4.0-5.6); mt   9.2 (8.2-10.4); llm   1.2 (0.8-1.6); pretrained  18.7 (17.3-20.2)  [coverage<90%: title-only advised]
+main+findings 2022 n= 3058 abs= 3053 | parsing   5.5 (4.7-6.3); ner   4.1 (3.4-4.9); sentiment   3.8 (3.1-4.5); mt   7.6 (6.7-8.6); llm   4.1 (3.4-4.8); pretrained  20.2 (18.9-21.7)
+main+findings 2023 n= 4559 abs= 4555 | parsing   3.6 (3.1-4.2); ner   3.6 (3.1-4.1); sentiment   3.4 (3.0-4.0); mt   6.3 (5.6-7.0); llm  23.3 (22.1-24.5); pretrained  15.4 (14.4-16.5)
+main+findings 2024 n= 5425 abs= 5329 | parsing   2.2 (1.8-2.6); ner   1.5 (1.2-1.9); sentiment   2.3 (1.9-2.7); mt   4.7 (4.2-5.3); llm  61.9 (60.6-63.2); pretrained   6.3 (5.7-7.0)
+main+findings 2025 n= 7493 abs= 7439 | parsing   1.2 (0.9-1.4); ner   0.9 (0.7-1.2); sentiment   1.6 (1.4-1.9); mt   2.7 (2.3-3.1); llm  73.4 (72.4-74.4); pretrained   2.4 (2.0-2.7)
+main+findings 2026 n=10440 abs=10412 | parsing   1.1 (0.9-1.3); ner   0.6 (0.5-0.8); sentiment   1.1 (0.9-1.3); mt   1.6 (1.3-1.8); llm  70.5 (69.6-71.4); pretrained   1.0 (0.9-1.3)
+sha256 af922e13ce1bf16d60a87587663276cbc850e3e1119cd82cbd4ab0e1994ef94c 47247388
