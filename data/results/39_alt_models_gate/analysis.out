@@ -1,0 +1,5 @@
+Qwen3-1.7B Q4_K_M (lab model): 152/200 = 76.0%  Wilson 69.6 to 81.4
+Granite 4.1 3B Q4_K_M: 158/200 = 79.0%  Wilson 72.8 to 84.1
+Ministral 3 3B Q4_K_M: 180/200 = 90.0%  Wilson 85.1 to 93.4
+Granite 4.1 3B Q4_K_M vs Qwen3-1.7B: only-alt-right 26, only-Qwen-right 20, exact McNemar p = 0.46
+Ministral 3 3B Q4_K_M vs Qwen3-1.7B: only-alt-right 37, only-Qwen-right 9, exact McNemar p = 4.1e-05

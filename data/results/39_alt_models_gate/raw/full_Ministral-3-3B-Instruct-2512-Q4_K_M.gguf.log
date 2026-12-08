@@ -1,0 +1,201 @@
+  1   22578 ms  correct so far 1/1  pred=baggage_claim        true=baggage_claim
+  2   22184 ms  correct so far 2/2  pred=baggage_claim        true=baggage_claim
+  3   22636 ms  correct so far 3/3  pred=baggage_claim        true=baggage_claim
+  4   22166 ms  correct so far 4/4  pred=baggage_claim        true=baggage_claim
+  5   23452 ms  correct so far 5/5  pred=baggage_claim        true=baggage_claim
+  6   22783 ms  correct so far 6/6  pred=baggage_claim        true=baggage_claim
+  7   23343 ms  correct so far 7/7  pred=baggage_claim        true=baggage_claim
+  8   22812 ms  correct so far 8/8  pred=baggage_claim        true=baggage_claim
+  9   21554 ms  correct so far 9/9  pred=baggage_claim        true=baggage_claim
+ 10   23131 ms  correct so far 10/10  pred=baggage_claim        true=baggage_claim
+ 11   22940 ms  correct so far 11/11  pred=baggage_claim        true=baggage_claim
+ 12   22625 ms  correct so far 12/12  pred=baggage_claim        true=baggage_claim
+ 13   22585 ms  correct so far 13/13  pred=baggage_claim        true=baggage_claim
+ 14   22593 ms  correct so far 14/14  pred=baggage_claim        true=baggage_claim
+ 15   22633 ms  correct so far 15/15  pred=baggage_claim        true=baggage_claim
+ 16   22764 ms  correct so far 16/16  pred=baggage_claim        true=baggage_claim
+ 17   22644 ms  correct so far 17/17  pred=baggage_claim        true=baggage_claim
+ 18   22079 ms  correct so far 18/18  pred=baggage_claim        true=baggage_claim
+ 19   21509 ms  correct so far 19/19  pred=baggage_claim        true=baggage_claim
+ 20   22181 ms  correct so far 20/20  pred=baggage_claim        true=baggage_claim
+ 21   22565 ms  correct so far 21/21  pred=baggage_claim        true=baggage_claim
+ 22   22870 ms  correct so far 22/22  pred=baggage_claim        true=baggage_claim
+ 23   22137 ms  correct so far 22/23  pred=service_complaint    true=baggage_claim
+ 24   22790 ms  correct so far 23/24  pred=baggage_claim        true=baggage_claim
+ 25   22558 ms  correct so far 24/25  pred=baggage_claim        true=baggage_claim
+ 26   22363 ms  correct so far 25/26  pred=cancellation_request true=cancellation_request
+ 27   23242 ms  correct so far 26/27  pred=cancellation_request true=cancellation_request
+ 28   23247 ms  correct so far 27/28  pred=cancellation_request true=cancellation_request
+ 29   22383 ms  correct so far 28/29  pred=cancellation_request true=cancellation_request
+ 30   22021 ms  correct so far 29/30  pred=cancellation_request true=cancellation_request
+ 31   21624 ms  correct so far 30/31  pred=cancellation_request true=cancellation_request
+ 32   22448 ms  correct so far 31/32  pred=cancellation_request true=cancellation_request
+ 33   22235 ms  correct so far 32/33  pred=cancellation_request true=cancellation_request
+ 34   21746 ms  correct so far 33/34  pred=cancellation_request true=cancellation_request
+ 35   22251 ms  correct so far 34/35  pred=cancellation_request true=cancellation_request
+ 36   21462 ms  correct so far 35/36  pred=cancellation_request true=cancellation_request
+ 37   22293 ms  correct so far 36/37  pred=cancellation_request true=cancellation_request
+ 38   21937 ms  correct so far 37/38  pred=cancellation_request true=cancellation_request
+ 39   21795 ms  correct so far 38/39  pred=cancellation_request true=cancellation_request
+ 40   22208 ms  correct so far 39/40  pred=cancellation_request true=cancellation_request
+ 41   22089 ms  correct so far 40/41  pred=cancellation_request true=cancellation_request
+ 42   21701 ms  correct so far 41/42  pred=cancellation_request true=cancellation_request
+ 43   22143 ms  correct so far 42/43  pred=cancellation_request true=cancellation_request
+ 44   21487 ms  correct so far 43/44  pred=cancellation_request true=cancellation_request
+ 45   22298 ms  correct so far 44/45  pred=cancellation_request true=cancellation_request
+ 46   21763 ms  correct so far 44/46  pred=rebooking_request    true=cancellation_request
+ 47   21998 ms  correct so far 44/47  pred=rebooking_request    true=cancellation_request
+ 48   22142 ms  correct so far 45/48  pred=cancellation_request true=cancellation_request
+ 49   21243 ms  correct so far 45/49  pred=rebooking_request    true=cancellation_request
+ 50   22777 ms  correct so far 45/50  pred=rebooking_request    true=cancellation_request
+ 51   22628 ms  correct so far 46/51  pred=out_of_scope         true=out_of_scope
+ 52   21711 ms  correct so far 47/52  pred=out_of_scope         true=out_of_scope
+ 53   22075 ms  correct so far 48/53  pred=out_of_scope         true=out_of_scope
+ 54   21788 ms  correct so far 49/54  pred=out_of_scope         true=out_of_scope
+ 55   21379 ms  correct so far 50/55  pred=out_of_scope         true=out_of_scope
+ 56   21540 ms  correct so far 51/56  pred=out_of_scope         true=out_of_scope
+ 57   21920 ms  correct so far 52/57  pred=out_of_scope         true=out_of_scope
+ 58   21896 ms  correct so far 53/58  pred=out_of_scope         true=out_of_scope
+ 59   22300 ms  correct so far 54/59  pred=out_of_scope         true=out_of_scope
+ 60   22244 ms  correct so far 55/60  pred=out_of_scope         true=out_of_scope
+ 61   21494 ms  correct so far 56/61  pred=out_of_scope         true=out_of_scope
+ 62   22153 ms  correct so far 57/62  pred=out_of_scope         true=out_of_scope
+ 63   20926 ms  correct so far 58/63  pred=out_of_scope         true=out_of_scope
+ 64   21207 ms  correct so far 59/64  pred=out_of_scope         true=out_of_scope
+ 65   22800 ms  correct so far 60/65  pred=out_of_scope         true=out_of_scope
+ 66   21365 ms  correct so far 61/66  pred=out_of_scope         true=out_of_scope
+ 67   21637 ms  correct so far 62/67  pred=out_of_scope         true=out_of_scope
+ 68   21971 ms  correct so far 63/68  pred=out_of_scope         true=out_of_scope
+ 69   21033 ms  correct so far 64/69  pred=out_of_scope         true=out_of_scope
+ 70   21560 ms  correct so far 65/70  pred=out_of_scope         true=out_of_scope
+ 71   21750 ms  correct so far 66/71  pred=out_of_scope         true=out_of_scope
+ 72   22008 ms  correct so far 67/72  pred=out_of_scope         true=out_of_scope
+ 73   21869 ms  correct so far 68/73  pred=out_of_scope         true=out_of_scope
+ 74   21680 ms  correct so far 69/74  pred=out_of_scope         true=out_of_scope
+ 75   21511 ms  correct so far 70/75  pred=out_of_scope         true=out_of_scope
+ 76   22328 ms  correct so far 71/76  pred=payment_dispute      true=payment_dispute
+ 77   22541 ms  correct so far 72/77  pred=payment_dispute      true=payment_dispute
+ 78   22874 ms  correct so far 73/78  pred=payment_dispute      true=payment_dispute
+ 79   22069 ms  correct so far 74/79  pred=payment_dispute      true=payment_dispute
+ 80   21836 ms  correct so far 75/80  pred=payment_dispute      true=payment_dispute
+ 81   22373 ms  correct so far 76/81  pred=payment_dispute      true=payment_dispute
+ 82   22475 ms  correct so far 77/82  pred=payment_dispute      true=payment_dispute
+ 83   22286 ms  correct so far 78/83  pred=payment_dispute      true=payment_dispute
+ 84   21790 ms  correct so far 79/84  pred=payment_dispute      true=payment_dispute
+ 85   22986 ms  correct so far 80/85  pred=payment_dispute      true=payment_dispute
+ 86   22630 ms  correct so far 81/86  pred=payment_dispute      true=payment_dispute
+ 87   21923 ms  correct so far 82/87  pred=payment_dispute      true=payment_dispute
+ 88   22239 ms  correct so far 83/88  pred=payment_dispute      true=payment_dispute
+ 89   22179 ms  correct so far 84/89  pred=payment_dispute      true=payment_dispute
+ 90   22198 ms  correct so far 85/90  pred=payment_dispute      true=payment_dispute
+ 91   21581 ms  correct so far 86/91  pred=payment_dispute      true=payment_dispute
+ 92   22651 ms  correct so far 87/92  pred=payment_dispute      true=payment_dispute
+ 93   22256 ms  correct so far 88/93  pred=payment_dispute      true=payment_dispute
+ 94   22073 ms  correct so far 89/94  pred=payment_dispute      true=payment_dispute
+ 95   22651 ms  correct so far 90/95  pred=payment_dispute      true=payment_dispute
+ 96   22120 ms  correct so far 90/96  pred=refund_claim         true=payment_dispute
+ 97   22442 ms  correct so far 91/97  pred=payment_dispute      true=payment_dispute
+ 98   21709 ms  correct so far 92/98  pred=payment_dispute      true=payment_dispute
+ 99   22452 ms  correct so far 93/99  pred=payment_dispute      true=payment_dispute
+100   22914 ms  correct so far 94/100  pred=payment_dispute      true=payment_dispute
+101   22725 ms  correct so far 95/101  pred=rebooking_request    true=rebooking_request
+102   22010 ms  correct so far 96/102  pred=rebooking_request    true=rebooking_request
+103   22708 ms  correct so far 97/103  pred=rebooking_request    true=rebooking_request
+104   22096 ms  correct so far 98/104  pred=rebooking_request    true=rebooking_request
+105   23573 ms  correct so far 99/105  pred=rebooking_request    true=rebooking_request
+106   22116 ms  correct so far 100/106  pred=rebooking_request    true=rebooking_request
+107   22753 ms  correct so far 101/107  pred=rebooking_request    true=rebooking_request
+108   22388 ms  correct so far 102/108  pred=rebooking_request    true=rebooking_request
+109   21838 ms  correct so far 102/109  pred=out_of_scope         true=rebooking_request
+110   23619 ms  correct so far 103/110  pred=rebooking_request    true=rebooking_request
+111   22299 ms  correct so far 104/111  pred=rebooking_request    true=rebooking_request
+112   22672 ms  correct so far 105/112  pred=rebooking_request    true=rebooking_request
+113   24077 ms  correct so far 106/113  pred=rebooking_request    true=rebooking_request
+114   22435 ms  correct so far 107/114  pred=rebooking_request    true=rebooking_request
+115   22263 ms  correct so far 108/115  pred=rebooking_request    true=rebooking_request
+116   21865 ms  correct so far 109/116  pred=rebooking_request    true=rebooking_request
+117   21947 ms  correct so far 110/117  pred=rebooking_request    true=rebooking_request
+118   21890 ms  correct so far 111/118  pred=rebooking_request    true=rebooking_request
+119   21507 ms  correct so far 111/119  pred=cancellation_request true=rebooking_request
+120   22080 ms  correct so far 112/120  pred=rebooking_request    true=rebooking_request
+121   22268 ms  correct so far 113/121  pred=rebooking_request    true=rebooking_request
+122   22258 ms  correct so far 114/122  pred=rebooking_request    true=rebooking_request
+123   21936 ms  correct so far 115/123  pred=rebooking_request    true=rebooking_request
+124   22242 ms  correct so far 116/124  pred=rebooking_request    true=rebooking_request
+125   21859 ms  correct so far 117/125  pred=rebooking_request    true=rebooking_request
+126   22037 ms  correct so far 118/126  pred=refund_claim         true=refund_claim
+127   23046 ms  correct so far 118/127  pred=cancellation_request true=refund_claim
+128   22448 ms  correct so far 119/128  pred=refund_claim         true=refund_claim
+129   21654 ms  correct so far 120/129  pred=refund_claim         true=refund_claim
+130   22258 ms  correct so far 121/130  pred=refund_claim         true=refund_claim
+131   22067 ms  correct so far 122/131  pred=refund_claim         true=refund_claim
+132   23398 ms  correct so far 123/132  pred=refund_claim         true=refund_claim
+133   21976 ms  correct so far 124/133  pred=refund_claim         true=refund_claim
+134   21569 ms  correct so far 124/134  pred=rebooking_request    true=refund_claim
+135   22765 ms  correct so far 125/135  pred=refund_claim         true=refund_claim
+136   21822 ms  correct so far 126/136  pred=refund_claim         true=refund_claim
+137   22356 ms  correct so far 126/137  pred=cancellation_request true=refund_claim
+138   21793 ms  correct so far 126/138  pred=cancellation_request true=refund_claim
+139   21483 ms  correct so far 126/139  pred=cancellation_request true=refund_claim
+140   23025 ms  correct so far 127/140  pred=refund_claim         true=refund_claim
+141   21854 ms  correct so far 128/141  pred=refund_claim         true=refund_claim
+142   22265 ms  correct so far 128/142  pred=rebooking_request    true=refund_claim
+143   22572 ms  correct so far 129/143  pred=refund_claim         true=refund_claim
+144   21576 ms  correct so far 130/144  pred=refund_claim         true=refund_claim
+145   22031 ms  correct so far 131/145  pred=refund_claim         true=refund_claim
+146   22852 ms  correct so far 132/146  pred=refund_claim         true=refund_claim
+147   22956 ms  correct so far 133/147  pred=refund_claim         true=refund_claim
+148   21918 ms  correct so far 133/148  pred=payment_dispute      true=refund_claim
+149   21347 ms  correct so far 133/149  pred=payment_dispute      true=refund_claim
+150   21808 ms  correct so far 134/150  pred=refund_claim         true=refund_claim
+151   22251 ms  correct so far 135/151  pred=service_complaint    true=service_complaint
+152   23022 ms  correct so far 136/152  pred=service_complaint    true=service_complaint
+153   22968 ms  correct so far 137/153  pred=service_complaint    true=service_complaint
+154   22758 ms  correct so far 138/154  pred=service_complaint    true=service_complaint
+155   22728 ms  correct so far 139/155  pred=service_complaint    true=service_complaint
+156   22707 ms  correct so far 140/156  pred=service_complaint    true=service_complaint
+157   22022 ms  correct so far 141/157  pred=service_complaint    true=service_complaint
+158   22476 ms  correct so far 142/158  pred=service_complaint    true=service_complaint
+159   22294 ms  correct so far 142/159  pred=out_of_scope         true=service_complaint
+160   22645 ms  correct so far 143/160  pred=service_complaint    true=service_complaint
+161   22773 ms  correct so far 144/161  pred=service_complaint    true=service_complaint
+162   23142 ms  correct so far 145/162  pred=service_complaint    true=service_complaint
+163   22751 ms  correct so far 146/163  pred=service_complaint    true=service_complaint
+164   21915 ms  correct so far 147/164  pred=service_complaint    true=service_complaint
+165   22505 ms  correct so far 148/165  pred=service_complaint    true=service_complaint
+166   22072 ms  correct so far 149/166  pred=service_complaint    true=service_complaint
+167   23164 ms  correct so far 150/167  pred=service_complaint    true=service_complaint
+168   22831 ms  correct so far 151/168  pred=service_complaint    true=service_complaint
+169   21932 ms  correct so far 151/169  pred=out_of_scope         true=service_complaint
+170   23182 ms  correct so far 152/170  pred=service_complaint    true=service_complaint
+171   22716 ms  correct so far 153/171  pred=service_complaint    true=service_complaint
+172   23544 ms  correct so far 154/172  pred=service_complaint    true=service_complaint
+173   22561 ms  correct so far 155/173  pred=service_complaint    true=service_complaint
+174   22017 ms  correct so far 156/174  pred=service_complaint    true=service_complaint
+175   22941 ms  correct so far 157/175  pred=service_complaint    true=service_complaint
+176   21389 ms  correct so far 158/176  pred=visa_entry_question  true=visa_entry_question
+177   22161 ms  correct so far 159/177  pred=visa_entry_question  true=visa_entry_question
+178   22315 ms  correct so far 160/178  pred=visa_entry_question  true=visa_entry_question
+179   21372 ms  correct so far 161/179  pred=visa_entry_question  true=visa_entry_question
+180   22465 ms  correct so far 162/180  pred=visa_entry_question  true=visa_entry_question
+181   22866 ms  correct so far 163/181  pred=visa_entry_question  true=visa_entry_question
+182   22518 ms  correct so far 164/182  pred=visa_entry_question  true=visa_entry_question
+183   23395 ms  correct so far 165/183  pred=visa_entry_question  true=visa_entry_question
+184   21807 ms  correct so far 165/184  pred=out_of_scope         true=visa_entry_question
+185   22327 ms  correct so far 166/185  pred=visa_entry_question  true=visa_entry_question
+186   22937 ms  correct so far 167/186  pred=visa_entry_question  true=visa_entry_question
+187   22226 ms  correct so far 168/187  pred=visa_entry_question  true=visa_entry_question
+188   22645 ms  correct so far 169/188  pred=visa_entry_question  true=visa_entry_question
+189   22808 ms  correct so far 170/189  pred=visa_entry_question  true=visa_entry_question
+190   22671 ms  correct so far 171/190  pred=visa_entry_question  true=visa_entry_question
+191   22741 ms  correct so far 172/191  pred=visa_entry_question  true=visa_entry_question
+192   21857 ms  correct so far 173/192  pred=visa_entry_question  true=visa_entry_question
+193   22620 ms  correct so far 174/193  pred=visa_entry_question  true=visa_entry_question
+194   21452 ms  correct so far 175/194  pred=visa_entry_question  true=visa_entry_question
+195   21709 ms  correct so far 176/195  pred=visa_entry_question  true=visa_entry_question
+196   22495 ms  correct so far 177/196  pred=visa_entry_question  true=visa_entry_question
+197   22180 ms  correct so far 178/197  pred=visa_entry_question  true=visa_entry_question
+198   22380 ms  correct so far 179/198  pred=visa_entry_question  true=visa_entry_question
+199   22283 ms  correct so far 179/199  pred=cancellation_request true=visa_entry_question
+200   22099 ms  correct so far 180/200  pred=visa_entry_question  true=visa_entry_question
+{"model": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf", "threads": "4", "n": 200, "correct": 180, "acc": 0.9, "median_ms": 22256.579637527466, "p95_ms": 23181.57982826233, "prompt_tokens_median": 764.0, "parse_failures": 0}
