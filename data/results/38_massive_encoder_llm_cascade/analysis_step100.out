@@ -1,0 +1,38 @@
+language | n | arm | correct | accuracy (Wilson 95%) | LLM calls per 1,000
+en-US | 100 | encoder (full labels) | 87 |  87.0% (79.0-92.2) | 0
+en-US | 100 | encoder600 (10 per intent) | 83 |  83.0% (74.5-89.1) | 0
+en-US | 100 | llm zero-shot | 86 |  86.0% (77.9-91.5) | 1000
+en-US | 100 | cascade, 30th pct of dev | 89 |  89.0% (81.4-93.7) | 250
+en-US | 100 | random escalation, same count | 86 |  86.0% (77.9-91.5) | 250
+en-US | encoder minus llm +1.0 pts (bootstrap -6.0 to +8.0); only encoder right 7, only llm right 6, exact McNemar p 1.000; invalid LLM replies 0; escalated on test 25.0%; cost $0.022 for 100 calls, 2.8 s each
+en-US | curve (correct out of 100 at escalation 10..50%): [92, 92, 89, 89, 88]
+de-DE | 120 | encoder (full labels) | 106 |  88.3% (81.4-92.9) | 0
+de-DE | 120 | encoder600 (10 per intent) | 84 |  70.0% (61.3-77.5) | 0
+de-DE | 120 | llm zero-shot | 104 |  86.7% (79.4-91.6) | 1000
+de-DE | 120 | cascade, 30th pct of dev | 109 |  90.8% (84.3-94.8) | 250
+de-DE | 120 | random escalation, same count | 105 |  87.5% (80.4-92.3) | 250
+de-DE | encoder minus llm +1.7 pts (bootstrap -5.8 to +9.2); only encoder right 11, only llm right 9, exact McNemar p 0.824; invalid LLM replies 1; escalated on test 25.0%; cost $0.027 for 120 calls, 2.9 s each
+de-DE | curve (correct out of 120 at escalation 10..50%): [109, 110, 109, 106, 106]
+fr-FR | 100 | encoder (full labels) | 88 |  88.0% (80.2-93.0) | 0
+fr-FR | 100 | encoder600 (10 per intent) | 80 |  80.0% (71.1-86.7) | 0
+fr-FR | 100 | llm zero-shot | 83 |  83.0% (74.5-89.1) | 1000
+fr-FR | 100 | cascade, 30th pct of dev | 86 |  86.0% (77.9-91.5) | 230
+fr-FR | 100 | random escalation, same count | 87 |  87.0% (79.0-92.2) | 230
+fr-FR | encoder minus llm +5.0 pts (bootstrap -4.0 to +14.0); only encoder right 13, only llm right 8, exact McNemar p 0.383; invalid LLM replies 1; escalated on test 23.0%; cost $0.022 for 100 calls, 2.7 s each
+fr-FR | curve (correct out of 100 at escalation 10..50%): [88, 86, 88, 87, 87]
+es-ES | 100 | encoder (full labels) | 91 |  91.0% (83.8-95.2) | 0
+es-ES | 100 | encoder600 (10 per intent) | 76 |  76.0% (66.8-83.3) | 0
+es-ES | 100 | llm zero-shot | 83 |  83.0% (74.5-89.1) | 1000
+es-ES | 100 | cascade, 30th pct of dev | 89 |  89.0% (81.4-93.7) | 250
+es-ES | 100 | random escalation, same count | 89 |  89.0% (81.4-93.7) | 250
+es-ES | encoder minus llm +8.0 pts (bootstrap +0.0 to +16.0); only encoder right 13, only llm right 5, exact McNemar p 0.096; invalid LLM replies 2; escalated on test 25.0%; cost $0.022 for 100 calls, 3.4 s each
+es-ES | curve (correct out of 100 at escalation 10..50%): [92, 89, 88, 87, 86]
+it-IT | 100 | encoder (full labels) | 85 |  85.0% (76.7-90.7) | 0
+it-IT | 100 | encoder600 (10 per intent) | 74 |  74.0% (64.6-81.6) | 0
+it-IT | 100 | llm zero-shot | 87 |  87.0% (79.0-92.2) | 1000
+it-IT | 100 | cascade, 30th pct of dev | 90 |  90.0% (82.6-94.5) | 230
+it-IT | 100 | random escalation, same count | 85 |  85.0% (76.7-90.7) | 230
+it-IT | encoder minus llm -2.0 pts (bootstrap -9.0 to +5.0); only encoder right 5, only llm right 7, exact McNemar p 0.774; invalid LLM replies 0; escalated on test 23.0%; cost $0.023 for 100 calls, 2.5 s each
+it-IT | curve (correct out of 100 at escalation 10..50%): [89, 90, 90, 89, 89]
+gap en minus mean of de fr es it, encoder: -1.1 pts
+gap en minus mean of de fr es it, llm: +1.1 pts

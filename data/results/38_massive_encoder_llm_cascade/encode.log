@@ -1,0 +1,30 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 155/199 [00:00<00:00, 1544.48it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1861.94it/s]
+  en-US train 1024/11514 5 s
+  en-US train 2048/11514 9 s
+  en-US train 3072/11514 14 s
+  en-US train 4096/11514 19 s
+  en-US train 5120/11514 24 s
+  en-US train 6144/11514 29 s
+  en-US train 7168/11514 34 s
+  en-US train 8192/11514 39 s
+  en-US train 9216/11514 44 s
+  en-US train 10240/11514 50 s
+  en-US train 11264/11514 55 s
+  en-US train 11514/11514 56 s
+  en-US dev 1024/2033 5 s
+  en-US dev 2033/2033 10 s
+  en-US test 500/500 3 s
+en-US C=1 dev acc 0.8082 (84 s)
+en-US C=10 dev acc 0.8633 (104 s)
+en-US C=100 dev acc 0.8598 (136 s)
+Traceback (most recent call last):
+  File "/root/p38-scratch/encode.py", line 38, in <module>
+    sub = sorted(i for ys in per.values() for i in r.sample(ys, 10))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/p38-scratch/encode.py", line 38, in <genexpr>
+    sub = sorted(i for ys in per.values() for i in r.sample(ys, 10))
+                                                   ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/random.py", line 430, in sample
+    raise ValueError("Sample larger than population or is negative")
+ValueError: Sample larger than population or is negative

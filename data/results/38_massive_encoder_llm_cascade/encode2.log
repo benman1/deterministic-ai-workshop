@@ -1,0 +1,82 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 129/199 [00:00<00:00, 1288.13it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1396.66it/s]
+en-US C=1 dev acc 0.8077 (11 s)
+en-US C=10 dev acc 0.8637 (29 s)
+en-US C=100 dev acc 0.8588 (58 s)
+en-US -> {'C': 10, 'dev_acc': 0.8637481554353172, 'test_acc': 0.854, 'dev_acc600': 0.7092966060009838, 'test_acc600': 0.75, 'n_train': 11514, 'n_train600': 594, 'seconds': 59}
+  de-DE train 1024/11514 5 s
+  de-DE train 2048/11514 10 s
+  de-DE train 3072/11514 15 s
+  de-DE train 4096/11514 20 s
+  de-DE train 5120/11514 25 s
+  de-DE train 6144/11514 32 s
+  de-DE train 7168/11514 37 s
+  de-DE train 8192/11514 42 s
+  de-DE train 9216/11514 48 s
+  de-DE train 10240/11514 53 s
+  de-DE train 11264/11514 59 s
+  de-DE train 11514/11514 60 s
+  de-DE dev 1024/2033 5 s
+  de-DE dev 2033/2033 11 s
+  de-DE test 500/500 4 s
+de-DE C=1 dev acc 0.7482 (87 s)
+de-DE C=10 dev acc 0.8273 (109 s)
+de-DE C=100 dev acc 0.8239 (140 s)
+de-DE -> {'C': 10, 'dev_acc': 0.8273487456960157, 'test_acc': 0.84, 'dev_acc600': 0.6158386620757501, 'test_acc600': 0.666, 'n_train': 11514, 'n_train600': 594, 'seconds': 142}
+  fr-FR train 1024/11514 5 s
+  fr-FR train 2048/11514 11 s
+  fr-FR train 3072/11514 16 s
+  fr-FR train 4096/11514 22 s
+  fr-FR train 5120/11514 27 s
+  fr-FR train 6144/11514 34 s
+  fr-FR train 7168/11514 40 s
+  fr-FR train 8192/11514 46 s
+  fr-FR train 9216/11514 53 s
+  fr-FR train 10240/11514 59 s
+  fr-FR train 11264/11514 66 s
+  fr-FR train 11514/11514 68 s
+  fr-FR dev 1024/2033 6 s
+  fr-FR dev 2033/2033 13 s
+  fr-FR test 500/500 5 s
+fr-FR C=1 dev acc 0.7678 (96 s)
+fr-FR C=10 dev acc 0.8396 (120 s)
+fr-FR C=100 dev acc 0.8446 (152 s)
+fr-FR -> {'C': 100, 'dev_acc': 0.8445646827348746, 'test_acc': 0.856, 'dev_acc600': 0.6527299557304476, 'test_acc600': 0.72, 'n_train': 11514, 'n_train600': 594, 'seconds': 154}
+  es-ES train 1024/11514 5 s
+  es-ES train 2048/11514 10 s
+  es-ES train 3072/11514 14 s
+  es-ES train 4096/11514 19 s
+  es-ES train 5120/11514 24 s
+  es-ES train 6144/11514 30 s
+  es-ES train 7168/11514 35 s
+  es-ES train 8192/11514 40 s
+  es-ES train 9216/11514 45 s
+  es-ES train 10240/11514 50 s
+  es-ES train 11264/11514 56 s
+  es-ES train 11514/11514 57 s
+  es-ES dev 1024/2033 5 s
+  es-ES dev 2033/2033 10 s
+  es-ES test 500/500 4 s
+es-ES C=1 dev acc 0.7796 (84 s)
+es-ES C=10 dev acc 0.8401 (101 s)
+es-ES C=100 dev acc 0.8362 (133 s)
+es-ES -> {'C': 10, 'dev_acc': 0.8401377274963109, 'test_acc': 0.866, 'dev_acc600': 0.6714215445154943, 'test_acc600': 0.706, 'n_train': 11514, 'n_train600': 594, 'seconds': 135}
+  it-IT train 1024/11514 4 s
+  it-IT train 2048/11514 9 s
+  it-IT train 3072/11514 14 s
+  it-IT train 4096/11514 18 s
+  it-IT train 5120/11514 23 s
+  it-IT train 6144/11514 29 s
+  it-IT train 7168/11514 34 s
+  it-IT train 8192/11514 38 s
+  it-IT train 9216/11514 43 s
+  it-IT train 10240/11514 49 s
+  it-IT train 11264/11514 54 s
+  it-IT train 11514/11514 55 s
+  it-IT dev 1024/2033 5 s
+  it-IT dev 2033/2033 9 s
+  it-IT test 500/500 4 s
+it-IT C=1 dev acc 0.7855 (82 s)
+it-IT C=10 dev acc 0.8411 (102 s)
+it-IT C=100 dev acc 0.8441 (150 s)
+it-IT -> {'C': 100, 'dev_acc': 0.8440727988194786, 'test_acc': 0.842, 'dev_acc600': 0.690605017215937, 'test_acc600': 0.71, 'n_train': 11514, 'n_train600': 594, 'seconds': 153}
