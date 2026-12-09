@@ -1,0 +1,51 @@
+# Probe: frozen Qwen3.5-0.8B-Base with a last-token logistic head on the Meridian messages (protocol, written 9 December 2026 before any Qwen feature was extracted)
+
+**Question.** Does the frozen `Qwen/Qwen3.5-0.8B-Base`, read at the last token and fed to a logistic head, route the 200 Meridian test messages, and what does it cost on the 4-core Hetzner CPU? Model A of the Hugging Face release (`docs/hf_release_plan.md`) has no number yet, and its card needs one. For comparison, bge-small with a head scores 194 of 200, and Kev-0.8B (the same backbone with LoRA and a pointer head, tuned on the 800 training messages) scores 185 of 200.
+
+**Prediction (fixed before the run).**
+Prediction: 182 of 200 right (91.0%), range 170 to 192 of 200 (85.0% to 96.0%).
+The count is the number of the 200 test messages that the primary head (last-token features, design item 4) routes correctly. `results.json` records `prediction_held: true` when that count lies inside the range, ends included (inclusive), and `prediction_held: false` otherwise, together with one sentence that says by how much. The basis for the range: the fine-tuned Kev-0.8B, ModernBERT-base and LFM2.5-Encoder-230M all scored 185, bge-small scored 194, and the last-token state of a decoder summarises a message less directly than the pooled embedding of an encoder trained for sentence similarity. The top of the range (192) lies under bge-small's 194, so the prediction includes that model A trails model B. A count of 193 or more makes the prediction false in the other direction.
+
+**Facts read before writing this protocol** (9 December 2026, transformers 5.27.0 in `/root/p38-scratch/.venv` on Hetzner, model files at Hub revision `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`).
+- `Qwen3_5ForSequenceClassification` inherits `GenericForSequenceClassification`. Its `forward` runs the backbone, applies `score` to the final-norm hidden state at every position and returns the logits at the position of the rightmost token whose id differs from `pad_token_id`.
+- `score` is `nn.Linear(hidden_size, num_labels, bias=False)`. It has no bias. A head with an intercept, or one fitted on centred features, cannot be stored in this class.
+- `pad_token_id` is `None` in the text config of this checkpoint (the tokenizer's pad token is `<|endoftext|>`, id 248044). With `None` the class accepts only a batch of one and takes the last position (index -1).
+- The tokenizer adds no BOS and no EOS token (`add_bos_token: false`), so the last token of a message is the last token of its text.
+- `hidden_size` is 1024. The 1,200 messages tokenise to 14 to 66 tokens each (median 39, 43,787 in total), far below the 256 limit.
+- Licence on the Hub: Apache-2.0.
+- Probe 36's README says bf16 matrix multiplication on this CPU is slow but gives no timing, and probe 35 ran bf16 because another process left 2.6 GB free. The speed of bf16 against fp32 on this CPU is therefore untimed. Task 1.6 times both before choosing.
+
+**Design.**
+1. Data: the 1,200 messages in `release/hf/sources/meridian_triage.jsonl`, checked against `MANIFEST.md` before every run. Split by scenario into 800 train, 200 calibration, 200 test, exactly as in tasks 1.2 and 1.3 (40 test scenarios of 5 variants). The model reads the raw message text. There is no instruction, no template and no added token.
+2. Model and numeric type: `Qwen3_5ForSequenceClassification.from_pretrained("Qwen/Qwen3.5-0.8B-Base", revision="dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68", num_labels=8, dtype=torch.float32)`. The bf16 checkpoint is upcast to float32. bf16 is used only if float32 does not fit in RAM (available memory under 5 GB at launch, or peak resident memory above 5.2 GB), and then the deviation is written under "Outcome" below.
+3. Features: one forward pass per message, batch of 1, no padding, truncation at 256 tokens (none expected). Two vectors per message from the same pass, both float32 with 1,024 values: `last`, the final-norm hidden state at the last token (the input that `score` receives at the position the class picks), and `mean`, the mean of the final-norm hidden state over all positions (comparison only). Saved as `release/hf/sources/qwen_features.npz` with the arrays `ids`, `last` and `mean`. Check on 10 messages with a seeded random `score` (`torch.manual_seed(0)`): the class's own logits equal `score` applied to the saved `last` vector, maximum absolute difference under 1e-5.
+4. Primary head, the one that is scored, packaged and compared with the prediction. Divide each of the 1,024 features by its standard deviation over the 800 training rows, without subtracting a mean. Fit `LogisticRegression(fit_intercept=False, max_iter=5000)` on the 800 training rows. The reason is the missing bias: `W / sigma` is exactly a `score.weight`, while centring or an intercept would need a bias that the class does not have. The grid for C is 0.001, 0.01, 0.1, 1, 10. The C with the most calibration messages right wins, and the smaller C wins a tie. If the winner is the smallest or largest value in the grid, the grid grows by one decade in that direction and the fit repeats, up to twice. Only calibration messages choose C.
+5. Temperature: one scalar fitted on the 200 calibration messages by minimising their log loss, as in task 1.2. It is reported next to the head and is not folded into the weights unless task 2.1 decides so and says why.
+6. Test: the 200 test messages are scored once, after C and the temperature are fixed.
+7. Cross-validation: grouped 5-fold over all 1,200 messages, with the same folds as task 1.3 (`StratifiedGroupKFold(5, shuffle=True, random_state=0)` over scenarios). The scale, C and head are fitted inside each fold on that fold's training part.
+8. Intervals: Wilson 95% for the count, and the cluster bootstrap over the 40 test scenarios (seed 0, 5,000 resamples) through `meridian.wilson` and `meridian.cluster_bootstrap_ci`, as in task 1.2. Also macro precision, recall and F1, the weakest route, the confusion matrix, and ECE and NLL before and after the temperature.
+9. Comparison rows, reported and never packaged: (a) the `mean` features with the same head and the same C grid; (b) the `last` features with a centred scale and a fitted intercept, the usual scikit-learn recipe, which shows what the missing bias costs. Neither row can change which model is packaged or which number heads the card.
+
+**Stop rules.**
+- Before extraction, time 10 messages in float32 and in bf16 and write the full-run estimate (seconds per message times 1,200) to the log. Stop by PID if the first 50 messages take more than twice the estimate for 50 messages.
+- Stop and write `release/hf/qwen/BLOCKED.md` (numbers and what would free space, no deletes) if free disk on `/` on Hetzner is under 4 GB (7.4 GB free on 9 December 2026, 80% used), or if `Qwen3_5ForSequenceClassification` imports nowhere.
+- Stop by PID if any swap use appears, if resident memory passes 5.2 GB, if any feature is NaN or infinite, if any message needs more than 256 tokens, or if the `score` check in design item 3 differs by 1e-5 or more.
+- One flushed log line per 50 messages with the count, the running time and the feature norm. The first lines are read as they appear.
+
+**Reported either way.** Model A is published with the number this protocol produces, even when it trails model B. `results.json` carries the count with Wilson and cluster intervals, macro precision, recall and F1, the weakest route, the confusion matrix, the temperature with ECE and NLL before and after, the cross-validation figures, the two comparison rows, the timings and `prediction_held`. No second recipe is tried after the test count is seen: no other C grid, pooling, prompt, layer or head. Anything run after that is a post hoc addendum and is labelled so. A change to this text after the first feature is extracted goes under "Outcome" with its date and the reason, and the text above stays as it was.
+
+**Not tested.** Prompted features (an instruction before the message), intermediate layers, bf16 features unless float32 fails to fit, LoRA or any weight change in the backbone, other Qwen3.5 sizes, other languages. The head is deterministic given the features, so the only random part is the cluster bootstrap (seed 0).
+
+**Sources read.**
+- `docs/hf_release_plan.md` (tasks 1.5 to 1.7 and 2.1)
+- `release/hf/sources/meridian_triage.jsonl` and `release/hf/sources/MANIFEST.md`
+- `release/hf/sources/probe36_README.md` and `release/hf/sources/probe36_analysis.out` (Kev and encoder counts, bf16 remark)
+- `data/results/35_kev_meridian/PROTOCOL.md` (why probe 35 ran bf16)
+- `data/results/36_kev_finetune_meridian/PROTOCOL.md` (layout of this protocol)
+- `release/hf/train_router.py` and `release/hf/cv_router.py` (procedure repeated here)
+- `release/hf/bge/results.json` (model B's counts)
+- transformers 5.27.0 source (`Qwen3_5ForSequenceClassification`, `GenericForSequenceClassification`) and the Hub's `config.json` and `tokenizer_config.json` for the pinned revision, read on Hetzner
+
+## Outcome
+
+Appended below after tasks 1.6 and 1.7, dated. The text above is not edited after the first feature is extracted.
