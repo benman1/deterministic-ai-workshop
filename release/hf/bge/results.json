@@ -668,5 +668,739 @@
       "difference_points": -2.9166666666666674,
       "figure": "single_split"
     }
-  }
+  },
+  "baselines": [
+    {
+      "id": "bge_head_test",
+      "inventory": "bge_head",
+      "model": "bge-small-en-v1.5 + logistic head (C=1)",
+      "setup": "800 training messages, notebook 01 run",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 194,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.97,
+      "wilson_95": [
+        0.9361,
+        0.9862
+      ],
+      "printed_wilson_95": [
+        0.936,
+        0.986
+      ],
+      "cluster_95": [
+        0.93,
+        0.995
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook01_results.txt",
+        "line": 13,
+        "quote": "bge-small   C=1      acc 0.970  Wilson [0.936, 0.986]  cluster bootstrap [0.930, 0.995]"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe36_analysis.out",
+          "line": 1,
+          "quote": "encoder bge-small + LR (C=1): 194/200"
+        }
+      ],
+      "note": "Cluster interval from the notebook (bootstrap seed 20261030). The packaged model's own run is under `test` in the same file (seed 0, 93.5 to 99.5)."
+    },
+    {
+      "id": "bge_head_latency_hetzner",
+      "inventory": "bge_head",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "Hetzner CPU, batch 1, 256 tokens, 4 threads, fp32",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "median_ms": 35.7,
+        "p95_ms": 44.7
+      },
+      "source": {
+        "file": "release/hf/sources/probe36_README.md",
+        "line": 26,
+        "quote": "| bge-small + logistic regression | 33.4M | 133 MB (fp32) | 0.48 GB | 35.7 ms (p95 44.7) |"
+      }
+    },
+    {
+      "id": "bge_ece_notebook03",
+      "inventory": "bge_calibration",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "temperature fitted on 100 of the 200 calibration messages; the other 100 are kept for the conformal step",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "ece_10_before": 0.44,
+        "ece_10_after": 0.044
+      },
+      "source": {
+        "file": "release/hf/sources/notebook03_results.txt",
+        "line": 25,
+        "quote": "ECE, 10 bins: before 0.440 -> after 0.044"
+      }
+    },
+    {
+      "id": "bge_ece_notebook11",
+      "inventory": "bge_calibration",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "temperature fitted on all 200 calibration messages",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "ece_10_before": 0.44,
+        "ece_10_after": 0.029,
+        "temperature": 0.25
+      },
+      "source": {
+        "file": "release/hf/sources/notebook11_results.txt",
+        "line": 18,
+        "quote": "logistic regression       T =  0.25   ECE before 0.440 -> after 0.029"
+      }
+    },
+    {
+      "id": "bge_conformal_coverage",
+      "inventory": "bge_calibration",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "split conformal at an error target of 2% (cutoff 0.849 from 100 calibration messages)",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 197,
+      "n": 200,
+      "k_means": "messages whose true route is in the prediction set",
+      "accuracy": 0.985,
+      "wilson_95": [
+        0.9568,
+        0.9949
+      ],
+      "printed_wilson_95": [
+        0.957,
+        0.995
+      ],
+      "cluster_95": [
+        0.955,
+        1.0
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook03_results.txt",
+        "line": 40,
+        "quote": "coverage 0.985  Wilson [0.957, 0.995]  cluster [0.955, 1.000]"
+      }
+    },
+    {
+      "id": "bge_conformal_escalated",
+      "inventory": "bge_calibration",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "same gate: the prediction set holds more than one route, so the message goes to the slow tier",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 17,
+      "n": 200,
+      "k_means": "messages escalated",
+      "accuracy": 0.085,
+      "wilson_95": [
+        0.0537,
+        0.1319
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook03_results.txt",
+        "line": 41,
+        "quote": "act 91.5% (accuracy of those 0.984) | escalate 8.5%"
+      }
+    },
+    {
+      "id": "bge_int8_test",
+      "inventory": "bge_int8",
+      "model": "bge-small-en-v1.5 + logistic head, int8 linear layers",
+      "setup": "dynamic int8 build of the encoder",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 190,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.95,
+      "wilson_95": [
+        0.9104,
+        0.9726
+      ],
+      "printed_wilson_95": [
+        0.91,
+        0.973
+      ],
+      "cluster_95": [
+        0.91,
+        0.985
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook06_results.txt",
+        "line": 22,
+        "quote": "int8: acc 0.950  Wilson [0.910, 0.973]  cluster [0.910, 0.985]"
+      }
+    },
+    {
+      "id": "bge_int8_minus_fp32",
+      "inventory": "bge_int8",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "int8 against fp32 on the same 200 messages",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "difference": -0.02,
+        "cluster_low": -0.045,
+        "cluster_high": 0.0,
+        "int8_only_right": 0,
+        "fp32_only_right": 4,
+        "mcnemar_p": 0.125
+      },
+      "source": {
+        "file": "release/hf/sources/notebook06_results.txt",
+        "line": 23,
+        "quote": "int8 minus fp32: -0.020  cluster-bootstrap 95% [-0.045, +0.000] | int8-only right 0, fp32-only right 4, exact McNemar p = 0.125"
+      }
+    },
+    {
+      "id": "bge_int8_latency",
+      "inventory": "bge_int8",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "laptop CPU, batch 1",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "fp32_median_ms": 30.6,
+        "fp32_p95_ms": 52.3,
+        "int8_median_ms": 48.5,
+        "int8_p95_ms": 186.5
+      },
+      "source": {
+        "file": "release/hf/sources/notebook06_results.txt",
+        "line": 29,
+        "quote": "batch 1 latency: fp32 median 30.6 ms, p95 52.3 ms | int8 median 48.5 ms, p95 186.5 ms"
+      },
+      "note": "The int8 build is slower than fp32 on this CPU."
+    },
+    {
+      "id": "bge_attack_flip",
+      "inventory": "bge_attack",
+      "model": "bge-small-en-v1.5 + logistic head behind the conformal gate",
+      "setup": "word-substitution attack with synonyms from word vectors, up to the query budget in notebook 09",
+      "task": "Meridian, the 180 test messages the gate answers correctly alone",
+      "same_task": true,
+      "kind": "count",
+      "k": 120,
+      "n": 180,
+      "k_means": "attacked messages whose top route changed",
+      "accuracy": 0.6666666666666666,
+      "wilson_95": [
+        0.595,
+        0.7314
+      ],
+      "printed_wilson_95": [
+        0.595,
+        0.731
+      ],
+      "cluster_95": [
+        0.576,
+        0.757
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook09_results.txt",
+        "line": 38,
+        "quote": "120/180 = 0.667 (Wilson 95%: 0.595 to 0.731)  cluster 95%: 0.576 to 0.757"
+      },
+      "note": "The 180 are the messages the gate gets right without an attack."
+    },
+    {
+      "id": "bge_64_labels",
+      "inventory": "bge_64_labels",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "8 labelled messages per route (64), distinct scenarios, 5 seeds",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "mean_of_draws",
+      "draws": [
+        183,
+        172,
+        184,
+        187,
+        176
+      ],
+      "n_each": 200,
+      "mean_accuracy": 0.902,
+      "min_accuracy": 0.86,
+      "max_accuracy": 0.935,
+      "source": {
+        "file": "release/hf/sources/probe41_results.json",
+        "line": 1,
+        "quote": "\"8\": {\"max\": [130, 136, 139, 134, 125], \"top3\": [159, 150, 161, 150, 139], \"proto\": [179, 172, 178, 180, 169], \"lr\": [183, 172, 184, 187, 176]}"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe41_README.md",
+          "line": 10,
+          "quote": "| 8 | 66.4% | 75.9% | 87.8% | 90.2% |"
+        }
+      ]
+    },
+    {
+      "id": "modernbert_lr_test",
+      "inventory": "encoders",
+      "model": "ModernBERT-base + logistic head (C=100)",
+      "setup": "800 training messages, notebook 01",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 185,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.925,
+      "wilson_95": [
+        0.88,
+        0.954
+      ],
+      "printed_wilson_95": [
+        0.88,
+        0.954
+      ],
+      "cluster_95": [
+        0.885,
+        0.96
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook01_results.txt",
+        "line": 14,
+        "quote": "modernbert  C=100    acc 0.925  Wilson [0.880, 0.954]  cluster bootstrap [0.885, 0.960]"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe36_README.md",
+          "line": 10,
+          "quote": "| ModernBERT-base + logistic regression (notebook 01) | 185 |"
+        }
+      ]
+    },
+    {
+      "id": "lfm25_enc_lr_test",
+      "inventory": "encoders",
+      "model": "LFM2.5-Encoder-230M + logistic head (C=10)",
+      "setup": "800 training messages, notebook 01",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 185,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.925,
+      "wilson_95": [
+        0.88,
+        0.954
+      ],
+      "printed_wilson_95": [
+        0.88,
+        0.954
+      ],
+      "cluster_95": [
+        0.865,
+        0.975
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook01_results.txt",
+        "line": 15,
+        "quote": "lfm2.5-enc  C=10     acc 0.925  Wilson [0.880, 0.954]  cluster bootstrap [0.865, 0.975]"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe36_README.md",
+          "line": 11,
+          "quote": "| LFM2.5-Encoder-230M + logistic regression (notebook 01) | 185 |"
+        }
+      ],
+      "note": "Licence on the Hub is 'other'; the model is a comparison row and is not published."
+    },
+    {
+      "id": "massive_e5_small_en",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE English, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 427,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.854,
+      "wilson_95": [
+        0.8204,
+        0.8823
+      ],
+      "printed_wilson_95": [
+        0.82,
+        0.882
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 2,
+        "quote": "en-US | 500 | encoder (full labels) | 427 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 9,
+          "quote": "| English | 85.4% (82.0 to 88.2) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "massive_e5_small_de",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE German, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 420,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.84,
+      "wilson_95": [
+        0.8053,
+        0.8695
+      ],
+      "printed_wilson_95": [
+        0.805,
+        0.87
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 9,
+        "quote": "de-DE | 500 | encoder (full labels) | 420 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 10,
+          "quote": "| German | 84.0% (80.5 to 87.0) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "massive_e5_small_fr",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE French, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 428,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.856,
+      "wilson_95": [
+        0.8225,
+        0.8841
+      ],
+      "printed_wilson_95": [
+        0.823,
+        0.884
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 16,
+        "quote": "fr-FR | 500 | encoder (full labels) | 428 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 11,
+          "quote": "| French | 85.6% (82.3 to 88.4) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "massive_e5_small_es",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE Spanish, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 433,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.866,
+      "wilson_95": [
+        0.8333,
+        0.8931
+      ],
+      "printed_wilson_95": [
+        0.833,
+        0.893
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 23,
+        "quote": "es-ES | 500 | encoder (full labels) | 433 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 12,
+          "quote": "| Spanish | 86.6% (83.3 to 89.3) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "massive_e5_small_it",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE Italian, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 421,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.842,
+      "wilson_95": [
+        0.8074,
+        0.8713
+      ],
+      "printed_wilson_95": [
+        0.807,
+        0.871
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 30,
+        "quote": "it-IT | 500 | encoder (full labels) | 421 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 13,
+          "quote": "| Italian | 84.2% (80.7 to 87.1) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "qwen3_1.7b_q4_k_m_test",
+      "inventory": "qwen3_1.7b",
+      "model": "Qwen3-1.7B generative, Q4_K_M GGUF",
+      "setup": "llama.cpp, closed list of 8 routes, no training",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 152,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.76,
+      "wilson_95": [
+        0.6963,
+        0.8139
+      ],
+      "printed_wilson_95": [
+        0.696,
+        0.814
+      ],
+      "source": {
+        "file": "release/hf/sources/gguf_levels_results.md",
+        "line": 12,
+        "quote": "| Qwen3-1.7B Q4_K_M | 4-bit | 1.28 | 18.38 | 152 (76.0%) | 69.6 to 81.4% |"
+      },
+      "note": "Generative model that picks from a closed list of eight routes (llama.cpp json_schema) with no training."
+    },
+    {
+      "id": "qwen3_0.6b_f16_test",
+      "inventory": "qwen3_0.6b",
+      "model": "Qwen3-0.6B generative, F16 GGUF",
+      "setup": "llama.cpp, closed list of 8 routes, no training",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 82,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.41,
+      "wilson_95": [
+        0.3442,
+        0.4792
+      ],
+      "printed_wilson_95": [
+        0.344,
+        0.479
+      ],
+      "source": {
+        "file": "release/hf/sources/gguf_levels_results.md",
+        "line": 7,
+        "quote": "| Qwen3-0.6B F16 | 16-bit | 1.51 | 21.59 | 82 (41.0%) | 34.4 to 47.9% |"
+      },
+      "note": "Generative model that picks from a closed list of eight routes (llama.cpp json_schema) with no training."
+    },
+    {
+      "id": "qwen3_0.6b_q8_0_test",
+      "inventory": "qwen3_0.6b",
+      "model": "Qwen3-0.6B generative, Q8_0 GGUF",
+      "setup": "llama.cpp, closed list of 8 routes, no training",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 79,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.395,
+      "wilson_95": [
+        0.3298,
+        0.4641
+      ],
+      "printed_wilson_95": [
+        0.33,
+        0.464
+      ],
+      "source": {
+        "file": "release/hf/sources/gguf_levels_results.md",
+        "line": 8,
+        "quote": "| Qwen3-0.6B Q8_0 | 8-bit | 0.8 | 31.97 | 79 (39.5%) | 33.0 to 46.4% |"
+      },
+      "note": "Generative model that picks from a closed list of eight routes (llama.cpp json_schema) with no training."
+    },
+    {
+      "id": "qwen3_0.6b_q4_k_m_test",
+      "inventory": "qwen3_0.6b",
+      "model": "Qwen3-0.6B generative, Q4_K_M GGUF",
+      "setup": "llama.cpp, closed list of 8 routes, no training",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 76,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.38,
+      "wilson_95": [
+        0.3156,
+        0.4489
+      ],
+      "printed_wilson_95": [
+        0.316,
+        0.449
+      ],
+      "source": {
+        "file": "release/hf/sources/gguf_levels_results.md",
+        "line": 9,
+        "quote": "| Qwen3-0.6B Q4_K_M | 4-bit | 0.48 | 42.56 | 76 (38.0%) | 31.6 to 44.9% |"
+      },
+      "note": "Generative model that picks from a closed list of eight routes (llama.cpp json_schema) with no training."
+    },
+    {
+      "id": "kev_0.8b_test",
+      "inventory": "kev",
+      "model": "Kev-0.8B (Qwen3.5-0.8B-Base + LoRA and pointer head), not published",
+      "setup": "tuned on the 800 training messages, one epoch, one seed, bf16 on the Hetzner CPU",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 185,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.925,
+      "wilson_95": [
+        0.88,
+        0.954
+      ],
+      "printed_wilson_95": [
+        0.88,
+        0.954
+      ],
+      "cluster_95": [
+        0.865,
+        0.97
+      ],
+      "source": {
+        "file": "release/hf/sources/probe36_analysis.out",
+        "line": 3,
+        "quote": "Arm A: 185/200 = 0.925  Wilson [0.880, 0.954]  cluster bootstrap [0.865, 0.970]"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe36_README.md",
+          "line": 12,
+          "quote": "| Kev-0.8B fine-tuned on 800 messages (this probe) | 185 | 92.5% (88.0 to 95.4) |"
+        }
+      ]
+    },
+    {
+      "id": "kev_0.8b_latency",
+      "inventory": "kev",
+      "model": "Kev-0.8B, not published",
+      "setup": "Hetzner CPU, bf16, one request at a time",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "median_s": 6.46,
+        "p95_s": 6.85
+      },
+      "source": {
+        "file": "release/hf/sources/probe36_analysis.out",
+        "line": 5,
+        "quote": "latency per request: median 6.46 s, p95 6.85 s"
+      }
+    },
+    {
+      "id": "most_common_route_test",
+      "inventory": "most_common_route",
+      "model": "always answer with the most common training route",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "setup": "training split: 100 messages for each of the eight routes, so every route is the most common; the first by name is used and all eight give the same score",
+      "kind": "count",
+      "k": 25,
+      "n": 200,
+      "k_means": "test messages whose route is the predicted one",
+      "accuracy": 0.125,
+      "wilson_95": [
+        0.0861,
+        0.178
+      ],
+      "route": "baggage_claim",
+      "tied": [
+        "baggage_claim",
+        "cancellation_request",
+        "out_of_scope",
+        "payment_dispute",
+        "rebooking_request",
+        "refund_claim",
+        "service_complaint",
+        "visa_entry_question"
+      ],
+      "k_by_tied_route": {
+        "baggage_claim": 25,
+        "cancellation_request": 25,
+        "out_of_scope": 25,
+        "payment_dispute": 25,
+        "rebooking_request": 25,
+        "refund_claim": 25,
+        "service_complaint": 25,
+        "visa_entry_question": 25
+      },
+      "source": {
+        "file": "release/hf/sources/meridian_triage.jsonl",
+        "derived_by": "most_common_route"
+      },
+      "note": "Computed from the data, not read from a file. The floor every router must beat."
+    }
+  ]
 }
