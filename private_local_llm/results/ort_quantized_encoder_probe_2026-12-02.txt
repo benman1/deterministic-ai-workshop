@@ -1,0 +1,12 @@
+67208898 model_int8.onnx
+267858002 model.onnx
+711396 tokenizer.json
+onnxruntime 1.32.0 onnx 1.23.2
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+int8 made in 5.3s
+int4 made in 1.2s
+fp32: file 268 MB | median batch(12) 66 ms | peak RSS so far 1057 MB | labels [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0]
+int8: file 67 MB | median batch(12) 45 ms | peak RSS so far 1057 MB | labels [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0]
+   int8 vs fp32: same label 12/12 | max abs logit diff 0.201
+int4: file 125 MB | median batch(12) 77 ms | peak RSS so far 1057 MB | labels [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0]
+   int4 vs fp32: same label 12/12 | max abs logit diff 0.563

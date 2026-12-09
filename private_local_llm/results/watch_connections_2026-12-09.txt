@@ -1,0 +1,22 @@
+# Watching a llama-server's connections, run on the 4-core Hetzner server (Ubuntu), llama.cpp b12318, Qwen3-0.6B Q8_0, 9 December 2026
+# Commands: ss -tunap | lsof -nP -i -a -p PID | strace -f -e trace=network -p PID | strace -f -e trace=connect <command>; script: watch_connections.sh
+/usr/bin/ss /usr/bin/lsof /usr/bin/strace /usr/bin/tcpdump 
+== 1. ss: sockets of the server (idle)
+tcp   LISTEN    0      512             127.0.0.1:18091         0.0.0.0:*     users:(("llama-server",pid=2589018,fd=3))                 
+== 2. lsof: internet files of the server
+COMMAND       PID USER   FD   TYPE    DEVICE SIZE/OFF NODE NAME
+llama-ser 2589018 root    3u  IPv4 367967868      0t0  TCP 127.0.0.1:18091 (LISTEN)
+== 3. strace network calls during one request (5 s window)
+      1  shutdown(4, SHUT_WR) = 0
+      1  shutdown(4, SHUT_RDWR) = -1 ENOTCONN (Transport endpoint is not connected)
+      1  setsockopt(4, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+      1  setsockopt(4, SOL_SOCKET, SO_SNDTIMEO_OLD, "\20\16\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 16) = 0
+      1  setsockopt(4, SOL_SOCKET, SO_RCVTIMEO_OLD, "\20\16\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 16) = 0
+      1  sendto(4, "HTTP/1.1 200 OK\r\nServer: llama.c"..., 831, 0, NULL, 0) = 831
+      1  recvfrom(4, "POST /v1/chat/completions HTTP/1"..., 4096, 0, NULL, NULL) = 214
+      1  recvfrom(4, "", 4096, 0, NULL, NULL) = 0
+== 4. contrast: a process that calls out
+2589061 connect(3, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("18.165.122.120")}, 16) = 0
+2589061 connect(3, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("18.165.122.30")}, 16) = 0
+== 5. the same call inside a network namespace with no interface
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>

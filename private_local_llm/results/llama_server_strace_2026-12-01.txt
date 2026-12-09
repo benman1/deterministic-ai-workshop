@@ -1,0 +1,19 @@
+1303062 +++ exited with 0 +++
+1303065 sendto(4, "HTTP/1.1 503 Service Unavailable"..., 247, 0, NULL, 0) = 247
+1303066 sendto(6, "HTTP/1.1 200 OK\r\nServer: llama.c"..., 183, 0, NULL, 0) = 183
+1303067 sendto(4, "HTTP/1.1 200 OK\r\nServer: llama.c"..., 1842, 0, NULL, 0) = 1842
+1303060 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=1303103, si_uid=0} ---
+1303077 +++ exited with 0 +++
+1303064 +++ exited with 0 +++
+1303070 +++ exited with 0 +++
+1303069 +++ exited with 0 +++
+1303068 +++ exited with 0 +++
+1303067 +++ exited with 0 +++
+1303066 +++ exited with 0 +++
+1303065 +++ exited with 0 +++
+1303063 +++ exited with 0 +++
+1303105 +++ exited with 0 +++
+1303076 +++ exited with 0 +++
+1303075 +++ exited with 0 +++
+1303074 +++ exited with 0 +++
+1303060 +++ exited with 0 +++

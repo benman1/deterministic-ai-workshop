@@ -1,0 +1,6 @@
+BF16: file 1143 MB, peak RSS 1261 MB (load-mode none, c=512)
+Q8_0: file 610 MB, peak RSS 728 MB (load-mode none, c=512)
+Q4_K_M: file 379 MB, peak RSS 498 MB (load-mode none, c=512)
+TQ2_0: file 236 MB, peak RSS 354 MB (load-mode none, c=512)
+TQ1_0: file 217 MB, peak RSS 334 MB (load-mode none, c=512)
+DONE5

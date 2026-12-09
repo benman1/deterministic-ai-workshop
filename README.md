@@ -34,6 +34,25 @@ Notebook 01's long-context cell needs about 4 GB of free memory at 8,192 tokens;
 The pins in `requirements.txt` are the last versions with wheels for an Intel Mac (torch 2.2.2, numpy 1.26, pyarrow 17). On Apple silicon or Linux, newer versions should work but are untested here.
 Run each notebook from this directory, top to bottom. The first run downloads about 1.3 GB of models (bge-small, ModernBERT-base, LFM2.5-Encoder-230M).
 
+## Private local LLM workshop (12 December 2026)
+
+Companion material for the Packt live workshop *Build and Run a Private, Local LLM System: Quantized, Offline and Auditable*. Clone this repository, then:
+
+| What | Where |
+| :---- | :---- |
+| Airlock check for a model file (SHA-256, format, chat template, bytes after the last tensor); 10 tests | `private_local_llm/airlock_check.py`, `private_local_llm/test_airlock_check.py` |
+| Our probes cited on the slides: llama-server strace and network-namespace runs, KV-cache probes, chat template sanity, RAM by format | `private_local_llm/results/` |
+| Quantization levels on the 200-message routing task: scripts, saved predictions, summary table | `gguf_levels/`, `data/results/28_gguf_levels/`, `RESULTS_gguf_levels.md` |
+| Two non-Chinese 3B models on the same routing task | `data/results/39_alt_models_gate/` |
+| Release gate, cost sheet | `gate.py`, `cost_sheet.py` |
+
+You also need a llama.cpp prebuilt archive for your OS (build b12318) and a Qwen3-1.7B 4-bit GGUF file. The workshop hands out the file on a shared drive. Check a file before it enters your machine:
+
+```bash
+python private_local_llm/airlock_check.py MODEL.gguf --sha256 <hash from the model page>
+python -m pytest -q private_local_llm/test_airlock_check.py
+```
+
 ## Run order
 
 | Notebook | What it does | Needs |

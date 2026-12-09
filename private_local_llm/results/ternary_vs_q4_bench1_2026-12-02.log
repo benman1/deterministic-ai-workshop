@@ -1,0 +1,24 @@
+[16:51:48] download Ternary-Bonsai-2-2B-Q2_0.gguf | load: 4.02 1.92 1.17 | free disk: 1.9G
+[16:51:53] downloaded 522 MB | load: 3.70 1.89 1.17 | free disk: 1.3G
+sha256 MATCH c2893fa6f951daee8b7263d5f49b455e57989ef56417a22125b03566dc560650
+[16:51:56] llama-bench Ternary-Bonsai-2-2B-Q2_0.gguf (-t 4, pp128, tg32, 3 repeats) | load: 3.70 1.89 1.17 | free disk: 1.3G
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen35 2B Q2_0                 | 510.87 MiB |     1.88 B | CPU        |       4 |           pp128 |         10.75 ± 1.00 |
+| qwen35 2B Q2_0                 | 510.87 MiB |     1.88 B | CPU        |       4 |            tg32 |          6.59 ± 1.55 |
+
+build: 7021f7e09 (12318)
+[16:53:00] sanity generation | load: 5.52 2.80 1.53 | free disk: 1.4G
+[16:53:00] deleted Ternary-Bonsai-2-2B-Q2_0.gguf | load: 5.52 2.80 1.53 | free disk: 1.9G
+[16:53:00] download Qwen3.5-2B-Q4_K_M.gguf | load: 5.52 2.80 1.53 | free disk: 1.9G
+[16:53:12] downloaded 1222 MB | load: 4.59 2.73 1.53 | free disk: 644M
+[16:53:12] llama-bench Qwen3.5-2B-Q4_K_M.gguf (-t 4, pp128, tg32, 3 repeats) | load: 4.59 2.73 1.53 | free disk: 644M
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen35 2B Q4_K - Medium        |   1.18 GiB |     1.88 B | CPU        |       4 |           pp128 |         53.06 ± 1.25 |
+| qwen35 2B Q4_K - Medium        |   1.18 GiB |     1.88 B | CPU        |       4 |            tg32 |          2.88 ± 1.46 |
+
+build: 7021f7e09 (12318)
+[16:54:08] sanity generation | load: 5.25 3.25 1.78 | free disk: 638M
+[16:54:08] deleted Qwen3.5-2B-Q4_K_M.gguf | load: 5.25 3.25 1.78 | free disk: 1.9G
+ALLDONE

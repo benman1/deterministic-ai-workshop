@@ -1,0 +1,14 @@
+size 351 MB; free 1.7G
+exit=1
+0.00.107.767 E gguf_init_from_reader: tensor 'blk.0.ffn_down.weight' of type 36 (TYPE_IQ4_NL_4_4 REMOVED, use IQ4_NL with runtime repacking) has 2048 elements per row, not a multiple of block size (0)
+0.00.107.784 E gguf_init_from_reader: failed to read tensor info
+0.00.111.956 E llama_model_load: error loading model: llama_model_loader: failed to load model from /root/kvtest/emb/e270.gguf
+0.00.111.984 E llama_model_load_from_file_impl: failed to load model
+0.00.114.446 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model
+0.00.196.478 E gguf_init_from_reader: tensor 'blk.0.ffn_down.weight' of type 36 (TYPE_IQ4_NL_4_4 REMOVED, use IQ4_NL with runtime repacking) has 2048 elements per row, not a multiple of block size (0)
+0.00.196.505 E gguf_init_from_reader: failed to read tensor info
+0.00.200.646 E llama_model_load: error loading model: llama_model_loader: failed to load model from /root/kvtest/emb/e270.gguf
+0.00.200.730 E llama_model_load_from_file_impl: failed to load model
+0.00.200.776 E cmn  common_init_: failed to load model '/root/kvtest/emb/e270.gguf'
+0.00.200.821 E llama_completion: error: unable to create context
+done

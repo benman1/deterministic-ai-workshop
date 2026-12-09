@@ -1,0 +1,48 @@
+downloaded 1143 MB; free: 780M
+=== BF16 reference
+--- Q: What is the capital of France? Answer in one word.
+user What is the capital of France? Answer in one word. assistant <think>  </think>  Paris [end of text]   
+
+--- Q: What is 17 times 3? Answer with the number only.
+user What is 17 times 3? Answer with the number only. assistant <think>  </think>  17 × 3 = 51. [end of text]   
+
+--- Q: Classify this message into one label from [refund, baggage, 
+user Classify this message into one label from [refund, baggage, booking_change, other]: 'I need to move my flight to Friday.' Reply with the label only. assistant <think>  </think>  booking_change [end of text]   
+
+llama_model_quantize_impl: model size  =  1137.00 MiB (16.00 BPW)
+llama_model_quantize_impl: quant size  =   372.65 MiB (5.24 BPW)
+=== Q4_K_M (379 MB)
+--- Q: What is the capital of France? Answer in one word.
+user What is the capital of France? Answer in one word. assistant <think>  </think>  Paris [end of text]   
+
+--- Q: What is 17 times 3? Answer with the number only.
+user What is 17 times 3? Answer with the number only. assistant <think>  </think>  17 times 3 is 51. [end of text]   
+
+--- Q: Classify this message into one label from [refund, baggage, 
+user Classify this message into one label from [refund, baggage, booking_change, other]: 'I need to move my flight to Friday.' Reply with the label only. assistant <think>  </think>  refund [end of text]   
+
+llama_model_quantize_impl: model size  =  1137.00 MiB (16.00 BPW)
+llama_model_quantize_impl: quant size  =   230.25 MiB (3.24 BPW)
+=== TQ2_0 (236 MB)
+--- Q: What is the capital of France? Answer in one word.
+user What is the capital of France? Answer in one word. assistant <think>  </think>  INUíchỆчитنةisis乐良高伦coes加门个UMP2雷马社会さいUCKakooliaỆỆaticsânustrial富้า历雷言askets/mediaĩpectiveeresaistingjf  
+
+--- Q: What is 17 times 3? Answer with the number only.
+user What is 17 times 3? Answer with the number only. assistant <think>  </think>  ưngORYUCKiefs伦ânandasưng-Con雷ucoERVERizonUCKчивalah้าдаitariananseecurityưng合+Eุด的眼ัง之EREباء prez darequam้าizzo้าỆUCKỰ.Listen  
+
+--- Q: Classify this message into one label from [refund, baggage, 
+user Classify this message into one label from [refund, baggage, booking_change, other]: 'I need to move my flight to Friday.' Reply with the label only. assistant <think>  </think>  .govifferentialolia.govẬ布隆coloathers哥 Ans纮ếếaled differentiationน玒Ệioế学生olasio answered国i
+
+llama_model_quantize_impl: model size  =  1137.00 MiB (16.00 BPW)
+llama_model_quantize_impl: quant size  =   210.56 MiB (2.96 BPW)
+=== TQ1_0 (217 MB)
+--- Q: What is the capital of France? Answer in one word.
+user What is the capital of France? Answer in one word. assistant <think>  </think>  INUíchỆчитنةisis乐良高伦coes加门个UMP2雷马社会さいUCKakooliaỆỆaticsânustrial富้า历雷言askets/mediaĩpectiveeresaistingjf  
+
+--- Q: What is 17 times 3? Answer with the number only.
+user What is 17 times 3? Answer with the number only. assistant <think>  </think>  ưngORYUCKiefs伦ânandasưng-Con雷ucoERVERizonUCKчивalah้าдаitariananseecurityưng合+Eุด的眼ัง之EREباء prez darequam้าizzo้าỆUCKỰ.Listen  
+
+--- Q: Classify this message into one label from [refund, baggage, 
+user Classify this message into one label from [refund, baggage, booking_change, other]: 'I need to move my flight to Friday.' Reply with the label only. assistant <think>  </think>  .govifferentialolia.govẬ布隆coloathers哥 Ans纮ếếaled differentiationน玒Ệioế学生olasio answered国i
+
+ALLDONE4

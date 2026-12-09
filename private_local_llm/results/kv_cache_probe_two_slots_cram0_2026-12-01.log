@@ -1,0 +1,13 @@
+sha256 ok: yes
+1 user A, prompt A: slot=0 prompt_n=888 cache_n=0 wall=8.3s
+2 user B, prompt B: slot=1 prompt_n=827 cache_n=0 wall=7.5s
+3 user C sends prompt A again: slot=0 prompt_n=1 cache_n=887 wall=0.1s
+4 user D sends prompt B again: slot=1 prompt_n=1 cache_n=826 wall=0.1s
+5 user E sends A with a new last line: slot=0 prompt_n=6 cache_n=888 wall=0.1s
+erase slot 0: {'id_slot': 0, 'n_erased': 894}
+erase slot 1: {'id_slot': 1, 'n_erased': 827}
+6 prompt A after erasing both slots: slot=1 prompt_n=888 cache_n=0 wall=8.0s
+7 prompt B after erasing both slots: slot=0 prompt_n=827 cache_n=0 wall=7.6s
+GET /slots keys: ['id', 'id_task', 'is_processing', 'n_ctx', 'n_prompt_tokens', 'n_prompt_tokens_cache', 'n_prompt_tokens_processed', 'next_token', 'params', 'speculative']
+GET /slots shows prompt text: False
+done

@@ -1,0 +1,10 @@
+sha256: 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031
+expect: 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031
+1 first request: prompt_n=888 cache_n=0 wall=19.71s
+2 same prompt again: prompt_n=1 cache_n=887 wall=2.11s
+erase: {'id_slot': 0, 'n_erased': 889}
+3 same prompt after erase: prompt_n=888 cache_n=0 wall=22.58s
+4 warm again: prompt_n=1 cache_n=887 wall=3.53s
+5 same prompt with cache_prompt=false: prompt_n=888 cache_n=0 wall=22.14s
+6 next request, cache_prompt=true: prompt_n=1 cache_n=887 wall=3.79s
+done

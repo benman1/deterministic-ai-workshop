@@ -1,0 +1,5 @@
+hash     MATCH against the supplied value
+format   gguf
+trailing 0 bytes after the last tensor (padding only)
+scan     no code-like token from the list (a short list, not a proof)
+RESULT   PASS

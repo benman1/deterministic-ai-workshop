@@ -1,0 +1,6 @@
+sha256 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031
+outside: 200 (HTTP code from huggingface.co)
+inside: interfaces: lo 
+inside: curl huggingface.co exit=6 (6 or 7 = no route or resolve)
+inside: health after 3s
+inside: completion: 4, 2+2=4

@@ -1,0 +1,27 @@
+=== Q4_K_M
+--- Q: What is the capital of France? Answer in one word.
+user What is the capital of France? Answer in one word. assistant <think>  </think>  Paris [end of text]   
+
+--- Q: What is 17 times 3? Answer with the number only.
+user What is 17 times 3? Answer with the number only. assistant <think>  </think>  51 [end of text]   
+
+--- Q: Classify this message into one label from [refund, baggage, booking_change, other]: 'I need to move my flight to Friday.' Reply with the label only.
+user Classify this message into one label from [refund, baggage, booking_change, other]: 'I need to move my flight to Friday.' Reply with the label only. assistant <think>  </think>  booking_change [end of text]   
+
+--- Q: Name two risks of sending patient notes to a hosted AI service. One sentence.
+user Name two risks of sending patient notes to a hosted AI service. One sentence. assistant <think>  </think>  There is a risk that the AI service could inadvertently leak sensitive patient data to unauthorized third parties or be subject to data breaches. Additionally, there is a potential for the AI to generate inaccurate or biased medical advice, which could lead to clinical errors. [end of text]   
+
+=== Ternary_Q2_0
+--- Q: What is the capital of France? Answer in one word.
+user What is the capital of France? Answer in one word. assistant <think>  </think>  Paris [end of text]   
+
+--- Q: What is 17 times 3? Answer with the number only.
+user What is 17 times 3? Answer with the number only. assistant <think>  </think>  51 [end of text]   
+
+--- Q: Classify this message into one label from [refund, baggage, booking_change, other]: 'I need to move my flight to Friday.' Reply with the label only.
+user Classify this message into one label from [refund, baggage, booking_change, other]: 'I need to move my flight to Friday.' Reply with the label only. assistant <think>  </think>  booking_change [end of text]   
+
+--- Q: Name two risks of sending patient notes to a hosted AI service. One sentence.
+user Name two risks of sending patient notes to a hosted AI service. One sentence. assistant <think>  </think>  One of the primary risks is that the AI service may inadvertently generate or misinterpret sensitive patient information, leading to data breaches or privacy violations. [end of text]   
+
+ALLDONE3

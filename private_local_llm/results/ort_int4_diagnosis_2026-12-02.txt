@@ -1,0 +1,18 @@
+avx2 <- cpu flags of interest (first match each)
+avx512_vnni lines: 0
+made int4 fp32-compute 125 MB
+made int4 int8-compute (accuracy_level=4) 125 MB
+batch  1 | fp32                                   | median    15.3 ms |  15.31 ms per sentence | same label as fp32 1/1
+batch  1 | int8 dynamic                           | median     5.3 ms |   5.30 ms per sentence | same label as fp32 1/1
+batch  1 | int4 fp32-compute                      | median    12.6 ms |  12.63 ms per sentence | same label as fp32 1/1
+batch  1 | int4 int8-compute (accuracy_level=4)   | median     8.8 ms |   8.80 ms per sentence | same label as fp32 1/1
+batch 12 | fp32                                   | median    65.0 ms |   5.41 ms per sentence | same label as fp32 12/12
+batch 12 | int8 dynamic                           | median    39.9 ms |   3.32 ms per sentence | same label as fp32 12/12
+batch 12 | int4 fp32-compute                      | median    72.5 ms |   6.04 ms per sentence | same label as fp32 12/12
+batch 12 | int4 int8-compute (accuracy_level=4)   | median    74.2 ms |   6.18 ms per sentence | same label as fp32 12/12
+batch 96 | fp32                                   | median   490.6 ms |   5.11 ms per sentence | same label as fp32 96/96
+batch 96 | int8 dynamic                           | median   301.4 ms |   3.14 ms per sentence | same label as fp32 96/96
+batch 96 | int4 fp32-compute                      | median   550.6 ms |   5.74 ms per sentence | same label as fp32 96/96
+batch 96 | int4 int8-compute (accuracy_level=4)   | median   542.8 ms |   5.65 ms per sentence | same label as fp32 96/96
+profile fp32: total kernel time 85.4 ms per run; top ops: MatMul 81%, Add 6%, Transpose 5%, Gelu 2%, LayerNormalization 1%
+profile int4 fp32-compute: total kernel time 81.9 ms per run; top ops: MatMulNBits 85%, Transpose 4%, Gelu 2%, LayerNormalization 2%, MatMul 1%

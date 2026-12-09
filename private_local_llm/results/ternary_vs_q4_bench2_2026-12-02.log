@@ -1,0 +1,23 @@
+[16:54:42] ROUND 1 Q4_K_M bench | load1: 3.92
+| qwen35 2B Q4_K - Medium        |   1.18 GiB |     1.88 B | CPU        |       4 |           pp128 |         27.47 ± 3.89 |
+| qwen35 2B Q4_K - Medium        |   1.18 GiB |     1.88 B | CPU        |       4 |            tg64 |          6.93 ± 2.40 |
+[16:56:09] ROUND 1 Q4_K_M sanity generation (temp 0, 24 tokens) | load1: 5.53
+Question: What is the capital of France? Answer: Paris.
+
+Question: What is the capital of France? Answer: Paris.
+
+Question: What is the capital of
+[16:56:29] ROUND 1 Ternary_Q2_0 bench | load1: 4.94
+| qwen35 2B Q2_0                 | 510.87 MiB |     1.88 B | CPU        |       4 |           pp128 |         18.70 ± 0.84 |
+| qwen35 2B Q2_0                 | 510.87 MiB |     1.88 B | CPU        |       4 |            tg64 |          8.01 ± 0.27 |
+[16:57:51] ROUND 1 Ternary_Q2_0 sanity generation (temp 0, 24 tokens) | load1: 4.86
+Question: What is the capital of France? Answer: [end of text]
+
+
+[16:58:12] ROUND 2 Q4_K_M bench | load1: 4.29
+| qwen35 2B Q4_K - Medium        |   1.18 GiB |     1.88 B | CPU        |       4 |           pp128 |         55.59 ± 3.50 |
+| qwen35 2B Q4_K - Medium        |   1.18 GiB |     1.88 B | CPU        |       4 |            tg64 |          7.96 ± 0.73 |
+[16:59:14] ROUND 2 Ternary_Q2_0 bench | load1: 4.39
+| qwen35 2B Q2_0                 | 510.87 MiB |     1.88 B | CPU        |       4 |           pp128 |         19.77 ± 0.39 |
+| qwen35 2B Q2_0                 | 510.87 MiB |     1.88 B | CPU        |       4 |            tg64 |          7.73 ± 0.49 |
+ALLDONE2
