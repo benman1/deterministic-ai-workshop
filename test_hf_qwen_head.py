@@ -567,13 +567,16 @@ def test_real_results_carry_the_extraction_cost_from_the_log():
     assert c["dtype"] == "float32" and c["threads"] == 4 and c["source"] == "release/hf/qwen/extract.log"
 
 
-def test_real_results_match_a_fresh_run_byte_for_byte_apart_from_baselines(tmp_path):
+ADDED_LATER = ("baselines", "quantization")   # written by baselines.py (task 1.7) and score_quantized.py (task 1.8)
+
+
+def test_real_results_match_a_fresh_run_byte_for_byte_apart_from_the_keys_added_afterwards(tmp_path):
     shutil.copy(RESULTS, tmp_path / "before.json")
     out = tmp_path / "out"
     code = fh.main(["--out", str(out)])
     assert code == 0
     fresh = json.loads((out / "results.json").read_text())
-    kept = {k: v for k, v in _results().items() if k != "baselines"}
+    kept = {k: v for k, v in _results().items() if k not in ADDED_LATER}
     assert json.dumps(fresh, sort_keys=True) == json.dumps(kept, sort_keys=True)
 
 
