@@ -1,0 +1,59 @@
+{
+  "task": "1.8 of docs/hf_release_plan.md",
+  "date": "2026-12-09T23:20:41+00:00",
+  "machine": "ubuntu-4gb-hel1-2, x86_64, Intel Xeon Processor (Skylake, IBRS, no TSX)",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.0",
+  "threads": 4,
+  "batch_size": 1,
+  "model": {
+    "repo": "Qwen/Qwen3.5-0.8B-Base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+  },
+  "quantization": {
+    "method": "torch.ao.quantization.quantize_dynamic (dtype qint8, default dynamic qconfig)",
+    "scope": "every nn.Linear of model.model.language_model",
+    "engine": "x86",
+    "linear_before": 186,
+    "linear_replaced": 186,
+    "seconds": 6.663145486265421
+  },
+  "features_file": "qwen_features_int8.npz",
+  "features_sha256": "a0011f45a7fcf1be3bc8bb9e538d36ace4925c1d3d81f7355552df10f1a01572",
+  "fp32_reference": {
+    "max_abs_diff_last": 0.0,
+    "max_abs_diff_mean": 0.0,
+    "tolerance": 0.001,
+    "messages": 10,
+    "seconds_per_message": 0.6596159789711237
+  },
+  "int8_reference": {
+    "messages": 10,
+    "seconds_per_message": 0.3050387047231197,
+    "median_cosine": 0.9343709037320529,
+    "min_cosine": 0.8867598130289318,
+    "tokens_min": 27,
+    "tokens_max": 46
+  },
+  "full_run": {
+    "messages": 1200,
+    "seconds": 339.875094152987,
+    "seconds_per_message": 0.28322924512748915,
+    "features_per_second": 3.5307088417012618,
+    "estimate_per_message": 0.285
+  },
+  "int8_vs_fp32_features": {
+    "cosine_median": 0.94211766846856,
+    "cosine_min": 0.7640993202511285
+  },
+  "memory": {
+    "anon_after_load_mb": 3723.515625,
+    "anon_after_quantize_mb": 3834.18359375,
+    "malloc_trim_called": true,
+    "anon_after_trim_mb": 2276.2734375,
+    "anon_end_mb": 2361.40234375,
+    "anon_peak_sampled_mb": 3723.515625,
+    "vm_hwm_mb": 5535.015625,
+    "avail_min_mb": 3300.30859375
+  }
+}
