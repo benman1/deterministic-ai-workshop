@@ -84,3 +84,41 @@ The extraction ran on hetzner-server in float32 and followed the design above. T
 **What follows from the rules above.** The packaged model stays the last-token head. `Qwen3_5ForSequenceClassification` returns the logits at the last token only, so a mean-pooled head needs its own pooling code and breaks the plan's single `from_pretrained` call for model A. The protocol fixed that choice before the run, and the post hoc numbers give no licence to change it. Whether to publish a mean-pooled variant as well is a decision for the person who wrote the plan, made with this addendum in front of them.
 
 **Facts for task 2.1.** `score.weight` is `coef / sigma` from `head.safetensors`, applied to the raw `last` vector, with no bias. `test_predictions.json` holds the 200 predicted routes that tasks 2.1 and 3.3 compare against, computed in float64 from the saved features. The temperature is reported and not folded into the weights.
+
+### 9 December 2026: task 1.8 pre-registration, written before any int8 feature is extracted
+
+**Question.** What does int8 cost model A in accuracy and in time on the 4-core Hetzner CPU, and does the cost clear the bar for publishing a quantized variant? Nothing in this section has been run. No int8 feature exists anywhere.
+
+**Facts read first.**
+- `torch.ao.quantization.quantize_dynamic` imports in `/root/p38-scratch/.venv` (torch 2.15.0+cpu). The quantized engines are `qnnpack`, `onednn`, `x86` and `fbgemm`, and the current one is `x86`. `torchao` is not installed and nothing is installed for this task.
+- The CPU is a Skylake Xeon with AVX2, AVX-512F and AVX-512BW and no AVX-512 VNNI, so int8 matrix products get no vector-neural-network shortcut. The speed is therefore measured and not assumed. Notebook 06 measured the bge-small int8 build slower than fp32 at batch 1 on a Mac CPU (median 48.5 ms against 30.6 ms).
+- Hetzner was idle when this was written: load average 0.00, 5.7 GB of RAM available, no swap, 7.4 GB of disk free (80% used). The weights are downloaded again (1.7 GB) and removed afterwards, as in task 1.6.
+- Notebook 06's release target for an int8 build is "int8 minus fp32 accuracy, cluster-interval lower bound >= -0.03" and "int8 prediction agreement with fp32 >= 0.97" (cell 4 of `release/hf/sources/notebook06_results.txt`). The bge-small int8 build measured a lower bound of -0.045 and failed the first target.
+
+**Method.**
+1. Load the model exactly as in task 1.6 (float32, the pinned revision, batch of 1) and run the weights check and the `score` check on it.
+2. Re-extract the first 10 messages in float32 in the same process. They must equal the saved features of task 1.6 to within 1e-3, which shows that the environment reproduces task 1.6 before anything is quantized. The time per message of these 10 (after one warm-up pass) is the same-process float32 speed.
+3. Apply `torch.ao.quantization.quantize_dynamic` with `{torch.nn.Linear}` and `dtype=torch.qint8`, in place, to the language model (`model.model.language_model`), with torch's default dynamic qconfig. The vision tower and the `score` layer stay float32, because no feature passes through them. Every `nn.Linear` of the language model must be replaced, and the run stops if one is left.
+4. Extract the same 10 messages again and time them the same way. Print the cosine between each int8 `last` vector and the saved float32 one.
+5. Extract all 1,200 messages one at a time with a flushed line per 50, then save `last` and `mean` as `release/hf/sources/qwen_features_int8.npz` (same layout as task 1.6) and the run facts as `release/hf/qwen/quantize_run.json`. The log is `release/hf/qwen/quantize.log`.
+
+**Two heads, each scored once on the 200 test messages.**
+- Head unchanged: the float32-trained head of task 1.7 (`head.safetensors`: `coef` and `sigma`, C = 1) applied to the int8 `last` vectors.
+- Head refit: the procedure of task 1.7 repeated on the int8 `last` vectors (scale only, no intercept, C grid 0.001 to 10 chosen on the 200 calibration messages with the same tie and growth rules, temperature on calibration), fitted on the 800 int8 training vectors.
+
+The float32 reference is the primary head on the float32 features, 181 of 200. The difference of a variant is (int8 right minus 181) over 200. Its interval is a paired cluster bootstrap: the per-message difference of 0/1 correctness, resampled by whole scenarios over the 40 test scenarios, seed 0, 5,000 resamples (`meridian.cluster_bootstrap_ci`). Also reported: the messages only one of the two models gets right, the exact McNemar p, the share of test messages that get the same route from both, and the median and minimum cosine between int8 and float32 `last` over all 1,200 messages.
+
+**Speed and memory.** Features per second from the 10-message comparison in one process (the paired comparison, with the same load on the machine) and from the full 1,200-message int8 run, next to task 1.6's full float32 run of 0.643 seconds per message (a different run, so labelled as such). Memory: peak resident size of the process, anonymous memory after the load, after quantizing and at the end, and the lowest available memory seen. The peak includes the float32 load, because the model is loaded before it is quantized. A saved int8 model would peak lower. This task saves none.
+
+**Stop rule for publishing (decided now).** A quantized variant is eligible only if it meets all three conditions, compared after rounding to 9 decimals:
+1. The loss is under 2.0 points: (181 minus the int8 count) over 200 times 100 is below 2.0, which allows at most 3 messages lost. A loss of exactly 2.0 points fails.
+2. The lower end of the paired interval is above -4.5 points (the plan as written).
+3. The lower end of the paired interval is at or above -3.0 points (notebook 06's target).
+
+The plan called -4.5 notebook 06's bar. That figure is the lower end bge-small int8 measured, and it failed notebook 06's bar of -3.0. Condition 3 is stricter than condition 2 and decides. `results.json` records the verdict under both. Each variant is judged by itself. If both variants pass, the head unchanged ships, so that the quantized backbone reuses the one `score.weight` of the float32 model and the test counts do not choose. If only the head unchanged passes, or only the head refit passes, that one is eligible. If neither passes, no quantized variant is published, and the card quotes the numbers as a row. The agreement with float32 (0.97 in notebook 06) is reported and does not decide. What would be uploaded for an eligible variant is a later decision, because a `quantize_dynamic` model has no `save_pretrained` path in the model class. This task decides eligibility only.
+
+**Stop rules for the run.** Those of task 1.6 apply: stop by PID if the first 50 messages take more than twice the timed estimate, if any feature is NaN or infinite, if swap is used, if anonymous memory passes 5.2 GB or available memory falls under 400 MB, or if a message needs more than 256 tokens. Two more: stop before quantizing if the float32 reference of step 2 differs from the saved features by 1e-3 or more, and stop if any `nn.Linear` of the language model is left in float32 after step 3. Disk under 4 GB free on Hetzner writes `release/hf/qwen/BLOCKED.md` with no deletes. A low cosine is a result and not a stop rule. Dynamic int8 on a decoder with a few very large activations can damage the features, and the accuracy answers the question.
+
+**Reported either way.** The whole `quantization` block with both variants, even when accuracy collapses. No other recipe is tried after the test counts are seen: no other qconfig, no per-channel or weight-only scheme, no layer left in float32, no bfloat16. Anything run later is a post hoc addendum and is labelled so.
+
+**Not tested.** Weight-only or per-channel int8, int4, GGUF levels of this model, keeping outlier-prone layers in float32, quantization-aware training, int8 on the Mac.

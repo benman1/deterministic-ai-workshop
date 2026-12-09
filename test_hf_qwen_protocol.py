@@ -92,7 +92,7 @@ def test_disk_floor_is_the_same_four_gb_in_protocol_and_plan():
 
 
 def test_every_source_the_protocol_lists_exists():
-    listed = re.findall(r"`((?:release|docs|data)/[^`]+)`", _section(_text(), "**Sources read.**", None))
+    listed = re.findall(r"`((?:release|docs|data)/[^`]+)`", _section(_text(), "**Sources read.**", "## Outcome"))
     assert listed, "no sources listed"
     for rel in listed:
         assert (HERE / rel).exists(), f"listed source is missing: {rel}"
