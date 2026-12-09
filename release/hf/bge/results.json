@@ -257,5 +257,416 @@
     "head": "head.safetensors",
     "features": "features.npz",
     "test_predictions": "test_predictions.json"
+  },
+  "cv": {
+    "n_folds": 5,
+    "seed": 0,
+    "n_groups": 240,
+    "grouping": "route:scenario (the five variants of one situation share a group)",
+    "splitter": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=0), stratified by route",
+    "procedure": "per fold: calibration set carved from the other folds by scenario (a fifth of them), head fitted on the rest for each C, C chosen by calibration messages right (smaller C on a tie), held-out fold scored once; the held-out fold never influences C or the head",
+    "c_grid": [
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "per_fold": [
+      {
+        "fold": 1,
+        "n": 240,
+        "n_groups": 48,
+        "k": 217,
+        "accuracy": 0.9041666666666667,
+        "macro_precision": 0.914997741220853,
+        "macro_recall": 0.9041666666666668,
+        "macro_f1": 0.9043561627492482,
+        "C": 10,
+        "c_search": [
+          {
+            "C": 0.1,
+            "calibration_correct": 182,
+            "calibration_n": 195
+          },
+          {
+            "C": 1,
+            "calibration_correct": 187,
+            "calibration_n": 195
+          },
+          {
+            "C": 10,
+            "calibration_correct": 188,
+            "calibration_n": 195
+          },
+          {
+            "C": 100,
+            "calibration_correct": 188,
+            "calibration_n": 195
+          }
+        ],
+        "inner_train_n": 765,
+        "inner_calibration_n": 195,
+        "inner_calibration_correct": 188
+      },
+      {
+        "fold": 2,
+        "n": 240,
+        "n_groups": 48,
+        "k": 230,
+        "accuracy": 0.9583333333333334,
+        "macro_precision": 0.9593260188087774,
+        "macro_recall": 0.9583333333333334,
+        "macro_f1": 0.958381342016643,
+        "C": 100,
+        "c_search": [
+          {
+            "C": 0.1,
+            "calibration_correct": 174,
+            "calibration_n": 195
+          },
+          {
+            "C": 1,
+            "calibration_correct": 175,
+            "calibration_n": 195
+          },
+          {
+            "C": 10,
+            "calibration_correct": 175,
+            "calibration_n": 195
+          },
+          {
+            "C": 100,
+            "calibration_correct": 177,
+            "calibration_n": 195
+          }
+        ],
+        "inner_train_n": 765,
+        "inner_calibration_n": 195,
+        "inner_calibration_correct": 177
+      },
+      {
+        "fold": 3,
+        "n": 240,
+        "n_groups": 48,
+        "k": 230,
+        "accuracy": 0.9583333333333334,
+        "macro_precision": 0.9612058371735791,
+        "macro_recall": 0.9583333333333334,
+        "macro_f1": 0.9581282129003719,
+        "C": 1,
+        "c_search": [
+          {
+            "C": 0.1,
+            "calibration_correct": 183,
+            "calibration_n": 195
+          },
+          {
+            "C": 1,
+            "calibration_correct": 187,
+            "calibration_n": 195
+          },
+          {
+            "C": 10,
+            "calibration_correct": 187,
+            "calibration_n": 195
+          },
+          {
+            "C": 100,
+            "calibration_correct": 186,
+            "calibration_n": 195
+          }
+        ],
+        "inner_train_n": 765,
+        "inner_calibration_n": 195,
+        "inner_calibration_correct": 187
+      },
+      {
+        "fold": 4,
+        "n": 240,
+        "n_groups": 48,
+        "k": 227,
+        "accuracy": 0.9458333333333333,
+        "macro_precision": 0.9496136522790934,
+        "macro_recall": 0.9458333333333333,
+        "macro_f1": 0.9461356815402429,
+        "C": 10,
+        "c_search": [
+          {
+            "C": 0.1,
+            "calibration_correct": 175,
+            "calibration_n": 195
+          },
+          {
+            "C": 1,
+            "calibration_correct": 185,
+            "calibration_n": 195
+          },
+          {
+            "C": 10,
+            "calibration_correct": 186,
+            "calibration_n": 195
+          },
+          {
+            "C": 100,
+            "calibration_correct": 186,
+            "calibration_n": 195
+          }
+        ],
+        "inner_train_n": 765,
+        "inner_calibration_n": 195,
+        "inner_calibration_correct": 186
+      },
+      {
+        "fold": 5,
+        "n": 240,
+        "n_groups": 48,
+        "k": 225,
+        "accuracy": 0.9375,
+        "macro_precision": 0.9407645399650406,
+        "macro_recall": 0.9375,
+        "macro_f1": 0.9381168269553214,
+        "C": 1,
+        "c_search": [
+          {
+            "C": 0.1,
+            "calibration_correct": 168,
+            "calibration_n": 190
+          },
+          {
+            "C": 1,
+            "calibration_correct": 180,
+            "calibration_n": 190
+          },
+          {
+            "C": 10,
+            "calibration_correct": 178,
+            "calibration_n": 190
+          },
+          {
+            "C": 100,
+            "calibration_correct": 177,
+            "calibration_n": 190
+          }
+        ],
+        "inner_train_n": 770,
+        "inner_calibration_n": 190,
+        "inner_calibration_correct": 180
+      }
+    ],
+    "accuracy": {
+      "mean": 0.9408333333333333,
+      "sd": 0.02232182539329813,
+      "min": 0.9041666666666667,
+      "max": 0.9583333333333334,
+      "range": [
+        0.9041666666666667,
+        0.9583333333333334
+      ]
+    },
+    "macro_precision": {
+      "mean": 0.9451815578894687,
+      "sd": 0.01875539654326781,
+      "min": 0.914997741220853,
+      "max": 0.9612058371735791
+    },
+    "macro_recall": {
+      "mean": 0.9408333333333335,
+      "sd": 0.022321825393298085,
+      "min": 0.9041666666666668,
+      "max": 0.9583333333333334
+    },
+    "macro_f1": {
+      "mean": 0.9410236452323655,
+      "sd": 0.02220890954168424,
+      "min": 0.9043561627492482,
+      "max": 0.958381342016643
+    },
+    "pooled": {
+      "n": 1200,
+      "k": 1129,
+      "accuracy": 0.9408333333333333,
+      "wilson": [
+        0.9260245076576783,
+        0.9528286570776157
+      ],
+      "cluster_ci": [
+        0.92,
+        0.9591666666666666
+      ],
+      "macro_precision": 0.9422554745020647,
+      "macro_recall": 0.9408333333333334,
+      "macro_f1": 0.941229765705835,
+      "route_order": [
+        "baggage_claim",
+        "cancellation_request",
+        "out_of_scope",
+        "payment_dispute",
+        "rebooking_request",
+        "refund_claim",
+        "service_complaint",
+        "visa_entry_question"
+      ],
+      "per_route": {
+        "baggage_claim": {
+          "precision": 1.0,
+          "recall": 0.9733333333333334,
+          "f1": 0.9864864864864865,
+          "support": 150
+        },
+        "cancellation_request": {
+          "precision": 0.8881987577639752,
+          "recall": 0.9533333333333334,
+          "f1": 0.9196141479099679,
+          "support": 150
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1": 0.9795918367346939,
+          "support": 150
+        },
+        "payment_dispute": {
+          "precision": 0.9523809523809523,
+          "recall": 0.9333333333333333,
+          "f1": 0.9427609427609428,
+          "support": 150
+        },
+        "rebooking_request": {
+          "precision": 0.8774193548387097,
+          "recall": 0.9066666666666666,
+          "f1": 0.8918032786885246,
+          "support": 150
+        },
+        "refund_claim": {
+          "precision": 0.881578947368421,
+          "recall": 0.8933333333333333,
+          "f1": 0.8874172185430463,
+          "support": 150
+        },
+        "service_complaint": {
+          "precision": 0.9583333333333334,
+          "recall": 0.92,
+          "f1": 0.9387755102040817,
+          "support": 150
+        },
+        "visa_entry_question": {
+          "precision": 0.9801324503311258,
+          "recall": 0.9866666666666667,
+          "f1": 0.9833887043189369,
+          "support": 150
+        }
+      },
+      "weakest_route": {
+        "route": "refund_claim",
+        "precision": 0.881578947368421,
+        "recall": 0.8933333333333333,
+        "f1": 0.8874172185430463,
+        "support": 150,
+        "rule": "lowest F1"
+      },
+      "confusion_matrix": [
+        [
+          146,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          143,
+          0,
+          1,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          144,
+          1,
+          3,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          140,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          136,
+          4,
+          1,
+          3
+        ],
+        [
+          0,
+          4,
+          0,
+          4,
+          5,
+          134,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          8,
+          1,
+          138,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          148
+        ]
+      ]
+    },
+    "bootstrap": {
+      "seed": 0,
+      "n_boot": 5000,
+      "unit": "route:scenario",
+      "note": "the Wilson interval treats the messages as independent and is too narrow; the cluster interval is the one to quote"
+    },
+    "single_split": {
+      "k": 194,
+      "n": 200,
+      "accuracy": 0.97,
+      "cluster_ci": [
+        0.935,
+        0.995
+      ],
+      "macro_f1": 0.9698527996104103
+    },
+    "headline": {
+      "rule": "the card headline is the CV figure when the CV mean is more than 3 points below the single split; otherwise the single split",
+      "difference_points": -2.9166666666666674,
+      "figure": "single_split"
+    }
   }
 }
