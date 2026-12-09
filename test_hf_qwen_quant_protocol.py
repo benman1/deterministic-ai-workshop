@@ -1,6 +1,5 @@
 """Task 1.8 of docs/hf_release_plan.md: the int8 stop rule is written down, complete and committed before any
 int8 feature exists. Fails while release/hf/qwen/PROTOCOL.md has no task 1.8 pre-registration."""
-import re
 import subprocess
 from pathlib import Path
 
