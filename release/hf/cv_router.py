@@ -87,9 +87,14 @@ def _spread(values) -> dict:
             "min": float(v.min()), "max": float(v.max())}
 
 
-def run_cv(rows: list[dict], X: np.ndarray, n_folds: int = N_FOLDS, seed: int = SEED, log=None) -> dict:
+def run_cv(rows: list[dict], X: np.ndarray, n_folds: int = N_FOLDS, seed: int = SEED, log=None,
+           fit=None) -> dict:
     """Grouped cross-validation. Returns the `cv` entry for results.json (without the comparison
-    against the single split, which needs results.json: see headline)."""
+    against the single split, which needs results.json: see headline).
+
+    `fit(X_train, y_train, X_calibration, y_calibration)` returns (C, table, predictor) like
+    train_router.choose_c, which is the default. The Qwen head (release/hf/qwen/fit_head.py) passes its
+    own, so it runs inside these same folds. The predictor must have `.predict(X)`."""
     from sklearn.metrics import confusion_matrix
 
     if not rows:
@@ -101,6 +106,7 @@ def run_cv(rows: list[dict], X: np.ndarray, n_folds: int = N_FOLDS, seed: int = 
         raise ValueError(f"features have {X.shape[0]} rows but there are {len(rows)} messages")
     if np.isnan(X).any():
         raise ValueError("features contain NaN")
+    fit = tr.choose_c if fit is None else fit
     y = np.array([m.ROUTE_ID[r["label"]] for r in rows])
     groups = m.cluster_ids(rows)
     folds = make_folds(y, groups, n_folds, seed)
@@ -110,7 +116,7 @@ def run_cv(rows: list[dict], X: np.ndarray, n_folds: int = N_FOLDS, seed: int = 
     for i, (a, b) in enumerate(folds):
         t0 = time.perf_counter()
         itr, ical = inner_split(y[a], groups[a], seed + i)
-        C, table, clf = tr.choose_c(X[a][itr], y[a][itr], X[a][ical], y[a][ical])
+        C, table, clf = fit(X[a][itr], y[a][itr], X[a][ical], y[a][ical])
         pred = clf.predict(X[b])
         pred_all[b] = pred
         k, n = int((pred == y[b]).sum()), int(len(b))
