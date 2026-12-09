@@ -1,0 +1,261 @@
+{
+  "task": "1.2 of docs/hf_release_plan.md",
+  "model": {
+    "repo": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "pooling": "cls",
+    "normalized": true,
+    "max_length": 256
+  },
+  "data": {
+    "file": "release/hf/sources/meridian_triage.jsonl",
+    "sha256": "42c840012a8307c22d68acf1859865dfb2e4da9d12c29ecd37c138f1b822066b",
+    "split_sizes": {
+      "train": 800,
+      "calibration": 200,
+      "test": 200
+    }
+  },
+  "head": {
+    "type": "LogisticRegression",
+    "max_iter": 2000,
+    "C": 1,
+    "c_search": [
+      {
+        "C": 0.1,
+        "calibration_correct": 177,
+        "calibration_n": 200
+      },
+      {
+        "C": 1,
+        "calibration_correct": 180,
+        "calibration_n": 200
+      },
+      {
+        "C": 10,
+        "calibration_correct": 180,
+        "calibration_n": 200
+      },
+      {
+        "C": 100,
+        "calibration_correct": 180,
+        "calibration_n": 200
+      }
+    ],
+    "c_rule": "most calibration messages right; the smaller C on a tie",
+    "temperature": 0.25280721167800013,
+    "temperature_rule": "minimise log loss on the calibration messages",
+    "n_features": 384,
+    "train": {
+      "k": 794,
+      "n": 800,
+      "accuracy": 0.9925
+    },
+    "calibration": {
+      "k": 180,
+      "n": 200,
+      "accuracy": 0.9
+    }
+  },
+  "test": {
+    "n": 200,
+    "k": 194,
+    "accuracy": 0.97,
+    "wilson": [
+      0.9361048802675267,
+      0.9861798741692518
+    ],
+    "cluster_ci": [
+      0.935,
+      0.995
+    ],
+    "macro_precision": 0.9711563346074216,
+    "macro_recall": 0.97,
+    "macro_f1": 0.9698527996104103,
+    "route_order": [
+      "baggage_claim",
+      "cancellation_request",
+      "out_of_scope",
+      "payment_dispute",
+      "rebooking_request",
+      "refund_claim",
+      "service_complaint",
+      "visa_entry_question"
+    ],
+    "per_route": {
+      "baggage_claim": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 25
+      },
+      "cancellation_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 25
+      },
+      "out_of_scope": {
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1": 0.9795918367346939,
+        "support": 25
+      },
+      "payment_dispute": {
+        "precision": 0.8928571428571429,
+        "recall": 1.0,
+        "f1": 0.9433962264150944,
+        "support": 25
+      },
+      "rebooking_request": {
+        "precision": 0.9583333333333334,
+        "recall": 0.92,
+        "f1": 0.9387755102040817,
+        "support": 25
+      },
+      "refund_claim": {
+        "precision": 0.9565217391304348,
+        "recall": 0.88,
+        "f1": 0.9166666666666666,
+        "support": 25
+      },
+      "service_complaint": {
+        "precision": 0.9615384615384616,
+        "recall": 1.0,
+        "f1": 0.9803921568627451,
+        "support": 25
+      },
+      "visa_entry_question": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 25
+      }
+    },
+    "weakest_route": {
+      "route": "refund_claim",
+      "precision": 0.9565217391304348,
+      "recall": 0.88,
+      "f1": 0.9166666666666666,
+      "support": 25,
+      "rule": "lowest F1"
+    },
+    "confusion_matrix": [
+      [
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        24,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        23,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        22,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25
+      ]
+    ]
+  },
+  "calibration_quality": {
+    "before": {
+      "nll": 0.6922075888129549,
+      "ece_10": 0.4397874235569082,
+      "ece_15": 0.43978742355690825,
+      "ece_30": 0.4397874235569082,
+      "mean_confidence": 0.5302125764430917
+    },
+    "after": {
+      "nll": 0.11148929036880671,
+      "ece_10": 0.029173169789082232,
+      "ece_15": 0.02917316978908207,
+      "ece_30": 0.04066313077511068,
+      "mean_confidence": 0.9495577365317576
+    },
+    "measured_on": "test messages; T fitted on calibration messages"
+  },
+  "bootstrap": {
+    "seed": 0,
+    "n_boot": 5000,
+    "unit": "route:scenario",
+    "n_clusters": 40
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.8.0",
+    "torch": "2.2.2",
+    "transformers": "4.57.6"
+  },
+  "files": {
+    "head": "head.safetensors",
+    "features": "features.npz",
+    "test_predictions": "test_predictions.json"
+  }
+}
