@@ -122,3 +122,33 @@ The plan called -4.5 notebook 06's bar. That figure is the lower end bge-small i
 **Reported either way.** The whole `quantization` block with both variants, even when accuracy collapses. No other recipe is tried after the test counts are seen: no other qconfig, no per-channel or weight-only scheme, no layer left in float32, no bfloat16. Anything run later is a post hoc addendum and is labelled so.
 
 **Not tested.** Weight-only or per-channel int8, int4, GGUF levels of this model, keeping outlier-prone layers in float32, quantization-aware training, int8 on the Mac.
+
+### 9 December 2026: task 1.8, int8 features extracted and scored
+
+The run followed the pre-registration above, which was committed (`470b848`) before any int8 feature existed. Extraction ran on hetzner-server in `/root/p38-scratch/.venv` (log `release/hf/qwen/quantize.log`, run facts `quantize_run.json`). The features are `release/hf/sources/qwen_features_int8.npz` (9,874,340 bytes, SHA-256 `a0011f45a7fcf1be3bc8bb9e538d36ace4925c1d3d81f7355552df10f1a01572`, listed in `MANIFEST.md`). `release/hf/qwen/score_quantized.py` scored them and wrote the `quantization` key of `results.json`; `plot_quantization.py` drew `results_quantization.png`. No recipe other than the pre-registered one was run.
+
+**Checks that passed.**
+- The float32 reference of method step 2 equals the saved task 1.6 features exactly (largest absolute difference 0 on `last` and on `mean`, in the probe and again in the full run), so the environment reproduces task 1.6 and the difference below belongs to quantization.
+- 186 of 186 `nn.Linear` layers of the language model were replaced, in 6.7 s. No int8 feature is NaN or infinite, and no stop rule fired. The first 50 messages took 14.3 s against an estimate of 14.2 s (limit 28.5 s). The full run took 339.9 s against an estimate of 342 s. Swap was never used and available memory stayed above 3.3 GB during extraction.
+- The head on the float32 features reproduces `test_predictions.json` on all 200 test messages (181 right), so the head file, the saved features and the reference count agree.
+- `torch.ao.quantization.quantize_dynamic` still works on torch 2.15.0+cpu. It prints a DeprecationWarning that points to `torchao` and states removal in 2.10.
+
+**Result on the 200 test messages** (each head scored once; the difference is int8 minus float32, in percentage points, with the paired cluster interval of the pre-registration).
+
+| Row | Right of 200 | Wilson 95% | Cluster 95% | Macro F1 | Difference | Paired cluster 95% | Only float32 right / only int8 right | Same route as float32 | Rule |
+|---|---|---|---|---|---|---|---|---|---|
+| float32 model, float32 head | 181 | 0.856 to 0.938 | 0.860 to 0.945 | 0.904 | none | none | none | none | reference |
+| int8 model, head unchanged | 165 | 0.766 to 0.871 | 0.755 to 0.890 | 0.823 | -8.0 | -13.5 to -3.0 | 19 / 3 | 85.5% | fails |
+| int8 model, head refit | 175 | 0.822 to 0.914 | 0.805 to 0.930 | 0.875 | -3.0 | -6.5 to -0.5 | 8 / 2 | 91.5% | fails |
+
+The head refit chose C = 1 (calibration messages right 163, 168, 171, 174 and 164 for C = 0.001 to 10, so the grid did not grow), with temperature 1.247, 800 of 800 training messages and 174 of 200 calibration messages right. The weakest route is `rebooking_request` for both int8 heads (F1 0.690 and 0.692); for float32 it was `refund_claim`. The exact McNemar p is 0.001 for the head unchanged and 0.109 for the head refit, which has only 10 discordant messages.
+
+**Decision by the rule written before the run: no quantized variant is published.** The head unchanged loses 8.0 points and its interval lower end is -13.5. The head refit loses 3.0 points, which is not under 2.0, and its lower end of -6.5 is under both floors. Both variants also fail the plan's rule as it was first written (loss under 2 points, lower end above -4.5), so correcting the floor from -4.5 to -3.0 changed no verdict. The model card quotes these numbers as a row beside the float32 result (task 2.4).
+
+**Speed.** In one process, on the same 10 messages after one warm-up pass each, float32 took 0.660 s per message (1.52 messages per second) and int8 took 0.305 s (3.28 per second), so int8 is 2.16 times faster. The probe process measured 0.702 and 0.285 s (2.46 times). The full int8 run took 0.283 s per message (3.53 per second) against 0.643 s in task 1.6's float32 run (2.27 times; two separate runs).
+
+**Memory.** The peak resident size of the process was 5,535 MB (5,573 MB in task 1.6), so quantizing in place leaves the peak where it was, because the model is loaded in float32 first. Anonymous memory rose from 3,724 MB after the load to 3,834 MB after quantizing, since the freed float32 weights stayed in the heap. After `malloc_trim(0)` it fell to 2,276 MB (2,361 MB at the end of the run). The int8 model itself therefore holds about 2.3 GB of anonymous memory against 3.7 GB for float32. The `malloc_trim` reading is an addition to the memory items of the pre-registration and changes no number in the result table.
+
+**How far int8 moved the features.** The cosine between each int8 `last` vector and its float32 vector has median 0.942 and minimum 0.764 over the 1,200 messages (relative L2 error median 0.339, maximum 0.684). Notebook 06 measured median 0.974 and minimum 0.939 for bge-small int8, which lost 2.0 points.
+
+**What this leaves open.** Per-channel or weight-only int8, and keeping the most damaged layers in float32, are listed under Not tested above and were not tried. Whether either would pass is unknown. The plan has no task for them. A saved int8 model has no `save_pretrained` path in this model class, so even a passing variant would need its own packaging decision.
