@@ -1,0 +1,2212 @@
+{
+  "task": "1.7 of docs/hf_release_plan.md",
+  "protocol": "release/hf/qwen/PROTOCOL.md",
+  "model": {
+    "repo": "Qwen/Qwen3.5-0.8B-Base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "dtype": "float32",
+    "backbone": "frozen, unmodified",
+    "pooling": "last token: the final-norm hidden state at the last token, the input of `score`",
+    "max_length": 256,
+    "n_features": 1024
+  },
+  "data": {
+    "file": "release/hf/sources/meridian_triage.jsonl",
+    "sha256": "42c840012a8307c22d68acf1859865dfb2e4da9d12c29ecd37c138f1b822066b",
+    "split_sizes": {
+      "train": 800,
+      "calibration": 200,
+      "test": 200
+    }
+  },
+  "features": {
+    "file": "release/hf/sources/qwen_features.npz",
+    "sha256": "803430c921bf9f9c59ab659e9d5ccace184bc054e7a9ad0dd3702fa789f69775",
+    "arrays": {
+      "last": "primary head and comparison row 2",
+      "mean": "comparison row 1"
+    }
+  },
+  "head": {
+    "type": "LogisticRegression",
+    "fit_intercept": false,
+    "centred": false,
+    "max_iter": 5000,
+    "scale": "each feature divided by its standard deviation over the training rows; no mean subtracted",
+    "C": 1.0,
+    "c_search": [
+      {
+        "C": 0.001,
+        "calibration_correct": 171,
+        "calibration_n": 200,
+        "converged": true,
+        "n_iter": 55
+      },
+      {
+        "C": 0.01,
+        "calibration_correct": 175,
+        "calibration_n": 200,
+        "converged": true,
+        "n_iter": 94
+      },
+      {
+        "C": 0.1,
+        "calibration_correct": 175,
+        "calibration_n": 200,
+        "converged": true,
+        "n_iter": 120
+      },
+      {
+        "C": 1.0,
+        "calibration_correct": 176,
+        "calibration_n": 200,
+        "converged": true,
+        "n_iter": 94
+      },
+      {
+        "C": 10.0,
+        "calibration_correct": 174,
+        "calibration_n": 200,
+        "converged": true,
+        "n_iter": 63
+      }
+    ],
+    "c_rule": "most calibration messages right; the smaller C on a tie; a winner on an end of the grid grows the grid by one decade that way, up to twice",
+    "c_grid_start": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "c_grid_final": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "c_expansions": [],
+    "c_winner_on_edge": false,
+    "temperature": 1.4813478423651445,
+    "temperature_rule": "minimise log loss on the calibration messages",
+    "n_features": 1024,
+    "sigma": {
+      "min": 0.2527182768187192,
+      "max": 12.80770669677078
+    },
+    "train": {
+      "k": 800,
+      "n": 800,
+      "accuracy": 1.0
+    },
+    "calibration": {
+      "k": 176,
+      "n": 200,
+      "accuracy": 0.88
+    }
+  },
+  "test": {
+    "n": 200,
+    "k": 181,
+    "accuracy": 0.905,
+    "wilson": [
+      0.8563973488560237,
+      0.9383373863501365
+    ],
+    "cluster_ci": [
+      0.86,
+      0.945
+    ],
+    "macro_precision": 0.9045001858045336,
+    "macro_recall": 0.905,
+    "macro_f1": 0.9040185689660479,
+    "route_order": [
+      "baggage_claim",
+      "cancellation_request",
+      "out_of_scope",
+      "payment_dispute",
+      "rebooking_request",
+      "refund_claim",
+      "service_complaint",
+      "visa_entry_question"
+    ],
+    "per_route": {
+      "baggage_claim": {
+        "precision": 0.8846153846153846,
+        "recall": 0.92,
+        "f1": 0.9019607843137255,
+        "support": 25
+      },
+      "cancellation_request": {
+        "precision": 0.88,
+        "recall": 0.88,
+        "f1": 0.88,
+        "support": 25
+      },
+      "out_of_scope": {
+        "precision": 1.0,
+        "recall": 0.92,
+        "f1": 0.9583333333333334,
+        "support": 25
+      },
+      "payment_dispute": {
+        "precision": 0.8888888888888888,
+        "recall": 0.96,
+        "f1": 0.9230769230769231,
+        "support": 25
+      },
+      "rebooking_request": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8,
+        "f1": 0.8163265306122449,
+        "support": 25
+      },
+      "refund_claim": {
+        "precision": 0.8260869565217391,
+        "recall": 0.76,
+        "f1": 0.7916666666666666,
+        "support": 25
+      },
+      "service_complaint": {
+        "precision": 0.9615384615384616,
+        "recall": 1.0,
+        "f1": 0.9803921568627451,
+        "support": 25
+      },
+      "visa_entry_question": {
+        "precision": 0.9615384615384616,
+        "recall": 1.0,
+        "f1": 0.9803921568627451,
+        "support": 25
+      }
+    },
+    "weakest_route": {
+      "route": "refund_claim",
+      "precision": 0.8260869565217391,
+      "recall": 0.76,
+      "f1": 0.7916666666666666,
+      "support": 25,
+      "rule": "lowest F1"
+    },
+    "confusion_matrix": [
+      [
+        23,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        22,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        23,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        24,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        20,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        1,
+        19,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25
+      ]
+    ]
+  },
+  "calibration_quality": {
+    "before": {
+      "nll": 0.36674348079724167,
+      "ece_10": 0.039393904852109946,
+      "ece_15": 0.04579495988082186,
+      "ece_30": 0.05315808466418204,
+      "mean_confidence": 0.9360909236831918
+    },
+    "after": {
+      "nll": 0.3332619342721916,
+      "ece_10": 0.04272963200671027,
+      "ece_15": 0.07260028950727015,
+      "ece_30": 0.08162377815363994,
+      "mean_confidence": 0.8899955269866521
+    },
+    "measured_on": "test messages; T fitted on calibration messages"
+  },
+  "bootstrap": {
+    "seed": 0,
+    "n_boot": 5000,
+    "unit": "route:scenario",
+    "n_clusters": 40
+  },
+  "prediction": {
+    "source": "release/hf/qwen/PROTOCOL.md",
+    "point": 182,
+    "low": 170,
+    "high": 192,
+    "n": 200,
+    "k": 181,
+    "held": true,
+    "sentence": "181 of 200 is 1 below the point prediction of 182 and inside the range 170 to 192, so the prediction held."
+  },
+  "prediction_held": true,
+  "cv": {
+    "n_folds": 5,
+    "seed": 0,
+    "n_groups": 240,
+    "grouping": "route:scenario (the five variants of one situation share a group)",
+    "splitter": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=0), stratified by route",
+    "procedure": "per fold: calibration set carved from the other folds by scenario (a fifth of them); on the remaining rows the scale (training standard deviation, no mean subtracted) and a head with no intercept are fitted for each C; C is chosen by calibration messages right (smaller C on a tie; the grid grows by one decade at a winning end, up to twice); the held-out fold is scored once and never influences the scale, C or the head",
+    "c_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "per_fold": [
+      {
+        "fold": 1,
+        "n": 240,
+        "n_groups": 48,
+        "k": 207,
+        "accuracy": 0.8625,
+        "macro_precision": 0.8679176307409067,
+        "macro_recall": 0.8625,
+        "macro_f1": 0.8623484798834999,
+        "C": 0.01,
+        "c_search": [
+          {
+            "C": 0.001,
+            "calibration_correct": 180,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 58
+          },
+          {
+            "C": 0.01,
+            "calibration_correct": 184,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 110
+          },
+          {
+            "C": 0.1,
+            "calibration_correct": 184,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 128
+          },
+          {
+            "C": 1.0,
+            "calibration_correct": 184,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 110
+          },
+          {
+            "C": 10.0,
+            "calibration_correct": 183,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 82
+          }
+        ],
+        "inner_train_n": 765,
+        "inner_calibration_n": 195,
+        "inner_calibration_correct": 184
+      },
+      {
+        "fold": 2,
+        "n": 240,
+        "n_groups": 48,
+        "k": 217,
+        "accuracy": 0.9041666666666667,
+        "macro_precision": 0.90423277831683,
+        "macro_recall": 0.9041666666666667,
+        "macro_f1": 0.9032124858660984,
+        "C": 1.0,
+        "c_search": [
+          {
+            "C": 0.001,
+            "calibration_correct": 166,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 60
+          },
+          {
+            "C": 0.01,
+            "calibration_correct": 173,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 101
+          },
+          {
+            "C": 0.1,
+            "calibration_correct": 173,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 117
+          },
+          {
+            "C": 1.0,
+            "calibration_correct": 175,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 119
+          },
+          {
+            "C": 10.0,
+            "calibration_correct": 172,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 74
+          }
+        ],
+        "inner_train_n": 765,
+        "inner_calibration_n": 195,
+        "inner_calibration_correct": 175
+      },
+      {
+        "fold": 3,
+        "n": 240,
+        "n_groups": 48,
+        "k": 220,
+        "accuracy": 0.9166666666666666,
+        "macro_precision": 0.916354770843265,
+        "macro_recall": 0.9166666666666666,
+        "macro_f1": 0.9161372097654531,
+        "C": 10.0,
+        "c_search": [
+          {
+            "C": 0.001,
+            "calibration_correct": 166,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 54
+          },
+          {
+            "C": 0.01,
+            "calibration_correct": 172,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 101
+          },
+          {
+            "C": 0.1,
+            "calibration_correct": 173,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 127
+          },
+          {
+            "C": 1.0,
+            "calibration_correct": 174,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 106
+          },
+          {
+            "C": 10.0,
+            "calibration_correct": 175,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 81
+          },
+          {
+            "C": 100.0,
+            "calibration_correct": 167,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 45
+          }
+        ],
+        "inner_train_n": 765,
+        "inner_calibration_n": 195,
+        "inner_calibration_correct": 175
+      },
+      {
+        "fold": 4,
+        "n": 240,
+        "n_groups": 48,
+        "k": 221,
+        "accuracy": 0.9208333333333333,
+        "macro_precision": 0.9260916014132926,
+        "macro_recall": 0.9208333333333334,
+        "macro_f1": 0.9199836994204138,
+        "C": 0.01,
+        "c_search": [
+          {
+            "C": 0.001,
+            "calibration_correct": 177,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 57
+          },
+          {
+            "C": 0.01,
+            "calibration_correct": 183,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 109
+          },
+          {
+            "C": 0.1,
+            "calibration_correct": 180,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 135
+          },
+          {
+            "C": 1.0,
+            "calibration_correct": 179,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 112
+          },
+          {
+            "C": 10.0,
+            "calibration_correct": 178,
+            "calibration_n": 195,
+            "converged": true,
+            "n_iter": 82
+          }
+        ],
+        "inner_train_n": 765,
+        "inner_calibration_n": 195,
+        "inner_calibration_correct": 183
+      },
+      {
+        "fold": 5,
+        "n": 240,
+        "n_groups": 48,
+        "k": 215,
+        "accuracy": 0.8958333333333334,
+        "macro_precision": 0.9037079242069161,
+        "macro_recall": 0.8958333333333334,
+        "macro_f1": 0.8967649217650957,
+        "C": 1.0,
+        "c_search": [
+          {
+            "C": 0.001,
+            "calibration_correct": 160,
+            "calibration_n": 190,
+            "converged": true,
+            "n_iter": 56
+          },
+          {
+            "C": 0.01,
+            "calibration_correct": 164,
+            "calibration_n": 190,
+            "converged": true,
+            "n_iter": 99
+          },
+          {
+            "C": 0.1,
+            "calibration_correct": 168,
+            "calibration_n": 190,
+            "converged": true,
+            "n_iter": 114
+          },
+          {
+            "C": 1.0,
+            "calibration_correct": 170,
+            "calibration_n": 190,
+            "converged": true,
+            "n_iter": 116
+          },
+          {
+            "C": 10.0,
+            "calibration_correct": 170,
+            "calibration_n": 190,
+            "converged": true,
+            "n_iter": 78
+          }
+        ],
+        "inner_train_n": 770,
+        "inner_calibration_n": 190,
+        "inner_calibration_correct": 170
+      }
+    ],
+    "accuracy": {
+      "mean": 0.9,
+      "sd": 0.02319901817845839,
+      "min": 0.8625,
+      "max": 0.9208333333333333,
+      "range": [
+        0.8625,
+        0.9208333333333333
+      ]
+    },
+    "macro_precision": {
+      "mean": 0.903660941104242,
+      "sd": 0.02203509289907054,
+      "min": 0.8679176307409067,
+      "max": 0.9260916014132926
+    },
+    "macro_recall": {
+      "mean": 0.9,
+      "sd": 0.023199018178458413,
+      "min": 0.8625,
+      "max": 0.9208333333333334
+    },
+    "macro_f1": {
+      "mean": 0.8996893593401122,
+      "sd": 0.02290031690365248,
+      "min": 0.8623484798834999,
+      "max": 0.9199836994204138
+    },
+    "pooled": {
+      "n": 1200,
+      "k": 1080,
+      "accuracy": 0.9,
+      "wilson": [
+        0.8817285569068684,
+        0.91571854909113
+      ],
+      "cluster_ci": [
+        0.8808333333333334,
+        0.9191666666666667
+      ],
+      "macro_precision": 0.9010605614051793,
+      "macro_recall": 0.9,
+      "macro_f1": 0.9002130292123366,
+      "route_order": [
+        "baggage_claim",
+        "cancellation_request",
+        "out_of_scope",
+        "payment_dispute",
+        "rebooking_request",
+        "refund_claim",
+        "service_complaint",
+        "visa_entry_question"
+      ],
+      "per_route": {
+        "baggage_claim": {
+          "precision": 0.912751677852349,
+          "recall": 0.9066666666666666,
+          "f1": 0.9096989966555183,
+          "support": 150
+        },
+        "cancellation_request": {
+          "precision": 0.9144736842105263,
+          "recall": 0.9266666666666666,
+          "f1": 0.9205298013245033,
+          "support": 150
+        },
+        "out_of_scope": {
+          "precision": 0.9782608695652174,
+          "recall": 0.9,
+          "f1": 0.9375,
+          "support": 150
+        },
+        "payment_dispute": {
+          "precision": 0.8933333333333333,
+          "recall": 0.8933333333333333,
+          "f1": 0.8933333333333333,
+          "support": 150
+        },
+        "rebooking_request": {
+          "precision": 0.8092105263157895,
+          "recall": 0.82,
+          "f1": 0.8145695364238411,
+          "support": 150
+        },
+        "refund_claim": {
+          "precision": 0.8258064516129032,
+          "recall": 0.8533333333333334,
+          "f1": 0.839344262295082,
+          "support": 150
+        },
+        "service_complaint": {
+          "precision": 0.9426751592356688,
+          "recall": 0.9866666666666667,
+          "f1": 0.9641693811074918,
+          "support": 150
+        },
+        "visa_entry_question": {
+          "precision": 0.9319727891156463,
+          "recall": 0.9133333333333333,
+          "f1": 0.9225589225589226,
+          "support": 150
+        }
+      },
+      "weakest_route": {
+        "route": "rebooking_request",
+        "precision": 0.8092105263157895,
+        "recall": 0.82,
+        "f1": 0.8145695364238411,
+        "support": 150,
+        "rule": "lowest F1"
+      },
+      "confusion_matrix": [
+        [
+          136,
+          1,
+          0,
+          1,
+          5,
+          4,
+          3,
+          0
+        ],
+        [
+          1,
+          139,
+          1,
+          0,
+          4,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          135,
+          1,
+          5,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          1,
+          0,
+          134,
+          5,
+          8,
+          0,
+          1
+        ],
+        [
+          2,
+          4,
+          0,
+          5,
+          123,
+          9,
+          2,
+          5
+        ],
+        [
+          5,
+          2,
+          0,
+          8,
+          5,
+          128,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          148,
+          0
+        ],
+        [
+          4,
+          2,
+          1,
+          1,
+          5,
+          0,
+          0,
+          137
+        ]
+      ]
+    },
+    "bootstrap": {
+      "seed": 0,
+      "n_boot": 5000,
+      "unit": "route:scenario",
+      "note": "the Wilson interval treats the messages as independent and is too narrow; the cluster interval is the one to quote"
+    },
+    "single_split": {
+      "k": 181,
+      "n": 200,
+      "accuracy": 0.905,
+      "cluster_ci": [
+        0.86,
+        0.945
+      ],
+      "macro_f1": 0.9040185689660479
+    },
+    "headline": {
+      "rule": "the card headline is the CV figure when the CV mean is more than 3 points below the single split; otherwise the single split",
+      "difference_points": -0.5000000000000004,
+      "figure": "single_split"
+    }
+  },
+  "comparison_rows": {
+    "mean_pooled": {
+      "description": "the mean-pooled features (mean of the final-norm hidden state over all positions) with the primary head: scale only, no intercept, the same C grid",
+      "features": "mean",
+      "fit_intercept": false,
+      "centred": false,
+      "packaged": false,
+      "can_change_headline": false,
+      "head": {
+        "type": "LogisticRegression",
+        "fit_intercept": false,
+        "centred": false,
+        "max_iter": 5000,
+        "scale": "each feature divided by its standard deviation over the training rows; no mean subtracted",
+        "C": 0.1,
+        "c_search": [
+          {
+            "C": 0.001,
+            "calibration_correct": 175,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 69
+          },
+          {
+            "C": 0.01,
+            "calibration_correct": 178,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 118
+          },
+          {
+            "C": 0.1,
+            "calibration_correct": 181,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 122
+          },
+          {
+            "C": 1.0,
+            "calibration_correct": 181,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 108
+          },
+          {
+            "C": 10.0,
+            "calibration_correct": 180,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 86
+          }
+        ],
+        "c_rule": "most calibration messages right; the smaller C on a tie; a winner on an end of the grid grows the grid by one decade that way, up to twice",
+        "c_grid_start": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "c_grid_final": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "c_expansions": [],
+        "c_winner_on_edge": false,
+        "temperature": 0.9669104699789841,
+        "temperature_rule": "minimise log loss on the calibration messages",
+        "n_features": 1024,
+        "sigma": {
+          "min": 0.1535248135768493,
+          "max": 4.747789478075041
+        },
+        "train": {
+          "k": 800,
+          "n": 800,
+          "accuracy": 1.0
+        },
+        "calibration": {
+          "k": 181,
+          "n": 200,
+          "accuracy": 0.905
+        }
+      },
+      "test": {
+        "n": 200,
+        "k": 192,
+        "accuracy": 0.96,
+        "wilson": [
+          0.9230670617058012,
+          0.9795946128493436
+        ],
+        "cluster_ci": [
+          0.93,
+          0.985
+        ],
+        "macro_precision": 0.9606643356643356,
+        "macro_recall": 0.96,
+        "macro_f1": 0.9596413033298425,
+        "route_order": [
+          "baggage_claim",
+          "cancellation_request",
+          "out_of_scope",
+          "payment_dispute",
+          "rebooking_request",
+          "refund_claim",
+          "service_complaint",
+          "visa_entry_question"
+        ],
+        "per_route": {
+          "baggage_claim": {
+            "precision": 0.9615384615384616,
+            "recall": 1.0,
+            "f1": 0.9803921568627451,
+            "support": 25
+          },
+          "cancellation_request": {
+            "precision": 0.8846153846153846,
+            "recall": 0.92,
+            "f1": 0.9019607843137255,
+            "support": 25
+          },
+          "out_of_scope": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.9795918367346939,
+            "support": 25
+          },
+          "payment_dispute": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 25
+          },
+          "rebooking_request": {
+            "precision": 0.9230769230769231,
+            "recall": 0.96,
+            "f1": 0.9411764705882353,
+            "support": 25
+          },
+          "refund_claim": {
+            "precision": 0.9545454545454546,
+            "recall": 0.84,
+            "f1": 0.8936170212765957,
+            "support": 25
+          },
+          "service_complaint": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 25
+          },
+          "visa_entry_question": {
+            "precision": 0.9615384615384616,
+            "recall": 1.0,
+            "f1": 0.9803921568627451,
+            "support": 25
+          }
+        },
+        "weakest_route": {
+          "route": "refund_claim",
+          "precision": 0.9545454545454546,
+          "recall": 0.84,
+          "f1": 0.8936170212765957,
+          "support": 25,
+          "rule": "lowest F1"
+        },
+        "confusion_matrix": [
+          [
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            23,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            25,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            1,
+            21,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "calibration_quality": {
+        "before": {
+          "nll": 0.16619089376958737,
+          "ece_10": 0.059760154156963105,
+          "ece_15": 0.06595815156480525,
+          "ece_30": 0.07554533272144595,
+          "mean_confidence": 0.903325406329584
+        },
+        "after": {
+          "nll": 0.1623000611778317,
+          "ece_10": 0.052801843349539225,
+          "ece_15": 0.05625762159696438,
+          "ece_30": 0.06183020067643713,
+          "mean_confidence": 0.9071981566504607
+        },
+        "measured_on": "test messages; T fitted on calibration messages"
+      },
+      "cv": {
+        "post_hoc": true,
+        "note": "Run after the test count of the primary head was seen, so it is a post hoc addendum in the sense of PROTOCOL.md. It repeats the pre-registered comparison row on the folds of task 1.3 and adds no new recipe. A comparison row still cannot change the packaged model or the card headline.",
+        "n_folds": 5,
+        "per_fold_k": [
+          224,
+          222,
+          225,
+          229,
+          225
+        ],
+        "per_fold_n": [
+          240,
+          240,
+          240,
+          240,
+          240
+        ],
+        "per_fold_c": [
+          0.1,
+          0.1,
+          1.0,
+          1.0,
+          0.1
+        ],
+        "accuracy": {
+          "mean": 0.9375,
+          "sd": 0.010622957319984975,
+          "min": 0.925,
+          "max": 0.9541666666666667,
+          "range": [
+            0.925,
+            0.9541666666666667
+          ]
+        },
+        "macro_f1": {
+          "mean": 0.9371650065398693,
+          "sd": 0.01064345321279212,
+          "min": 0.9248565040653574,
+          "max": 0.9540362574773324
+        },
+        "pooled": {
+          "n": 1200,
+          "k": 1125,
+          "accuracy": 0.9375,
+          "wilson": [
+            0.9223587533103027,
+            0.949849018875008
+          ],
+          "cluster_ci": [
+            0.9166666666666666,
+            0.955
+          ],
+          "macro_f1": 0.9372220730306937
+        }
+      }
+    },
+    "last_centred_intercept": {
+      "description": "the last-token features with the usual scikit-learn recipe: training mean subtracted, an intercept fitted, the same C grid; shows what the missing bias costs",
+      "features": "last",
+      "fit_intercept": true,
+      "centred": true,
+      "packaged": false,
+      "can_change_headline": false,
+      "head": {
+        "type": "LogisticRegression",
+        "fit_intercept": true,
+        "centred": true,
+        "max_iter": 5000,
+        "scale": "each feature has the training mean subtracted and is divided by its standard deviation over the training rows",
+        "C": 0.01,
+        "c_search": [
+          {
+            "C": 0.001,
+            "calibration_correct": 171,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 32
+          },
+          {
+            "C": 0.01,
+            "calibration_correct": 175,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 55
+          },
+          {
+            "C": 0.1,
+            "calibration_correct": 175,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 52
+          },
+          {
+            "C": 1.0,
+            "calibration_correct": 174,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 25
+          },
+          {
+            "C": 10.0,
+            "calibration_correct": 173,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 15
+          }
+        ],
+        "c_rule": "most calibration messages right; the smaller C on a tie; a winner on an end of the grid grows the grid by one decade that way, up to twice",
+        "c_grid_start": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "c_grid_final": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "c_expansions": [],
+        "c_winner_on_edge": false,
+        "temperature": 0.6690180903483026,
+        "temperature_rule": "minimise log loss on the calibration messages",
+        "n_features": 1024,
+        "sigma": {
+          "min": 0.2527182768187192,
+          "max": 12.80770669677078
+        },
+        "train": {
+          "k": 799,
+          "n": 800,
+          "accuracy": 0.99875
+        },
+        "calibration": {
+          "k": 175,
+          "n": 200,
+          "accuracy": 0.875
+        }
+      },
+      "test": {
+        "n": 200,
+        "k": 178,
+        "accuracy": 0.89,
+        "wilson": [
+          0.8390720169908702,
+          0.9262280983928396
+        ],
+        "cluster_ci": [
+          0.83,
+          0.94
+        ],
+        "macro_precision": 0.8914475721540939,
+        "macro_recall": 0.8899999999999999,
+        "macro_f1": 0.8898597900698741,
+        "route_order": [
+          "baggage_claim",
+          "cancellation_request",
+          "out_of_scope",
+          "payment_dispute",
+          "rebooking_request",
+          "refund_claim",
+          "service_complaint",
+          "visa_entry_question"
+        ],
+        "per_route": {
+          "baggage_claim": {
+            "precision": 0.8846153846153846,
+            "recall": 0.92,
+            "f1": 0.9019607843137255,
+            "support": 25
+          },
+          "cancellation_request": {
+            "precision": 0.9166666666666666,
+            "recall": 0.88,
+            "f1": 0.8979591836734694,
+            "support": 25
+          },
+          "out_of_scope": {
+            "precision": 1.0,
+            "recall": 0.92,
+            "f1": 0.9583333333333334,
+            "support": 25
+          },
+          "payment_dispute": {
+            "precision": 0.8888888888888888,
+            "recall": 0.96,
+            "f1": 0.9230769230769231,
+            "support": 25
+          },
+          "rebooking_request": {
+            "precision": 0.7407407407407407,
+            "recall": 0.8,
+            "f1": 0.7692307692307693,
+            "support": 25
+          },
+          "refund_claim": {
+            "precision": 0.7391304347826086,
+            "recall": 0.68,
+            "f1": 0.7083333333333334,
+            "support": 25
+          },
+          "service_complaint": {
+            "precision": 0.9615384615384616,
+            "recall": 1.0,
+            "f1": 0.9803921568627451,
+            "support": 25
+          },
+          "visa_entry_question": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.9795918367346939,
+            "support": 25
+          }
+        },
+        "weakest_route": {
+          "route": "refund_claim",
+          "precision": 0.7391304347826086,
+          "recall": 0.68,
+          "f1": 0.7083333333333334,
+          "support": 25,
+          "rule": "lowest F1"
+        },
+        "confusion_matrix": [
+          [
+            23,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            22,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            23,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            24,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            20,
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            2,
+            3,
+            17,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            24
+          ]
+        ]
+      },
+      "calibration_quality": {
+        "before": {
+          "nll": 0.385701951297478,
+          "ece_10": 0.1061655255452412,
+          "ece_15": 0.10700468337665026,
+          "ece_30": 0.12482658391379074,
+          "mean_confidence": 0.8061927429556333
+        },
+        "after": {
+          "nll": 0.33692197311642147,
+          "ece_10": 0.04057697566091232,
+          "ece_15": 0.050825162995033625,
+          "ece_30": 0.056224955797323575,
+          "mean_confidence": 0.8901355953742364
+        },
+        "measured_on": "test messages; T fitted on calibration messages"
+      },
+      "cv": {
+        "post_hoc": true,
+        "note": "Run after the test count of the primary head was seen, so it is a post hoc addendum in the sense of PROTOCOL.md. It repeats the pre-registered comparison row on the folds of task 1.3 and adds no new recipe. A comparison row still cannot change the packaged model or the card headline.",
+        "n_folds": 5,
+        "per_fold_k": [
+          207,
+          215,
+          221,
+          221,
+          217
+        ],
+        "per_fold_n": [
+          240,
+          240,
+          240,
+          240,
+          240
+        ],
+        "per_fold_c": [
+          0.01,
+          0.1,
+          1.0,
+          0.01,
+          1.0
+        ],
+        "accuracy": {
+          "mean": 0.9008333333333333,
+          "sd": 0.02400810048481318,
+          "min": 0.8625,
+          "max": 0.9208333333333333,
+          "range": [
+            0.8625,
+            0.9208333333333333
+          ]
+        },
+        "macro_f1": {
+          "mean": 0.9008228741863524,
+          "sd": 0.023928423555285763,
+          "min": 0.8622515836393829,
+          "max": 0.9208137562518655
+        },
+        "pooled": {
+          "n": 1200,
+          "k": 1081,
+          "accuracy": 0.9008333333333334,
+          "wilson": [
+            0.8826218007696147,
+            0.9164866533658795
+          ],
+          "cluster_ci": [
+            0.8808333333333334,
+            0.92
+          ],
+          "macro_f1": 0.9013060745868045
+        }
+      }
+    }
+  },
+  "cost": {
+    "source": "release/hf/qwen/extract.log",
+    "machine": "hetzner-server, 4 Skylake cores (no bf16 extensions)",
+    "dtype": "float32",
+    "threads": 4,
+    "batch_size": 1,
+    "messages": 1200,
+    "extraction_seconds": 772.0,
+    "seconds_per_message": 0.643,
+    "peak_rss_mb": 5573
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.8.0"
+  },
+  "files": {
+    "head": "head.safetensors",
+    "test_predictions": "test_predictions.json",
+    "features": "release/hf/sources/qwen_features.npz"
+  },
+  "baselines": [
+    {
+      "id": "bge_head_test",
+      "inventory": "bge_head",
+      "model": "bge-small-en-v1.5 + logistic head (C=1)",
+      "setup": "800 training messages, notebook 01 run",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 194,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.97,
+      "wilson_95": [
+        0.9361,
+        0.9862
+      ],
+      "printed_wilson_95": [
+        0.936,
+        0.986
+      ],
+      "cluster_95": [
+        0.93,
+        0.995
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook01_results.txt",
+        "line": 13,
+        "quote": "bge-small   C=1      acc 0.970  Wilson [0.936, 0.986]  cluster bootstrap [0.930, 0.995]"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe36_analysis.out",
+          "line": 1,
+          "quote": "encoder bge-small + LR (C=1): 194/200"
+        }
+      ],
+      "note": "Cluster interval from the notebook (bootstrap seed 20261030). The packaged model's own run is under `test` in the same file (seed 0, 93.5 to 99.5)."
+    },
+    {
+      "id": "bge_head_latency_hetzner",
+      "inventory": "bge_head",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "Hetzner CPU, batch 1, 256 tokens, 4 threads, fp32",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "median_ms": 35.7,
+        "p95_ms": 44.7
+      },
+      "source": {
+        "file": "release/hf/sources/probe36_README.md",
+        "line": 26,
+        "quote": "| bge-small + logistic regression | 33.4M | 133 MB (fp32) | 0.48 GB | 35.7 ms (p95 44.7) |"
+      }
+    },
+    {
+      "id": "bge_ece_notebook03",
+      "inventory": "bge_calibration",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "temperature fitted on 100 of the 200 calibration messages; the other 100 are kept for the conformal step",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "ece_10_before": 0.44,
+        "ece_10_after": 0.044
+      },
+      "source": {
+        "file": "release/hf/sources/notebook03_results.txt",
+        "line": 25,
+        "quote": "ECE, 10 bins: before 0.440 -> after 0.044"
+      }
+    },
+    {
+      "id": "bge_ece_notebook11",
+      "inventory": "bge_calibration",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "temperature fitted on all 200 calibration messages",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "ece_10_before": 0.44,
+        "ece_10_after": 0.029,
+        "temperature": 0.25
+      },
+      "source": {
+        "file": "release/hf/sources/notebook11_results.txt",
+        "line": 18,
+        "quote": "logistic regression       T =  0.25   ECE before 0.440 -> after 0.029"
+      }
+    },
+    {
+      "id": "bge_conformal_coverage",
+      "inventory": "bge_calibration",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "split conformal at an error target of 2% (cutoff 0.849 from 100 calibration messages)",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 197,
+      "n": 200,
+      "k_means": "messages whose true route is in the prediction set",
+      "accuracy": 0.985,
+      "wilson_95": [
+        0.9568,
+        0.9949
+      ],
+      "printed_wilson_95": [
+        0.957,
+        0.995
+      ],
+      "cluster_95": [
+        0.955,
+        1.0
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook03_results.txt",
+        "line": 40,
+        "quote": "coverage 0.985  Wilson [0.957, 0.995]  cluster [0.955, 1.000]"
+      }
+    },
+    {
+      "id": "bge_conformal_escalated",
+      "inventory": "bge_calibration",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "same gate: the prediction set holds more than one route, so the message goes to the slow tier",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 17,
+      "n": 200,
+      "k_means": "messages escalated",
+      "accuracy": 0.085,
+      "wilson_95": [
+        0.0537,
+        0.1319
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook03_results.txt",
+        "line": 41,
+        "quote": "act 91.5% (accuracy of those 0.984) | escalate 8.5%"
+      }
+    },
+    {
+      "id": "bge_int8_test",
+      "inventory": "bge_int8",
+      "model": "bge-small-en-v1.5 + logistic head, int8 linear layers",
+      "setup": "dynamic int8 build of the encoder",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 190,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.95,
+      "wilson_95": [
+        0.9104,
+        0.9726
+      ],
+      "printed_wilson_95": [
+        0.91,
+        0.973
+      ],
+      "cluster_95": [
+        0.91,
+        0.985
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook06_results.txt",
+        "line": 22,
+        "quote": "int8: acc 0.950  Wilson [0.910, 0.973]  cluster [0.910, 0.985]"
+      }
+    },
+    {
+      "id": "bge_int8_minus_fp32",
+      "inventory": "bge_int8",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "int8 against fp32 on the same 200 messages",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "difference": -0.02,
+        "cluster_low": -0.045,
+        "cluster_high": 0.0,
+        "int8_only_right": 0,
+        "fp32_only_right": 4,
+        "mcnemar_p": 0.125
+      },
+      "source": {
+        "file": "release/hf/sources/notebook06_results.txt",
+        "line": 23,
+        "quote": "int8 minus fp32: -0.020  cluster-bootstrap 95% [-0.045, +0.000] | int8-only right 0, fp32-only right 4, exact McNemar p = 0.125"
+      }
+    },
+    {
+      "id": "bge_int8_latency",
+      "inventory": "bge_int8",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "laptop CPU, batch 1",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "fp32_median_ms": 30.6,
+        "fp32_p95_ms": 52.3,
+        "int8_median_ms": 48.5,
+        "int8_p95_ms": 186.5
+      },
+      "source": {
+        "file": "release/hf/sources/notebook06_results.txt",
+        "line": 29,
+        "quote": "batch 1 latency: fp32 median 30.6 ms, p95 52.3 ms | int8 median 48.5 ms, p95 186.5 ms"
+      },
+      "note": "The int8 build is slower than fp32 on this CPU."
+    },
+    {
+      "id": "bge_attack_flip",
+      "inventory": "bge_attack",
+      "model": "bge-small-en-v1.5 + logistic head behind the conformal gate",
+      "setup": "word-substitution attack with synonyms from word vectors, up to the query budget in notebook 09",
+      "task": "Meridian, the 180 test messages the gate answers correctly alone",
+      "same_task": true,
+      "kind": "count",
+      "k": 120,
+      "n": 180,
+      "k_means": "attacked messages whose top route changed",
+      "accuracy": 0.6666666666666666,
+      "wilson_95": [
+        0.595,
+        0.7314
+      ],
+      "printed_wilson_95": [
+        0.595,
+        0.731
+      ],
+      "cluster_95": [
+        0.576,
+        0.757
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook09_results.txt",
+        "line": 38,
+        "quote": "120/180 = 0.667 (Wilson 95%: 0.595 to 0.731)  cluster 95%: 0.576 to 0.757"
+      },
+      "note": "The 180 are the messages the gate gets right without an attack."
+    },
+    {
+      "id": "bge_64_labels",
+      "inventory": "bge_64_labels",
+      "model": "bge-small-en-v1.5 + logistic head",
+      "setup": "8 labelled messages per route (64), distinct scenarios, 5 seeds",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "mean_of_draws",
+      "draws": [
+        183,
+        172,
+        184,
+        187,
+        176
+      ],
+      "n_each": 200,
+      "mean_accuracy": 0.902,
+      "min_accuracy": 0.86,
+      "max_accuracy": 0.935,
+      "source": {
+        "file": "release/hf/sources/probe41_results.json",
+        "line": 1,
+        "quote": "\"8\": {\"max\": [130, 136, 139, 134, 125], \"top3\": [159, 150, 161, 150, 139], \"proto\": [179, 172, 178, 180, 169], \"lr\": [183, 172, 184, 187, 176]}"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe41_README.md",
+          "line": 10,
+          "quote": "| 8 | 66.4% | 75.9% | 87.8% | 90.2% |"
+        }
+      ]
+    },
+    {
+      "id": "modernbert_lr_test",
+      "inventory": "encoders",
+      "model": "ModernBERT-base + logistic head (C=100)",
+      "setup": "800 training messages, notebook 01",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 185,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.925,
+      "wilson_95": [
+        0.88,
+        0.954
+      ],
+      "printed_wilson_95": [
+        0.88,
+        0.954
+      ],
+      "cluster_95": [
+        0.885,
+        0.96
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook01_results.txt",
+        "line": 14,
+        "quote": "modernbert  C=100    acc 0.925  Wilson [0.880, 0.954]  cluster bootstrap [0.885, 0.960]"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe36_README.md",
+          "line": 10,
+          "quote": "| ModernBERT-base + logistic regression (notebook 01) | 185 |"
+        }
+      ]
+    },
+    {
+      "id": "lfm25_enc_lr_test",
+      "inventory": "encoders",
+      "model": "LFM2.5-Encoder-230M + logistic head (C=10)",
+      "setup": "800 training messages, notebook 01",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 185,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.925,
+      "wilson_95": [
+        0.88,
+        0.954
+      ],
+      "printed_wilson_95": [
+        0.88,
+        0.954
+      ],
+      "cluster_95": [
+        0.865,
+        0.975
+      ],
+      "source": {
+        "file": "release/hf/sources/notebook01_results.txt",
+        "line": 15,
+        "quote": "lfm2.5-enc  C=10     acc 0.925  Wilson [0.880, 0.954]  cluster bootstrap [0.865, 0.975]"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe36_README.md",
+          "line": 11,
+          "quote": "| LFM2.5-Encoder-230M + logistic regression (notebook 01) | 185 |"
+        }
+      ],
+      "note": "Licence on the Hub is 'other'; the model is a comparison row and is not published."
+    },
+    {
+      "id": "massive_e5_small_en",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE English, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 427,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.854,
+      "wilson_95": [
+        0.8204,
+        0.8823
+      ],
+      "printed_wilson_95": [
+        0.82,
+        0.882
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 2,
+        "quote": "en-US | 500 | encoder (full labels) | 427 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 9,
+          "quote": "| English | 85.4% (82.0 to 88.2) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "massive_e5_small_de",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE German, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 420,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.84,
+      "wilson_95": [
+        0.8053,
+        0.8695
+      ],
+      "printed_wilson_95": [
+        0.805,
+        0.87
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 9,
+        "quote": "de-DE | 500 | encoder (full labels) | 420 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 10,
+          "quote": "| German | 84.0% (80.5 to 87.0) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "massive_e5_small_fr",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE French, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 428,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.856,
+      "wilson_95": [
+        0.8225,
+        0.8841
+      ],
+      "printed_wilson_95": [
+        0.823,
+        0.884
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 16,
+        "quote": "fr-FR | 500 | encoder (full labels) | 428 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 11,
+          "quote": "| French | 85.6% (82.3 to 88.4) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "massive_e5_small_es",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE Spanish, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 433,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.866,
+      "wilson_95": [
+        0.8333,
+        0.8931
+      ],
+      "printed_wilson_95": [
+        0.833,
+        0.893
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 23,
+        "quote": "es-ES | 500 | encoder (full labels) | 433 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 12,
+          "quote": "| Spanish | 86.6% (83.3 to 89.3) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "massive_e5_small_it",
+      "inventory": "massive",
+      "model": "multilingual-e5-small + linear head",
+      "setup": "trained on all 11,514 labelled utterances of the language, 60 intents",
+      "task": "MASSIVE Italian, 500 test utterances (a different task)",
+      "same_task": false,
+      "kind": "count",
+      "k": 421,
+      "n": 500,
+      "k_means": "utterances right",
+      "accuracy": 0.842,
+      "wilson_95": [
+        0.8074,
+        0.8713
+      ],
+      "printed_wilson_95": [
+        0.807,
+        0.871
+      ],
+      "source": {
+        "file": "release/hf/sources/probe38_analysis.out",
+        "line": 30,
+        "quote": "it-IT | 500 | encoder (full labels) | 421 |"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe38_README.md",
+          "line": 13,
+          "quote": "| Italian | 84.2% (80.7 to 87.1) |"
+        }
+      ],
+      "note": "A different task and dataset from Meridian. Context only; no card claims it as a result for the routers."
+    },
+    {
+      "id": "qwen3_1.7b_q4_k_m_test",
+      "inventory": "qwen3_1.7b",
+      "model": "Qwen3-1.7B generative, Q4_K_M GGUF",
+      "setup": "llama.cpp, closed list of 8 routes, no training",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 152,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.76,
+      "wilson_95": [
+        0.6963,
+        0.8139
+      ],
+      "printed_wilson_95": [
+        0.696,
+        0.814
+      ],
+      "source": {
+        "file": "release/hf/sources/gguf_levels_results.md",
+        "line": 12,
+        "quote": "| Qwen3-1.7B Q4_K_M | 4-bit | 1.28 | 18.38 | 152 (76.0%) | 69.6 to 81.4% |"
+      },
+      "note": "Generative model that picks from a closed list of eight routes (llama.cpp json_schema) with no training."
+    },
+    {
+      "id": "qwen3_0.6b_f16_test",
+      "inventory": "qwen3_0.6b",
+      "model": "Qwen3-0.6B generative, F16 GGUF",
+      "setup": "llama.cpp, closed list of 8 routes, no training",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 82,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.41,
+      "wilson_95": [
+        0.3442,
+        0.4792
+      ],
+      "printed_wilson_95": [
+        0.344,
+        0.479
+      ],
+      "source": {
+        "file": "release/hf/sources/gguf_levels_results.md",
+        "line": 7,
+        "quote": "| Qwen3-0.6B F16 | 16-bit | 1.51 | 21.59 | 82 (41.0%) | 34.4 to 47.9% |"
+      },
+      "note": "Generative model that picks from a closed list of eight routes (llama.cpp json_schema) with no training."
+    },
+    {
+      "id": "qwen3_0.6b_q8_0_test",
+      "inventory": "qwen3_0.6b",
+      "model": "Qwen3-0.6B generative, Q8_0 GGUF",
+      "setup": "llama.cpp, closed list of 8 routes, no training",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 79,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.395,
+      "wilson_95": [
+        0.3298,
+        0.4641
+      ],
+      "printed_wilson_95": [
+        0.33,
+        0.464
+      ],
+      "source": {
+        "file": "release/hf/sources/gguf_levels_results.md",
+        "line": 8,
+        "quote": "| Qwen3-0.6B Q8_0 | 8-bit | 0.8 | 31.97 | 79 (39.5%) | 33.0 to 46.4% |"
+      },
+      "note": "Generative model that picks from a closed list of eight routes (llama.cpp json_schema) with no training."
+    },
+    {
+      "id": "qwen3_0.6b_q4_k_m_test",
+      "inventory": "qwen3_0.6b",
+      "model": "Qwen3-0.6B generative, Q4_K_M GGUF",
+      "setup": "llama.cpp, closed list of 8 routes, no training",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 76,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.38,
+      "wilson_95": [
+        0.3156,
+        0.4489
+      ],
+      "printed_wilson_95": [
+        0.316,
+        0.449
+      ],
+      "source": {
+        "file": "release/hf/sources/gguf_levels_results.md",
+        "line": 9,
+        "quote": "| Qwen3-0.6B Q4_K_M | 4-bit | 0.48 | 42.56 | 76 (38.0%) | 31.6 to 44.9% |"
+      },
+      "note": "Generative model that picks from a closed list of eight routes (llama.cpp json_schema) with no training."
+    },
+    {
+      "id": "kev_0.8b_test",
+      "inventory": "kev",
+      "model": "Kev-0.8B (Qwen3.5-0.8B-Base + LoRA and pointer head), not published",
+      "setup": "tuned on the 800 training messages, one epoch, one seed, bf16 on the Hetzner CPU",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "count",
+      "k": 185,
+      "n": 200,
+      "k_means": "messages right",
+      "accuracy": 0.925,
+      "wilson_95": [
+        0.88,
+        0.954
+      ],
+      "printed_wilson_95": [
+        0.88,
+        0.954
+      ],
+      "cluster_95": [
+        0.865,
+        0.97
+      ],
+      "source": {
+        "file": "release/hf/sources/probe36_analysis.out",
+        "line": 3,
+        "quote": "Arm A: 185/200 = 0.925  Wilson [0.880, 0.954]  cluster bootstrap [0.865, 0.970]"
+      },
+      "also": [
+        {
+          "file": "release/hf/sources/probe36_README.md",
+          "line": 12,
+          "quote": "| Kev-0.8B fine-tuned on 800 messages (this probe) | 185 | 92.5% (88.0 to 95.4) |"
+        }
+      ]
+    },
+    {
+      "id": "kev_0.8b_latency",
+      "inventory": "kev",
+      "model": "Kev-0.8B, not published",
+      "setup": "Hetzner CPU, bf16, one request at a time",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "kind": "value",
+      "values": {
+        "median_s": 6.46,
+        "p95_s": 6.85
+      },
+      "source": {
+        "file": "release/hf/sources/probe36_analysis.out",
+        "line": 5,
+        "quote": "latency per request: median 6.46 s, p95 6.85 s"
+      }
+    },
+    {
+      "id": "most_common_route_test",
+      "inventory": "most_common_route",
+      "model": "always answer with the most common training route",
+      "task": "Meridian, 200 test messages",
+      "same_task": true,
+      "setup": "training split: 100 messages for each of the eight routes, so every route is the most common; the first by name is used and all eight give the same score",
+      "kind": "count",
+      "k": 25,
+      "n": 200,
+      "k_means": "test messages whose route is the predicted one",
+      "accuracy": 0.125,
+      "wilson_95": [
+        0.0861,
+        0.178
+      ],
+      "route": "baggage_claim",
+      "tied": [
+        "baggage_claim",
+        "cancellation_request",
+        "out_of_scope",
+        "payment_dispute",
+        "rebooking_request",
+        "refund_claim",
+        "service_complaint",
+        "visa_entry_question"
+      ],
+      "k_by_tied_route": {
+        "baggage_claim": 25,
+        "cancellation_request": 25,
+        "out_of_scope": 25,
+        "payment_dispute": 25,
+        "rebooking_request": 25,
+        "refund_claim": 25,
+        "service_complaint": 25,
+        "visa_entry_question": 25
+      },
+      "source": {
+        "file": "release/hf/sources/meridian_triage.jsonl",
+        "derived_by": "most_common_route"
+      },
+      "note": "Computed from the data, not read from a file. The floor every router must beat."
+    }
+  ]
+}
