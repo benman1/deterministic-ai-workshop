@@ -1,6 +1,6 @@
 # Sources for the Hugging Face release (task 1.1 of `docs/hf_release_plan.md`)
 
-Copied on 2026-12-09 into `release/hf/sources/` so the release does not rest on files that live elsewhere in the tree. Check with `.venv/bin/python release/hf/verify_sources.py`; the test is `test_hf_sources.py`. Task 1.4 added the eight files whose note ends "Added by task 1.4"; `release/hf/baselines.py` cites each of them by line. Task 4.1 adds the Hub URLs and the weights hash below.
+Copied on 2026-12-09 into `release/hf/sources/` so the release does not rest on files that live elsewhere in the tree. Check with `.venv/bin/python release/hf/verify_sources.py`; the test is `test_hf_sources.py`. Task 1.4 added the eight files whose note ends "Added by task 1.4"; `release/hf/baselines.py` cites each of them by line. Task 1.6 added `qwen_features.npz`, the frozen Qwen features that task 1.7 fits its head on. Task 4.1 adds the Hub URLs and the weights hash below.
 
 ## Files
 
@@ -19,3 +19,4 @@ Copied on 2026-12-09 into `release/hf/sources/` so the release does not rest on 
 | `probe38_README.md` | 4562 | `165a642aff02e82fe5cc9e28bc104ed4095af9c503416152598169352a507391` | `data/results/38_massive_encoder_llm_cascade/README.md` | 2026-12-08 | Verbatim copy. Names the encoder, the label count and the limits of the MASSIVE result. Added by task 1.4. |
 | `probe41_README.md` | 2243 | `168e288d4e2fa74cfa02ca58f5295ec74ed1d18d9c04fcbd26b342bf399f1488` | `data/results/41_anchor_ladder/README.md` | 2026-12-09 | Verbatim copy. Says what `probe41_results.json` holds (frozen bge-small, k labelled messages per route, 5 seeds). Added by task 1.4. |
 | `gguf_levels_results.md` | 1947 | `d560ebdd7d06bc24d4bb38526daa17dbe6650b03f20e9f239289e7d8f737a38a` | `RESULTS_gguf_levels.md` | 2026-12-09 | Verbatim copy. Correct counts and Wilson intervals of Qwen3-0.6B and Qwen3-1.7B at several GGUF levels, 200 Meridian test messages. Added by task 1.4. |
+| `qwen_features.npz` | 9874340 | `803430c921bf9f9c59ab659e9d5ccace184bc054e7a9ad0dd3702fa789f69775` | `release/hf/qwen/extract_features.py` run on hetzner-server, 2026-12-09 | 2026-12-09 | Arrays `ids` (1,200 row ids, in the order of `meridian_triage.jsonl`), `last` and `mean` (each 1,200 x 1,024, float32). Frozen `Qwen/Qwen3.5-0.8B-Base` at revision `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`, float32, one message per forward pass: `last` is the final-norm hidden state at the last token, `mean` its mean over all positions. Run log: `release/hf/qwen/extract.log`. Added by task 1.6. |

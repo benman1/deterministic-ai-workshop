@@ -49,3 +49,20 @@ The count is the number of the 200 test messages that the primary head (last-tok
 ## Outcome
 
 Appended below after tasks 1.6 and 1.7, dated. The text above is not edited after the first feature is extracted.
+
+### 9 December 2026: task 1.6, features extracted
+
+The extraction ran on hetzner-server in float32 and followed the design above. The features are in `release/hf/sources/qwen_features.npz` (9,874,340 bytes, SHA-256 `803430c921bf9f9c59ab659e9d5ccace184bc054e7a9ad0dd3702fa789f69775`, listed in `MANIFEST.md`). The log is `release/hf/qwen/extract.log`. No head has been fitted and no test message has been scored.
+
+**Timings** (10 messages, batch of 1, 4 threads). float32 took 0.661, 0.683 and 0.689 seconds per message in three probes. bfloat16 took 1.118. bfloat16 is 1.6 times slower on this CPU, which settles the remark in probe 36's README that had no timing. The estimate was 0.689 seconds per message, 827 s for 1,200 messages. The first 50 messages took 33.4 s against an estimate of 34.4 s (the stop limit was 68.9 s). The full run took 772.0 s (0.643 seconds per message) with one flushed line per 50 messages.
+
+**Checks that passed.**
+- `Qwen3_5ForSequenceClassification` loaded the checkpoint, which is a multimodal `Qwen3_5ForConditionalGeneration` file. The only key reported missing is `score.weight`, the new head.
+- All 320 `model.language_model.*` tensors of the loaded model equal the checkpoint file (vectors whole, the first 256 rows of each matrix, maximum difference 0). This guards against a name mismatch that would leave the backbone at random values while every shape check still passes.
+- The class's own logits equal `score` applied to the saved `last` vector for 10 messages with a seeded random `score`, maximum absolute difference 2.86e-06 (limit 1e-05).
+- No feature is NaN or infinite, no message needed more than 256 tokens, swap was never used, and available memory stayed above 1.9 GB.
+- `last` has norms from 115.7 to 135.0 (mean 123.8). All 1,200 `last` vectors are distinct and none of the 1,024 columns is constant.
+
+**Deviation from the stop rule on resident memory.** The text above stops the run when resident memory passes 5.2 GB. The probe read 5.4 GB right after loading and 5.57 GB at its peak. Of the 5.4 GB, 3.70 GB is anonymous memory and 1.73 GB is the memory-mapped checkpoint file, which the kernel drops when memory is short. The guard in `extract_features.py` therefore applies the 5.2 GB limit to anonymous memory (3,749 MB at the peak of the full run) and adds a floor of 400 MB for available memory. Read literally, "peak resident memory above 5.2 GB" would have allowed bfloat16. float32 was kept because it fits in RAM, which is the reason the protocol gives for the fallback. It also runs 1.6 times faster than bfloat16 and is the dtype that task 2.1 packages. The decision was made after the probe and before any feature was saved. A test (`test_a_large_file_backed_resident_size_does_not_stop_the_run`) pins the rule.
+
+**Facts for task 2.1.** The class keeps the 100,592,896-parameter vision tower of the checkpoint beside the 752,393,024-parameter language model, so it holds 852,994,112 parameters including the new `score` layer. A float32 `save_pretrained` is therefore about 3.41 GB (bfloat16 about 1.71 GB), against the 1.75 GB the plan assumed. The 20,452,864 `mtp.*` parameters are not loaded. The `causal_conv1d` and `flash-linear-attention` kernels are absent, so transformers falls back to its reference PyTorch code for the linear-attention layers. The fallback computes the same function more slowly, and the timings above include it.

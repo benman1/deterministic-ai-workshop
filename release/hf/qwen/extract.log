@@ -1,0 +1,116 @@
+# Task 1.6 log: Qwen3.5-0.8B-Base features on Hetzner, 9 December 2026
+Assembled from the saved output of each run, in the order they ran (one unsaved probe is described where it ran). Progress-bar lines are removed and nothing else is edited.
+Machine: hetzner-server, 4 Skylake cores (no bf16 extensions), 7.7 GB RAM, no swap. Script: release/hf/qwen/extract_features.py. Environment: /root/p38-scratch/.venv (torch 2.15.0+cpu, transformers 5.27.0). Weights: Qwen/Qwen3.5-0.8B-Base at revision dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68, downloaded into /root/hf-release-scratch/hf (1.7 GB in 10 s).
+disk_free_kb before=7720760 used_kb=29671556
+date 2026-12-09T22:05:30Z
+
+## Probe 1: float32, first version of the script (it printed VmRSS only)
+probe float32: pid 2610376, torch 2.15.0+cpu, transformers 5.27.0, 4 threads, x86_64, revision dc7cdfe2
+data ok: meridian_triage.jsonl sha256 42c840012a8307c2, 1200 rows; rss 239 MB, available 5552 MB, swap used 0 MB
+[transformers] [1mQwen3_5ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3.5-0.8B-Base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+probe float32: loaded in 6.5 s; rss 5151 MB, peak 5170 MB, available 1998 MB
+weights check passed: 320 language_model tensors equal the checkpoint (vectors whole, matrices first 256 rows), max abs difference 0.00e+00
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+score check passed on 10 messages: max abs difference 2.86e-06 is under 1e-05
+probe float32: first forward pass 0.677 s (warm-up), second 0.673 s
+probe float32: 10 messages in 6.61 s, 0.661 seconds per message; shapes last (10, 1024) mean (10, 1024), tokens 27 to 46, finite True; rss 5198 MB, peak 5282 MB
+estimate: 0.661 seconds per message, 50 messages 33.1 s, full run 794 s (13.2 min), float32
+
+(An intermediate float32 probe ran here with the anonymous/file-backed split added. Its output was filtered to a few lines and not kept. Those lines read: loaded in 7.0 s, rss 5434 MB (anonymous 3702, file-backed 1732); weights check passed; score check passed, 2.86e-06; 10 messages in 6.83 s, 0.683 seconds per message.)
+
+## Probe 2: float32, script with the anonymous/file-backed split (this one gives the estimate used below)
+probe float32: pid 2610749, torch 2.15.0+cpu, transformers 5.27.0, 4 threads, x86_64, revision dc7cdfe2
+data ok: meridian_triage.jsonl sha256 42c840012a8307c2, 1200 rows; rss 239 MB, available 5567 MB, swap used 0 MB
+[transformers] [1mQwen3_5ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3.5-0.8B-Base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+probe float32: loaded in 7.0 s; rss 5435 MB (anonymous 3702, file-backed 1733), peak 5435 MB, available 2036 MB
+probe float32: after gc.collect rss 5435 MB (anonymous 3702, file-backed 1733), available 2036 MB
+weights check passed: 320 language_model tensors equal the checkpoint (vectors whole, matrices first 256 rows), max abs difference 0.00e+00
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+score check passed on 10 messages: max abs difference 2.86e-06 is under 1e-05
+probe float32: first forward pass 0.640 s (warm-up), second 0.653 s
+probe float32: 10 messages in 6.89 s, 0.689 seconds per message; shapes last (10, 1024) mean (10, 1024), tokens 27 to 46, finite True; rss 5471 MB, peak 5565 MB
+estimate: 0.689 seconds per message, 50 messages 34.5 s, full run 827 s (13.8 min), float32
+
+## Probe 3: bfloat16, first attempt (stopped by the weights check; only these lines were kept)
+probe bfloat16: after gc.collect rss 569 MB (anonymous 448, file-backed 121), available 5280 MB
+RuntimeError: model.language_model.layers.0.linear_attn.norm.weight differs from the checkpoint by 0.00391
+(cause: the checkpoint stores this tensor in float32 and the bfloat16 load rounds it; the check now rounds the file's tensor to the model's dtype before comparing, with a test that failed before the change)
+
+## Probe 4: bfloat16, after the fix
+probe bfloat16: pid 2610961, torch 2.15.0+cpu, transformers 5.27.0, 4 threads, x86_64, revision dc7cdfe2
+data ok: meridian_triage.jsonl sha256 42c840012a8307c2, 1200 rows; rss 239 MB, available 5566 MB, swap used 0 MB
+probe bfloat16: loaded in 5.0 s; rss 569 MB (anonymous 447, file-backed 121), peak 569 MB, available 5285 MB
+[transformers] [1mQwen3_5ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3.5-0.8B-Base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+probe bfloat16: after gc.collect rss 569 MB (anonymous 447, file-backed 121), available 5285 MB
+weights check passed: 320 language_model tensors equal the checkpoint (vectors whole, matrices first 256 rows), max abs difference 0.00e+00
+score check skipped: it is defined for float32 only (a bfloat16 score layer rounds its output)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+probe bfloat16: first forward pass 1.194 s (warm-up), second 1.061 s
+probe bfloat16: 10 messages in 11.18 s, 1.118 seconds per message; shapes last (10, 1024) mean (10, 1024), tokens 27 to 46, finite True; rss 1552 MB, peak 1552 MB
+estimate: 1.118 seconds per message, 50 messages 55.9 s, full run 1341 s (22.4 min), bfloat16
+
+## Full run: float32, --estimate-per-message 0.689 (from probe 2)
+full float32: pid 2611086, torch 2.15.0+cpu, transformers 5.27.0, 4 threads, x86_64, revision dc7cdfe2
+data ok: meridian_triage.jsonl sha256 42c840012a8307c2, 1200 rows; rss 239 MB, available 5548 MB, swap used 0 MB
+[transformers] [1mQwen3_5ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3.5-0.8B-Base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+full float32: loaded in 5.7 s; rss 5443 MB (anonymous 3711, file-backed 1732), peak 5443 MB, available 2025 MB
+full float32: after gc.collect rss 5443 MB (anonymous 3711, file-backed 1732), available 2025 MB
+weights check passed: 320 language_model tensors equal the checkpoint (vectors whole, matrices first 256 rows), max abs difference 0.00e+00
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+score check passed on 10 messages: max abs difference 2.86e-06 is under 1e-05
+estimate: 0.689 seconds per message from the probe, 50 messages 34.4 s, full run 827 s (13.8 min); stop if the first 50 take more than 68.9 s
+extracted    50     33.4 s  last-norm  122.64  anon   3723 MB  rss   5469 MB
+extracted   100     66.2 s  last-norm  120.66  anon   3724 MB  rss   5471 MB
+extracted   150     99.6 s  last-norm  123.29  anon   3725 MB  rss   5471 MB
+extracted   200    131.6 s  last-norm  122.22  anon   3727 MB  rss   5473 MB
+extracted   250    163.1 s  last-norm  122.99  anon   3727 MB  rss   5473 MB
+extracted   300    194.6 s  last-norm  121.92  anon   3727 MB  rss   5473 MB
+extracted   350    224.3 s  last-norm  119.43  anon   3727 MB  rss   5473 MB
+extracted   400    253.0 s  last-norm  120.25  anon   3727 MB  rss   5473 MB
+extracted   450    281.1 s  last-norm  123.63  anon   3728 MB  rss   5475 MB
+extracted   500    314.3 s  last-norm  126.25  anon   3729 MB  rss   5476 MB
+extracted   550    347.1 s  last-norm  125.08  anon   3729 MB  rss   5476 MB
+extracted   600    379.2 s  last-norm  120.42  anon   3730 MB  rss   5476 MB
+extracted   650    412.2 s  last-norm  121.48  anon   3730 MB  rss   5477 MB
+extracted   700    444.1 s  last-norm  120.97  anon   3731 MB  rss   5477 MB
+extracted   750    476.1 s  last-norm  121.63  anon   3731 MB  rss   5478 MB
+extracted   800    509.3 s  last-norm  121.10  anon   3733 MB  rss   5480 MB
+extracted   850    541.5 s  last-norm  121.21  anon   3733 MB  rss   5480 MB
+extracted   900    574.2 s  last-norm  122.05  anon   3734 MB  rss   5480 MB
+extracted   950    607.7 s  last-norm  121.96  anon   3734 MB  rss   5481 MB
+extracted  1000    641.9 s  last-norm  122.87  anon   3735 MB  rss   5481 MB
+extracted  1050    675.5 s  last-norm  123.27  anon   3749 MB  rss   5495 MB
+extracted  1100    707.7 s  last-norm  125.26  anon   3749 MB  rss   5495 MB
+extracted  1150    740.5 s  last-norm  125.23  anon   3749 MB  rss   5495 MB
+extracted  1200    772.0 s  last-norm  124.39  anon   3749 MB  rss   5495 MB
+done: 1200 messages in 772.0 s (0.643 s per message); peak rss 5573 MB; wrote qwen_features.npz (9874340 bytes, sha256 803430c921bf9f9c); last (1200, 1024) mean (1200, 1024), no NaN
+exit 0
+
+## Disk
+disk_free_kb before=7720760 (22:05 UTC, before the download)
+disk_free_kb after_cleanup=7720708 (after removing /root/hf-release-scratch, which held the 1.7 GB Hub cache copy, the scripts and a copy of the features)
+difference 52 KB. Left in place: /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B-Base, 56 KB of config and tokenizer files that task 1.5 fetched.
