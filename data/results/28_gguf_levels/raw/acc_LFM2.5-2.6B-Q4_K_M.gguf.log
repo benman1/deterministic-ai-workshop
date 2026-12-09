@@ -1,0 +1,201 @@
+  1    8252 ms  correct so far 0/1  pred=PARSE_FAIL           true=baggage_claim
+  2    8039 ms  correct so far 0/2  pred=PARSE_FAIL           true=baggage_claim
+  3    7537 ms  correct so far 0/3  pred=PARSE_FAIL           true=baggage_claim
+  4   14857 ms  correct so far 0/4  pred=PARSE_FAIL           true=baggage_claim
+  5   11811 ms  correct so far 0/5  pred=PARSE_FAIL           true=baggage_claim
+  6    8388 ms  correct so far 0/6  pred=PARSE_FAIL           true=baggage_claim
+  7    8102 ms  correct so far 0/7  pred=PARSE_FAIL           true=baggage_claim
+  8    7924 ms  correct so far 0/8  pred=PARSE_FAIL           true=baggage_claim
+  9    8364 ms  correct so far 0/9  pred=PARSE_FAIL           true=baggage_claim
+ 10   16466 ms  correct so far 0/10  pred=PARSE_FAIL           true=baggage_claim
+ 11   13979 ms  correct so far 0/11  pred=PARSE_FAIL           true=baggage_claim
+ 12    7901 ms  correct so far 0/12  pred=PARSE_FAIL           true=baggage_claim
+ 13    8226 ms  correct so far 0/13  pred=PARSE_FAIL           true=baggage_claim
+ 14    6924 ms  correct so far 0/14  pred=PARSE_FAIL           true=baggage_claim
+ 15    7479 ms  correct so far 0/15  pred=PARSE_FAIL           true=baggage_claim
+ 16    7564 ms  correct so far 0/16  pred=PARSE_FAIL           true=baggage_claim
+ 17    7300 ms  correct so far 0/17  pred=PARSE_FAIL           true=baggage_claim
+ 18    7609 ms  correct so far 0/18  pred=PARSE_FAIL           true=baggage_claim
+ 19    7114 ms  correct so far 0/19  pred=PARSE_FAIL           true=baggage_claim
+ 20    7858 ms  correct so far 0/20  pred=PARSE_FAIL           true=baggage_claim
+ 21    8024 ms  correct so far 0/21  pred=PARSE_FAIL           true=baggage_claim
+ 22    7899 ms  correct so far 0/22  pred=PARSE_FAIL           true=baggage_claim
+ 23    7830 ms  correct so far 0/23  pred=PARSE_FAIL           true=baggage_claim
+ 24    7810 ms  correct so far 0/24  pred=PARSE_FAIL           true=baggage_claim
+ 25    8175 ms  correct so far 0/25  pred=PARSE_FAIL           true=baggage_claim
+ 26    8235 ms  correct so far 0/26  pred=PARSE_FAIL           true=cancellation_request
+ 27   12152 ms  correct so far 0/27  pred=PARSE_FAIL           true=cancellation_request
+ 28   10699 ms  correct so far 0/28  pred=PARSE_FAIL           true=cancellation_request
+ 29   10901 ms  correct so far 0/29  pred=PARSE_FAIL           true=cancellation_request
+ 30   18194 ms  correct so far 0/30  pred=PARSE_FAIL           true=cancellation_request
+ 31   34119 ms  correct so far 0/31  pred=PARSE_FAIL           true=cancellation_request
+ 32   12447 ms  correct so far 0/32  pred=PARSE_FAIL           true=cancellation_request
+ 33   43653 ms  correct so far 0/33  pred=PARSE_FAIL           true=cancellation_request
+ 34   29680 ms  correct so far 0/34  pred=PARSE_FAIL           true=cancellation_request
+ 35   59872 ms  correct so far 0/35  pred=PARSE_FAIL           true=cancellation_request
+ 36   68193 ms  correct so far 0/36  pred=PARSE_FAIL           true=cancellation_request
+ 37   39385 ms  correct so far 0/37  pred=PARSE_FAIL           true=cancellation_request
+ 38   60513 ms  correct so far 0/38  pred=PARSE_FAIL           true=cancellation_request
+ 39   65239 ms  correct so far 0/39  pred=PARSE_FAIL           true=cancellation_request
+ 40   32101 ms  correct so far 0/40  pred=PARSE_FAIL           true=cancellation_request
+ 41    7879 ms  correct so far 0/41  pred=PARSE_FAIL           true=cancellation_request
+ 42   12573 ms  correct so far 0/42  pred=PARSE_FAIL           true=cancellation_request
+ 43    8574 ms  correct so far 0/43  pred=PARSE_FAIL           true=cancellation_request
+ 44    7239 ms  correct so far 0/44  pred=PARSE_FAIL           true=cancellation_request
+ 45    8002 ms  correct so far 0/45  pred=PARSE_FAIL           true=cancellation_request
+ 46    7611 ms  correct so far 0/46  pred=PARSE_FAIL           true=cancellation_request
+ 47    7693 ms  correct so far 0/47  pred=PARSE_FAIL           true=cancellation_request
+ 48    7452 ms  correct so far 0/48  pred=PARSE_FAIL           true=cancellation_request
+ 49    8809 ms  correct so far 0/49  pred=PARSE_FAIL           true=cancellation_request
+ 50   13572 ms  correct so far 0/50  pred=PARSE_FAIL           true=cancellation_request
+ 51    9275 ms  correct so far 0/51  pred=PARSE_FAIL           true=out_of_scope
+ 52    7571 ms  correct so far 0/52  pred=PARSE_FAIL           true=out_of_scope
+ 53    9959 ms  correct so far 0/53  pred=PARSE_FAIL           true=out_of_scope
+ 54    7669 ms  correct so far 0/54  pred=PARSE_FAIL           true=out_of_scope
+ 55    7260 ms  correct so far 0/55  pred=PARSE_FAIL           true=out_of_scope
+ 56    7931 ms  correct so far 0/56  pred=PARSE_FAIL           true=out_of_scope
+ 57    8119 ms  correct so far 0/57  pred=PARSE_FAIL           true=out_of_scope
+ 58    7297 ms  correct so far 0/58  pred=PARSE_FAIL           true=out_of_scope
+ 59    7876 ms  correct so far 0/59  pred=PARSE_FAIL           true=out_of_scope
+ 60    8179 ms  correct so far 0/60  pred=PARSE_FAIL           true=out_of_scope
+ 61    7623 ms  correct so far 0/61  pred=PARSE_FAIL           true=out_of_scope
+ 62    7722 ms  correct so far 0/62  pred=PARSE_FAIL           true=out_of_scope
+ 63    7645 ms  correct so far 0/63  pred=PARSE_FAIL           true=out_of_scope
+ 64    7325 ms  correct so far 0/64  pred=PARSE_FAIL           true=out_of_scope
+ 65    7832 ms  correct so far 0/65  pred=PARSE_FAIL           true=out_of_scope
+ 66    7543 ms  correct so far 0/66  pred=PARSE_FAIL           true=out_of_scope
+ 67    7759 ms  correct so far 0/67  pred=PARSE_FAIL           true=out_of_scope
+ 68    7786 ms  correct so far 0/68  pred=PARSE_FAIL           true=out_of_scope
+ 69    8325 ms  correct so far 0/69  pred=PARSE_FAIL           true=out_of_scope
+ 70    9558 ms  correct so far 0/70  pred=PARSE_FAIL           true=out_of_scope
+ 71   71713 ms  correct so far 0/71  pred=PARSE_FAIL           true=out_of_scope
+ 72   66237 ms  correct so far 0/72  pred=PARSE_FAIL           true=out_of_scope
+ 73   17460 ms  correct so far 0/73  pred=PARSE_FAIL           true=out_of_scope
+ 74   26672 ms  correct so far 0/74  pred=PARSE_FAIL           true=out_of_scope
+ 75   16096 ms  correct so far 0/75  pred=PARSE_FAIL           true=out_of_scope
+ 76    7522 ms  correct so far 0/76  pred=PARSE_FAIL           true=payment_dispute
+ 77    7732 ms  correct so far 0/77  pred=PARSE_FAIL           true=payment_dispute
+ 78    7509 ms  correct so far 0/78  pred=PARSE_FAIL           true=payment_dispute
+ 79    7678 ms  correct so far 0/79  pred=PARSE_FAIL           true=payment_dispute
+ 80    8383 ms  correct so far 0/80  pred=PARSE_FAIL           true=payment_dispute
+ 81    8046 ms  correct so far 0/81  pred=PARSE_FAIL           true=payment_dispute
+ 82    8707 ms  correct so far 0/82  pred=PARSE_FAIL           true=payment_dispute
+ 83   15934 ms  correct so far 0/83  pred=PARSE_FAIL           true=payment_dispute
+ 84    7228 ms  correct so far 0/84  pred=PARSE_FAIL           true=payment_dispute
+ 85   13281 ms  correct so far 0/85  pred=PARSE_FAIL           true=payment_dispute
+ 86   38291 ms  correct so far 0/86  pred=PARSE_FAIL           true=payment_dispute
+ 87   46586 ms  correct so far 0/87  pred=PARSE_FAIL           true=payment_dispute
+ 88   48675 ms  correct so far 0/88  pred=PARSE_FAIL           true=payment_dispute
+ 89   34498 ms  correct so far 0/89  pred=PARSE_FAIL           true=payment_dispute
+ 90   30488 ms  correct so far 0/90  pred=PARSE_FAIL           true=payment_dispute
+ 91   30004 ms  correct so far 0/91  pred=PARSE_FAIL           true=payment_dispute
+ 92   16041 ms  correct so far 0/92  pred=PARSE_FAIL           true=payment_dispute
+ 93    9079 ms  correct so far 0/93  pred=PARSE_FAIL           true=payment_dispute
+ 94    7915 ms  correct so far 0/94  pred=PARSE_FAIL           true=payment_dispute
+ 95    7774 ms  correct so far 0/95  pred=PARSE_FAIL           true=payment_dispute
+ 96    8408 ms  correct so far 0/96  pred=PARSE_FAIL           true=payment_dispute
+ 97    7814 ms  correct so far 0/97  pred=PARSE_FAIL           true=payment_dispute
+ 98    8057 ms  correct so far 0/98  pred=PARSE_FAIL           true=payment_dispute
+ 99    8312 ms  correct so far 0/99  pred=PARSE_FAIL           true=payment_dispute
+100    8058 ms  correct so far 0/100  pred=PARSE_FAIL           true=payment_dispute
+101    8048 ms  correct so far 0/101  pred=PARSE_FAIL           true=rebooking_request
+102    8355 ms  correct so far 0/102  pred=PARSE_FAIL           true=rebooking_request
+103    7979 ms  correct so far 0/103  pred=PARSE_FAIL           true=rebooking_request
+104    7579 ms  correct so far 0/104  pred=PARSE_FAIL           true=rebooking_request
+105    8769 ms  correct so far 0/105  pred=PARSE_FAIL           true=rebooking_request
+106    8392 ms  correct so far 0/106  pred=PARSE_FAIL           true=rebooking_request
+107    8744 ms  correct so far 0/107  pred=PARSE_FAIL           true=rebooking_request
+108    8640 ms  correct so far 0/108  pred=PARSE_FAIL           true=rebooking_request
+109    8459 ms  correct so far 0/109  pred=PARSE_FAIL           true=rebooking_request
+110    8008 ms  correct so far 0/110  pred=PARSE_FAIL           true=rebooking_request
+111    7822 ms  correct so far 0/111  pred=PARSE_FAIL           true=rebooking_request
+112    8090 ms  correct so far 0/112  pred=PARSE_FAIL           true=rebooking_request
+113   14746 ms  correct so far 0/113  pred=PARSE_FAIL           true=rebooking_request
+114    7812 ms  correct so far 0/114  pred=PARSE_FAIL           true=rebooking_request
+115   39829 ms  correct so far 0/115  pred=PARSE_FAIL           true=rebooking_request
+116   14528 ms  correct so far 0/116  pred=PARSE_FAIL           true=rebooking_request
+117   22173 ms  correct so far 0/117  pred=PARSE_FAIL           true=rebooking_request
+118    7949 ms  correct so far 0/118  pred=PARSE_FAIL           true=rebooking_request
+119    7500 ms  correct so far 0/119  pred=PARSE_FAIL           true=rebooking_request
+120    8906 ms  correct so far 0/120  pred=PARSE_FAIL           true=rebooking_request
+121    8335 ms  correct so far 0/121  pred=PARSE_FAIL           true=rebooking_request
+122   48243 ms  correct so far 0/122  pred=PARSE_FAIL           true=rebooking_request
+123   46764 ms  correct so far 0/123  pred=PARSE_FAIL           true=rebooking_request
+124   48679 ms  correct so far 0/124  pred=PARSE_FAIL           true=rebooking_request
+125   77306 ms  correct so far 0/125  pred=PARSE_FAIL           true=rebooking_request
+126   84362 ms  correct so far 0/126  pred=PARSE_FAIL           true=refund_claim
+127   41469 ms  correct so far 0/127  pred=PARSE_FAIL           true=refund_claim
+128   56927 ms  correct so far 0/128  pred=PARSE_FAIL           true=refund_claim
+129   54568 ms  correct so far 0/129  pred=PARSE_FAIL           true=refund_claim
+130   94296 ms  correct so far 0/130  pred=PARSE_FAIL           true=refund_claim
+131   43817 ms  correct so far 0/131  pred=PARSE_FAIL           true=refund_claim
+132   42660 ms  correct so far 0/132  pred=PARSE_FAIL           true=refund_claim
+133   34753 ms  correct so far 0/133  pred=PARSE_FAIL           true=refund_claim
+134   29843 ms  correct so far 0/134  pred=PARSE_FAIL           true=refund_claim
+135   31170 ms  correct so far 0/135  pred=PARSE_FAIL           true=refund_claim
+136   12570 ms  correct so far 0/136  pred=PARSE_FAIL           true=refund_claim
+137    9078 ms  correct so far 0/137  pred=PARSE_FAIL           true=refund_claim
+138    7868 ms  correct so far 0/138  pred=PARSE_FAIL           true=refund_claim
+139    7873 ms  correct so far 0/139  pred=PARSE_FAIL           true=refund_claim
+140    7723 ms  correct so far 0/140  pred=PARSE_FAIL           true=refund_claim
+141    8060 ms  correct so far 0/141  pred=PARSE_FAIL           true=refund_claim
+142    7934 ms  correct so far 0/142  pred=PARSE_FAIL           true=refund_claim
+143    8034 ms  correct so far 0/143  pred=PARSE_FAIL           true=refund_claim
+144    7416 ms  correct so far 0/144  pred=PARSE_FAIL           true=refund_claim
+145    7659 ms  correct so far 0/145  pred=PARSE_FAIL           true=refund_claim
+146    7511 ms  correct so far 0/146  pred=PARSE_FAIL           true=refund_claim
+147    8022 ms  correct so far 0/147  pred=PARSE_FAIL           true=refund_claim
+148    8034 ms  correct so far 0/148  pred=PARSE_FAIL           true=refund_claim
+149    7440 ms  correct so far 0/149  pred=PARSE_FAIL           true=refund_claim
+150    7646 ms  correct so far 0/150  pred=PARSE_FAIL           true=refund_claim
+151    7971 ms  correct so far 0/151  pred=PARSE_FAIL           true=service_complaint
+152    7675 ms  correct so far 0/152  pred=PARSE_FAIL           true=service_complaint
+153    7606 ms  correct so far 0/153  pred=PARSE_FAIL           true=service_complaint
+154    7340 ms  correct so far 0/154  pred=PARSE_FAIL           true=service_complaint
+155    7652 ms  correct so far 0/155  pred=PARSE_FAIL           true=service_complaint
+156    7473 ms  correct so far 0/156  pred=PARSE_FAIL           true=service_complaint
+157    7582 ms  correct so far 0/157  pred=PARSE_FAIL           true=service_complaint
+158    8111 ms  correct so far 0/158  pred=PARSE_FAIL           true=service_complaint
+159    7561 ms  correct so far 0/159  pred=PARSE_FAIL           true=service_complaint
+160    7809 ms  correct so far 0/160  pred=PARSE_FAIL           true=service_complaint
+161    7765 ms  correct so far 0/161  pred=PARSE_FAIL           true=service_complaint
+162   10202 ms  correct so far 0/162  pred=PARSE_FAIL           true=service_complaint
+163   10386 ms  correct so far 0/163  pred=PARSE_FAIL           true=service_complaint
+164    7291 ms  correct so far 0/164  pred=PARSE_FAIL           true=service_complaint
+165    8510 ms  correct so far 0/165  pred=PARSE_FAIL           true=service_complaint
+166    8218 ms  correct so far 0/166  pred=PARSE_FAIL           true=service_complaint
+167    7517 ms  correct so far 0/167  pred=PARSE_FAIL           true=service_complaint
+168    8253 ms  correct so far 0/168  pred=PARSE_FAIL           true=service_complaint
+169   12877 ms  correct so far 0/169  pred=PARSE_FAIL           true=service_complaint
+170    9387 ms  correct so far 0/170  pred=PARSE_FAIL           true=service_complaint
+171   21351 ms  correct so far 0/171  pred=PARSE_FAIL           true=service_complaint
+172   27949 ms  correct so far 0/172  pred=PARSE_FAIL           true=service_complaint
+173   14430 ms  correct so far 0/173  pred=PARSE_FAIL           true=service_complaint
+174   36730 ms  correct so far 0/174  pred=PARSE_FAIL           true=service_complaint
+175    7952 ms  correct so far 0/175  pred=PARSE_FAIL           true=service_complaint
+176    8261 ms  correct so far 0/176  pred=PARSE_FAIL           true=visa_entry_question
+177    7724 ms  correct so far 0/177  pred=PARSE_FAIL           true=visa_entry_question
+178    8235 ms  correct so far 0/178  pred=PARSE_FAIL           true=visa_entry_question
+179   12795 ms  correct so far 0/179  pred=PARSE_FAIL           true=visa_entry_question
+180   10358 ms  correct so far 0/180  pred=PARSE_FAIL           true=visa_entry_question
+181   11608 ms  correct so far 0/181  pred=PARSE_FAIL           true=visa_entry_question
+182   11452 ms  correct so far 0/182  pred=PARSE_FAIL           true=visa_entry_question
+183   16127 ms  correct so far 0/183  pred=PARSE_FAIL           true=visa_entry_question
+184    7284 ms  correct so far 0/184  pred=PARSE_FAIL           true=visa_entry_question
+185    8329 ms  correct so far 0/185  pred=PARSE_FAIL           true=visa_entry_question
+186   11996 ms  correct so far 0/186  pred=PARSE_FAIL           true=visa_entry_question
+187    7912 ms  correct so far 0/187  pred=PARSE_FAIL           true=visa_entry_question
+188    7841 ms  correct so far 0/188  pred=PARSE_FAIL           true=visa_entry_question
+189    7477 ms  correct so far 0/189  pred=PARSE_FAIL           true=visa_entry_question
+190    8078 ms  correct so far 0/190  pred=PARSE_FAIL           true=visa_entry_question
+191    7810 ms  correct so far 0/191  pred=PARSE_FAIL           true=visa_entry_question
+192    8349 ms  correct so far 0/192  pred=PARSE_FAIL           true=visa_entry_question
+193    8108 ms  correct so far 0/193  pred=PARSE_FAIL           true=visa_entry_question
+194    7355 ms  correct so far 0/194  pred=PARSE_FAIL           true=visa_entry_question
+195    8001 ms  correct so far 0/195  pred=PARSE_FAIL           true=visa_entry_question
+196   11595 ms  correct so far 0/196  pred=PARSE_FAIL           true=visa_entry_question
+197   51454 ms  correct so far 0/197  pred=PARSE_FAIL           true=visa_entry_question
+198   21465 ms  correct so far 0/198  pred=PARSE_FAIL           true=visa_entry_question
+199    9056 ms  correct so far 0/199  pred=PARSE_FAIL           true=visa_entry_question
+200    8435 ms  correct so far 0/200  pred=PARSE_FAIL           true=visa_entry_question
+{"model": "LFM2.5-2.6B-Q4_K_M.gguf", "threads": "4", "n": 200, "correct": 0, "acc": 0.0, "median_ms": 8243.467450141907, "p95_ms": 54567.646980285645, "prompt_tokens_median": 243.0, "parse_failures": 200}

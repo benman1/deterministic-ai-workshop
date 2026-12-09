@@ -1,0 +1,16 @@
+=== Qwen3-1.7B-f16.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen3 1.7B F16                 |   3.78 GiB |     2.03 B | CPU        |       4 |           pp128 |         48.50 ± 1.52 |
+| qwen3 1.7B F16                 |   3.78 GiB |     2.03 B | CPU        |       4 |            tg64 |          9.34 ± 0.59 |
+ 20    7824 ms  correct so far 19/20  pred=baggage_claim        true=baggage_claim
+ 40    7575 ms  correct so far 37/40  pred=cancellation_request true=cancellation_request
+ 60    7325 ms  correct so far 50/60  pred=baggage_claim        true=out_of_scope
+ 80    7788 ms  correct so far 70/80  pred=payment_dispute      true=payment_dispute
+100    7722 ms  correct so far 90/100  pred=payment_dispute      true=payment_dispute
+120    7477 ms  correct so far 101/120  pred=rebooking_request    true=rebooking_request
+140    7448 ms  correct so far 113/140  pred=payment_dispute      true=refund_claim
+160    7681 ms  correct so far 130/160  pred=service_complaint    true=service_complaint
+180    7415 ms  correct so far 141/180  pred=out_of_scope         true=visa_entry_question
+200    7493 ms  correct so far 156/200  pred=visa_entry_question  true=visa_entry_question
+ALLDONE

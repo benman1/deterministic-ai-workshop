@@ -1,0 +1,201 @@
+  1    4166 ms  correct so far 1/1  pred=baggage_claim        true=baggage_claim
+  2    4587 ms  correct so far 2/2  pred=baggage_claim        true=baggage_claim
+  3    4580 ms  correct so far 3/3  pred=baggage_claim        true=baggage_claim
+  4    3888 ms  correct so far 4/4  pred=baggage_claim        true=baggage_claim
+  5    4436 ms  correct so far 5/5  pred=baggage_claim        true=baggage_claim
+  6    4137 ms  correct so far 6/6  pred=baggage_claim        true=baggage_claim
+  7    4258 ms  correct so far 6/7  pred=PARSE_FAIL           true=baggage_claim
+  8    4032 ms  correct so far 7/8  pred=baggage_claim        true=baggage_claim
+  9    3769 ms  correct so far 8/9  pred=baggage_claim        true=baggage_claim
+ 10    4200 ms  correct so far 8/10  pred=PARSE_FAIL           true=baggage_claim
+ 11    4006 ms  correct so far 9/11  pred=baggage_claim        true=baggage_claim
+ 12    4009 ms  correct so far 10/12  pred=baggage_claim        true=baggage_claim
+ 13    4094 ms  correct so far 11/13  pred=baggage_claim        true=baggage_claim
+ 14    3867 ms  correct so far 12/14  pred=baggage_claim        true=baggage_claim
+ 15    4203 ms  correct so far 13/15  pred=baggage_claim        true=baggage_claim
+ 16    4277 ms  correct so far 14/16  pred=baggage_claim        true=baggage_claim
+ 17    4817 ms  correct so far 15/17  pred=baggage_claim        true=baggage_claim
+ 18    5333 ms  correct so far 16/18  pred=baggage_claim        true=baggage_claim
+ 19    5167 ms  correct so far 17/19  pred=baggage_claim        true=baggage_claim
+ 20    4422 ms  correct so far 18/20  pred=baggage_claim        true=baggage_claim
+ 21    4434 ms  correct so far 19/21  pred=baggage_claim        true=baggage_claim
+ 22    4649 ms  correct so far 20/22  pred=baggage_claim        true=baggage_claim
+ 23    4790 ms  correct so far 21/23  pred=baggage_claim        true=baggage_claim
+ 24    5551 ms  correct so far 22/24  pred=baggage_claim        true=baggage_claim
+ 25    5077 ms  correct so far 23/25  pred=baggage_claim        true=baggage_claim
+ 26    4085 ms  correct so far 24/26  pred=cancellation_request true=cancellation_request
+ 27    4194 ms  correct so far 25/27  pred=cancellation_request true=cancellation_request
+ 28    5100 ms  correct so far 25/28  pred=PARSE_FAIL           true=cancellation_request
+ 29    3990 ms  correct so far 26/29  pred=cancellation_request true=cancellation_request
+ 30    4739 ms  correct so far 27/30  pred=cancellation_request true=cancellation_request
+ 31    4341 ms  correct so far 27/31  pred=PARSE_FAIL           true=cancellation_request
+ 32    5477 ms  correct so far 28/32  pred=cancellation_request true=cancellation_request
+ 33    4142 ms  correct so far 29/33  pred=cancellation_request true=cancellation_request
+ 34    6680 ms  correct so far 30/34  pred=cancellation_request true=cancellation_request
+ 35    4343 ms  correct so far 31/35  pred=cancellation_request true=cancellation_request
+ 36    4053 ms  correct so far 32/36  pred=cancellation_request true=cancellation_request
+ 37   17492 ms  correct so far 33/37  pred=cancellation_request true=cancellation_request
+ 38   18766 ms  correct so far 34/38  pred=cancellation_request true=cancellation_request
+ 39    4850 ms  correct so far 35/39  pred=cancellation_request true=cancellation_request
+ 40    3995 ms  correct so far 36/40  pred=cancellation_request true=cancellation_request
+ 41    8464 ms  correct so far 37/41  pred=cancellation_request true=cancellation_request
+ 42    5088 ms  correct so far 38/42  pred=cancellation_request true=cancellation_request
+ 43    4130 ms  correct so far 39/43  pred=cancellation_request true=cancellation_request
+ 44    4105 ms  correct so far 39/44  pred=PARSE_FAIL           true=cancellation_request
+ 45    4374 ms  correct so far 40/45  pred=cancellation_request true=cancellation_request
+ 46    3996 ms  correct so far 40/46  pred=rebooking_request    true=cancellation_request
+ 47    4381 ms  correct so far 40/47  pred=PARSE_FAIL           true=cancellation_request
+ 48    4011 ms  correct so far 40/48  pred=rebooking_request    true=cancellation_request
+ 49    3947 ms  correct so far 40/49  pred=rebooking_request    true=cancellation_request
+ 50    4437 ms  correct so far 40/50  pred=rebooking_request    true=cancellation_request
+ 51    4098 ms  correct so far 40/51  pred=baggage_claim        true=out_of_scope
+ 52    4187 ms  correct so far 40/52  pred=baggage_claim        true=out_of_scope
+ 53    4183 ms  correct so far 40/53  pred=payment_dispute      true=out_of_scope
+ 54    5699 ms  correct so far 40/54  pred=rebooking_request    true=out_of_scope
+ 55    6319 ms  correct so far 40/55  pred=baggage_claim        true=out_of_scope
+ 56    3860 ms  correct so far 40/56  pred=baggage_claim        true=out_of_scope
+ 57    5868 ms  correct so far 40/57  pred=baggage_claim        true=out_of_scope
+ 58   10415 ms  correct so far 40/58  pred=baggage_claim        true=out_of_scope
+ 59    5821 ms  correct so far 40/59  pred=baggage_claim        true=out_of_scope
+ 60    3891 ms  correct so far 40/60  pred=baggage_claim        true=out_of_scope
+ 61    4134 ms  correct so far 40/61  pred=PARSE_FAIL           true=out_of_scope
+ 62    3895 ms  correct so far 40/62  pred=PARSE_FAIL           true=out_of_scope
+ 63    3660 ms  correct so far 40/63  pred=PARSE_FAIL           true=out_of_scope
+ 64    3849 ms  correct so far 40/64  pred=PARSE_FAIL           true=out_of_scope
+ 65    3909 ms  correct so far 40/65  pred=baggage_claim        true=out_of_scope
+ 66    3960 ms  correct so far 40/66  pred=baggage_claim        true=out_of_scope
+ 67    3804 ms  correct so far 40/67  pred=baggage_claim        true=out_of_scope
+ 68    3900 ms  correct so far 40/68  pred=baggage_claim        true=out_of_scope
+ 69    3784 ms  correct so far 40/69  pred=payment_dispute      true=out_of_scope
+ 70    4022 ms  correct so far 40/70  pred=baggage_claim        true=out_of_scope
+ 71    3983 ms  correct so far 40/71  pred=rebooking_request    true=out_of_scope
+ 72    4191 ms  correct so far 40/72  pred=baggage_claim        true=out_of_scope
+ 73    3764 ms  correct so far 40/73  pred=rebooking_request    true=out_of_scope
+ 74    3674 ms  correct so far 40/74  pred=service_complaint    true=out_of_scope
+ 75    4244 ms  correct so far 40/75  pred=service_complaint    true=out_of_scope
+ 76    4837 ms  correct so far 41/76  pred=payment_dispute      true=payment_dispute
+ 77    4408 ms  correct so far 42/77  pred=payment_dispute      true=payment_dispute
+ 78    3980 ms  correct so far 43/78  pred=payment_dispute      true=payment_dispute
+ 79    4112 ms  correct so far 44/79  pred=payment_dispute      true=payment_dispute
+ 80    4251 ms  correct so far 45/80  pred=payment_dispute      true=payment_dispute
+ 81    6498 ms  correct so far 46/81  pred=payment_dispute      true=payment_dispute
+ 82    7540 ms  correct so far 47/82  pred=payment_dispute      true=payment_dispute
+ 83    6212 ms  correct so far 48/83  pred=payment_dispute      true=payment_dispute
+ 84    7964 ms  correct so far 49/84  pred=payment_dispute      true=payment_dispute
+ 85    3946 ms  correct so far 50/85  pred=payment_dispute      true=payment_dispute
+ 86    3909 ms  correct so far 50/86  pred=PARSE_FAIL           true=payment_dispute
+ 87    3958 ms  correct so far 51/87  pred=payment_dispute      true=payment_dispute
+ 88    4353 ms  correct so far 52/88  pred=payment_dispute      true=payment_dispute
+ 89    2952 ms  correct so far 53/89  pred=payment_dispute      true=payment_dispute
+ 90    4429 ms  correct so far 54/90  pred=payment_dispute      true=payment_dispute
+ 91    3990 ms  correct so far 54/91  pred=baggage_claim        true=payment_dispute
+ 92    4099 ms  correct so far 54/92  pred=refund_claim         true=payment_dispute
+ 93    4142 ms  correct so far 55/93  pred=payment_dispute      true=payment_dispute
+ 94    3931 ms  correct so far 56/94  pred=payment_dispute      true=payment_dispute
+ 95    4703 ms  correct so far 57/95  pred=payment_dispute      true=payment_dispute
+ 96    3871 ms  correct so far 57/96  pred=baggage_claim        true=payment_dispute
+ 97    3927 ms  correct so far 58/97  pred=payment_dispute      true=payment_dispute
+ 98    3694 ms  correct so far 58/98  pred=baggage_claim        true=payment_dispute
+ 99    3731 ms  correct so far 59/99  pred=payment_dispute      true=payment_dispute
+100    4015 ms  correct so far 59/100  pred=baggage_claim        true=payment_dispute
+101    4059 ms  correct so far 59/101  pred=baggage_claim        true=rebooking_request
+102    4113 ms  correct so far 59/102  pred=baggage_claim        true=rebooking_request
+103    4122 ms  correct so far 59/103  pred=baggage_claim        true=rebooking_request
+104    3862 ms  correct so far 59/104  pred=baggage_claim        true=rebooking_request
+105    4065 ms  correct so far 59/105  pred=baggage_claim        true=rebooking_request
+106    4264 ms  correct so far 59/106  pred=baggage_claim        true=rebooking_request
+107    4112 ms  correct so far 60/107  pred=rebooking_request    true=rebooking_request
+108    4108 ms  correct so far 60/108  pred=baggage_claim        true=rebooking_request
+109    3937 ms  correct so far 60/109  pred=baggage_claim        true=rebooking_request
+110    8213 ms  correct so far 61/110  pred=rebooking_request    true=rebooking_request
+111   11495 ms  correct so far 62/111  pred=rebooking_request    true=rebooking_request
+112   14313 ms  correct so far 63/112  pred=rebooking_request    true=rebooking_request
+113   18752 ms  correct so far 63/113  pred=cancellation_request true=rebooking_request
+114    7820 ms  correct so far 63/114  pred=baggage_claim        true=rebooking_request
+115    4291 ms  correct so far 64/115  pred=rebooking_request    true=rebooking_request
+116    4192 ms  correct so far 65/116  pred=rebooking_request    true=rebooking_request
+117    3810 ms  correct so far 66/117  pred=rebooking_request    true=rebooking_request
+118    3963 ms  correct so far 66/118  pred=baggage_claim        true=rebooking_request
+119    7055 ms  correct so far 66/119  pred=baggage_claim        true=rebooking_request
+120    4144 ms  correct so far 67/120  pred=rebooking_request    true=rebooking_request
+121    3892 ms  correct so far 67/121  pred=baggage_claim        true=rebooking_request
+122    5977 ms  correct so far 68/122  pred=rebooking_request    true=rebooking_request
+123    4139 ms  correct so far 69/123  pred=rebooking_request    true=rebooking_request
+124    3781 ms  correct so far 69/124  pred=baggage_claim        true=rebooking_request
+125    4295 ms  correct so far 70/125  pred=rebooking_request    true=rebooking_request
+126    3873 ms  correct so far 70/126  pred=cancellation_request true=refund_claim
+127    3896 ms  correct so far 70/127  pred=cancellation_request true=refund_claim
+128    4013 ms  correct so far 70/128  pred=payment_dispute      true=refund_claim
+129    3779 ms  correct so far 70/129  pred=cancellation_request true=refund_claim
+130    3972 ms  correct so far 70/130  pred=cancellation_request true=refund_claim
+131    4209 ms  correct so far 70/131  pred=PARSE_FAIL           true=refund_claim
+132    4157 ms  correct so far 71/132  pred=refund_claim         true=refund_claim
+133    4081 ms  correct so far 71/133  pred=payment_dispute      true=refund_claim
+134    3924 ms  correct so far 72/134  pred=refund_claim         true=refund_claim
+135    4158 ms  correct so far 72/135  pred=baggage_claim        true=refund_claim
+136    4316 ms  correct so far 72/136  pred=cancellation_request true=refund_claim
+137    3953 ms  correct so far 72/137  pred=cancellation_request true=refund_claim
+138    4092 ms  correct so far 72/138  pred=cancellation_request true=refund_claim
+139    4089 ms  correct so far 72/139  pred=cancellation_request true=refund_claim
+140    4265 ms  correct so far 72/140  pred=cancellation_request true=refund_claim
+141    9037 ms  correct so far 72/141  pred=rebooking_request    true=refund_claim
+142   13567 ms  correct so far 72/142  pred=rebooking_request    true=refund_claim
+143   31375 ms  correct so far 73/143  pred=refund_claim         true=refund_claim
+144   20874 ms  correct so far 73/144  pred=rebooking_request    true=refund_claim
+145    5478 ms  correct so far 74/145  pred=refund_claim         true=refund_claim
+146    5429 ms  correct so far 74/146  pred=baggage_claim        true=refund_claim
+147    4595 ms  correct so far 75/147  pred=refund_claim         true=refund_claim
+148    7700 ms  correct so far 75/148  pred=payment_dispute      true=refund_claim
+149    5972 ms  correct so far 75/149  pred=payment_dispute      true=refund_claim
+150    9487 ms  correct so far 76/150  pred=refund_claim         true=refund_claim
+151    7049 ms  correct so far 76/151  pred=baggage_claim        true=service_complaint
+152    7848 ms  correct so far 76/152  pred=PARSE_FAIL           true=service_complaint
+153    8571 ms  correct so far 77/153  pred=service_complaint    true=service_complaint
+154    6090 ms  correct so far 77/154  pred=baggage_claim        true=service_complaint
+155    6996 ms  correct so far 78/155  pred=service_complaint    true=service_complaint
+156   16960 ms  correct so far 78/156  pred=baggage_claim        true=service_complaint
+157   17461 ms  correct so far 79/157  pred=service_complaint    true=service_complaint
+158    9809 ms  correct so far 80/158  pred=service_complaint    true=service_complaint
+159    3945 ms  correct so far 80/159  pred=baggage_claim        true=service_complaint
+160    9218 ms  correct so far 81/160  pred=service_complaint    true=service_complaint
+161   19755 ms  correct so far 82/161  pred=service_complaint    true=service_complaint
+162   19093 ms  correct so far 82/162  pred=baggage_claim        true=service_complaint
+163   20489 ms  correct so far 83/163  pred=service_complaint    true=service_complaint
+164   27323 ms  correct so far 83/164  pred=baggage_claim        true=service_complaint
+165   22750 ms  correct so far 84/165  pred=service_complaint    true=service_complaint
+166   22210 ms  correct so far 84/166  pred=baggage_claim        true=service_complaint
+167   19675 ms  correct so far 84/167  pred=baggage_claim        true=service_complaint
+168   15622 ms  correct so far 84/168  pred=baggage_claim        true=service_complaint
+169   15882 ms  correct so far 84/169  pred=baggage_claim        true=service_complaint
+170   13437 ms  correct so far 84/170  pred=baggage_claim        true=service_complaint
+171   14634 ms  correct so far 84/171  pred=baggage_claim        true=service_complaint
+172   11452 ms  correct so far 84/172  pred=baggage_claim        true=service_complaint
+173   12910 ms  correct so far 84/173  pred=baggage_claim        true=service_complaint
+174    8419 ms  correct so far 85/174  pred=service_complaint    true=service_complaint
+175    4296 ms  correct so far 85/175  pred=rebooking_request    true=service_complaint
+176    5511 ms  correct so far 85/176  pred=baggage_claim        true=visa_entry_question
+177    4490 ms  correct so far 85/177  pred=baggage_claim        true=visa_entry_question
+178    3871 ms  correct so far 85/178  pred=baggage_claim        true=visa_entry_question
+179    4345 ms  correct so far 85/179  pred=PARSE_FAIL           true=visa_entry_question
+180    4209 ms  correct so far 85/180  pred=baggage_claim        true=visa_entry_question
+181    4015 ms  correct so far 85/181  pred=baggage_claim        true=visa_entry_question
+182    4394 ms  correct so far 85/182  pred=baggage_claim        true=visa_entry_question
+183    4340 ms  correct so far 85/183  pred=service_complaint    true=visa_entry_question
+184    4293 ms  correct so far 85/184  pred=baggage_claim        true=visa_entry_question
+185    4486 ms  correct so far 85/185  pred=baggage_claim        true=visa_entry_question
+186    4203 ms  correct so far 85/186  pred=baggage_claim        true=visa_entry_question
+187    4313 ms  correct so far 85/187  pred=baggage_claim        true=visa_entry_question
+188    4445 ms  correct so far 85/188  pred=cancellation_request true=visa_entry_question
+189    7787 ms  correct so far 85/189  pred=baggage_claim        true=visa_entry_question
+190    5316 ms  correct so far 85/190  pred=cancellation_request true=visa_entry_question
+191    4486 ms  correct so far 85/191  pred=baggage_claim        true=visa_entry_question
+192    7874 ms  correct so far 85/192  pred=PARSE_FAIL           true=visa_entry_question
+193    4857 ms  correct so far 85/193  pred=service_complaint    true=visa_entry_question
+194    7794 ms  correct so far 85/194  pred=baggage_claim        true=visa_entry_question
+195   19363 ms  correct so far 85/195  pred=baggage_claim        true=visa_entry_question
+196   18976 ms  correct so far 85/196  pred=cancellation_request true=visa_entry_question
+197    4552 ms  correct so far 85/197  pred=refund_claim         true=visa_entry_question
+198    4414 ms  correct so far 85/198  pred=PARSE_FAIL           true=visa_entry_question
+199    4721 ms  correct so far 85/199  pred=PARSE_FAIL           true=visa_entry_question
+200    4715 ms  correct so far 85/200  pred=PARSE_FAIL           true=visa_entry_question
+{"model": "LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf", "threads": "4", "n": 200, "correct": 85, "acc": 0.425, "median_ms": 4314.515829086304, "p95_ms": 18975.55446624756, "prompt_tokens_median": 246.0, "parse_failures": 18}

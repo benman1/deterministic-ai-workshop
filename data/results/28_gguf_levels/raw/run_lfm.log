@@ -1,0 +1,71 @@
+=== LFM2.5-1.2B-Instruct-Q4_K_M.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| lfm2 1.2B Q4_K - Medium        | 694.76 MiB |     1.17 B | CPU        |       4 |           pp128 |         58.51 ± 0.58 |
+| lfm2 1.2B Q4_K - Medium        | 694.76 MiB |     1.17 B | CPU        |       4 |            tg64 |          1.92 ± 0.40 |
+ 20    2667 ms  correct so far 20/20  pred=baggage_claim        true=baggage_claim
+ 40    2523 ms  correct so far 40/40  pred=cancellation_request true=cancellation_request
+ 60    2429 ms  correct so far 45/60  pred=baggage_claim        true=out_of_scope
+ 80    6025 ms  correct so far 50/80  pred=payment_dispute      true=payment_dispute
+100    2586 ms  correct so far 65/100  pred=baggage_claim        true=payment_dispute
+120    2562 ms  correct so far 65/120  pred=baggage_claim        true=rebooking_request
+140    2605 ms  correct so far 69/140  pred=payment_dispute      true=refund_claim
+160    2723 ms  correct so far 74/160  pred=baggage_claim        true=service_complaint
+180    2562 ms  correct so far 74/180  pred=baggage_claim        true=visa_entry_question
+200    2553 ms  correct so far 74/200  pred=baggage_claim        true=visa_entry_question
+=== LFM2.5-350M-Q8_0.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| lfm2 350M Q8_0                 | 359.37 MiB |   354.48 M | CPU        |       4 |           pp128 |       201.58 ± 42.13 |
+| lfm2 350M Q8_0                 | 359.37 MiB |   354.48 M | CPU        |       4 |            tg64 |         56.37 ± 0.58 |
+ 20    2232 ms  correct so far 0/20  pred=service_complaint    true=baggage_claim
+ 40    5003 ms  correct so far 5/40  pred=cancellation_request true=cancellation_request
+ 60    3001 ms  correct so far 6/60  pred=service_complaint    true=out_of_scope
+ 80    1539 ms  correct so far 7/80  pred=visa_entry_question  true=payment_dispute
+100    1364 ms  correct so far 12/100  pred=service_complaint    true=payment_dispute
+120    1310 ms  correct so far 12/120  pred=service_complaint    true=rebooking_request
+140    1953 ms  correct so far 13/140  pred=service_complaint    true=refund_claim
+160    1379 ms  correct so far 21/160  pred=service_complaint    true=service_complaint
+180    6184 ms  correct so far 37/180  pred=visa_entry_question  true=visa_entry_question
+200    5850 ms  correct so far 56/200  pred=visa_entry_question  true=visa_entry_question
+=== LFM2.5-1.2B-Instruct-Q8_0.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| lfm2 1.2B Q8_0                 |   1.16 GiB |     1.17 B | CPU        |       4 |           pp128 |         39.09 ± 1.34 |
+| lfm2 1.2B Q8_0                 |   1.16 GiB |     1.17 B | CPU        |       4 |            tg64 |          8.84 ± 8.99 |
+ 20    9972 ms  correct so far 20/20  pred=baggage_claim        true=baggage_claim
+ 40    4661 ms  correct so far 40/40  pred=cancellation_request true=cancellation_request
+ 60    4517 ms  correct so far 46/60  pred=baggage_claim        true=out_of_scope
+ 80    4642 ms  correct so far 50/80  pred=payment_dispute      true=payment_dispute
+100    5320 ms  correct so far 58/100  pred=baggage_claim        true=payment_dispute
+120    5073 ms  correct so far 58/120  pred=baggage_claim        true=rebooking_request
+140    5006 ms  correct so far 64/140  pred=refund_claim         true=refund_claim
+160    4880 ms  correct so far 68/160  pred=baggage_claim        true=service_complaint
+180    7020 ms  correct so far 68/180  pred=baggage_claim        true=visa_entry_question
+200    4669 ms  correct so far 68/200  pred=baggage_claim        true=visa_entry_question
+=== LFM2.5-2.6B-Q4_K_M.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| lfm2 2.6B Q4_K - Medium        |   1.55 GiB |     2.70 B | CPU        |       4 |           pp128 |         47.76 ± 2.19 |
+| lfm2 2.6B Q4_K - Medium        |   1.55 GiB |     2.70 B | CPU        |       4 |            tg64 |         11.29 ± 2.00 |
+=== LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| lfm2 1.2B Q4_0                 | 661.25 MiB |     1.17 B | CPU        |       4 |           pp128 |         90.96 ± 2.87 |
+| lfm2 1.2B Q4_0                 | 661.25 MiB |     1.17 B | CPU        |       4 |            tg64 |         26.75 ± 1.75 |
+=== LFM2.5-350M-Q4_K_M.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| lfm2 350M Q4_K - Medium        | 216.41 MiB |   354.48 M | CPU        |       4 |           pp128 |       290.11 ± 85.33 |
+| lfm2 350M Q4_K - Medium        | 216.41 MiB |   354.48 M | CPU        |       4 |            tg64 |         79.13 ± 2.29 |
+ 20     875 ms  correct so far 0/20  pred=service_complaint    true=baggage_claim
+ 40     775 ms  correct so far 5/40  pred=payment_dispute      true=cancellation_request
+ 60     827 ms  correct so far 7/60  pred=payment_dispute      true=out_of_scope
+ 80     821 ms  correct so far 11/80  pred=payment_dispute      true=payment_dispute
+100     835 ms  correct so far 28/100  pred=payment_dispute      true=payment_dispute
+120    6449 ms  correct so far 29/120  pred=visa_entry_question  true=rebooking_request
+140    3798 ms  correct so far 30/140  pred=visa_entry_question  true=refund_claim
+160    1019 ms  correct so far 36/160  pred=visa_entry_question  true=service_complaint
+180     858 ms  correct so far 45/180  pred=visa_entry_question  true=visa_entry_question
+200     868 ms  correct so far 64/200  pred=visa_entry_question  true=visa_entry_question
+ALLDONE

@@ -1,0 +1,8 @@
+6ada954c7b77bff09e80572d84ff5440fe044edf4cbd311c35ba89fcae7eae7b  Qwen3-0.6B-f16.gguf
+7cb85262dcec9d4b9721696592d87d8a5bb40d408e30abae1887313e167c9f77  Qwen3-0.6B-own-Q8_0.gguf
+69c2290171811af2256b9280187092a862af6b4b12afb53b09fb405531d6267e  Qwen3-0.6B-own-Q4_K_M.gguf
+21f248854f0da03f569a56f66f751f153ccc36033d1d87dde10a9ba9b266cb93  Qwen3-1.7B-f16.gguf
+8df1008f50821a1b9e4e2f3464f15980ee146bdd86837e46adf0b092296f4f5c  Qwen3-1.7B-own-Q8_0.gguf
+75998e0a1a70a11968a2e7228b52285fc7a89835ef67e28bed155f8131838534  Qwen3-1.7B-own-Q4_K_M.gguf
+092ee3cb21574ff3a451557f7dd45a815a5c8fd1bc62923b48c916d04c5e4443  llama-b12318-bin-ubuntu-x64.tar.gz (Hetzner binary)
+# Qwen3-1.7B-Q8_0.gguf (official, HF Qwen/Qwen3-1.7B-GGUF) was deleted from the server before hashing; no hash recorded. Hetzner copy of Qwen3-1.7B-f16.gguf matches the local hash.

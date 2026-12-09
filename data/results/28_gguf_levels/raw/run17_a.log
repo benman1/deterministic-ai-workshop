@@ -1,0 +1,31 @@
+=== Qwen3-1.7B-own-Q4_K_M.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen3 1.7B Q4_K - Medium       |   1.19 GiB |     2.03 B | CPU        |       4 |           pp128 |         81.83 ± 3.46 |
+| qwen3 1.7B Q4_K - Medium       |   1.19 GiB |     2.03 B | CPU        |       4 |            tg64 |         18.38 ± 0.22 |
+ 20    4744 ms  correct so far 18/20  pred=baggage_claim        true=baggage_claim
+ 40    4849 ms  correct so far 35/40  pred=cancellation_request true=cancellation_request
+ 60    4550 ms  correct so far 42/60  pred=payment_dispute      true=out_of_scope
+ 80    4339 ms  correct so far 54/80  pred=payment_dispute      true=payment_dispute
+100    4599 ms  correct so far 74/100  pred=payment_dispute      true=payment_dispute
+120    4525 ms  correct so far 86/120  pred=rebooking_request    true=rebooking_request
+140    4547 ms  correct so far 100/140  pred=refund_claim         true=refund_claim
+160    4562 ms  correct so far 117/160  pred=service_complaint    true=service_complaint
+180    4736 ms  correct so far 135/180  pred=visa_entry_question  true=visa_entry_question
+200    4579 ms  correct so far 152/200  pred=visa_entry_question  true=visa_entry_question
+=== Qwen3-1.7B-own-Q8_0.gguf
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| qwen3 1.7B Q8_0                |   2.01 GiB |     2.03 B | CPU        |       4 |           pp128 |         42.25 ± 6.10 |
+| qwen3 1.7B Q8_0                |   2.01 GiB |     2.03 B | CPU        |       4 |            tg64 |         13.17 ± 0.18 |
+ 20    7440 ms  correct so far 18/20  pred=baggage_claim        true=baggage_claim
+ 40    7610 ms  correct so far 36/40  pred=cancellation_request true=cancellation_request
+ 60    7511 ms  correct so far 47/60  pred=baggage_claim        true=out_of_scope
+ 80    7413 ms  correct so far 67/80  pred=payment_dispute      true=payment_dispute
+100    6932 ms  correct so far 87/100  pred=payment_dispute      true=payment_dispute
+120    7422 ms  correct so far 97/120  pred=rebooking_request    true=rebooking_request
+140    7117 ms  correct so far 110/140  pred=refund_claim         true=refund_claim
+160    7301 ms  correct so far 127/160  pred=service_complaint    true=service_complaint
+180    7624 ms  correct so far 138/180  pred=out_of_scope         true=visa_entry_question
+200    7499 ms  correct so far 153/200  pred=visa_entry_question  true=visa_entry_question
+ALLDONE
