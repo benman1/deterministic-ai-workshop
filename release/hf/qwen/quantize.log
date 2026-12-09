@@ -1,0 +1,99 @@
+# Task 1.8 log: int8 (quantize_dynamic) features of Qwen3.5-0.8B-Base on Hetzner, 9 December 2026
+Assembled from the saved output of each run, in the order they ran: one 10-message probe that wrote nothing, then the full run. Nothing is edited (the probe and the full run each print the same Hub warning and the same load report).
+Machine: hetzner-server, 4 Skylake cores (AVX2, AVX-512F and BW, no AVX-512 VNNI, no bf16 extensions), 7.7 GB RAM, no swap. Script: release/hf/qwen/extract_features.py with --quantize int8, in a scratch directory /root/hf-release-scratch (a copy of the script, the data file, MANIFEST.md and the float32 features of task 1.6). Environment: /root/p38-scratch/.venv (torch 2.15.0+cpu, transformers 5.27.0). Weights: Qwen/Qwen3.5-0.8B-Base at revision dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68, downloaded into /root/hf-release-scratch/hf (1.7 GB).
+disk_free_kb before=7720608 used_kb=29671708
+date 2026-12-09T23:12:08Z
+
+## Probe: int8, 10 messages (writes nothing; its estimate of 0.285 seconds per message started the full run)
+probe float32: pid 2613766, torch 2.15.0+cpu, transformers 5.27.0, 4 threads, x86_64, revision dc7cdfe2
+data ok: meridian_triage.jsonl sha256 42c840012a8307c2, 1200 rows; rss 240 MB, available 5568 MB, swap used 0 MB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mQwen3_5ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3.5-0.8B-Base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+probe float32: loaded in 17.1 s; rss 5462 MB (anonymous 3734, file-backed 1728), peak 5471 MB, available 1978 MB
+probe float32: after gc.collect rss 5462 MB (anonymous 3734, file-backed 1728), available 1977 MB
+weights check passed: 320 language_model tensors equal the checkpoint (vectors whole, matrices first 256 rows), max abs difference 0.00e+00
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+score check passed on 10 messages: max abs difference 2.86e-06 is under 1e-05
+fp32 reference (same process): 10 messages, 0.702 seconds per message after one warm-up pass; max abs difference to the saved task 1.6 features: last 0.00e+00, mean 0.00e+00 (limit 0.001)
+/root/hf-release-scratch/release/hf/qwen/extract_features.py:291: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  torch.ao.quantization.quantize_dynamic(module, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
+/root/p38-scratch/.venv/lib/python3.12/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+  qweight = torch.quantize_per_tensor(
+quantization: int8 dynamic (torch.ao.quantization.quantize_dynamic, qint8), engine x86; 186 of 186 Linear layers replaced in model.model.language_model in 6.9 s; anonymous memory 3754 MB -> 4291 MB
+int8 reference: 10 messages, 0.285 seconds per message after one warm-up pass (2.46 times the float32 speed in this process); cosine to the saved float32 last vector: median 0.9344, min 0.8868
+estimate: 0.285 seconds per message, 50 messages 14.3 s, full run 342 s (5.7 min), int8
+
+## Full run: int8, 1,200 messages (command: --mode full --quantize int8 --estimate-per-message 0.285)
+full float32: pid 2614241, torch 2.15.0+cpu, transformers 5.27.0, 4 threads, x86_64, revision dc7cdfe2
+data ok: meridian_triage.jsonl sha256 42c840012a8307c2, 1200 rows; rss 240 MB, available 5573 MB, swap used 0 MB
+[transformers] [1mQwen3_5ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3.5-0.8B-Base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+full float32: loaded in 7.1 s; rss 5428 MB (anonymous 3704, file-backed 1725), peak 5437 MB, available 2011 MB
+full float32: after gc.collect rss 5405 MB (anonymous 3704, file-backed 1702), available 2012 MB
+weights check passed: 320 language_model tensors equal the checkpoint (vectors whole, matrices first 256 rows), max abs difference 0.00e+00
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+score check passed on 10 messages: max abs difference 2.86e-06 is under 1e-05
+fp32 reference (same process): 10 messages, 0.660 seconds per message after one warm-up pass; max abs difference to the saved task 1.6 features: last 0.00e+00, mean 0.00e+00 (limit 0.001)
+/root/hf-release-scratch/release/hf/qwen/extract_features.py:291: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  torch.ao.quantization.quantize_dynamic(module, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
+/root/p38-scratch/.venv/lib/python3.12/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+  qweight = torch.quantize_per_tensor(
+quantization: int8 dynamic (torch.ao.quantization.quantize_dynamic, qint8), engine x86; 186 of 186 Linear layers replaced in model.model.language_model in 6.7 s; anonymous memory 3724 MB -> 3834 MB
+memory after malloc_trim(0) (called: True): anonymous 2276 MB, against 3834 MB before it
+int8 reference: 10 messages, 0.305 seconds per message after one warm-up pass (2.16 times the float32 speed in this process); cosine to the saved float32 last vector: median 0.9344, min 0.8868
+estimate: 0.285 seconds per message from the probe, 50 messages 14.2 s, full run 342 s (5.7 min); stop if the first 50 take more than 28.5 s
+extracted    50     14.3 s  last-norm  123.24  anon   2327 MB  rss   3567 MB
+extracted   100     29.5 s  last-norm  120.23  anon   2327 MB  rss   3568 MB
+extracted   150     43.6 s  last-norm  122.45  anon   2328 MB  rss   3568 MB
+extracted   200     57.8 s  last-norm  123.33  anon   2328 MB  rss   3568 MB
+extracted   250     71.0 s  last-norm  123.67  anon   2328 MB  rss   3568 MB
+extracted   300     83.6 s  last-norm  120.99  anon   2328 MB  rss   3568 MB
+extracted   350     95.7 s  last-norm  118.82  anon   2328 MB  rss   3569 MB
+extracted   400    107.5 s  last-norm  118.65  anon   2328 MB  rss   3569 MB
+extracted   450    120.7 s  last-norm  123.24  anon   2329 MB  rss   3569 MB
+extracted   500    134.4 s  last-norm  124.47  anon   2330 MB  rss   3570 MB
+extracted   550    147.9 s  last-norm  120.36  anon   2330 MB  rss   3570 MB
+extracted   600    162.0 s  last-norm  117.85  anon   2330 MB  rss   3570 MB
+extracted   650    176.2 s  last-norm  119.91  anon   2331 MB  rss   3572 MB
+extracted   700    189.6 s  last-norm  119.35  anon   2331 MB  rss   3572 MB
+extracted   750    203.2 s  last-norm  121.58  anon   2332 MB  rss   3572 MB
+extracted   800    217.5 s  last-norm  122.17  anon   2332 MB  rss   3572 MB
+extracted   850    232.6 s  last-norm  117.22  anon   2332 MB  rss   3573 MB
+extracted   900    248.6 s  last-norm  120.84  anon   2332 MB  rss   3573 MB
+extracted   950    264.8 s  last-norm  122.10  anon   2332 MB  rss   3573 MB
+extracted  1000    280.9 s  last-norm  118.68  anon   2332 MB  rss   3573 MB
+extracted  1050    297.6 s  last-norm  121.76  anon   2343 MB  rss   3583 MB
+extracted  1100    312.8 s  last-norm  123.95  anon   2343 MB  rss   3583 MB
+extracted  1150    326.6 s  last-norm  122.59  anon   2343 MB  rss   3583 MB
+extracted  1200    339.9 s  last-norm  120.32  anon   2343 MB  rss   3583 MB
+done: 1200 messages in 339.9 s (0.283 s per message); peak rss 5535 MB; wrote /root/hf-release-scratch/release/hf/sources/qwen_features_int8.npz (9874340 bytes, sha256 a0011f45a7fcf1be); last (1200, 1024) mean (1200, 1024), no NaN
+int8 against float32 over all 1200 messages: cosine of `last` median 0.9421, min 0.7641; memory: peak resident 5535 MB, anonymous 3724 MB after load, 3834 MB after quantizing, 2361 MB at the end, lowest available memory 3300 MB
+wrote /root/hf-release-scratch/release/hf/qwen/quantize_run.json
+
+## Disk
+disk_free_kb before=7720608 (23:12 UTC, before the download)
+disk_free_kb after_cleanup=7720572 (2026-12-09T23:21:03Z, after removing /root/hf-release-scratch with `rm -rf`, which held the 1.7 GB Hub cache copy, the script copies and the two logs; the features and the run file were copied back first and their SHA-256 compared)
+difference 36 KB. The 56 KB of config and tokenizer files in /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-0.8B-Base were not touched.
