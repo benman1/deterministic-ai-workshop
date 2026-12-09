@@ -1,0 +1,11 @@
+train scenarios 30 test scenarios 22 overlap 22
+1 {'max': '47.9', 'proto': '47.9', 'lr': '54.1'}
+3 {'max': '55.2', 'proto': '70.5', 'lr': '73.5'}
+8 {'max': '66.4', 'proto': '87.8', 'lr': '90.2'}
+16 {'max': '78.4', 'proto': '93.3', 'lr': '95.7'}
+32 {'max': '77.8', 'proto': '95.1', 'lr': '95.5'}
+all 800: {'max': '81.5', 'proto': '95.0', 'lr': '97.0'}
+k=8 seed0: nearest wrong 70 prototype wrong 21 nearest wrong and prototype right 54
+top nearest-anchor confusions: [((np.str_('rebooking_request'), np.str_('refund_claim')), 9), ((np.str_('refund_claim'), np.str_('cancellation_request')), 8), ((np.str_('cancellation_request'), np.str_('refund_claim')), 7), ((np.str_('payment_dispute'), np.str_('refund_claim')), 7), ((np.str_('out_of_scope'), np.str_('rebooking_request')), 5)]
+mean cosine to best same-route anchor 0.769 to best other-route anchor 0.748
+mean cosine to own-route prototype 0.818 best other prototype 0.781
