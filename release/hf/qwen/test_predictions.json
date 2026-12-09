@@ -1,0 +1,802 @@
+[
+ {
+  "id": "bag-s08-1",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "bag-s08-2",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s08-3",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s08-4",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s08-5",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s11-1",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "bag-s11-2",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s11-3",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s11-4",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s11-5",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s18-1",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s18-2",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s18-3",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s18-4",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s18-5",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s25-1",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s25-2",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s25-3",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s25-4",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s25-5",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s30-1",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s30-2",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s30-3",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s30-4",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "bag-s30-5",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "can-s02-1",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s02-2",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s02-3",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s02-4",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "can-s02-5",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s11-1",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s11-2",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s11-3",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s11-4",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s11-5",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s13-1",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "can-s13-2",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s13-3",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s13-4",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s13-5",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s16-1",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "can-s16-2",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s16-3",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s16-4",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s16-5",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s27-1",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s27-2",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s27-3",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s27-4",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "can-s27-5",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "out-s02-1",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "out-s02-2",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s02-3",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s02-4",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s02-5",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s05-1",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "out-s05-2",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s05-3",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s05-4",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s05-5",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s16-1",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s16-2",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s16-3",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s16-4",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s16-5",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s19-1",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s19-2",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s19-3",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s19-4",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s19-5",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s30-1",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s30-2",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s30-3",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s30-4",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "out-s30-5",
+  "pred": "out_of_scope"
+ },
+ {
+  "id": "pay-s05-1",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s05-2",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s05-3",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s05-4",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s05-5",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s09-1",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s09-2",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s09-3",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "pay-s09-4",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s09-5",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s12-1",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s12-2",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s12-3",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s12-4",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s12-5",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s22-1",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s22-2",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s22-3",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s22-4",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s22-5",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s29-1",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s29-2",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s29-3",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s29-4",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "pay-s29-5",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "reb-s03-1",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "reb-s03-2",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s03-3",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s03-4",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s03-5",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s07-1",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s07-2",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s07-3",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s07-4",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "reb-s07-5",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s10-1",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s10-2",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s10-3",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s10-4",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s10-5",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s23-1",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s23-2",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s23-3",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s23-4",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s23-5",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s27-1",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s27-2",
+  "pred": "cancellation_request"
+ },
+ {
+  "id": "reb-s27-3",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "reb-s27-4",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "reb-s27-5",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "ref-s03-1",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s03-2",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "ref-s03-3",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s03-4",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s03-5",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s05-1",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s05-2",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s05-3",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "ref-s05-4",
+  "pred": "rebooking_request"
+ },
+ {
+  "id": "ref-s05-5",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s06-1",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s06-2",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s06-3",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s06-4",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s06-5",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s09-1",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "ref-s09-2",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s09-3",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s09-4",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s09-5",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s29-1",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s29-2",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ref-s29-3",
+  "pred": "baggage_claim"
+ },
+ {
+  "id": "ref-s29-4",
+  "pred": "payment_dispute"
+ },
+ {
+  "id": "ref-s29-5",
+  "pred": "refund_claim"
+ },
+ {
+  "id": "ser-s07-1",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s07-2",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s07-3",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s07-4",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s07-5",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s19-1",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s19-2",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s19-3",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s19-4",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s19-5",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s20-1",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s20-2",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s20-3",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s20-4",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s20-5",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s23-1",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s23-2",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s23-3",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s23-4",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s23-5",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s29-1",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s29-2",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s29-3",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s29-4",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "ser-s29-5",
+  "pred": "service_complaint"
+ },
+ {
+  "id": "vis-s08-1",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s08-2",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s08-3",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s08-4",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s08-5",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s12-1",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s12-2",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s12-3",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s12-4",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s12-5",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s20-1",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s20-2",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s20-3",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s20-4",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s20-5",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s25-1",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s25-2",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s25-3",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s25-4",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s25-5",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s26-1",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s26-2",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s26-3",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s26-4",
+  "pred": "visa_entry_question"
+ },
+ {
+  "id": "vis-s26-5",
+  "pred": "visa_entry_question"
+ }
+]
