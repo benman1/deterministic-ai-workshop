@@ -2208,5 +2208,598 @@
       },
       "note": "Computed from the data, not read from a file. The floor every router must beat."
     }
-  ]
+  ],
+  "quantization": {
+    "task": "1.8 of docs/hf_release_plan.md",
+    "protocol": "release/hf/qwen/PROTOCOL.md, Outcome, task 1.8 pre-registration (committed before any int8 feature existed)",
+    "post_hoc": false,
+    "method": {
+      "function": "torch.ao.quantization.quantize_dynamic",
+      "dtype": "qint8",
+      "scope": "every nn.Linear of model.model.language_model; the vision tower and `score` stay float32",
+      "engine": "x86",
+      "linear_before": 186,
+      "linear_replaced": 186,
+      "machine": "ubuntu-4gb-hel1-2, x86_64, Intel Xeon Processor (Skylake, IBRS, no TSX)",
+      "threads": 4,
+      "batch_size": 1,
+      "torch": "2.15.0+cpu"
+    },
+    "features": {
+      "file": "release/hf/sources/qwen_features_int8.npz",
+      "sha256": "a0011f45a7fcf1be3bc8bb9e538d36ace4925c1d3d81f7355552df10f1a01572",
+      "fp32_file": "release/hf/sources/qwen_features.npz",
+      "fp32_sha256": "803430c921bf9f9c59ab659e9d5ccace184bc054e7a9ad0dd3702fa789f69775",
+      "run_json": "release/hf/qwen/quantize_run.json"
+    },
+    "fp32_reference": {
+      "head": "head.safetensors on the float32 features (task 1.7)",
+      "k": 181,
+      "n": 200,
+      "accuracy": 0.905,
+      "matches": "test_predictions.json on every test message"
+    },
+    "fp32_reproduction": {
+      "max_abs_diff_last": 0.0,
+      "max_abs_diff_mean": 0.0,
+      "tolerance": 0.001,
+      "messages": 10,
+      "seconds_per_message": 0.6596159789711237
+    },
+    "feature_agreement": {
+      "messages": 1200,
+      "cosine_median": 0.94211766846856,
+      "cosine_min": 0.7640993202511285,
+      "cosine_mean": 0.9381978046571097,
+      "cosine_median_test": 0.9424280095744693,
+      "relative_l2_error_median": 0.3386727586717776,
+      "relative_l2_error_max": 0.6844631858392969,
+      "note": "int8 `last` against the saved float32 `last`, same message, all 1,200 rows"
+    },
+    "variants": {
+      "head_unchanged": {
+        "description": "the float32-trained head of task 1.7 (head.safetensors) applied to the int8 `last` vectors",
+        "test": {
+          "n": 200,
+          "k": 165,
+          "accuracy": 0.825,
+          "wilson": [
+            0.7663545078991807,
+            0.8713955882539106
+          ],
+          "cluster_ci": [
+            0.755,
+            0.89
+          ],
+          "macro_precision": 0.8484362301172645,
+          "macro_recall": 0.825,
+          "macro_f1": 0.8231062989151523,
+          "route_order": [
+            "baggage_claim",
+            "cancellation_request",
+            "out_of_scope",
+            "payment_dispute",
+            "rebooking_request",
+            "refund_claim",
+            "service_complaint",
+            "visa_entry_question"
+          ],
+          "per_route": {
+            "baggage_claim": {
+              "precision": 0.9545454545454546,
+              "recall": 0.84,
+              "f1": 0.8936170212765957,
+              "support": 25
+            },
+            "cancellation_request": {
+              "precision": 1.0,
+              "recall": 0.56,
+              "f1": 0.717948717948718,
+              "support": 25
+            },
+            "out_of_scope": {
+              "precision": 0.75,
+              "recall": 0.96,
+              "f1": 0.8421052631578947,
+              "support": 25
+            },
+            "payment_dispute": {
+              "precision": 0.8148148148148148,
+              "recall": 0.88,
+              "f1": 0.8461538461538461,
+              "support": 25
+            },
+            "rebooking_request": {
+              "precision": 0.6060606060606061,
+              "recall": 0.8,
+              "f1": 0.6896551724137931,
+              "support": 25
+            },
+            "refund_claim": {
+              "precision": 0.8,
+              "recall": 0.64,
+              "f1": 0.7111111111111111,
+              "support": 25
+            },
+            "service_complaint": {
+              "precision": 0.8620689655172413,
+              "recall": 1.0,
+              "f1": 0.9259259259259259,
+              "support": 25
+            },
+            "visa_entry_question": {
+              "precision": 1.0,
+              "recall": 0.92,
+              "f1": 0.9583333333333334,
+              "support": 25
+            }
+          },
+          "weakest_route": {
+            "route": "rebooking_request",
+            "precision": 0.6060606060606061,
+            "recall": 0.8,
+            "f1": 0.6896551724137931,
+            "support": 25,
+            "rule": "lowest F1"
+          },
+          "confusion_matrix": [
+            [
+              21,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              14,
+              4,
+              1,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              24,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              22,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              20,
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              3,
+              4,
+              16,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              23
+            ]
+          ]
+        },
+        "difference_from_fp32": {
+          "n": 200,
+          "k_fp32": 181,
+          "k_int8": 165,
+          "difference": -0.08,
+          "difference_points": -8.0,
+          "cluster_ci": [
+            -0.135,
+            -0.03
+          ],
+          "cluster_ci_points": [
+            -13.5,
+            -3.0
+          ],
+          "fp32_only_right": 19,
+          "int8_only_right": 3,
+          "mcnemar_exact_p": 0.0008554458618164062,
+          "bootstrap": {
+            "seed": 0,
+            "n_boot": 5000,
+            "unit": "route:scenario",
+            "n_clusters": 40
+          }
+        },
+        "agreement_with_fp32": 0.855,
+        "gate": {
+          "loss_points": 8.0,
+          "ci_low_points": -13.5,
+          "loss_under_2_points": false,
+          "plan_floor_met": false,
+          "notebook06_floor_met": false,
+          "meets_plan_as_written": false,
+          "publishable": false,
+          "sentence": "The variant fails: the loss of 8.0 points is not under 2.0; the lower end of the paired interval, -13.5 points, is not above -4.5; the lower end of the paired interval, -13.5 points, is under -3.0."
+        }
+      },
+      "head_refit": {
+        "description": "the head procedure of task 1.7 repeated on the 800 int8 training vectors (C and temperature on the 200 calibration messages)",
+        "head": {
+          "type": "LogisticRegression",
+          "fit_intercept": false,
+          "centred": false,
+          "max_iter": 5000,
+          "scale": "each feature divided by its standard deviation over the training rows; no mean subtracted",
+          "C": 1.0,
+          "c_search": [
+            {
+              "C": 0.001,
+              "calibration_correct": 163,
+              "calibration_n": 200,
+              "converged": true,
+              "n_iter": 60
+            },
+            {
+              "C": 0.01,
+              "calibration_correct": 168,
+              "calibration_n": 200,
+              "converged": true,
+              "n_iter": 91
+            },
+            {
+              "C": 0.1,
+              "calibration_correct": 171,
+              "calibration_n": 200,
+              "converged": true,
+              "n_iter": 127
+            },
+            {
+              "C": 1.0,
+              "calibration_correct": 174,
+              "calibration_n": 200,
+              "converged": true,
+              "n_iter": 116
+            },
+            {
+              "C": 10.0,
+              "calibration_correct": 164,
+              "calibration_n": 200,
+              "converged": true,
+              "n_iter": 57
+            }
+          ],
+          "c_rule": "most calibration messages right; the smaller C on a tie; a winner on an end of the grid grows the grid by one decade that way, up to twice",
+          "c_grid_start": [
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "c_grid_final": [
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "c_expansions": [],
+          "c_winner_on_edge": false,
+          "temperature": 1.246839882576519,
+          "temperature_rule": "minimise log loss on the calibration messages",
+          "n_features": 1024,
+          "sigma": {
+            "min": 0.25060267631173944,
+            "max": 13.322352195926117
+          },
+          "train": {
+            "k": 800,
+            "n": 800,
+            "accuracy": 1.0
+          },
+          "calibration": {
+            "k": 174,
+            "n": 200,
+            "accuracy": 0.87
+          }
+        },
+        "test": {
+          "n": 200,
+          "k": 175,
+          "accuracy": 0.875,
+          "wilson": [
+            0.8219846471534161,
+            0.9138808484078432
+          ],
+          "cluster_ci": [
+            0.805,
+            0.93
+          ],
+          "macro_precision": 0.8776000388500389,
+          "macro_recall": 0.875,
+          "macro_f1": 0.8752285746540842,
+          "route_order": [
+            "baggage_claim",
+            "cancellation_request",
+            "out_of_scope",
+            "payment_dispute",
+            "rebooking_request",
+            "refund_claim",
+            "service_complaint",
+            "visa_entry_question"
+          ],
+          "per_route": {
+            "baggage_claim": {
+              "precision": 0.8846153846153846,
+              "recall": 0.92,
+              "f1": 0.9019607843137255,
+              "support": 25
+            },
+            "cancellation_request": {
+              "precision": 0.9090909090909091,
+              "recall": 0.8,
+              "f1": 0.851063829787234,
+              "support": 25
+            },
+            "out_of_scope": {
+              "precision": 1.0,
+              "recall": 0.92,
+              "f1": 0.9583333333333334,
+              "support": 25
+            },
+            "payment_dispute": {
+              "precision": 0.8888888888888888,
+              "recall": 0.96,
+              "f1": 0.9230769230769231,
+              "support": 25
+            },
+            "rebooking_request": {
+              "precision": 0.6666666666666666,
+              "recall": 0.72,
+              "f1": 0.6923076923076923,
+              "support": 25
+            },
+            "refund_claim": {
+              "precision": 0.75,
+              "recall": 0.72,
+              "f1": 0.7346938775510204,
+              "support": 25
+            },
+            "service_complaint": {
+              "precision": 0.9615384615384616,
+              "recall": 1.0,
+              "f1": 0.9803921568627451,
+              "support": 25
+            },
+            "visa_entry_question": {
+              "precision": 0.96,
+              "recall": 0.96,
+              "f1": 0.96,
+              "support": 25
+            }
+          },
+          "weakest_route": {
+            "route": "rebooking_request",
+            "precision": 0.6666666666666666,
+            "recall": 0.72,
+            "f1": 0.6923076923076923,
+            "support": 25,
+            "rule": "lowest F1"
+          },
+          "confusion_matrix": [
+            [
+              23,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              4,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              23,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              24,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              18,
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              3,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              24
+            ]
+          ]
+        },
+        "calibration_quality": {
+          "before": {
+            "nll": 0.3339974250665626,
+            "ece_10": 0.035147210346330136,
+            "ece_15": 0.05038440453271154,
+            "ece_30": 0.06848811655520115,
+            "mean_confidence": 0.890563035858011
+          },
+          "after": {
+            "nll": 0.33673796219958085,
+            "ece_10": 0.052287197842618455,
+            "ece_15": 0.051898469101587755,
+            "ece_30": 0.07795906560261974,
+            "mean_confidence": 0.8613852526147034
+          },
+          "measured_on": "test messages; T fitted on calibration messages"
+        },
+        "difference_from_fp32": {
+          "n": 200,
+          "k_fp32": 181,
+          "k_int8": 175,
+          "difference": -0.03,
+          "difference_points": -3.0,
+          "cluster_ci": [
+            -0.065,
+            -0.005
+          ],
+          "cluster_ci_points": [
+            -6.5,
+            -0.5
+          ],
+          "fp32_only_right": 8,
+          "int8_only_right": 2,
+          "mcnemar_exact_p": 0.109375,
+          "bootstrap": {
+            "seed": 0,
+            "n_boot": 5000,
+            "unit": "route:scenario",
+            "n_clusters": 40
+          }
+        },
+        "agreement_with_fp32": 0.915,
+        "gate": {
+          "loss_points": 3.0,
+          "ci_low_points": -6.5,
+          "loss_under_2_points": false,
+          "plan_floor_met": false,
+          "notebook06_floor_met": false,
+          "meets_plan_as_written": false,
+          "publishable": false,
+          "sentence": "The variant fails: the loss of 3.0 points is not under 2.0; the lower end of the paired interval, -6.5 points, is not above -4.5; the lower end of the paired interval, -6.5 points, is under -3.0."
+        }
+      }
+    },
+    "gate": {
+      "rule": {
+        "max_loss_points_exclusive": 2.0,
+        "plan_floor_points_exclusive": -4.5,
+        "notebook06_floor_points_inclusive": -3.0,
+        "agreement_reported_target": 0.97,
+        "rounding_decimals": 9,
+        "tie_rule": "if both variants pass, the head unchanged ships",
+        "source": "PROTOCOL.md task 1.8 pre-registration"
+      },
+      "publish_variant": null,
+      "decision": "No variant passes. No variant is published, and the model card quotes these numbers as a row beside the float32 result."
+    },
+    "speed": {
+      "messages_in_same_process_comparison": 10,
+      "fp32_seconds_per_message_same_process": 0.6596159789711237,
+      "int8_seconds_per_message_same_process": 0.3050387047231197,
+      "fp32_features_per_second_same_process": 1.5160336193792805,
+      "int8_features_per_second_same_process": 3.278272509410532,
+      "int8_speed_over_fp32_same_process": 2.1624009306289502,
+      "int8_seconds_per_message_full_run": 0.28322924512748915,
+      "int8_features_per_second": 3.5307088417012618,
+      "fp32_seconds_per_message_task_1_6_full_run": 0.643,
+      "fp32_features_per_second_task_1_6_full_run": 1.5552099533437014,
+      "int8_speed_over_fp32_full_runs": 2.2702457852139113,
+      "note": "The same-process figures time the same 10 messages after one warm-up pass each, with the same load on the machine. The full-run comparison is between two separate runs (task 1.6 and this one)."
+    },
+    "memory": {
+      "anon_after_load_mb": 3723.515625,
+      "anon_after_quantize_mb": 3834.18359375,
+      "malloc_trim_called": true,
+      "anon_after_trim_mb": 2276.2734375,
+      "anon_end_mb": 2361.40234375,
+      "anon_peak_sampled_mb": 3834.18359375,
+      "vm_hwm_mb": 5535.015625,
+      "avail_min_mb": 3300.30859375,
+      "fp32_peak_rss_mb_task_1_6": 5573,
+      "note": "vm_hwm_mb is the peak resident size of the process and includes the memory-mapped checkpoint and the float32 load that precedes quantization. The anonymous figures leave the mapped file out. anon_after_trim_mb is the anonymous memory after malloc_trim(0) handed the freed float32 weights back, so it is the size of the int8 model itself. avail_min_mb is the lowest available memory during the 1,200-message extraction; the float32 load before it left about 2.0 GB available."
+    }
+  }
 }
