@@ -3,12 +3,18 @@
     python extract_features.py --mode probe --dtype float32            # time 10 messages, write nothing
     python extract_features.py --mode probe --dtype bfloat16
     python extract_features.py --mode full --estimate-per-message S    # all 1,200 messages
+    python extract_features.py --mode probe --quantize int8            # task 1.8: int8 on the same 10 messages
+    python extract_features.py --mode full --quantize int8 --estimate-per-message S
 
 The procedure is release/hf/qwen/PROTOCOL.md, design item 3 and the stop rules. One message per forward
 pass, batch of 1, no padding, no truncation (a message over 256 tokens stops the run). Two vectors per
 message from the same pass, both float32 with 1,024 values:
     last  the final-norm hidden state at the last token, which is the input that `score` receives
     mean  the mean of the final-norm hidden state over all positions (a labelled comparison only)
+With --quantize int8 (task 1.8, protocol in PROTOCOL.md under Outcome) the model is loaded and checked in
+float32 as before, the first 10 messages are extracted once in float32 as a same-process reference (they must equal
+the saved float32 features), then every Linear layer of the language model is replaced by torch's dynamic int8
+version and the features are extracted again. The output goes to qwen_features_int8.npz, never over the float32 file.
 Only the Python standard library, numpy, torch and transformers are needed, so the script runs on the
 Hetzner box with /root/p38-scratch/.venv. Run it with `-I` there. Every line is flushed.
 """
@@ -51,6 +57,9 @@ SOURCES = HERE.parent / "sources"
 ROWS_PATH = SOURCES / "meridian_triage.jsonl"
 MANIFEST_PATH = SOURCES / "MANIFEST.md"
 OUT_PATH = SOURCES / "qwen_features.npz"
+INT8_OUT_PATH = SOURCES / "qwen_features_int8.npz"
+RUN_JSON_PATH = HERE / "quantize_run.json"
+REF_TOL = 1e-3                 # task 1.8: the float32 reference must equal the saved features to within this
 
 
 # ---- numbers and rules -----------------------------------------------------------------------
@@ -255,6 +264,185 @@ def extract_all(model, tok, rows: list[dict], *, estimate_per_message: float, ev
     return ids, np.stack(lasts).astype(np.float32), np.stack(means).astype(np.float32)
 
 
+# ---- int8 (task 1.8) -------------------------------------------------------------------------
+
+def default_out(quantize: str) -> Path:
+    """Where the features go. int8 features never default to the float32 file."""
+    return INT8_OUT_PATH if quantize == "int8" else OUT_PATH
+
+
+def count_linear(module) -> int:
+    import torch
+
+    return sum(isinstance(x, torch.nn.Linear) for x in module.modules())
+
+
+def quantize_int8(module) -> dict:
+    """Replace every nn.Linear of `module`, in place, by torch's dynamic int8 Linear (default dynamic qconfig).
+
+    Raises RuntimeError when there is no Linear layer or one is left in float32. Returns the counts, the quantized
+    engine and the time taken."""
+    import torch
+
+    before = count_linear(module)
+    if before == 0:
+        raise RuntimeError("no Linear layer to quantize in this module")
+    t0 = time.perf_counter()
+    torch.ao.quantization.quantize_dynamic(module, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
+    seconds = time.perf_counter() - t0
+    left = count_linear(module)
+    if left:
+        raise RuntimeError(f"{left} Linear layer(s) are still float32 after quantize_dynamic")
+    return {"linear_before": before, "replaced": before - left, "engine": str(torch.backends.quantized.engine),
+            "seconds": seconds}
+
+
+def cosines(a, b) -> np.ndarray:
+    """Row-wise cosine similarity of two matrices of the same shape (float64)."""
+    a, b = np.asarray(a, dtype=np.float64), np.asarray(b, dtype=np.float64)
+    if a.shape != b.shape:
+        raise ValueError(f"cosine needs matrices of one shape, got {a.shape} and {b.shape}")
+    na, nb = np.linalg.norm(a, axis=1), np.linalg.norm(b, axis=1)
+    if (na == 0).any() or (nb == 0).any():
+        raise ValueError("a zero row has no cosine")
+    return (a * b).sum(axis=1) / (na * nb)
+
+
+def check_fp32_reference(last, mean, saved_last, saved_mean, tol: float = REF_TOL) -> dict:
+    """The float32 features re-extracted in this process against the saved ones of task 1.6.
+
+    Raises RuntimeError when the largest absolute difference is not under tol: the environment then does not
+    reproduce task 1.6 and an int8 difference could not be attributed to quantization."""
+    last, mean, saved_last, saved_mean = (np.asarray(x, dtype=np.float64) for x in (last, mean, saved_last, saved_mean))
+    if last.shape != saved_last.shape or mean.shape != saved_mean.shape:
+        raise ValueError(f"reference shapes {last.shape} and {saved_last.shape} differ")
+    d_last, d_mean = float(np.abs(last - saved_last).max()), float(np.abs(mean - saved_mean).max())
+    worst = max(d_last, d_mean)
+    if not worst < tol:
+        raise RuntimeError(f"fp32 reference differs from the saved features: max abs difference {worst:.3g} "
+                           f"is not under {tol:g}")
+    return {"max_abs_diff_last": d_last, "max_abs_diff_mean": d_mean, "tolerance": tol}
+
+
+def time_extract(model, tok, texts: list[str], warmup: int = 1):
+    """Extract `texts` one at a time after `warmup` untimed passes on the first text.
+
+    Returns (last, mean, seconds per message, token counts)."""
+    for _ in range(warmup):
+        extract_one(model, tok, texts[0])
+    lasts, means, toks = [], [], []
+    t0 = time.perf_counter()
+    for text in texts:
+        last, mean, n = extract_one(model, tok, text)
+        lasts.append(last)
+        means.append(mean)
+        toks.append(n)
+    per = (time.perf_counter() - t0) / len(texts)
+    return np.stack(lasts), np.stack(means), per, toks
+
+
+class ResourceTrace:
+    """Wraps a resource reader and keeps the largest anonymous memory and the smallest available memory it saw."""
+
+    def __init__(self, read=read_resources):
+        self._read, self.max_anon_mb, self.min_avail_mb, self.reads = read, 0.0, float("inf"), 0
+
+    def __call__(self) -> dict:
+        res = self._read()
+        self.reads += 1
+        self.max_anon_mb = max(self.max_anon_mb, float(res["anon_mb"]))
+        self.min_avail_mb = min(self.min_avail_mb, float(res["avail_mb"]))
+        return res
+
+
+def finish_memory(memory: dict, trace: ResourceTrace, res: dict) -> dict:
+    """The memory block of the run file: the readings taken during int8_setup plus the end of the run.
+
+    `anon_peak_sampled_mb` is the largest anonymous reading of all of them: the per-message ones, the one after the
+    load and the one after quantizing (which is the highest, because the freed float32 weights stay in the heap)."""
+    out = dict(memory)
+    out.update(anon_end_mb=res["anon_mb"], vm_hwm_mb=res["peak_mb"], avail_min_mb=trace.min_avail_mb,
+               anon_peak_sampled_mb=max(trace.max_anon_mb, memory["anon_after_load_mb"], memory["anon_after_quantize_mb"]))
+    return out
+
+
+def machine_description() -> str:
+    cpu = ""
+    info = Path("/proc/cpuinfo")
+    if info.exists():
+        for line in info.read_text().splitlines():
+            if line.startswith("model name"):
+                cpu = line.split(":", 1)[1].strip()
+                break
+    return f"{platform.node()}, {platform.machine()}, {cpu or platform.processor() or 'unknown cpu'}"
+
+
+def trim_freed_memory() -> bool:
+    """Ask glibc to hand freed heap memory back to the kernel. True when the call was made (Linux with glibc).
+
+    After quantize_dynamic the process keeps the freed float32 weights in its heap, so anonymous memory does not
+    fall. A reading before and after this call separates memory the model needs from memory the allocator holds."""
+    try:
+        import ctypes
+
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+        return True
+    except (OSError, AttributeError):
+        return False
+
+
+def language_model_of(model):
+    """The text backbone whose Linear layers are quantized: model.model.language_model."""
+    backbone = getattr(model, "model", None)
+    lm = getattr(backbone, "language_model", None)
+    if lm is None:
+        raise RuntimeError("the model has no model.language_model to quantize")
+    return lm
+
+
+def int8_setup(model, tok, texts: list[str], saved_last, saved_mean):
+    """Task 1.8, steps 2 to 4 of the protocol. Returns (fp32 reference, quantization info, int8 reference, memory).
+
+    Re-extracts `texts` in float32 and requires them to equal the saved features (RuntimeError before anything is
+    quantized), quantizes the language model in place, then extracts and times the same texts again. One flushed
+    line per step."""
+    import gc
+
+    n = len(texts)
+    saved_last, saved_mean = np.asarray(saved_last)[:n], np.asarray(saved_mean)[:n]
+    if len(saved_last) != n:
+        raise ValueError(f"the saved features have {len(saved_last)} rows, fewer than the {n} reference messages")
+    lm = language_model_of(model)
+    memory = {"anon_after_load_mb": read_resources()["anon_mb"]}
+    last, mean, per_fp, _ = time_extract(model, tok, texts)
+    ref = check_fp32_reference(last, mean, saved_last, saved_mean)
+    ref.update(messages=n, seconds_per_message=per_fp)
+    print(f"fp32 reference (same process): {n} messages, {per_fp:.3f} seconds per message after one warm-up pass; "
+          f"max abs difference to the saved task 1.6 features: last {ref['max_abs_diff_last']:.2e}, "
+          f"mean {ref['max_abs_diff_mean']:.2e} (limit {REF_TOL:g})", flush=True)
+    info = quantize_int8(lm)
+    gc.collect()
+    memory["anon_after_quantize_mb"] = read_resources()["anon_mb"]
+    print(f"quantization: int8 dynamic (torch.ao.quantization.quantize_dynamic, qint8), engine {info['engine']}; "
+          f"{info['replaced']} of {info['linear_before']} Linear layers replaced in model.model.language_model in "
+          f"{info['seconds']:.1f} s; anonymous memory {memory['anon_after_load_mb']:.0f} MB -> "
+          f"{memory['anon_after_quantize_mb']:.0f} MB", flush=True)
+    memory["malloc_trim_called"] = trim_freed_memory()
+    memory["anon_after_trim_mb"] = read_resources()["anon_mb"]
+    print(f"memory after malloc_trim(0) (called: {memory['malloc_trim_called']}): anonymous "
+          f"{memory['anon_after_trim_mb']:.0f} MB, against {memory['anon_after_quantize_mb']:.0f} MB before it", flush=True)
+    q_last, q_mean, per_q, toks = time_extract(model, tok, texts)
+    if not (np.isfinite(q_last).all() and np.isfinite(q_mean).all()):
+        raise RuntimeError("an int8 feature is NaN or infinite")
+    cos = cosines(q_last, saved_last)
+    q8 = {"messages": n, "seconds_per_message": per_q, "median_cosine": float(np.median(cos)),
+          "min_cosine": float(cos.min()), "tokens_min": int(min(toks)), "tokens_max": int(max(toks))}
+    print(f"int8 reference: {n} messages, {per_q:.3f} seconds per message after one warm-up pass "
+          f"({per_fp / per_q:.2f} times the float32 speed in this process); cosine to the saved float32 last vector: "
+          f"median {q8['median_cosine']:.4f}, min {q8['min_cosine']:.4f}", flush=True)
+    return ref, info, q8, memory
+
+
 # ---- the feature file ------------------------------------------------------------------------
 
 def write_features(path: Path, ids: list[str], last: np.ndarray, mean: np.ndarray) -> None:
@@ -319,15 +507,32 @@ def main(argv=None) -> int:
     ap.add_argument("--dtype", choices=["float32", "bfloat16"], default="float32")
     ap.add_argument("--rows", type=Path, default=ROWS_PATH)
     ap.add_argument("--manifest", type=Path, default=MANIFEST_PATH)
-    ap.add_argument("--out", type=Path, default=OUT_PATH)
+    ap.add_argument("--out", type=Path, default=None, help="default: qwen_features.npz, or qwen_features_int8.npz with --quantize int8")
     ap.add_argument("--estimate-per-message", type=float, default=None,
                     help="seconds per message from the probe (full mode)")
     ap.add_argument("--probe-messages", type=int, default=10)
+    ap.add_argument("--quantize", choices=["none", "int8"], default="none",
+                    help="int8: task 1.8, replace the Linear layers of the language model by torch's dynamic int8 ones")
+    ap.add_argument("--fp32-features", type=Path, default=OUT_PATH,
+                    help="the saved float32 features of task 1.6 (int8 mode: the reference and the cosines)")
+    ap.add_argument("--run-json", type=Path, default=RUN_JSON_PATH, help="int8 full mode: where the run facts are written")
     a = ap.parse_args(argv)
+    quant = a.quantize == "int8"
+    if a.out is None:
+        a.out = default_out(a.quantize)
 
     try:
+        if quant:
+            if a.dtype != "float32":
+                return _fail("--quantize int8 needs --dtype float32: the int8 model is built from the float32 one")
+            if a.out.resolve() == Path(a.fp32_features).resolve():
+                return _fail(f"refusing to write int8 features over the fp32 feature file {a.fp32_features}")
         check_data(a.rows, a.manifest)
         rows = load_rows(a.rows)
+        if quant:
+            problems = validate_features(a.fp32_features, rows)
+            if problems:
+                return _fail("the saved fp32 features cannot serve as the reference: " + "; ".join(problems))
         if a.mode == "full":
             if a.estimate_per_message is None:
                 return _fail("full mode needs --estimate-per-message from the probe")
@@ -377,6 +582,20 @@ def main(argv=None) -> int:
     else:
         print("score check skipped: it is defined for float32 only (a bfloat16 score layer rounds its output)", flush=True)
 
+    trace = ResourceTrace()
+    if quant:
+        try:
+            with np.load(a.fp32_features, allow_pickle=False) as z:
+                saved_last, saved_mean = z["last"].copy(), z["mean"].copy()
+            ref, qinfo, q8ref, memory = int8_setup(model, tok, texts, saved_last, saved_mean)
+        except (RuntimeError, ValueError) as e:
+            return _fail(str(e))
+        if a.mode == "probe":
+            per = q8ref["seconds_per_message"]
+            print(f"estimate: {per:.3f} seconds per message, {FIRST_N} messages {per * FIRST_N:.1f} s, "
+                  f"full run {per * len(rows):.0f} s ({per * len(rows) / 60:.1f} min), int8", flush=True)
+            return 0
+
     if a.mode == "probe":
         t = time.perf_counter()
         extract_one(model, tok, texts[0])
@@ -405,7 +624,8 @@ def main(argv=None) -> int:
           f"more than {2 * est * FIRST_N:.1f} s", flush=True)
     t0 = time.perf_counter()
     try:
-        ids, last, mean = extract_all(model, tok, rows, estimate_per_message=est)
+        ids, last, mean = extract_all(model, tok, rows, estimate_per_message=est,
+                                      probe_resources=trace if quant else read_resources)
     except RuntimeError as e:
         return _fail(str(e))
     total = time.perf_counter() - t0
@@ -418,6 +638,31 @@ def main(argv=None) -> int:
     print(f"done: {len(ids)} messages in {total:.1f} s ({total / len(ids):.3f} s per message); peak rss {res['peak_mb']:.0f} MB; "
           f"wrote {a.out} ({a.out.stat().st_size} bytes, sha256 {digest[:16]}); last {last.shape} mean {mean.shape}, no NaN",
           flush=True)
+    if quant:
+        cos = cosines(last, saved_last)
+        memory = finish_memory(memory, trace, res)
+        print(f"int8 against float32 over all {len(ids)} messages: cosine of `last` median {np.median(cos):.4f}, "
+              f"min {cos.min():.4f}; memory: peak resident {memory['vm_hwm_mb']:.0f} MB, anonymous {memory['anon_after_load_mb']:.0f} "
+              f"MB after load, {memory['anon_after_quantize_mb']:.0f} MB after quantizing, {memory['anon_end_mb']:.0f} MB at the end, "
+              f"lowest available memory {memory['avail_min_mb']:.0f} MB", flush=True)
+        import datetime
+
+        run = {"task": "1.8 of docs/hf_release_plan.md", "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+               "machine": machine_description(), "torch": torch.__version__, "transformers": transformers.__version__,
+               "threads": torch.get_num_threads(), "batch_size": 1,
+               "model": {"repo": REPO, "revision": REVISION},
+               "quantization": {"method": "torch.ao.quantization.quantize_dynamic (dtype qint8, default dynamic qconfig)",
+                                "scope": "every nn.Linear of model.model.language_model", "engine": qinfo["engine"],
+                                "linear_before": qinfo["linear_before"], "linear_replaced": qinfo["replaced"],
+                                "seconds": qinfo["seconds"]},
+               "features_file": a.out.name, "features_sha256": digest,
+               "fp32_reference": ref, "int8_reference": q8ref,
+               "full_run": {"messages": len(ids), "seconds": total, "seconds_per_message": total / len(ids),
+                            "features_per_second": len(ids) / total, "estimate_per_message": est},
+               "int8_vs_fp32_features": {"cosine_median": float(np.median(cos)), "cosine_min": float(cos.min())},
+               "memory": memory}
+        a.run_json.write_text(json.dumps(run, indent=2) + "\n")
+        print(f"wrote {a.run_json}", flush=True)
     return 0
 
 
