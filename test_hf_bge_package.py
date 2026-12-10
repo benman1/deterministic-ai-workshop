@@ -548,7 +548,11 @@ def test_real_summary_lists_every_saved_file_with_a_hash_and_no_leak():
 
 @pytest.mark.skipif(not BUNDLE.is_dir(), reason=".hf-bundle/model-bge is gitignored and exists only where it was built")
 def test_the_built_directory_still_matches_the_inventory_of_the_summary():
-    assert pb.file_inventory(BUNDLE) == _summary()["files"]
+    """Task 2.3's builder adds a card, a NOTICE, a LICENSE and results.json beside the packaged files; the packaged
+    files stay exactly the ones the summary lists."""
+    builder_files = {"README.md", "NOTICE", "LICENSE", "results.json"}
+    packaged = [f for f in pb.file_inventory(BUNDLE) if f["path"] not in builder_files]
+    assert packaged == _summary()["files"]
 
 
 def test_the_bundle_directory_is_gitignored():
