@@ -1,0 +1,13 @@
+# df on hetzner-server before and after the rebuild of task 2.1 of docs/hf_meanpool_plan.md (10 December 2026)
+# The scratch folder /root/hf-release-scratch/rebuild holds the repo files the builder reads and the 5 packaged files of model A (3.4 GB, copied from .hf-upload/model-qwen on this Mac).
+
+BEFORE 2026-12-10T09:05:06Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        38G   29G  7.3G  80% /
+/dev/sda1       39037036 29822036   7570280  80% /
+ 09:06:02 up 387 days, 19:07, 8192 users,  load average: 0.07, 0.05, 0.17
+
+AFTER 2026-12-10T09:10:35Z (rm -rf of that one folder; /root/hf-release-scratch holds build.log, check.raw, out and repo as before)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        38G   29G  7.3G  80% /
+/dev/sda1       39037036 29822068   7570248  80% /
