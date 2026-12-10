@@ -1,0 +1,474 @@
+"""Build the four Hugging Face upload folders (task 2.3 of docs/hf_release_plan.md).
+
+    python build_bundle.py build [--only TARGET ...] [--cards-only [TARGET ...]] [--twice] [--summary FILE]
+                                 [--root DIR] [--bundle DIR]
+
+Targets and what the builder writes into each folder under `.hf-bundle/` (the folder is gitignored):
+
+    model-qwen   README.md  NOTICE  LICENSE  results.json   beside the packaged model of task 2.1 (5 files, Hetzner)
+    model-bge    README.md  NOTICE  LICENSE  results.json   beside the packaged model of task 2.2 (12 files)
+    dataset      README.md  train.jsonl  calibration.jsonl  test.jsonl
+    space        README.md                                   the org card, a static Space named `README`
+
+Every card is a template in `release/hf/cards/`. A figure in a template is a placeholder `{{ source/path | format }}`
+resolved from one of four files: `qwen` and `bge` are the two `results.json` files, `qwen_pkg` and `bge_pkg` are the
+two `package_check.json` files. A path that resolves to nothing, a float with no format and an unknown format stop the
+build. No figure is typed into a template.
+
+A full build first checks the packaged model in the folder against the file list, sizes and SHA-256 values of its
+`package_check.json` and refuses any extra file. `--cards-only` skips that check, so the cards can be built where the
+weights are not (model A's weights live on Hetzner; run the full build there). `--twice` builds, deletes the files the
+builder wrote, builds again and compares SHA-256 values: the acceptance test of task 2.3.
+
+All texts are rendered and scanned for local paths and token-shaped strings before the first file is written. The
+script reads only the standard library, so it runs under any Python 3.9 or later, here and on Hetzner. It writes no
+date and no host name into any card, so the same inputs give the same bytes.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import re
+import sys
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import verify_sources  # noqa: E402
+
+TASK = "2.3 of docs/hf_release_plan.md"
+TARGETS = ("model-qwen", "model-bge", "dataset", "space")
+BUILT_NAMES = ("README.md", "LICENSE", "NOTICE", "results.json")
+SPLITS = ("train", "calibration", "test")
+
+QWEN_LICENSE = "qwen3.5-0.8b-base_LICENSE.txt"
+BGE_LICENSE = "flagembedding_LICENSE.txt"
+DATA_FILE = "meridian_triage.jsonl"
+
+# the packaged-model commands, named in the error when the folder is missing
+PACKAGE_COMMAND = {
+    "model-qwen": "release/hf/qwen/package_model.py build (on hetzner-server)",
+    "model-bge": "release/hf/package_bge.py build --out .hf-bundle/model-bge",
+}
+
+
+class BundleError(Exception):
+    """A problem the person running the build can act on. The message names the file or value."""
+
+
+# ------------------------------------------------------------------------------------------- placeholder engine
+
+_PLACEHOLDER = re.compile(r"\{\{(.*?)\}\}", re.S)
+_Q = Decimal("0.1")
+_Q3 = Decimal("0.001")
+
+
+def _number(value, path: str, fmt: str, name: str) -> Decimal:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise BundleError(f"{name}: format '{fmt}' needs a number but {path} is {type(value).__name__}")
+    return Decimal(repr(value)) if isinstance(value, float) else Decimal(value)
+
+
+def _pct(value, path, fmt, name) -> str:
+    return f"{(_number(value, path, fmt, name) * 100).quantize(_Q, rounding=ROUND_HALF_UP)}%"
+
+
+def _dec3(value, path, fmt, name) -> str:
+    return str(_number(value, path, fmt, name).quantize(_Q3, rounding=ROUND_HALF_UP))
+
+
+def _int(value, path, fmt, name) -> str:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise BundleError(f"{name}: format 'int' needs an integer but {path} is {value!r}")
+    return str(value)
+
+
+def _rng(value, path, fmt, name) -> str:
+    if not isinstance(value, list) or len(value) != 2:
+        raise BundleError(f"{name}: format 'rng' needs a list of two numbers but {path} is {value!r}")
+    return f"{_pct(value[0], path, fmt, name)} to {_pct(value[1], path, fmt, name)}"
+
+
+FORMATS = {"int": _int, "pct": _pct, "dec3": _dec3, "rng": _rng}
+
+
+def lookup(sources: dict, path: str, name: str = "template"):
+    parts = path.split("/")
+    if parts[0] not in sources:
+        raise BundleError(f"{name}: unknown source '{parts[0]}' in {path} (sources: {', '.join(sorted(sources))})")
+    node = sources[parts[0]]
+    for i, key in enumerate(parts[1:], 1):
+        here = "/".join(parts[:i])
+        if isinstance(node, dict):
+            if key not in node:
+                raise BundleError(f"{name}: {path} does not resolve: {here} has no key '{key}'")
+            node = node[key]
+        elif isinstance(node, list):
+            if not key.isdigit() or int(key) >= len(node):
+                raise BundleError(f"{name}: {path} does not resolve: '{key}' is not a position in the list {here}")
+            node = node[int(key)]
+        else:
+            raise BundleError(f"{name}: {path} does not resolve: {here} holds a value, not a container")
+    return node
+
+
+def format_value(value, fmt: str | None, path: str, name: str = "template") -> str:
+    if fmt is not None:
+        if fmt not in FORMATS:
+            raise BundleError(f"{name}: unknown format '{fmt}' in {path} (formats: {', '.join(FORMATS)})")
+        return FORMATS[fmt](value, path, fmt, name)
+    if isinstance(value, str):
+        return value
+    if isinstance(value, int) and not isinstance(value, bool):
+        return str(value)
+    if isinstance(value, float):
+        raise BundleError(f"{name}: {path} is a float and needs a formatter (| pct, | dec3 or | rng)")
+    raise BundleError(f"{name}: {path} is {type(value).__name__} and cannot be printed without a formatter")
+
+
+def render(text: str, sources: dict, name: str = "template") -> str:
+    """Replace every `{{ path | format }}` with the value found in `sources`."""
+    if "{{" in _PLACEHOLDER.sub("", text):
+        raise BundleError(f"{name}: unclosed '{{{{' placeholder")
+
+    def one(match: re.Match) -> str:
+        inner = match.group(1).strip()
+        if not inner:
+            raise BundleError(f"{name}: empty placeholder '{{{{ }}}}'")
+        path, _, fmt = inner.partition("|")
+        path, fmt = path.strip(), fmt.strip() or None
+        if not path:
+            raise BundleError(f"{name}: empty placeholder path in '{{{{{match.group(1)}}}}}'")
+        return format_value(lookup(sources, path, name), fmt, path, name)
+
+    return _PLACEHOLDER.sub(one, text)
+
+
+def split_frontmatter(text: str) -> tuple[str, str]:
+    """Return (yaml text, body) of a card that opens with a `---` block."""
+    if not text.startswith("---\n"):
+        raise BundleError("the card does not open with a '---' front matter block")
+    rest = text[4:]
+    m = re.search(r"^---[ \t]*$\n?", rest, re.M)
+    if not m:
+        raise BundleError("the front matter block of the card is never closed with '---'")
+    return rest[: m.start()], rest[m.end():]
+
+
+# ------------------------------------------------------------------------------------------------ safety scans
+
+_LEAKS = [
+    ("/Users/ path", re.compile(r"/Users/\w+")),
+    ("/home/ path", re.compile(r"/home/\w+")),
+    ("/root/ path", re.compile(r"(?<![\w.])/root/")),
+    ("Windows user path", re.compile(r"[A-Za-z]:\\Users\\")),
+    ("Hugging Face token", re.compile(r"hf_[A-Za-z0-9]{30,}")),
+    ("GitHub token", re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}")),
+    ("API key", re.compile(r"sk-[A-Za-z0-9_-]{20,}")),
+]
+
+
+def find_leaks(name: str, text: str) -> list[str]:
+    """One sentence per local path or token-shaped string; a match is shown by its first eight characters only."""
+    found = []
+    for n, line in enumerate(text.split("\n"), 1):
+        for label, pattern in _LEAKS:
+            m = pattern.search(line)
+            if m:
+                found.append(f"{name}: line {n} holds a {label} ({m.group(0)[:8]}...)")
+    return found
+
+
+# ---------------------------------------------------------------------------------------------------- files
+
+def sha256_of(path: Path) -> str:
+    return verify_sources.sha256_of(path)
+
+
+def _entry(path: str, data: bytes) -> dict:
+    return {"path": path, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def verify_weights(folder: Path, expected: list[dict], extra_ok=BUILT_NAMES) -> list[dict]:
+    """Compare the folder with the file list of a `package_check.json`; return the inventory of the packaged files."""
+    folder = Path(folder)
+    if not folder.is_dir():
+        raise BundleError(f"{folder} does not exist")
+    want = {e["path"]: e for e in expected}
+    have = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+    problems = [f"{p}: listed in package_check.json but missing" for p in sorted(want) if p not in have]
+    problems += [f"{p}: in the folder but not in package_check.json" for p in have if p not in want and p not in extra_ok]
+    checked = []
+    for p in have:
+        if p not in want:
+            continue
+        size = (folder / p).stat().st_size
+        if size != want[p]["bytes"]:
+            problems.append(f"{p}: size {size} against {want[p]['bytes']} in package_check.json")
+            continue
+        digest = sha256_of(folder / p)
+        if digest != want[p]["sha256"]:
+            problems.append(f"{p}: hash {digest[:12]} against {want[p]['sha256'][:12]} in package_check.json")
+            continue
+        checked.append({"path": p, "bytes": size, "sha256": digest})
+    if problems:
+        raise BundleError("; ".join(problems))
+    return checked
+
+
+def _split_bytes(source: Path, expected_sha: str) -> tuple[dict, dict]:
+    data = Path(source).read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != expected_sha:
+        raise BundleError(f"{Path(source).name}: hash {digest[:12]} differs from the expected {expected_sha[:12]}")
+    parts = {s: [] for s in SPLITS}
+    lines = data.split(b"\n")
+    if lines and lines[-1] == b"":
+        lines.pop()
+    for n, line in enumerate(lines, 1):
+        try:
+            row = json.loads(line)
+        except ValueError:
+            raise BundleError(f"{Path(source).name}: line {n} is not valid JSON") from None
+        if not isinstance(row, dict) or "split" not in row:
+            raise BundleError(f"{Path(source).name}: line {n} has no split field")
+        if row["split"] not in parts:
+            raise BundleError(f"{Path(source).name}: line {n} has the unknown split '{row['split']}'")
+        parts[row["split"]].append(line)
+    for s in SPLITS:
+        if not parts[s]:
+            raise BundleError(f"{Path(source).name}: no rows in the split '{s}'")
+    files = {f"{s}.jsonl": b"\n".join(parts[s]) + b"\n" for s in SPLITS}
+    return files, {s: len(parts[s]) for s in SPLITS}
+
+
+def split_dataset(source: Path, out: Path, expected_sha: str) -> dict:
+    """Write train.jsonl, calibration.jsonl and test.jsonl into `out` with the source lines unchanged and in order."""
+    files, counts = _split_bytes(source, expected_sha)
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, data in files.items():
+        (out / name).write_bytes(data)
+    return counts
+
+
+# ---------------------------------------------------------------------------------------------------- inputs
+
+def _read_json(path: Path):
+    if not Path(path).is_file():
+        raise BundleError(f"{path} does not exist")
+    return json.loads(Path(path).read_text())
+
+
+def load_sources(root: Path) -> dict:
+    hf = Path(root) / "release" / "hf"
+    return {
+        "qwen": _read_json(hf / "qwen" / "results.json"),
+        "bge": _read_json(hf / "bge" / "results.json"),
+        "qwen_pkg": _read_json(hf / "qwen" / "package_check.json"),
+        "bge_pkg": _read_json(hf / "bge" / "package_check.json"),
+    }
+
+
+def check_source(root: Path, name: str) -> bytes:
+    """Read a file of `release/hf/sources/` after comparing its size and hash with MANIFEST.md."""
+    folder = Path(root) / "release" / "hf" / "sources"
+    manifest = folder / "MANIFEST.md"
+    if not manifest.is_file():
+        raise BundleError(f"{manifest} does not exist")
+    rows = {r["file"]: r for r in verify_sources.parse_manifest(manifest.read_text())}
+    if name not in rows:
+        raise BundleError(f"{name} is not listed in {manifest.name}")
+    path = folder / name
+    if not path.is_file():
+        raise BundleError(f"{path} does not exist")
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if len(data) != rows[name]["size"] or digest != rows[name]["sha256"]:
+        raise BundleError(f"{name}: size {len(data)} against {rows[name]['size']} in MANIFEST.md, "
+                          f"hash {digest[:12]} against {rows[name]['sha256'][:12]}")
+    return data
+
+
+def _template(root: Path, name: str) -> str:
+    path = Path(root) / "release" / "hf" / "cards" / name
+    if not path.is_file():
+        raise BundleError(f"{path} does not exist")
+    return path.read_text()
+
+
+# ---------------------------------------------------------------------------------------------------- targets
+
+def _card(root, sources, template_name) -> bytes:
+    text = render(_template(root, template_name), sources, name=template_name)
+    leaks = find_leaks(template_name, text)
+    if leaks:
+        raise BundleError("; ".join(leaks))
+    return text.encode("utf-8")
+
+
+def prepare(target: str, root: Path, sources: dict) -> dict[str, bytes]:
+    """Return the bytes of every file the builder writes into `target`, after every check that needs no weights."""
+    if target == "model-qwen":
+        return {"README.md": _card(root, sources, "model_qwen.md"),
+                "NOTICE": _card(root, sources, "NOTICE_qwen.txt"),
+                "LICENSE": check_source(root, QWEN_LICENSE),
+                "results.json": (Path(root) / "release" / "hf" / "qwen" / "results.json").read_bytes()}
+    if target == "model-bge":
+        return {"README.md": _card(root, sources, "model_bge.md"),
+                "NOTICE": _card(root, sources, "NOTICE_bge.txt"),
+                "LICENSE": check_source(root, BGE_LICENSE),
+                "results.json": (Path(root) / "release" / "hf" / "bge" / "results.json").read_bytes()}
+    if target == "dataset":
+        check_source(root, DATA_FILE)
+        expected = sources["bge"]["data"]["sha256"]
+        source = Path(root) / "release" / "hf" / "sources" / DATA_FILE
+        actual = sha256_of(source)
+        if actual != expected:
+            raise BundleError(f"bge/results.json says the data has hash {expected[:12]}, {DATA_FILE} has {actual[:12]}")
+        files, _ = _split_bytes(source, expected)
+        files["README.md"] = _card(root, sources, "dataset.md")
+        return files
+    if target == "space":
+        return {"README.md": _card(root, sources, "space.md")}
+    raise BundleError(f"unknown target '{target}' (targets: {', '.join(TARGETS)})")
+
+
+def _scan(target: str, files: dict[str, bytes]) -> None:
+    problems = []
+    for name, data in files.items():
+        if name == "LICENSE":
+            continue
+        problems += find_leaks(f"{target}/{name}", data.decode("utf-8"))
+    if problems:
+        raise BundleError("; ".join(problems))
+
+
+def _expected_files(root: Path, target: str) -> list[dict]:
+    key = "qwen" if target == "model-qwen" else "bge"
+    return _read_json(Path(root) / "release" / "hf" / key / "package_check.json")["files"]
+
+
+def _machine() -> str:
+    return f"{platform.system()} {platform.release()}, {os.cpu_count()} logical cores, python {platform.python_version()}"
+
+
+def _write_target(bundle: Path, target: str, files: dict[str, bytes], is_model: bool, weights: list[dict] | None):
+    folder = Path(bundle) / target
+    if not is_model and folder.is_dir():
+        extra = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+        extra = [p for p in extra if p not in files]
+        if extra:
+            raise BundleError(f"{folder} holds files the builder does not write: {', '.join(extra)}; remove the folder")
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, data in files.items():
+        (folder / name).write_bytes(data)
+    built = [_entry(n, d) for n, d in files.items()]
+    listing = sorted(built + (weights or []), key=lambda e: e["path"])
+    (Path(bundle) / f"{target}.files.json").write_text(json.dumps(listing, indent=2) + "\n")
+    return listing
+
+
+def build(root, bundle, targets, cards_only=None, twice: bool = False, say=print) -> dict:
+    """Build `targets` into `bundle`. `cards_only` lists targets whose weights are not checked."""
+    root, bundle = Path(root), Path(bundle)
+    unknown = [t for t in targets if t not in TARGETS]
+    if unknown:
+        raise BundleError(f"unknown target {', '.join(unknown)} (targets: {', '.join(TARGETS)})")
+    cards_only = set(cards_only or [])
+    sources = load_sources(root)
+
+    verified: dict[str, list[dict]] = {}
+
+    def once() -> dict:
+        planned = {}
+        for t in targets:
+            files = prepare(t, root, sources)
+            _scan(t, files)
+            planned[t] = files
+        for t in targets:
+            if t.startswith("model-") and t not in cards_only and t not in verified:
+                folder = bundle / t
+                if not folder.is_dir():
+                    raise BundleError(f"{folder} does not exist: build the packaged model first with "
+                                      f"{PACKAGE_COMMAND[t]}")
+                verified[t] = verify_weights(folder, _expected_files(root, t))
+        out = {}
+        for t in targets:
+            is_model = t.startswith("model-")
+            listing = _write_target(bundle, t, planned[t], is_model, verified.get(t))
+            out[t] = {"weights": "verified" if t in verified else "skipped (cards only)",
+                      "built": sorted(planned[t]), "files": listing}
+        return out
+
+    result = {"task": TASK, "machine": _machine(), "targets": once()}
+    for t in targets:
+        n = len(result["targets"][t]["files"])
+        say(f"{t}: {n} files, {sum(f['bytes'] for f in result['targets'][t]['files'])} bytes, "
+            f"weights {result['targets'][t]['weights']}; wrote {', '.join(result['targets'][t]['built'])}")
+    if twice:
+        first = {t: {n: _hash_of(bundle / t / n) for n in result["targets"][t]["built"]} for t in targets}
+        for t in targets:
+            for n in first[t]:
+                (bundle / t / n).unlink()
+        again = once()
+        second = {t: {n: _hash_of(bundle / t / n) for n in again[t]["built"]} for t in targets}
+        identical = first == second
+        result["two_builds"] = {
+            "identical": identical,
+            "files_compared": sum(len(v) for v in first.values()),
+            "method": "built, deleted the files the builder wrote, built again, compared SHA-256 of each of those files",
+        }
+        say(f"two builds identical: {'yes' if identical else 'no'} ({result['two_builds']['files_compared']} files compared)")
+    return result
+
+
+def _hash_of(path: Path) -> str:
+    return sha256_of(path)
+
+
+# ------------------------------------------------------------------------------------------------ command line
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="command", required=True)
+    b = sub.add_parser("build", help="write the upload folders")
+    b.add_argument("--root", default=str(HERE.parent.parent), help="repository root (default: this repository)")
+    b.add_argument("--bundle", default=None, help="output folder (default: ROOT/.hf-bundle)")
+    b.add_argument("--only", nargs="+", default=None, help=f"targets to build (default: all of {', '.join(TARGETS)})")
+    b.add_argument("--cards-only", nargs="*", default=None, metavar="TARGET",
+                   help="skip the weight check for these targets (all targets when none are named)")
+    b.add_argument("--twice", action="store_true", help="build, delete the written files, build again, compare")
+    b.add_argument("--summary", default=None, help="write a JSON record of the run to this file")
+    a = ap.parse_args(argv)
+
+    root = Path(a.root)
+    bundle = Path(a.bundle) if a.bundle else root / ".hf-bundle"
+    targets = list(a.only) if a.only else list(TARGETS)
+    cards = None if a.cards_only is None else (a.cards_only or list(targets))
+
+    def say(line: str) -> None:
+        print(line, flush=True)
+
+    try:
+        result = build(root, bundle, targets, cards_only=cards, twice=a.twice, say=say)
+    except BundleError as e:
+        print(f"build_bundle: {e}", file=sys.stderr, flush=True)
+        return 1
+    if a.summary:
+        import datetime
+        record = {"task": result["task"], "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                  "machine": result["machine"], **{k: v for k, v in result.items() if k not in ("task", "machine")}}
+        Path(a.summary).write_text(json.dumps(record, indent=2) + "\n")
+    if a.twice and not result["two_builds"]["identical"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
