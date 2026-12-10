@@ -22,3 +22,4 @@ We are an AI consultancy for UK and European companies. We build bespoke models 
 ## Where to find us
 
 - [chelseaai.co.uk](https://www.chelseaai.co.uk/?utm_source=huggingface&utm_medium=org-card&utm_campaign=org-profile): services, case studies, training.
+- [Sovrana](https://www.sovrana.ai/?utm_source=huggingface&utm_medium=org-card&utm_campaign=org-profile): for the Kingdom of Saudi Arabia.
