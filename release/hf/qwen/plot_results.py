@@ -23,8 +23,8 @@ OUT = HERE / "results_intervals.png"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, INK_2, GRID = "#191919", "#666666", "#e6e6e6"
 GROUPS = {  # group -> (colour, marker, legend text)
-    "packaged": (BLUE, "o", "model A as packaged (last-token head)"),
-    "comparison": (ORANGE, "D", "model A comparison rows (not packaged)"),
+    "packaged": (BLUE, "o", "this model as packaged (last-token head)"),
+    "comparison": (ORANGE, "D", "Qwen3.5-0.8B-Base comparison rows (not packaged)"),
     "other": (AQUA, "s", "other models on the same messages"),
 }
 
