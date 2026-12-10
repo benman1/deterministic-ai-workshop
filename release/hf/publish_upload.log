@@ -1,0 +1,30 @@
+check model-qwen: 11 files, 3432594965 bytes against the list
+check model-bge: 16 files, 134479085 bytes against the list
+check dataset: 4 files, 356168 bytes against the list
+user: benji1a
+org: chelseaai (role: admin)
+token: fine-grained "chelseaai", from the env file
+write: yes
+read: yes
+create chelseaai/meridian-router-qwen3.5-0.8b (model, private)
+  uploading 10 files (20559901 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  unchanged 10 files (20559901 bytes): already on the Hub, no new commit (2.0 s)
+  uploading model.safetensors (3412035064 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  unchanged model.safetensors (3412035064 bytes): already on the Hub, no new commit (25.6 s)
+verify chelseaai/meridian-router-qwen3.5-0.8b: 11 of 11 files match (size and hash), private: yes
+create chelseaai/meridian-router-bge-small (model, private)
+  uploading 15 files (1016957 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  unchanged 15 files (1016957 bytes): already on the Hub, no new commit (1.3 s)
+  uploading model.safetensors (133462128 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  unchanged model.safetensors (133462128 bytes): already on the Hub, no new commit (1.9 s)
+verify chelseaai/meridian-router-bge-small: 16 of 16 files match (size and hash), private: yes
+create chelseaai/meridian-triage (dataset, private)
+  uploading 4 files (356168 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  unchanged 4 files (356168 bytes): already on the Hub, no new commit (0.3 s)
+verify chelseaai/meridian-triage: 4 of 4 files match (size and hash), private: yes
+upload: ok. 3 private repositories, every listed file matches on the Hub.
