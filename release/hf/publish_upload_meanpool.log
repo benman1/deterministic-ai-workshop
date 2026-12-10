@@ -1,0 +1,14 @@
+check model-qwen: 13 files, 3432747748 bytes against the list
+user: benauffarth
+org: chelseaai (role: admin)
+token: fine-grained "chelseaai", from the env file
+write: yes
+read: yes
+create chelseaai/meridian-router-qwen3.5-0.8b (model, private)
+  uploading 12 files (20712684 bytes)
+  committed 12 files (20712684 bytes) in 4.7 s (4.4 MB/s)
+  uploading model.safetensors (3412035064 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  unchanged model.safetensors (3412035064 bytes): already on the Hub, no new commit (38.0 s)
+verify chelseaai/meridian-router-qwen3.5-0.8b: 13 of 13 files match (size and hash), private: yes
+upload: ok. 1 private repositories, every listed file matches on the Hub.
