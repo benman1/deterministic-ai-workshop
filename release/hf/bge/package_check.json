@@ -1,0 +1,168 @@
+{
+  "task": "2.2 of docs/hf_release_plan.md",
+  "date": "2026-12-10T01:48:21+00:00",
+  "machine": "Intel(R) Core(TM) i7-7567U CPU @ 3.50GHz, 4 logical cores, Darwin 22.6.0",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "torch": "2.2.2",
+    "transformers": "4.57.6",
+    "sentence-transformers": "3.4.1",
+    "threads": 2
+  },
+  "model": {
+    "repo": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dtype": "float32"
+  },
+  "data": {
+    "file": "release/hf/sources/meridian_triage.jsonl",
+    "sha256": "42c840012a8307c22d68acf1859865dfb2e4da9d12c29ecd37c138f1b822066b"
+  },
+  "features": {
+    "file": "release/hf/bge/features.npz",
+    "sha256": "68c9b90a3e6d0988f23a0cb610c4ceb221bfa5391a221758be3c50f011f1d072"
+  },
+  "head": {
+    "file": "release/hf/bge/head.safetensors",
+    "sha256": "64e6b2dd127284f79b2f16921a34204739c743ffe69ad116bdc6a96581614575",
+    "temperature": 0.2528071999549866,
+    "output": "raw logits (the decision function); divide by temperature before softmax"
+  },
+  "reference": {
+    "description": "embeddings @ coef.T + intercept from the saved features and head.safetensors; labels from test_predictions.json",
+    "n": 200,
+    "correct_of_200": 194
+  },
+  "load": {
+    "call": "SentenceTransformer(<dir>)",
+    "seconds": 0.26704391196835786,
+    "modules": [
+      "Transformer",
+      "Pooling",
+      "Normalize",
+      "Dense"
+    ],
+    "dtype": "torch.float32",
+    "device": "cpu"
+  },
+  "config": {
+    "output_dimension": 8,
+    "max_seq_length": 256,
+    "pooling": "cls",
+    "dense": {
+      "in_features": 384,
+      "out_features": 8,
+      "bias": true,
+      "activation": "torch.nn.modules.linear.Identity"
+    }
+  },
+  "parameters": 33363080,
+  "dense_equals_head_file": true,
+  "encoder_vs_hub_checkpoint": {
+    "tensors": 199,
+    "max_abs_diff": 0.0,
+    "ignored_buffers": [
+      "embeddings.position_ids"
+    ]
+  },
+  "single": {
+    "n": 200,
+    "max_abs_diff": 1.3055505720949157e-06,
+    "disagreements": 0,
+    "disagree_at": [],
+    "tolerance": 0.001,
+    "seconds": 5.437103779986501,
+    "seconds_per_message": 0.027185518899932502,
+    "mode": "one message per call",
+    "batch_size": 1
+  },
+  "batched": {
+    "n": 200,
+    "max_abs_diff": 7.539550894719582e-07,
+    "disagreements": 0,
+    "disagree_at": [],
+    "tolerance": 0.001,
+    "seconds": 3.2027054840000346,
+    "seconds_per_message": 0.016013527420000173,
+    "mode": "batches of 32",
+    "batch_size": 32
+  },
+  "limits": {
+    "max_seq_length": 256,
+    "empty_message": {
+      "finite": true,
+      "label": "out_of_scope",
+      "note": "an empty string is encoded from the two special tokens alone"
+    },
+    "text_past_the_limit": {
+      "words": 300,
+      "max_abs_diff": 0.0,
+      "ignored": true,
+      "note": "three words appended after the 300th are compared with the same text without them"
+    }
+  },
+  "leaks": [],
+  "files": [
+    {
+      "path": "1_Pooling/config.json",
+      "bytes": 296,
+      "sha256": "83eeb6d0c128b377a452f121f8c5a19bbbf9322092a87b856ef782f4ad2326b9"
+    },
+    {
+      "path": "3_Dense/config.json",
+      "bytes": 112,
+      "sha256": "c1cb192fc60a5ef2333650e7770d2f3c6e0267e3cddce903503ed5e9ae7fa174"
+    },
+    {
+      "path": "3_Dense/model.safetensors",
+      "bytes": 12472,
+      "sha256": "22aa3e3f38e4187ff3634e02efc8c50800ff72a80aed0c5ea98a32075982c8d1"
+    },
+    {
+      "path": "config.json",
+      "bytes": 655,
+      "sha256": "98fad585a266cd31954a97923401d745e971044cceb8edafde041057526980a4"
+    },
+    {
+      "path": "config_sentence_transformers.json",
+      "bytes": 199,
+      "sha256": "e52bef736d5a67aa1f6fa6d990f4e0079bb386198625b50c0fe9e9fc209ef1ef"
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 133462128,
+      "sha256": "ea1d11a3f23d14fe09fc1826fc7944e89c09a634d2217d57a21dd136805ee3e8"
+    },
+    {
+      "path": "modules.json",
+      "bytes": 461,
+      "sha256": "8e1de0bf7ad142792eb47f1ea1da9e3379b441dcc3deb9d44c022355701bcab6"
+    },
+    {
+      "path": "sentence_bert_config.json",
+      "bytes": 53,
+      "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 695,
+      "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 1272,
+      "sha256": "01e2fc65801ab61a1bd8ce768d2fb1a95fb6fba9e24c6ee7592b47edbcdab3d5"
+    },
+    {
+      "path": "vocab.txt",
+      "bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  ]
+}
