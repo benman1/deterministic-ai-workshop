@@ -18,3 +18,6 @@ docs/*.log
 
 # Model A weights pulled from Hetzner for the upload of task 3.2 of docs/hf_release_plan.md; never committed
 .hf-upload/
+
+# Fresh folders of task 3.3 (a private repository downloaded to check the round trip); never committed
+.hf-roundtrip/
