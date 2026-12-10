@@ -1,0 +1,84 @@
+# Task 2.1 log: model A packaged as one model on Hetzner, 10 December 2026
+Assembled from the saved output of each run, in the order they ran (the probe and the edge checks were inline scripts that are not saved; each is described where it appears). ANSI colour codes, the Hub's unauthenticated-request warning and the two `transformers` lines that say a reference implementation is used instead of a compiled kernel are removed. Nothing else is edited.
+Machine: hetzner-server, 4 Skylake cores (no bf16 extensions), 7.7 GB RAM, no swap. Script: release/hf/qwen/package_model.py (run with `python -I`). Environment: /root/p38-scratch/.venv (torch 2.15.0+cpu, transformers 5.27.0, safetensors 0.8.0). Weights: Qwen/Qwen3.5-0.8B-Base at revision dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68, downloaded into /root/hf-release-scratch/hf (1.7 GB). Packaged model: /root/hf-release-scratch/repo/.hf-bundle/model-qwen, which mirrors the repo layout of task 2.3.
+Disk (KB free on /): 7,712,768 before the probe; 5,983,740 after the probe's download and before the build; 2,631,756 after the build and the checks; 4,350,720 after removing /root/hf-release-scratch/hf, /tmp/pk and /tmp/pk_fail.sh (the 3.43 GB model directory stays until the upload of task 3.2 is done).
+
+## Probe (inline script, nothing saved): class config, checkpoint keys and padded batches
+It loaded the class at the pinned revision in float32 with num_labels=8 and the route names, printed the config and the checkpoint's tensor names, put a random score layer in and compared padded batches of 5 messages (right and left padding) with the same messages one at a time after setting the text config's pad_token_id to the tokenizer's 248044.
+tok Qwen3_5Tokenizer pad <|endoftext|> 248044 side right eos <|endoftext|> 248044 bos None
+loaded in 8.5 s
+config class Qwen3_5Config architectures ['Qwen3_5ForConditionalGeneration'] dtype torch.float32 model_type qwen3_5
+text_config Qwen3_5TextConfig pad_token_id None get_text_config is text_config True
+id2label {0: 'baggage_claim', 1: 'cancellation_request', 2: 'out_of_scope', 3: 'payment_dispute', 4: 'rebooking_request', 5: 'refund_claim', 6: 'service_complaint', 7: 'visa_entry_question'} num_labels 8
+parameters 852994112
+state_dict prefixes {'model.visual': 153, 'model.language_model': 320, 'score.weight': 1}
+checkpoint tensors 488 {'model': 473, 'mtp': 15}
+batch of 5, padding right: max abs diff to one-at-a-time 2.05e-05, same argmax True, lengths [5, 21, 1, 21, 2]
+batch of 5, padding left: max abs diff to one-at-a-time 2.05e-05, same argmax True, lengths [5, 21, 1, 21, 2]
+
+## Build (python -I release/hf/qwen/package_model.py build)
+build: pid 2619044, torch 2.15.0+cpu, transformers 5.27.0, ubuntu-4gb-hel1-2, x86_64, Intel Xeon Processor (Skylake, IBRS, no TSX); free disk 5.71 GB (floor 5.5); head head.safetensors sha256 2762cdfcb0e0f045
+[transformers] Qwen3_5ForSequenceClassification LOAD REPORT from: Qwen/Qwen3.5-0.8B-Base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+build: loaded Qwen/Qwen3.5-0.8B-Base@dc7cdfe2 in float32 in 8.0 s (852994112 parameters with the new score layer)
+build: score.weight set to coef / sigma (8, 1024) float32 (largest |value| 0.348); text_config.pad_token_id 248044
+build: saved 5 files, 3.43 GB in /root/hf-release-scratch/repo/.hf-bundle/model-qwen in 4.4 s; free disk now 2.51 GB
+build:   chat_template.jinja  7755 bytes
+build:   config.json  3158 bytes
+build:   model.safetensors  3412035064 bytes
+build:   tokenizer.json  19989339 bytes
+build:   tokenizer_config.json  1469 bytes
+
+## Check, fresh process (python -I release/hf/qwen/package_model.py check)
+check: pid 2619130, torch 2.15.0+cpu, transformers 5.27.0, 4 threads, ubuntu-4gb-hel1-2, x86_64, Intel Xeon Processor (Skylake, IBRS, no TSX); available 5572 MB
+check: reference = scaled decision function of head.safetensors on the saved features; 200 test messages, the reference gets 181 right
+check: loaded with AutoModelForSequenceClassification.from_pretrained(<dir>) in 7.0 s; dtype torch.float32, 852994112 parameters, architectures ['Qwen3_5ForSequenceClassification'], pad_token_id 248044; missing [] unexpected [] mismatched []
+check: tensors equal the Hub checkpoint exactly (every row): 320 under model.language_model.* (max abs difference 0), 153 under model.visual.* (max abs difference 0)  6.2 s
+check: score.weight of the loaded model equals coef / sigma of the head file exactly
+single   20/200     13.6 s  max|logit diff| 4.86e-06  disagreements 0  avail 5257 MB
+single   40/200     26.8 s  max|logit diff| 4.86e-06  disagreements 0  avail 5260 MB
+single   60/200     39.6 s  max|logit diff| 5.40e-06  disagreements 0  avail 5260 MB
+single   80/200     51.7 s  max|logit diff| 5.53e-06  disagreements 0  avail 5260 MB
+single  100/200     64.7 s  max|logit diff| 5.53e-06  disagreements 0  avail 5261 MB
+single  120/200     78.1 s  max|logit diff| 5.53e-06  disagreements 0  avail 5271 MB
+single  140/200     91.4 s  max|logit diff| 5.53e-06  disagreements 0  avail 5273 MB
+single  160/200    104.9 s  max|logit diff| 5.53e-06  disagreements 0  avail 5268 MB
+single  180/200    119.2 s  max|logit diff| 5.53e-06  disagreements 0  avail 5255 MB
+single  200/200    132.0 s  max|logit diff| 5.53e-06  disagreements 0  avail 5248 MB
+batch    20/200      7.1 s  max|logit diff| 2.49e-05  disagreements 0  avail 5185 MB
+batch    40/200     14.2 s  max|logit diff| 2.49e-05  disagreements 0  avail 5189 MB
+batch    60/200     20.8 s  max|logit diff| 2.49e-05  disagreements 0  avail 5149 MB
+batch    80/200     26.9 s  max|logit diff| 2.49e-05  disagreements 0  avail 5169 MB
+batch   100/200     33.7 s  max|logit diff| 2.49e-05  disagreements 0  avail 5136 MB
+batch   120/200     40.8 s  max|logit diff| 2.49e-05  disagreements 0  avail 5164 MB
+batch   140/200     47.6 s  max|logit diff| 2.49e-05  disagreements 0  avail 5131 MB
+batch   160/200     54.4 s  max|logit diff| 2.49e-05  disagreements 0  avail 5130 MB
+batch   180/200     61.8 s  max|logit diff| 2.49e-05  disagreements 0  avail 5165 MB
+batch   200/200     68.7 s  max|logit diff| 2.49e-05  disagreements 0  avail 5161 MB
+check: one message at a time: 0 label disagreements of 200, largest logit difference 5.53e-06 (limit 0.001), 0.660 s per message
+check: padded batches of 4: 0 label disagreements of 200, largest logit difference 2.49e-05 (limit 0.001)
+check: label disagreements 0 of 200 (one message at a time), 0 of 200 (padded batches of 4); 5 files, 3432036785 bytes in /root/hf-release-scratch/repo/.hf-bundle/model-qwen
+check: wrote /root/hf-release-scratch/repo/release/hf/qwen/package_check.json
+
+## Edge checks on the packaged model (inline script, one process, the saved directory loaded with AutoModelForSequenceClassification.from_pretrained)
+The reference for the longest message is the saved task 1.6 feature vector of that message through the head file.
+EDGE longest message ser-s26-2 (66 tokens, split train): max|diff| to reference 1.67e-06, same label True
+EDGE 'cancel': 1 token, logits shape (8,) finite True label cancellation_request
+EDGE long text: 365 tokens, finite True, label baggage_claim, 2.7 s
+EDGE empty string: RuntimeError: cannot reshape tensor of 0 elements into shape [1, 0, -1, 128] because the unspecified dimension size -1 can be any value and is ambiguous
+EDGE literal <|endoftext|> after 'hello': tokens 2 vs 1, max|diff| of logits 6.79e-06 (zero means the class reads the token before it)
+EDGE batch [1 token, 68 tokens]: max|diff| to single 1.91e-05, labels equal True
+
+## Failure checks (the first attempt printed `$?` instead of the exit codes because of shell quoting; this is the rerun, same inputs)
+FAIL 2 used a copy of the head file in /tmp with every `coef` value multiplied by 1.001 (the labels do not change, the logits do). FAIL 3 used a copy with the rows of `coef` reversed. Neither run wrote a summary file, and FAIL 1 created no directory.
+FAIL 1 build on low disk: exit 1
+package_model: 2.51 GB free, under the floor of 5.5 GB; free space or write a blocker, do not delete anything unlisted
+FAIL 2 head x 1.001: exit 1
+package_model: score.weight of the loaded model is not coef / sigma of the head file
+FAIL 3 scrambled head: exit 1
+package_model: the head file does not reproduce the stored predictions: 200 of 200 differ

@@ -1,0 +1,130 @@
+{
+  "task": "2.1 of docs/hf_release_plan.md",
+  "date": "2026-12-10T01:25:38+00:00",
+  "machine": "ubuntu-4gb-hel1-2, x86_64, Intel Xeon Processor (Skylake, IBRS, no TSX)",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0",
+    "threads": 4
+  },
+  "model": {
+    "repo": "Qwen/Qwen3.5-0.8B-Base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "dtype": "float32",
+    "batch_note": "pad_token_id set in the text config"
+  },
+  "data": {
+    "file": "release/hf/sources/meridian_triage.jsonl",
+    "sha256": "42c840012a8307c22d68acf1859865dfb2e4da9d12c29ecd37c138f1b822066b"
+  },
+  "features": {
+    "file": "release/hf/sources/qwen_features.npz",
+    "sha256": "803430c921bf9f9c59ab659e9d5ccace184bc054e7a9ad0dd3702fa789f69775"
+  },
+  "head": {
+    "file": "release/hf/qwen/head.safetensors",
+    "sha256": "2762cdfcb0e0f0457d8b5804988b68828e7d8dd1653d5405084996cab72503e5",
+    "temperature": 1.4813478423651445,
+    "score_weight": "coef / sigma, float32, no bias"
+  },
+  "reference": {
+    "description": "(last / sigma) @ coef.T from the saved features and head.safetensors; labels from test_predictions.json",
+    "n": 200,
+    "correct_of_200": 181
+  },
+  "load": {
+    "call": "AutoModelForSequenceClassification.from_pretrained(<dir>)",
+    "dtype": "torch.float32",
+    "seconds": 7.024877034127712,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "mismatched_keys": []
+  },
+  "config": {
+    "architectures": [
+      "Qwen3_5ForSequenceClassification"
+    ],
+    "pad_token_id": 248044,
+    "id2label": {
+      "0": "baggage_claim",
+      "1": "cancellation_request",
+      "2": "out_of_scope",
+      "3": "payment_dispute",
+      "4": "rebooking_request",
+      "5": "refund_claim",
+      "6": "service_complaint",
+      "7": "visa_entry_question"
+    },
+    "num_labels": 8,
+    "dtype": "torch.float32"
+  },
+  "parameters": 852994112,
+  "weights_vs_hub_checkpoint": {
+    "model.language_model.": {
+      "tensors": 320,
+      "max_abs_diff": 0.0
+    },
+    "model.visual.": {
+      "tensors": 153,
+      "max_abs_diff": 0.0
+    }
+  },
+  "single": {
+    "n": 200,
+    "max_abs_diff": 5.528289749534565e-06,
+    "disagreements": 0,
+    "disagree_at": [],
+    "argmax_differs_from_reference": 0,
+    "tolerance": 0.001,
+    "seconds": 131.95916701853275,
+    "seconds_per_message": 0.6597958350926638,
+    "mode": "one message per forward pass",
+    "min_available_mb": 5231.6328125,
+    "max_anonymous_mb": 475.1484375
+  },
+  "batched": {
+    "n": 200,
+    "max_abs_diff": 2.4908688477154328e-05,
+    "disagreements": 0,
+    "disagree_at": [],
+    "argmax_differs_from_reference": 0,
+    "tolerance": 0.001,
+    "seconds": 68.70052423328161,
+    "seconds_per_message": 0.34350262116640806,
+    "mode": "padded batches of 4",
+    "batch_size": 4
+  },
+  "memory": {
+    "vm_hwm_mb": 4892.0859375,
+    "available_mb_at_end": 5160.546875
+  },
+  "files": [
+    {
+      "path": "chat_template.jinja",
+      "bytes": 7755,
+      "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+    },
+    {
+      "path": "config.json",
+      "bytes": 3158,
+      "sha256": "fbf4995567df8acab53c2ac77adb8f59aa561257a510421ef392ccbf821ef53f"
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 3412035064,
+      "sha256": "268acbe9d89c90fc7ed9688e857efe9a5e94ae6b564c8c9e94b111125f13cd4f"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 19989339,
+      "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 1469,
+      "sha256": "20b487e1f89ac8b41e43b9d765cff6b7dea5e5ea871accdf1a1aba9357b8f393"
+    }
+  ]
+}
