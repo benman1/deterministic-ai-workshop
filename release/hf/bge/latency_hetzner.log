@@ -1,0 +1,13 @@
+latency: model bge, tag hetzner, Intel Xeon Processor (Skylake, IBRS, no TSX), 4 logical cores, Linux 6.8.0-87-generic, 4 threads, python 3.12.3, load average 2.49
+latency: loaded in 5.9 s, dtype float32; 3 warm-up calls, then 100 timed calls, batch of 1, one line per 10
+latency   10/100  median 35.2 ms  p95 41.1 ms  last 30.0 ms  disagreements 0
+latency   20/100  median 35.6 ms  p95 44.5 ms  last 32.1 ms  disagreements 0
+latency   30/100  median 36.0 ms  p95 44.6 ms  last 30.6 ms  disagreements 0
+latency   40/100  median 36.0 ms  p95 44.5 ms  last 28.8 ms  disagreements 0
+latency   50/100  median 35.3 ms  p95 44.4 ms  last 29.9 ms  disagreements 0
+latency   60/100  median 35.5 ms  p95 44.4 ms  last 27.2 ms  disagreements 0
+latency   70/100  median 34.5 ms  p95 44.3 ms  last 28.9 ms  disagreements 0
+latency   80/100  median 34.4 ms  p95 44.4 ms  last 29.4 ms  disagreements 0
+latency   90/100  median 35.1 ms  p95 44.3 ms  last 30.5 ms  disagreements 0
+latency  100/100  median 35.1 ms  p95 44.4 ms  last 34.5 ms  disagreements 0
+latency: median 35.1 ms, p95 44.4 ms over 100 messages (bge, hetzner, 4 threads, float32); load average 2.26 to 2.26; wrote latency_hetzner.json
