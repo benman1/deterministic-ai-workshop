@@ -1452,6 +1452,409 @@
           "macro_f1": 0.9013060745868045
         }
       }
+    },
+    "smollm2_360m": {
+      "id": "smollm2_360m_head",
+      "task": "1.10 of docs/hf_release_plan.md",
+      "description": "HuggingFaceTB/SmolLM2-360M, frozen, float32: the final-norm hidden state at the last token with the primary head of task 1.7 (scale only, no intercept, C on calibration, the same grid), on the same splits",
+      "features": "last",
+      "fit_intercept": false,
+      "centred": false,
+      "packaged": false,
+      "can_change_headline": false,
+      "published": false,
+      "decision": "Comparison row only. Decided before the run (plan task 1.10 and its pre-registration in PROTOCOL.md) that it is not published and cannot change the card headline, so the result cannot select the release.",
+      "source_script": "release/hf/decoder_comparison.py",
+      "protocol": "release/hf/qwen/PROTOCOL.md (task 1.10 pre-registration)",
+      "model": {
+        "repo": "HuggingFaceTB/SmolLM2-360M",
+        "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+        "licence": "Apache-2.0 (`license: apache-2.0` in the model's README frontmatter and the `license:apache-2.0` Hub tag, read 2026-12-10)",
+        "architecture": "LlamaForCausalLM",
+        "stage": "base",
+        "parameters_hub": 361821120,
+        "parameters_loaded": 361821120,
+        "parameters_note": "parameters_loaded counts the backbone only (AutoModel: no language-model head); parameters_hub is the Hub's safetensors.total for the repository",
+        "dtype": "float32",
+        "dtype_note": "any bf16 checkpoint is upcast on load",
+        "pooling": "last token: the final-norm hidden state at the last position of the encoding",
+        "input": "The message text as it is, with the tokenizer's default special tokens and no instruction, template or added token. Batch of 1, no padding, no truncation.",
+        "max_length": 256,
+        "dimensions": 960,
+        "longest_message_tokens": 68
+      },
+      "data": {
+        "file": "release/hf/sources/meridian_triage.jsonl",
+        "sha256": "42c840012a8307c22d68acf1859865dfb2e4da9d12c29ecd37c138f1b822066b",
+        "split_sizes": {
+          "train": 800,
+          "calibration": 200,
+          "test": 200
+        }
+      },
+      "head": {
+        "type": "LogisticRegression",
+        "fit_intercept": false,
+        "centred": false,
+        "max_iter": 5000,
+        "scale": "each feature divided by its standard deviation over the training rows; no mean subtracted",
+        "C": 0.01,
+        "c_search": [
+          {
+            "C": 0.001,
+            "calibration_correct": 165,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 46
+          },
+          {
+            "C": 0.01,
+            "calibration_correct": 168,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 86
+          },
+          {
+            "C": 0.1,
+            "calibration_correct": 168,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 108
+          },
+          {
+            "C": 1.0,
+            "calibration_correct": 167,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 112
+          },
+          {
+            "C": 10.0,
+            "calibration_correct": 168,
+            "calibration_n": 200,
+            "converged": true,
+            "n_iter": 67
+          }
+        ],
+        "c_rule": "most calibration messages right; the smaller C on a tie; a winner on an end of the grid grows the grid by one decade that way, up to twice",
+        "c_grid_start": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "c_grid_final": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "c_expansions": [],
+        "c_winner_on_edge": false,
+        "temperature": 0.7293443955908708,
+        "temperature_rule": "minimise log loss on the calibration messages",
+        "n_features": 960,
+        "sigma": {
+          "min": 0.1455329134299741,
+          "max": 12.544265683326547
+        },
+        "train": {
+          "k": 799,
+          "n": 800,
+          "accuracy": 0.99875
+        },
+        "calibration": {
+          "k": 168,
+          "n": 200,
+          "accuracy": 0.84
+        }
+      },
+      "test": {
+        "n": 200,
+        "k": 173,
+        "accuracy": 0.865,
+        "wilson": [
+          0.8107074954488287,
+          0.9055349202307972
+        ],
+        "cluster_ci": [
+          0.8,
+          0.92
+        ],
+        "macro_precision": 0.8642141242412982,
+        "macro_recall": 0.865,
+        "macro_f1": 0.8641531420260412,
+        "route_order": [
+          "baggage_claim",
+          "cancellation_request",
+          "out_of_scope",
+          "payment_dispute",
+          "rebooking_request",
+          "refund_claim",
+          "service_complaint",
+          "visa_entry_question"
+        ],
+        "per_route": {
+          "baggage_claim": {
+            "precision": 0.84,
+            "recall": 0.84,
+            "f1": 0.84,
+            "support": 25
+          },
+          "cancellation_request": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "support": 25
+          },
+          "out_of_scope": {
+            "precision": 0.9230769230769231,
+            "recall": 0.96,
+            "f1": 0.9411764705882353,
+            "support": 25
+          },
+          "payment_dispute": {
+            "precision": 0.9130434782608695,
+            "recall": 0.84,
+            "f1": 0.875,
+            "support": 25
+          },
+          "rebooking_request": {
+            "precision": 0.76,
+            "recall": 0.76,
+            "f1": 0.76,
+            "support": 25
+          },
+          "refund_claim": {
+            "precision": 0.7916666666666666,
+            "recall": 0.76,
+            "f1": 0.7755102040816326,
+            "support": 25
+          },
+          "service_complaint": {
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1": 0.96,
+            "support": 25
+          },
+          "visa_entry_question": {
+            "precision": 0.9259259259259259,
+            "recall": 1.0,
+            "f1": 0.9615384615384616,
+            "support": 25
+          }
+        },
+        "weakest_route": {
+          "route": "rebooking_request",
+          "precision": 0.76,
+          "recall": 0.76,
+          "f1": 0.76,
+          "support": 25,
+          "rule": "lowest F1"
+        },
+        "confusion_matrix": [
+          [
+            21,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            20,
+            0,
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            21,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            1,
+            19,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            2,
+            19,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "calibration_quality": {
+        "before": {
+          "nll": 0.46475715603645673,
+          "ece_10": 0.11333695200474098,
+          "ece_15": 0.1261279882999198,
+          "ece_30": 0.12612798829991984,
+          "mean_confidence": 0.7573118284329508
+        },
+        "after": {
+          "nll": 0.40666767362844164,
+          "ece_10": 0.0524327970949081,
+          "ece_15": 0.06422178010329718,
+          "ece_30": 0.09040131934714563,
+          "mean_confidence": 0.8340859374347059
+        },
+        "measured_on": "test messages; T fitted on calibration messages"
+      },
+      "bootstrap": {
+        "seed": 0,
+        "n_boot": 5000,
+        "unit": "route:scenario",
+        "n_clusters": 40
+      },
+      "cv": {
+        "post_hoc": false,
+        "note": "This cross-validation is pre-registered with the row (PROTOCOL.md, task 1.10, method item 5), so it is not a post hoc addendum. Same folds as task 1.3; the scale, C and head are fitted inside each fold on its training part.",
+        "n_folds": 5,
+        "per_fold_k": [
+          211,
+          212,
+          217,
+          215,
+          210
+        ],
+        "per_fold_n": [
+          240,
+          240,
+          240,
+          240,
+          240
+        ],
+        "per_fold_c": [
+          1.0,
+          0.1,
+          100.0,
+          0.1,
+          0.01
+        ],
+        "accuracy": {
+          "mean": 0.8875,
+          "sd": 0.012147816447594391,
+          "min": 0.875,
+          "max": 0.9041666666666667,
+          "range": [
+            0.875,
+            0.9041666666666667
+          ]
+        },
+        "macro_f1": {
+          "mean": 0.8874523422663254,
+          "sd": 0.012820510939659266,
+          "min": 0.8745678928374059,
+          "max": 0.9050643311846303
+        },
+        "pooled": {
+          "n": 1200,
+          "k": 1065,
+          "accuracy": 0.8875,
+          "wilson": [
+            0.8683709235897689,
+            0.9041559603457919
+          ],
+          "cluster_ci": [
+            0.8666666666666667,
+            0.9083333333333333
+          ],
+          "macro_f1": 0.8878098946483727
+        }
+      },
+      "latency": {
+        "n": 100,
+        "median_ms": 383.82376250228845,
+        "p95_ms": 588.7604567193193,
+        "batch_size": 1,
+        "warmup": 3,
+        "unit": "milliseconds per message, one message per call",
+        "messages": "first 100 test messages"
+      },
+      "reference_model": "BAAI/bge-small-en-v1.5 at 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a, timed in the same process by the same method",
+      "reference_latency": {
+        "n": 100,
+        "median_ms": 37.779852020321414,
+        "p95_ms": 72.68466470704877,
+        "batch_size": 1,
+        "warmup": 3,
+        "unit": "milliseconds per message, one message per call",
+        "messages": "first 100 test messages"
+      },
+      "features_file": {
+        "file": "release/hf/sources/decoder_features_smollm2_360m.npz",
+        "sha256": "498041f5410284fbb92cda1cac0f0604a5e268fc6cc313d32ddc34a1c56c1251"
+      },
+      "machine": "Intel(R) Core(TM) i7-7567U CPU @ 3.50GHz, 4 logical cores, Darwin 22.6.0",
+      "threads": 2,
+      "load": {
+        "load_average_1m": 6.19140625,
+        "free_percent": 67,
+        "swap_used_mb": 7576.5,
+        "swap_total_mb": 9216.0
+      },
+      "versions": {
+        "python": "3.11.9",
+        "numpy": "1.26.4",
+        "scikit-learn": "1.8.0",
+        "torch": "2.2.2",
+        "transformers": "4.57.6"
+      },
+      "date": "2026-12-10T00:29:24+00:00"
     }
   },
   "cost": {
