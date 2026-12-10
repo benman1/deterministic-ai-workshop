@@ -1,0 +1,68 @@
+{
+  "task": "2.3 of docs/hf_release_plan.md",
+  "date": "2026-12-10T02:21:28+00:00",
+  "machine": "Linux 6.8.0-87-generic, 4 logical cores, python 3.12.3",
+  "targets": {
+    "model-qwen": {
+      "weights": "verified",
+      "built": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "results.json"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 11343,
+          "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 1158,
+          "sha256": "bb80863c27b35dea6c1b620d1ed47cf9cca83df0f5c4a762403a8ca2be4a0192"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1355,
+          "sha256": "b5c05375b9140a15787aa6e374e84ea10ceb968c50d0fb7711804a33cbdd43d3"
+        },
+        {
+          "path": "chat_template.jinja",
+          "bytes": 7755,
+          "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+        },
+        {
+          "path": "config.json",
+          "bytes": 3158,
+          "sha256": "fbf4995567df8acab53c2ac77adb8f59aa561257a510421ef392ccbf821ef53f"
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 3412035064,
+          "sha256": "268acbe9d89c90fc7ed9688e857efe9a5e94ae6b564c8c9e94b111125f13cd4f"
+        },
+        {
+          "path": "results.json",
+          "bytes": 111042,
+          "sha256": "f45b489cba8a85144f024b085c0d11f262cca08b985fcc33c93b4fbebcba34b4"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 19989339,
+          "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 1469,
+          "sha256": "20b487e1f89ac8b41e43b9d765cff6b7dea5e5ea871accdf1a1aba9357b8f393"
+        }
+      ]
+    }
+  },
+  "two_builds": {
+    "identical": true,
+    "files_compared": 4,
+    "method": "built, deleted the files the builder wrote, built again, compared SHA-256 of each of those files"
+  }
+}
