@@ -1,0 +1,22 @@
+{
+  "task": "3.1 of docs/hf_release_plan.md",
+  "date": "2026-12-10T03:40:51+00:00",
+  "dry_run": true,
+  "endpoint": "https://huggingface.co",
+  "token_source": "env file",
+  "user": "benji1a",
+  "org": "chelseaai",
+  "org_role": "admin",
+  "token_kind": "fine-grained",
+  "token_name": "chelseaai",
+  "permissions": [
+    "repo.access.read",
+    "repo.content.read",
+    "repo.contribute.write",
+    "repo.write"
+  ],
+  "write": true,
+  "read": true,
+  "problems": [],
+  "ok": true
+}
