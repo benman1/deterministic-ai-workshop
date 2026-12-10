@@ -1,0 +1,1445 @@
+{
+  "task": "1.2 of docs/hf_meanpool_plan.md",
+  "command": "mean_pooled_check",
+  "date": "2026-12-10T10:18:30+00:00",
+  "machine": "Intel Xeon Processor (Skylake, IBRS, no TSX), 4 logical cores, Linux x86_64",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0",
+    "numpy": "2.5.5",
+    "safetensors": "0.8.0"
+  },
+  "folder": "model-qwen",
+  "offline": true,
+  "probe": false,
+  "n": 200,
+  "head": {
+    "file": "head_mean_pooled.safetensors",
+    "sha256": "3c78ea8a3bd68e5ff689f7beec9a0c72dfb2a566f12fd12e2cd8d7c2bdf391ba",
+    "bytes": 139904
+  },
+  "example": {
+    "file": "mean_pooled_example.py",
+    "sha256": "2d1db7793e55cad08fb4dc308f78db06c8f52cd72c4c58b592dcb7f7eaddaf1c"
+  },
+  "expected_right": 192,
+  "problems": [],
+  "ok": true,
+  "files": {
+    "listed": 13,
+    "matched": 13,
+    "list": "model-qwen.files.json"
+  },
+  "right": 192,
+  "differing_from_recomputed": 0,
+  "differing_from_stored": 0,
+  "differing_ids": [],
+  "seconds_to_first_line": 9.246,
+  "seconds_per_message": 0.655,
+  "seconds_per_message_median": 0.6608,
+  "total_seconds": 140.92,
+  "peak_rss_mb": 2548.5,
+  "messages": [
+    {
+      "id": "bag-s08-1",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": null
+    },
+    {
+      "id": "bag-s08-2",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6571
+    },
+    {
+      "id": "bag-s08-3",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6846
+    },
+    {
+      "id": "bag-s08-4",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6284
+    },
+    {
+      "id": "bag-s08-5",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6671
+    },
+    {
+      "id": "bag-s11-1",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6741
+    },
+    {
+      "id": "bag-s11-2",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.703
+    },
+    {
+      "id": "bag-s11-3",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6969
+    },
+    {
+      "id": "bag-s11-4",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6102
+    },
+    {
+      "id": "bag-s11-5",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.7205
+    },
+    {
+      "id": "bag-s18-1",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6689
+    },
+    {
+      "id": "bag-s18-2",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.8167
+    },
+    {
+      "id": "bag-s18-3",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.826
+    },
+    {
+      "id": "bag-s18-4",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.5891
+    },
+    {
+      "id": "bag-s18-5",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.7316
+    },
+    {
+      "id": "bag-s25-1",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6772
+    },
+    {
+      "id": "bag-s25-2",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6903
+    },
+    {
+      "id": "bag-s25-3",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6883
+    },
+    {
+      "id": "bag-s25-4",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.5846
+    },
+    {
+      "id": "bag-s25-5",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6989
+    },
+    {
+      "id": "bag-s30-1",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6694
+    },
+    {
+      "id": "bag-s30-2",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.713
+    },
+    {
+      "id": "bag-s30-3",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6788
+    },
+    {
+      "id": "bag-s30-4",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6431
+    },
+    {
+      "id": "bag-s30-5",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.752
+    },
+    {
+      "id": "can-s02-1",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6839
+    },
+    {
+      "id": "can-s02-2",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.7444
+    },
+    {
+      "id": "can-s02-3",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6684
+    },
+    {
+      "id": "can-s02-4",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6063
+    },
+    {
+      "id": "can-s02-5",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6874
+    },
+    {
+      "id": "can-s11-1",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6927
+    },
+    {
+      "id": "can-s11-2",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6688
+    },
+    {
+      "id": "can-s11-3",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6946
+    },
+    {
+      "id": "can-s11-4",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6263
+    },
+    {
+      "id": "can-s11-5",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.664
+    },
+    {
+      "id": "can-s13-1",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6348
+    },
+    {
+      "id": "can-s13-2",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.7115
+    },
+    {
+      "id": "can-s13-3",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6854
+    },
+    {
+      "id": "can-s13-4",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.5646
+    },
+    {
+      "id": "can-s13-5",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.658
+    },
+    {
+      "id": "can-s16-1",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": false,
+      "seconds": 0.5951
+    },
+    {
+      "id": "can-s16-2",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6743
+    },
+    {
+      "id": "can-s16-3",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6711
+    },
+    {
+      "id": "can-s16-4",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.5948
+    },
+    {
+      "id": "can-s16-5",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.8299
+    },
+    {
+      "id": "can-s27-1",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": false,
+      "seconds": 0.5917
+    },
+    {
+      "id": "can-s27-2",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.709
+    },
+    {
+      "id": "can-s27-3",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.6186
+    },
+    {
+      "id": "can-s27-4",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.5803
+    },
+    {
+      "id": "can-s27-5",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": true,
+      "seconds": 0.7047
+    },
+    {
+      "id": "out-s02-1",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.7162
+    },
+    {
+      "id": "out-s02-2",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6746
+    },
+    {
+      "id": "out-s02-3",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6548
+    },
+    {
+      "id": "out-s02-4",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6238
+    },
+    {
+      "id": "out-s02-5",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6521
+    },
+    {
+      "id": "out-s05-1",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6596
+    },
+    {
+      "id": "out-s05-2",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6764
+    },
+    {
+      "id": "out-s05-3",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6194
+    },
+    {
+      "id": "out-s05-4",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.7097
+    },
+    {
+      "id": "out-s05-5",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": false,
+      "seconds": 0.6663
+    },
+    {
+      "id": "out-s16-1",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5921
+    },
+    {
+      "id": "out-s16-2",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5741
+    },
+    {
+      "id": "out-s16-3",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5797
+    },
+    {
+      "id": "out-s16-4",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5069
+    },
+    {
+      "id": "out-s16-5",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6147
+    },
+    {
+      "id": "out-s19-1",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5347
+    },
+    {
+      "id": "out-s19-2",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5904
+    },
+    {
+      "id": "out-s19-3",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5899
+    },
+    {
+      "id": "out-s19-4",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.364
+    },
+    {
+      "id": "out-s19-5",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6185
+    },
+    {
+      "id": "out-s30-1",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5823
+    },
+    {
+      "id": "out-s30-2",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6378
+    },
+    {
+      "id": "out-s30-3",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.6013
+    },
+    {
+      "id": "out-s30-4",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.5321
+    },
+    {
+      "id": "out-s30-5",
+      "route": "out_of_scope",
+      "recomputed": "out_of_scope",
+      "right": true,
+      "seconds": 0.601
+    },
+    {
+      "id": "pay-s05-1",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6371
+    },
+    {
+      "id": "pay-s05-2",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.7175
+    },
+    {
+      "id": "pay-s05-3",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6932
+    },
+    {
+      "id": "pay-s05-4",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.5993
+    },
+    {
+      "id": "pay-s05-5",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6784
+    },
+    {
+      "id": "pay-s09-1",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6164
+    },
+    {
+      "id": "pay-s09-2",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6926
+    },
+    {
+      "id": "pay-s09-3",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6435
+    },
+    {
+      "id": "pay-s09-4",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.5768
+    },
+    {
+      "id": "pay-s09-5",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6524
+    },
+    {
+      "id": "pay-s12-1",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6043
+    },
+    {
+      "id": "pay-s12-2",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6552
+    },
+    {
+      "id": "pay-s12-3",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6939
+    },
+    {
+      "id": "pay-s12-4",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6089
+    },
+    {
+      "id": "pay-s12-5",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6642
+    },
+    {
+      "id": "pay-s22-1",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.5833
+    },
+    {
+      "id": "pay-s22-2",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6763
+    },
+    {
+      "id": "pay-s22-3",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6392
+    },
+    {
+      "id": "pay-s22-4",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.5995
+    },
+    {
+      "id": "pay-s22-5",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6468
+    },
+    {
+      "id": "pay-s29-1",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6656
+    },
+    {
+      "id": "pay-s29-2",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6999
+    },
+    {
+      "id": "pay-s29-3",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6051
+    },
+    {
+      "id": "pay-s29-4",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.598
+    },
+    {
+      "id": "pay-s29-5",
+      "route": "payment_dispute",
+      "recomputed": "payment_dispute",
+      "right": true,
+      "seconds": 0.6884
+    },
+    {
+      "id": "reb-s03-1",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6274
+    },
+    {
+      "id": "reb-s03-2",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.7074
+    },
+    {
+      "id": "reb-s03-3",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.7215
+    },
+    {
+      "id": "reb-s03-4",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6253
+    },
+    {
+      "id": "reb-s03-5",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6765
+    },
+    {
+      "id": "reb-s07-1",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6127
+    },
+    {
+      "id": "reb-s07-2",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6715
+    },
+    {
+      "id": "reb-s07-3",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6808
+    },
+    {
+      "id": "reb-s07-4",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.5718
+    },
+    {
+      "id": "reb-s07-5",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.7765
+    },
+    {
+      "id": "reb-s10-1",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.879
+    },
+    {
+      "id": "reb-s10-2",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.7148
+    },
+    {
+      "id": "reb-s10-3",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6799
+    },
+    {
+      "id": "reb-s10-4",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.5641
+    },
+    {
+      "id": "reb-s10-5",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6742
+    },
+    {
+      "id": "reb-s23-1",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.5949
+    },
+    {
+      "id": "reb-s23-2",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.643
+    },
+    {
+      "id": "reb-s23-3",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6805
+    },
+    {
+      "id": "reb-s23-4",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.5373
+    },
+    {
+      "id": "reb-s23-5",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6664
+    },
+    {
+      "id": "reb-s27-1",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": false,
+      "seconds": 0.5981
+    },
+    {
+      "id": "reb-s27-2",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.688
+    },
+    {
+      "id": "reb-s27-3",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6433
+    },
+    {
+      "id": "reb-s27-4",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6038
+    },
+    {
+      "id": "reb-s27-5",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": true,
+      "seconds": 0.6549
+    },
+    {
+      "id": "ref-s03-1",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6541
+    },
+    {
+      "id": "ref-s03-2",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": false,
+      "seconds": 0.7073
+    },
+    {
+      "id": "ref-s03-3",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.669
+    },
+    {
+      "id": "ref-s03-4",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.5436
+    },
+    {
+      "id": "ref-s03-5",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6505
+    },
+    {
+      "id": "ref-s05-1",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.7097
+    },
+    {
+      "id": "ref-s05-2",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": false,
+      "seconds": 0.6799
+    },
+    {
+      "id": "ref-s05-3",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6711
+    },
+    {
+      "id": "ref-s05-4",
+      "route": "cancellation_request",
+      "recomputed": "cancellation_request",
+      "right": false,
+      "seconds": 0.5804
+    },
+    {
+      "id": "ref-s05-5",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.7147
+    },
+    {
+      "id": "ref-s06-1",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6785
+    },
+    {
+      "id": "ref-s06-2",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6441
+    },
+    {
+      "id": "ref-s06-3",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6156
+    },
+    {
+      "id": "ref-s06-4",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.5697
+    },
+    {
+      "id": "ref-s06-5",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6543
+    },
+    {
+      "id": "ref-s09-1",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6528
+    },
+    {
+      "id": "ref-s09-2",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6508
+    },
+    {
+      "id": "ref-s09-3",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6819
+    },
+    {
+      "id": "ref-s09-4",
+      "route": "rebooking_request",
+      "recomputed": "rebooking_request",
+      "right": false,
+      "seconds": 0.5956
+    },
+    {
+      "id": "ref-s09-5",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.7228
+    },
+    {
+      "id": "ref-s29-1",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.631
+    },
+    {
+      "id": "ref-s29-2",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6608
+    },
+    {
+      "id": "ref-s29-3",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.6621
+    },
+    {
+      "id": "ref-s29-4",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.5811
+    },
+    {
+      "id": "ref-s29-5",
+      "route": "refund_claim",
+      "recomputed": "refund_claim",
+      "right": true,
+      "seconds": 0.7247
+    },
+    {
+      "id": "ser-s07-1",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6692
+    },
+    {
+      "id": "ser-s07-2",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.788
+    },
+    {
+      "id": "ser-s07-3",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.7563
+    },
+    {
+      "id": "ser-s07-4",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6313
+    },
+    {
+      "id": "ser-s07-5",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.7121
+    },
+    {
+      "id": "ser-s19-1",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.644
+    },
+    {
+      "id": "ser-s19-2",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6988
+    },
+    {
+      "id": "ser-s19-3",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6814
+    },
+    {
+      "id": "ser-s19-4",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.5462
+    },
+    {
+      "id": "ser-s19-5",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6793
+    },
+    {
+      "id": "ser-s20-1",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.7196
+    },
+    {
+      "id": "ser-s20-2",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.7737
+    },
+    {
+      "id": "ser-s20-3",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.7058
+    },
+    {
+      "id": "ser-s20-4",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.601
+    },
+    {
+      "id": "ser-s20-5",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.7101
+    },
+    {
+      "id": "ser-s23-1",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.66
+    },
+    {
+      "id": "ser-s23-2",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6858
+    },
+    {
+      "id": "ser-s23-3",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6842
+    },
+    {
+      "id": "ser-s23-4",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6001
+    },
+    {
+      "id": "ser-s23-5",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6751
+    },
+    {
+      "id": "ser-s29-1",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6428
+    },
+    {
+      "id": "ser-s29-2",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6973
+    },
+    {
+      "id": "ser-s29-3",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.6925
+    },
+    {
+      "id": "ser-s29-4",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.61
+    },
+    {
+      "id": "ser-s29-5",
+      "route": "service_complaint",
+      "recomputed": "service_complaint",
+      "right": true,
+      "seconds": 0.7389
+    },
+    {
+      "id": "vis-s08-1",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.5947
+    },
+    {
+      "id": "vis-s08-2",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6349
+    },
+    {
+      "id": "vis-s08-3",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6829
+    },
+    {
+      "id": "vis-s08-4",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6172
+    },
+    {
+      "id": "vis-s08-5",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.625
+    },
+    {
+      "id": "vis-s12-1",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6044
+    },
+    {
+      "id": "vis-s12-2",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.616
+    },
+    {
+      "id": "vis-s12-3",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6871
+    },
+    {
+      "id": "vis-s12-4",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.5598
+    },
+    {
+      "id": "vis-s12-5",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6154
+    },
+    {
+      "id": "vis-s20-1",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6438
+    },
+    {
+      "id": "vis-s20-2",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.691
+    },
+    {
+      "id": "vis-s20-3",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6969
+    },
+    {
+      "id": "vis-s20-4",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.5822
+    },
+    {
+      "id": "vis-s20-5",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6444
+    },
+    {
+      "id": "vis-s25-1",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6479
+    },
+    {
+      "id": "vis-s25-2",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6505
+    },
+    {
+      "id": "vis-s25-3",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.743
+    },
+    {
+      "id": "vis-s25-4",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6142
+    },
+    {
+      "id": "vis-s25-5",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.701
+    },
+    {
+      "id": "vis-s26-1",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6736
+    },
+    {
+      "id": "vis-s26-2",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.711
+    },
+    {
+      "id": "vis-s26-3",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.6722
+    },
+    {
+      "id": "vis-s26-4",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.5939
+    },
+    {
+      "id": "vis-s26-5",
+      "route": "visa_entry_question",
+      "recomputed": "visa_entry_question",
+      "right": true,
+      "seconds": 0.7029
+    }
+  ]
+}
