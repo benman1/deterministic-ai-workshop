@@ -1,0 +1,37 @@
+model loaded in 3.9 s (revision 97b0c614, pooling lasttoken, 595,776,512 parameters, float32)
+embedded   100/1200     30.2 s  0.302 s per message  mean norm 1.0000
+embedded   200/1200     66.2 s  0.331 s per message  mean norm 1.0000
+embedded   300/1200     94.9 s  0.316 s per message  mean norm 1.0000
+embedded   400/1200    115.8 s  0.290 s per message  mean norm 1.0000
+embedded   500/1200    144.4 s  0.289 s per message  mean norm 1.0000
+embedded   600/1200    180.2 s  0.300 s per message  mean norm 1.0000
+embedded   700/1200    222.3 s  0.318 s per message  mean norm 1.0000
+embedded   800/1200    263.2 s  0.329 s per message  mean norm 1.0000
+embedded   900/1200    302.0 s  0.336 s per message  mean norm 1.0000
+embedded  1000/1200    344.4 s  0.344 s per message  mean norm 1.0000
+embedded  1100/1200    387.0 s  0.352 s per message  mean norm 1.0000
+embedded  1200/1200    425.6 s  0.355 s per message  mean norm 1.0000
+saved features to /Users/ben/deterministic-ai-workshop/release/hf/sources/qwen3_embedding_features.npz
+latency qwen3-embedding  10/100  last  1444.7 ms  median so far   646.5 ms
+latency qwen3-embedding  20/100  last   798.4 ms  median so far   630.0 ms
+latency qwen3-embedding  30/100  last   581.6 ms  median so far   641.6 ms
+latency qwen3-embedding  40/100  last   600.0 ms  median so far   625.7 ms
+latency qwen3-embedding  50/100  last   656.4 ms  median so far   617.7 ms
+latency qwen3-embedding  60/100  last   608.1 ms  median so far   600.7 ms
+latency qwen3-embedding  70/100  last   505.9 ms  median so far   587.9 ms
+latency qwen3-embedding  80/100  last   663.4 ms  median so far   576.3 ms
+latency qwen3-embedding  90/100  last   645.2 ms  median so far   587.9 ms
+latency qwen3-embedding 100/100  last   647.5 ms  median so far   587.9 ms
+latency bge-small  10/100  last    39.4 ms  median so far    34.4 ms
+latency bge-small  20/100  last    33.8 ms  median so far    34.0 ms
+latency bge-small  30/100  last    36.2 ms  median so far    34.2 ms
+latency bge-small  40/100  last    33.6 ms  median so far    33.8 ms
+latency bge-small  50/100  last    35.5 ms  median so far    33.8 ms
+latency bge-small  60/100  last    35.8 ms  median so far    33.6 ms
+latency bge-small  70/100  last    25.9 ms  median so far    32.6 ms
+latency bge-small  80/100  last    32.3 ms  median so far    32.3 ms
+latency bge-small  90/100  last    33.0 ms  median so far    32.3 ms
+latency bge-small 100/100  last    30.1 ms  median so far    32.2 ms
+test 187/200 = 0.935  Wilson 0.892 to 0.962  cluster 0.885 to 0.975  macro-F1 0.934  C=10  T=0.541
+latency median 588.0 ms (p95 764.9) against bge-small 32.2 ms (p95 38.0), batch of 1, 2 threads
+exit code 0
