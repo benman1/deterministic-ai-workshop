@@ -1,0 +1,5 @@
+chelseaai/meridian-router-qwen3.5-0.8b: private yes, head 38f452e25cc074425de64ba2dee2eb9fb31ec4ea, 13 of 13 listed files match, 14 on the Hub, anonymous [401, 401]
+chelseaai/meridian-router-bge-small: private yes, head 816af7efdbbbbb2a54b973f39a78692e416044e6, 16 of 16 listed files match, 17 on the Hub, anonymous [401, 401]
+chelseaai/meridian-triage: private yes, head 5d1f6910af31c292f4147b4590392f873a1b05ef, 4 of 4 listed files match, 5 on the Hub, anonymous [401, 401]
+record: hub_read_after_meanpool.json, ok: True
+.venv/bin/python release/hf/hub_read.py  0.72s user 0.12s system 34% cpu 2.429 total
