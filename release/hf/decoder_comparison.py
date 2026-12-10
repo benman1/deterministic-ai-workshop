@@ -54,8 +54,8 @@ import meridian as m  # noqa: E402  (hardware)
 import train_router as tr  # noqa: E402  (load_rows, check_rows, _versions)
 
 MAX_LENGTH = 256
-MEMORY_FLOOR_PERCENT = 25          # PROTOCOL.md, task 1.10, the rule that replaced the swap-share rule
-SWAP_GROWTH_LIMIT_MB = 2048
+MEMORY_FLOOR_PERCENT = 25          # PROTOCOL.md, task 1.10: the rules that replaced the swap-share rule, in two steps
+THROUGHPUT_FACTOR = 3.0            # stop if 100 messages average more than this times the timed estimate per message
 FIRST_N = 50
 SLOW_FACTOR = 2.0                  # stop if the first 50 messages take more than this times the timed estimate
 PROBE_N = 10
@@ -149,9 +149,13 @@ def launch_problem(mem: dict):
     return None
 
 
-def stop_reason(*, n_tokens, last, last_token_id, special_ids, memory=None, swap_start_mb=None,
-                elapsed_first50=None, estimate_first50=None, slow_factor=SLOW_FACTOR):
-    """The first stop rule that applies to this message, as a sentence, or None. See PROTOCOL.md, task 1.10."""
+def stop_reason(*, n_tokens, last, last_token_id, special_ids, memory=None, elapsed_first50=None,
+                estimate_first50=None, slow_factor=SLOW_FACTOR, chunk_seconds_per_message=None,
+                estimate_per_message=None, throughput_factor=THROUGHPUT_FACTOR):
+    """The first stop rule that applies to this message, as a sentence, or None. See PROTOCOL.md, task 1.10.
+
+    Swap in use is recorded in the log and the row and is not a stop rule: it counts pages that other processes
+    pushed out and it grows with their paging (PROTOCOL.md, the two amendments of 10 December 2026)."""
     last = np.asarray(last)
     if np.isnan(last).any():
         return "a feature is NaN"
@@ -161,17 +165,16 @@ def stop_reason(*, n_tokens, last, last_token_id, special_ids, memory=None, swap
         return f"the message needs {n_tokens} tokens, over the limit of {MAX_LENGTH}"
     if last_token_id in special_ids:
         return f"the last token (id {last_token_id}) is a special token, so it is not the last token of the text"
-    memory = memory or {}
-    free = memory.get("free_percent")
+    free = (memory or {}).get("free_percent")
     if free is not None and free < MEMORY_FLOOR_PERCENT:
         return f"free memory is {free}%, under the floor of {MEMORY_FLOOR_PERCENT}%"
-    used = memory.get("swap_used_mb")
-    if used is not None and swap_start_mb is not None and used - swap_start_mb > SWAP_GROWTH_LIMIT_MB:
-        return (f"swap in use grew by {used - swap_start_mb:.0f} MB since the start of the extraction, over the "
-                f"limit of {SWAP_GROWTH_LIMIT_MB} MB")
     if elapsed_first50 is not None and estimate_first50 is not None and elapsed_first50 > slow_factor * estimate_first50:
         return (f"the first {FIRST_N} messages took {elapsed_first50:.1f} s, more than {slow_factor:g} times the "
                 f"estimate of {estimate_first50:.1f} s")
+    if (chunk_seconds_per_message is not None and estimate_per_message is not None
+            and chunk_seconds_per_message > throughput_factor * estimate_per_message):
+        return (f"the last messages averaged {chunk_seconds_per_message:.3f} s each, more than {throughput_factor:g} "
+                f"times the estimate of {estimate_per_message:.3f} s")
     return None
 
 
@@ -256,7 +259,8 @@ def time_probe(backbone, texts: list[str], warmup: int = 1) -> float:
 
 
 def extract_all(backbone, rows: list[dict], *, estimate_per_message: float, every: int = 100, log=None,
-                read_memory=read_memory, check_every: int = 10, slow_factor: float = SLOW_FACTOR):
+                read_memory=read_memory, check_every: int = 10, slow_factor: float = SLOW_FACTOR,
+                throughput_factor: float = THROUGHPUT_FACTOR, clock=time.perf_counter):
     """All rows in order. One flushed line per `every` messages. Returns (ids, last, info).
 
     Raises RuntimeError at the first message that trips a stop rule, naming its id."""
@@ -264,25 +268,28 @@ def extract_all(backbone, rows: list[dict], *, estimate_per_message: float, ever
         raise ValueError("no messages to extract")
     estimate_first = ef.estimate_seconds(estimate_per_message, FIRST_N)
     log = log or (lambda s: print(s, flush=True))
-    ids, lasts, longest, mem, swap_start = [], [], 0, {}, None
-    t0 = time.perf_counter()
+    ids, lasts, longest, mem = [], [], 0, {}
+    t0 = chunk_t0 = clock()
     for i, row in enumerate(rows, 1):
         last, n, last_id = backbone.embed_one(row["text"])
-        elapsed = time.perf_counter() - t0
+        now = clock()
+        elapsed = now - t0
         if i == 1 or i % check_every == 0:
             mem = read_memory()
-            if i == 1:
-                swap_start = mem.get("swap_used_mb")
+        boundary = i % every == 0
         why = stop_reason(n_tokens=n, last=last, last_token_id=last_id, special_ids=backbone.special_token_ids,
-                          memory=mem, swap_start_mb=swap_start,
-                          elapsed_first50=elapsed if i == FIRST_N else None,
-                          estimate_first50=estimate_first if i == FIRST_N else None, slow_factor=slow_factor)
+                          memory=mem, elapsed_first50=elapsed if i == FIRST_N else None,
+                          estimate_first50=estimate_first if i == FIRST_N else None, slow_factor=slow_factor,
+                          chunk_seconds_per_message=(now - chunk_t0) / every if boundary else None,
+                          estimate_per_message=estimate_per_message, throughput_factor=throughput_factor)
         if why is not None:
             raise RuntimeError(f"stop at {row['id']} (message {i}): {why}")
+        if boundary:
+            chunk_t0 = now
         ids.append(row["id"])
         lasts.append(last)
         longest = max(longest, n)
-        if i % every == 0 or i == len(rows):
+        if boundary or i == len(rows):
             log(f"extracted {i:5d}/{len(rows)}  {elapsed:7.1f} s  {elapsed / i:.3f} s per message  "
                 f"mean norm {float(np.linalg.norm(np.stack(lasts), axis=1).mean()):8.2f}  {describe_memory(mem)}")
     return ids, np.stack(lasts).astype(np.float32), {"longest_message_tokens": longest}

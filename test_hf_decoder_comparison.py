@@ -132,12 +132,12 @@ def test_a_high_share_of_swap_in_use_alone_does_not_refuse_a_launch():
     """The rule this replaces: 95% of the swap file in use with 79% of memory free stopped task 1.10's first attempt."""
     mem = {"free_percent": 79, "swap_used_mb": 9693.5, "swap_total_mb": 10240.0}
     assert dc.launch_problem(mem) is None
-    assert _ok(memory=mem, swap_start_mb=9600.0) is None
+    assert _ok(memory=mem) is None
 
 
 def _ok(**kw):
     base = dict(n_tokens=20, last=np.ones(4), last_token_id=7, special_ids={0, 1},
-                memory={"free_percent": 60, "swap_used_mb": 1000.0}, swap_start_mb=1000.0)
+                memory={"free_percent": 60, "swap_used_mb": 1000.0})
     base.update(kw)
     return dc.stop_reason(**base)
 
@@ -146,8 +146,7 @@ def test_stop_reason_is_none_for_a_healthy_message():
     assert _ok() is None
     assert _ok(n_tokens=256) is None                                          # the limit itself is allowed
     assert _ok(memory={"free_percent": 25, "swap_used_mb": 1000.0}) is None   # exactly the floor is allowed
-    assert _ok(memory={"free_percent": 60, "swap_used_mb": 3048.0}) is None   # growth of exactly 2,048 MB is allowed
-    assert _ok(memory=None, swap_start_mb=None) is None                       # nothing readable: no memory rule
+    assert _ok(memory=None) is None                                           # nothing readable: no memory rule
     assert _ok(memory={"free_percent": None, "swap_used_mb": None}) is None
 
 
@@ -157,15 +156,20 @@ def test_stop_reason_is_none_for_a_healthy_message():
     (dict(n_tokens=257), "257 tokens"),
     (dict(last_token_id=1), "special token"),
     (dict(memory={"free_percent": 24, "swap_used_mb": 1000.0}), "free memory is 24%"),
-    (dict(memory={"free_percent": 60, "swap_used_mb": 3049.0}), "grew by 2049 MB"),
 ])
 def test_stop_reason_names_each_rule(kw, word):
     assert word in _ok(**kw)
 
 
-def test_swap_growth_is_measured_from_the_start_of_the_extraction_and_needs_a_start_value():
-    assert "grew by" in _ok(memory={"free_percent": 60, "swap_used_mb": 9000.0}, swap_start_mb=5000.0)
-    assert _ok(memory={"free_percent": 60, "swap_used_mb": 9000.0}, swap_start_mb=None) is None
+def test_swap_in_use_is_not_a_stop_rule_however_large_or_fast_it_grows():
+    assert _ok(memory={"free_percent": 60, "swap_used_mb": 99999.0, "swap_total_mb": 100000.0}) is None
+
+
+def test_throughput_rule_stops_a_chunk_slower_than_three_times_the_estimate():
+    base = dict(n_tokens=5, last=np.ones(2), last_token_id=7, special_ids=set(), estimate_per_message=0.2)
+    assert "more than 3 times the estimate of 0.200 s" in dc.stop_reason(**base, chunk_seconds_per_message=0.61)
+    assert dc.stop_reason(**base, chunk_seconds_per_message=0.6) is None          # exactly three times is allowed
+    assert dc.stop_reason(**base, chunk_seconds_per_message=None) is None         # not at a chunk boundary
 
 
 def test_stop_reason_stops_when_the_first_fifty_took_more_than_twice_the_estimate():
@@ -197,13 +201,26 @@ def test_extract_all_stops_at_the_first_bad_message_and_names_its_id(fault, word
     assert bb.calls == 8                              # it did not go on after the bad message
 
 
-def test_extract_all_stops_when_swap_grows_by_more_than_the_limit_in_the_middle_of_a_run():
+def test_extract_all_stops_when_a_hundred_messages_run_slower_than_three_times_the_estimate():
     rows, _ = synthetic()
-    readings = iter([{"free_percent": 60, "swap_used_mb": 1000.0}] * 5 +
-                    [{"free_percent": 60, "swap_used_mb": 3500.0}] * 500)
-    with pytest.raises(RuntimeError, match=r"message 50\): swap in use grew by 2500 MB"):
-        dc.extract_all(FakeBackbone(rows), rows, estimate_per_message=10.0, log=lambda s: None,
-                       read_memory=lambda: next(readings), check_every=10)
+    calls = [0]
+
+    def clock():                     # 1 ms per message for the first 150 calls, then 1 s per message
+        calls[0] += 1
+        clock.t += 0.001 if calls[0] <= 150 else 1.0
+        return clock.t
+    clock.t = 0.0
+    with pytest.raises(RuntimeError, match=r"message 200\): the last messages averaged"):
+        dc.extract_all(FakeBackbone(rows), rows, estimate_per_message=0.001, log=lambda s: None, read_memory=GOOD,
+                       slow_factor=1e9, clock=clock)
+
+
+def test_extract_all_does_not_stop_on_swap_growth_when_throughput_and_memory_are_fine():
+    rows, _ = synthetic()
+    grows = iter({"free_percent": 60, "swap_used_mb": 1000.0 + 500 * k} for k in range(1000))
+    ids, X, _ = dc.extract_all(FakeBackbone(rows), rows, estimate_per_message=10.0, log=lambda s: None,
+                               read_memory=lambda: next(grows))
+    assert len(ids) == 320 and X.shape[0] == 320
 
 
 def test_extract_all_stops_when_free_memory_falls_under_the_floor_in_the_middle_of_a_run():
@@ -330,7 +347,10 @@ def _work(tmp_path):
     work = tmp_path / "work"
     if not work.exists():
         shutil.copytree(SOURCES, work / "sources")
-        shutil.copy(QWEN / "results.json", work / "results.json")
+        res = json.loads((QWEN / "results.json").read_text())
+        for key in KEYS:                      # start from the file fit_head.py wrote, whatever the real run has added
+            res["comparison_rows"].pop(key, None)
+        (work / "results.json").write_text(json.dumps(res, indent=2) + "\n")
         (work / "features").mkdir()
     return work
 
@@ -532,9 +552,22 @@ def test_protocol_records_the_replaced_swap_rule_with_its_numbers_and_the_log_of
     section = text[m.start():]
     assert text.index("task 1.10 pre-registration") < m.start()
     assert f"under 25%" in section and "2,048 MB" in section and "message 20" in section and "95%" in section
-    assert str(dc.MEMORY_FLOOR_PERCENT) == "25" and dc.SWAP_GROWTH_LIMIT_MB == 2048
+    assert str(dc.MEMORY_FLOOR_PERCENT) == "25" and dc.THROUGHPUT_FACTOR == 3.0
     log = (QWEN / "decoder_comparison_attempt1.log").read_text()
     assert "stop at bag-s04-5 (message 20): swap in use is 95%" in log and log.rstrip().endswith("exit 1")
+
+
+def test_protocol_records_the_second_replacement_with_its_numbers_and_the_log_of_the_second_attempt():
+    text = PROTOCOL.read_text()
+    m = re.search(r"^### 10 December 2026: task 1\.10, the swap-growth rule replaced by a throughput rule.*$", text, re.M)
+    assert m, "the replacement of the swap-growth rule is not recorded under Outcome"
+    section = text[m.start():]
+    assert text.index("the swap stop rule replaced") < m.start()
+    assert "message 460" in section and "2831 MB" in section and "3 times" in section and "64% or 65%" in section
+    assert dc.THROUGHPUT_FACTOR == 3.0 and dc.MEMORY_FLOOR_PERCENT == 25
+    log = (QWEN / "decoder_comparison_attempt2.log").read_text()
+    assert "granite_4.0_350m: stop at" in log or "stop at pay-s02-5 (message 460): swap in use grew by 2831 MB" in log
+    assert log.count("extracted 1200/1200") + log.count("extracted  1200/1200") >= 1 and log.rstrip().endswith("exit 1")
 
 
 def test_in_this_repository_the_pre_registration_commit_precedes_every_decoder_feature_file():
