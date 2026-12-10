@@ -101,7 +101,7 @@ Limits that go into the cards as plain statements: English only; synthetic messa
 
 ## Decisions by Ben, 10 December 2026 (answers to the "Waiting for Ben" table)
 
-- **Model A:** keep the last-token head as built, and add the mean-pooled head as a second file in the same repo with a small pooling snippet (192 of 200 test, CV 1,125 of 1,200, labelled post hoc). Needs a new packaging task, a re-upload of a few small files and a repeat round trip. Not yet planned.
+- **Model A:** keep the last-token head as built, and add the mean-pooled head as a second file in the same repo with a small pooling snippet (192 of 200 test, CV 1,125 of 1,200, labelled post hoc). Needs a new packaging task, a re-upload of a few small files and a repeat round trip. **Done 10 December 2026** by `docs/hf_meanpool_plan.md` (tasks 1.1 to 3.1): head file and loader, run on the real model (192 of 200), card section, upload (new head commit `38f452e25cc074425de64ba2dee2eb9fb31ec4ea`, weights not uploaded again) and round trip from the private repository (181 and 192 of 200, 0 of 200 differing for both heads). Record: `docs/hf_release_summary.md`.
 - **Smaller decoders (Qwen3-0.6B-Base, Granite-4.0-350M):** comparison rows only, not published.
 - **Space `chelseaai/README`:** replace the public text with the bundled card now. The card's model links answer 401 until the repos are public, so this is paired with go-public.
 - **Sovrana wording:** keep the default line "For the Kingdom of Saudi Arabia, see Sovrana" with the tagged link; the org card gets no relationship claim.
