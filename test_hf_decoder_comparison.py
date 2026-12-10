@@ -96,37 +96,59 @@ def synthetic(dim=16, seed=1, noise=0.15):
 
 
 SMALL = {"train": 160, "calibration": 80, "test": 80}
+GOOD = lambda: {"free_percent": 70, "swap_used_mb": 1000.0, "swap_total_mb": 2000.0}  # noqa: E731
 LAT = {"n": 100, "median_ms": 50.0, "p95_ms": 60.0, "batch_size": 1}
 META = {"data": {"file": "release/hf/sources/meridian_triage.jsonl", "sha256": "d" * 64},
         "features_file": {"file": "release/hf/sources/decoder_features_x.npz", "sha256": "f" * 64},
         "machine": "test machine", "threads": 2, "versions": {"torch": "0"}, "date": "2026-12-10T00:00:00+00:00",
-        "load": {"load_average_1m": 1.0, "swap_used_fraction": 0.5}, "longest_message_tokens": 20}
+        "load": {"load_average_1m": 1.0, "free_percent": 70, "swap_used_mb": 1000.0}, "longest_message_tokens": 20}
 
 
 # ---- pure rules -------------------------------------------------------------------------------
 
-def test_read_swap_parses_the_sysctl_line_into_a_fraction():
+def test_parse_swap_reads_total_and_used_from_the_sysctl_line():
     line = "vm.swapusage: total = 9216.00M  used = 7725.50M  free = 1490.50M  (encrypted)"
-    assert dc.parse_swap(line) == pytest.approx(7725.5 / 9216.0)
-    assert dc.parse_swap("total = 0.00M  used = 0.00M  free = 0.00M") == 0.0     # no swap file at all: nothing used
+    assert dc.parse_swap(line) == (9216.0, 7725.5)
+    assert dc.parse_swap("total = 0.00M  used = 0.00M  free = 0.00M") == (0.0, 0.0)     # no swap file at all
 
 
-def test_parse_swap_returns_none_for_text_it_cannot_read():
-    assert dc.parse_swap("") is None
-    assert dc.parse_swap("vm.swapusage: unavailable") is None
+def test_parse_swap_and_parse_level_return_none_for_text_they_cannot_read():
+    assert dc.parse_swap("") is None and dc.parse_swap("vm.swapusage: unavailable") is None
+    assert dc.parse_level("") is None and dc.parse_level("n/a") is None and dc.parse_level("1234") is None
+
+
+def test_parse_level_reads_the_kernels_free_memory_percentage():
+    assert dc.parse_level("79\n") == 79 and dc.parse_level("0") == 0 and dc.parse_level(" 100 ") == 100
+
+
+def test_launch_problem_refuses_a_start_under_the_floor_and_names_the_numbers():
+    assert dc.launch_problem({"free_percent": 24}) == "free memory is 24% at launch, under the floor of 25%; free memory first"
+    assert dc.launch_problem({"free_percent": 25}) is None          # the floor itself is allowed
+    assert dc.launch_problem({"free_percent": None}) is None        # unreadable (not macOS): no memory rule
+    assert dc.launch_problem({}) is None
+
+
+def test_a_high_share_of_swap_in_use_alone_does_not_refuse_a_launch():
+    """The rule this replaces: 95% of the swap file in use with 79% of memory free stopped task 1.10's first attempt."""
+    mem = {"free_percent": 79, "swap_used_mb": 9693.5, "swap_total_mb": 10240.0}
+    assert dc.launch_problem(mem) is None
+    assert _ok(memory=mem, swap_start_mb=9600.0) is None
 
 
 def _ok(**kw):
-    base = dict(n_tokens=20, last=np.ones(4), last_token_id=7, special_ids={0, 1}, swap_fraction=0.5)
+    base = dict(n_tokens=20, last=np.ones(4), last_token_id=7, special_ids={0, 1},
+                memory={"free_percent": 60, "swap_used_mb": 1000.0}, swap_start_mb=1000.0)
     base.update(kw)
     return dc.stop_reason(**base)
 
 
 def test_stop_reason_is_none_for_a_healthy_message():
     assert _ok() is None
-    assert _ok(n_tokens=256) is None                 # the limit itself is allowed
-    assert _ok(swap_fraction=0.90) is None           # 90% exactly is allowed: the rule is "passes 90%"
-    assert _ok(swap_fraction=None) is None           # swap unreadable (not macOS): no swap rule
+    assert _ok(n_tokens=256) is None                                          # the limit itself is allowed
+    assert _ok(memory={"free_percent": 25, "swap_used_mb": 1000.0}) is None   # exactly the floor is allowed
+    assert _ok(memory={"free_percent": 60, "swap_used_mb": 3048.0}) is None   # growth of exactly 2,048 MB is allowed
+    assert _ok(memory=None, swap_start_mb=None) is None                       # nothing readable: no memory rule
+    assert _ok(memory={"free_percent": None, "swap_used_mb": None}) is None
 
 
 @pytest.mark.parametrize("kw,word", [
@@ -134,17 +156,22 @@ def test_stop_reason_is_none_for_a_healthy_message():
     (dict(last=np.array([1.0, np.inf])), "infinite"),
     (dict(n_tokens=257), "257 tokens"),
     (dict(last_token_id=1), "special token"),
-    (dict(swap_fraction=0.91), "swap"),
+    (dict(memory={"free_percent": 24, "swap_used_mb": 1000.0}), "free memory is 24%"),
+    (dict(memory={"free_percent": 60, "swap_used_mb": 3049.0}), "grew by 2049 MB"),
 ])
 def test_stop_reason_names_each_rule(kw, word):
     assert word in _ok(**kw)
 
 
+def test_swap_growth_is_measured_from_the_start_of_the_extraction_and_needs_a_start_value():
+    assert "grew by" in _ok(memory={"free_percent": 60, "swap_used_mb": 9000.0}, swap_start_mb=5000.0)
+    assert _ok(memory={"free_percent": 60, "swap_used_mb": 9000.0}, swap_start_mb=None) is None
+
+
 def test_stop_reason_stops_when_the_first_fifty_took_more_than_twice_the_estimate():
-    assert dc.stop_reason(n_tokens=5, last=np.ones(2), last_token_id=7, special_ids=set(), swap_fraction=0.1,
-                          elapsed_first50=10.1, estimate_first50=5.0) is not None
-    assert dc.stop_reason(n_tokens=5, last=np.ones(2), last_token_id=7, special_ids=set(), swap_fraction=0.1,
-                          elapsed_first50=10.0, estimate_first50=5.0) is None      # exactly twice is allowed
+    base = dict(n_tokens=5, last=np.ones(2), last_token_id=7, special_ids=set())
+    assert dc.stop_reason(**base, elapsed_first50=10.1, estimate_first50=5.0) is not None
+    assert dc.stop_reason(**base, elapsed_first50=10.0, estimate_first50=5.0) is None      # exactly twice is allowed
 
 
 # ---- extract_all ------------------------------------------------------------------------------
@@ -152,7 +179,7 @@ def test_stop_reason_stops_when_the_first_fifty_took_more_than_twice_the_estimat
 def test_extract_all_returns_one_row_per_message_in_order_with_a_line_per_hundred():
     rows, _ = synthetic()
     bb, lines = FakeBackbone(rows), []
-    ids, X, info = dc.extract_all(bb, rows, estimate_per_message=10.0, log=lines.append, read_swap=lambda: 0.1)
+    ids, X, info = dc.extract_all(bb, rows, estimate_per_message=10.0, log=lines.append, read_memory=GOOD)
     assert ids == [r["id"] for r in rows] and X.shape == (320, 24) and X.dtype == np.float32
     assert len(lines) == 4 and lines[0].startswith("extracted") and "100/320" in lines[0] and "320/320" in lines[-1]
     assert "s per message" in lines[0] and "mean norm" in lines[0]
@@ -166,22 +193,31 @@ def test_extract_all_stops_at_the_first_bad_message_and_names_its_id(fault, word
     bad = rows[7]
     bb = FakeBackbone(rows, fault={bad["text"]: fault})
     with pytest.raises(RuntimeError, match=rf"{re.escape(bad['id'])}.*{word}"):
-        dc.extract_all(bb, rows, estimate_per_message=10.0, log=lambda s: None, read_swap=lambda: 0.1)
+        dc.extract_all(bb, rows, estimate_per_message=10.0, log=lambda s: None, read_memory=GOOD)
     assert bb.calls == 8                              # it did not go on after the bad message
 
 
-def test_extract_all_stops_when_swap_passes_ninety_percent_in_the_middle_of_a_run():
+def test_extract_all_stops_when_swap_grows_by_more_than_the_limit_in_the_middle_of_a_run():
     rows, _ = synthetic()
-    swaps = iter([0.5] * 5 + [0.95] * 500)
-    with pytest.raises(RuntimeError, match="swap"):
+    readings = iter([{"free_percent": 60, "swap_used_mb": 1000.0}] * 5 +
+                    [{"free_percent": 60, "swap_used_mb": 3500.0}] * 500)
+    with pytest.raises(RuntimeError, match=r"message 50\): swap in use grew by 2500 MB"):
         dc.extract_all(FakeBackbone(rows), rows, estimate_per_message=10.0, log=lambda s: None,
-                       read_swap=lambda: next(swaps), swap_every=10)
+                       read_memory=lambda: next(readings), check_every=10)
+
+
+def test_extract_all_stops_when_free_memory_falls_under_the_floor_in_the_middle_of_a_run():
+    rows, _ = synthetic()
+    readings = iter([{"free_percent": 60, "swap_used_mb": 1000.0}] * 3 + [{"free_percent": 12, "swap_used_mb": 1000.0}] * 500)
+    with pytest.raises(RuntimeError, match=r"message 30\): free memory is 12%"):
+        dc.extract_all(FakeBackbone(rows), rows, estimate_per_message=10.0, log=lambda s: None,
+                       read_memory=lambda: next(readings), check_every=10)
 
 
 def test_extract_all_stops_when_the_first_fifty_are_slower_than_twice_the_estimate():
     rows, _ = synthetic()
     with pytest.raises(RuntimeError, match="first 50"):
-        dc.extract_all(FakeBackbone(rows), rows, estimate_per_message=1e-9, log=lambda s: None, read_swap=lambda: 0.1)
+        dc.extract_all(FakeBackbone(rows), rows, estimate_per_message=1e-9, log=lambda s: None, read_memory=GOOD)
 
 
 def test_extract_all_refuses_no_messages_and_a_bad_estimate():
@@ -315,9 +351,9 @@ def _loader(rows, fail=(), fault=None, calls=None):
     return load
 
 
-def _run(work, rows, *args, fail=(), fault=None, calls=None, swap=lambda: 0.2):
+def _run(work, rows, *args, fail=(), fault=None, calls=None, memory=GOOD):
     return dc.main(_argv(work, *args), load_backbone=_loader(rows, fail, fault, calls),
-                   make_reference=FakeReference, read_swap=swap)
+                   make_reference=FakeReference, read_memory=memory, slow_factor=1e9)
 
 
 def test_main_extracts_scores_times_and_writes_one_row_per_model_without_touching_other_keys(tmp_path, capsys):
@@ -396,7 +432,7 @@ def _never(*a, **k):
 
 def _stops(work, capsys, *extra, **kw):
     code = dc.main(_argv(work, *extra), load_backbone=_never, make_reference=_never,
-                   read_swap=kw.get("swap", lambda: 0.2))
+                   read_memory=kw.get("memory", GOOD))
     return code, capsys.readouterr().err
 
 
@@ -431,12 +467,19 @@ def test_main_stops_when_results_json_was_written_for_other_data(tmp_path, capsy
     assert code == 1 and "different data" in err
 
 
-def test_main_stops_at_launch_when_swap_is_above_ninety_percent(tmp_path, capsys):
+def test_main_stops_at_launch_when_free_memory_is_under_the_floor(tmp_path, capsys):
     work = _work(tmp_path)
     keep = (work / "results.json").read_bytes()
-    code, err = _stops(work, capsys, swap=lambda: 0.93)
-    assert code == 1 and "swap" in err and "93%" in err
+    code, err = _stops(work, capsys, memory=lambda: {"free_percent": 12, "swap_used_mb": 100.0})
+    assert code == 1 and "free memory is 12%" in err and "floor of 25%" in err
     assert (work / "results.json").read_bytes() == keep
+
+
+def test_main_launches_when_most_of_the_swap_file_is_in_use_but_memory_is_free(tmp_path, capsys):
+    work, rows = _work(tmp_path), real_rows()
+    busy = lambda: {"free_percent": 79, "swap_used_mb": 9693.5, "swap_total_mb": 10240.0}  # noqa: E731
+    assert _run(work, rows, "--models", "smollm2_360m", memory=busy) == 0
+    assert "memory free 79%, swap in use 9694 MB" in capsys.readouterr().out
 
 
 def test_main_stops_when_saved_features_are_for_another_revision(tmp_path, capsys):
@@ -480,6 +523,18 @@ def test_protocol_has_the_dated_task_1_10_pre_registration_with_the_four_models_
     assert "granite-4.0-350m-base" in section and "instruct" in section
     assert text.index("task 1.8, int8 features extracted") < m.start() and "## Outcome" in text[: m.start()]
     assert len(fh._PREDICTION.findall(text)) == 1, "the pre-registration must not add a prediction line"
+
+
+def test_protocol_records_the_replaced_swap_rule_with_its_numbers_and_the_log_of_the_first_attempt():
+    text = PROTOCOL.read_text()
+    m = re.search(r"^### 10 December 2026: task 1\.10, the swap stop rule replaced.*$", text, re.M)
+    assert m, "the replacement of the swap rule is not recorded under Outcome"
+    section = text[m.start():]
+    assert text.index("task 1.10 pre-registration") < m.start()
+    assert f"under 25%" in section and "2,048 MB" in section and "message 20" in section and "95%" in section
+    assert str(dc.MEMORY_FLOOR_PERCENT) == "25" and dc.SWAP_GROWTH_LIMIT_MB == 2048
+    log = (QWEN / "decoder_comparison_attempt1.log").read_text()
+    assert "stop at bag-s04-5 (message 20): swap in use is 95%" in log and log.rstrip().endswith("exit 1")
 
 
 def test_in_this_repository_the_pre_registration_commit_precedes_every_decoder_feature_file():

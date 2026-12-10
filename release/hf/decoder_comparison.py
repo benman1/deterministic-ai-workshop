@@ -9,8 +9,8 @@ the same head as task 1.7. They are comparison rows only. Whether to publish the
 (release/hf/qwen/PROTOCOL.md, "task 1.10 pre-registration"), so no result can select the release.
 
 Per model, in order (each stop exits 1 with a message; a row is written only when its model finished):
-  1. Check the data against MANIFEST.md and against the data hash in results.json, and check that swap in use is
-     at most 90% of the total. All of this happens before any model loads.
+  1. Check the data against MANIFEST.md and against the data hash in results.json, and check that the kernel's
+     free-memory percentage is at least 25. All of this happens before any model loads.
   2. Download the model at its pinned revision, then load the tokenizer and the backbone (AutoModel, float32, CPU).
      A model that does not load in this environment gets a skipped row with the exact error. No workaround is tried.
   3. Check the tokenisation of all 1,200 messages (no message over 256 tokens, no special token last), time 10
@@ -54,8 +54,10 @@ import meridian as m  # noqa: E402  (hardware)
 import train_router as tr  # noqa: E402  (load_rows, check_rows, _versions)
 
 MAX_LENGTH = 256
-SWAP_LIMIT = 0.90
+MEMORY_FLOOR_PERCENT = 25          # PROTOCOL.md, task 1.10, the rule that replaced the swap-share rule
+SWAP_GROWTH_LIMIT_MB = 2048
 FIRST_N = 50
+SLOW_FACTOR = 2.0                  # stop if the first 50 messages take more than this times the timed estimate
 PROBE_N = 10
 SOURCE_SCRIPT = "release/hf/decoder_comparison.py"
 PROTOCOL = "release/hf/qwen/PROTOCOL.md (task 1.10 pre-registration)"
@@ -102,31 +104,53 @@ class ModelLoadError(RuntimeError):
     """The model or its tokenizer does not load in this environment. The model is skipped and the reason recorded."""
 
 
-# ---- swap and the stop rules -----------------------------------------------------------------
+# ---- memory and the stop rules ---------------------------------------------------------------
 
 _SWAP = re.compile(r"total\s*=\s*([0-9.]+)M\s+used\s*=\s*([0-9.]+)M")
 
 
 def parse_swap(text: str):
-    """Fraction of swap in use from `sysctl vm.swapusage` text, or None if the text cannot be read."""
+    """(total_mb, used_mb) from `sysctl vm.swapusage` text, or None if the text cannot be read."""
     found = _SWAP.search(text or "")
-    if not found:
-        return None
-    total, used = float(found.group(1)), float(found.group(2))
-    return 0.0 if total == 0 else used / total
+    return None if not found else (float(found.group(1)), float(found.group(2)))
 
 
-def read_swap():
-    """The fraction of swap in use now (macOS `sysctl -n vm.swapusage`), or None where it cannot be read."""
+def parse_level(text: str):
+    """The integer percentage in `sysctl -n kern.memorystatus_level` output, or None."""
+    text = (text or "").strip()
+    return int(text) if re.fullmatch(r"\d{1,3}", text) else None
+
+
+def _sysctl(*names):
     try:
-        return parse_swap(subprocess.check_output(["sysctl", "-n", "vm.swapusage"], text=True,
-                                                  stderr=subprocess.DEVNULL, timeout=10))
+        return subprocess.check_output(["sysctl", "-n", *names], text=True, stderr=subprocess.DEVNULL, timeout=10)
     except (OSError, subprocess.SubprocessError):
-        return None
+        return ""
 
 
-def stop_reason(*, n_tokens, last, last_token_id, special_ids, swap_fraction, elapsed_first50=None,
-                estimate_first50=None):
+def read_memory() -> dict:
+    """Free-memory percentage (the kernel's figure) and swap in use now. A value is None where it cannot be read."""
+    swap = parse_swap(_sysctl("vm.swapusage"))
+    return {"free_percent": parse_level(_sysctl("kern.memorystatus_level")),
+            "swap_used_mb": None if swap is None else swap[1], "swap_total_mb": None if swap is None else swap[0]}
+
+
+def describe_memory(mem: dict) -> str:
+    free = "unknown" if mem.get("free_percent") is None else f"{mem['free_percent']}%"
+    swap = "unknown" if mem.get("swap_used_mb") is None else f"{mem['swap_used_mb']:.0f} MB"
+    return f"memory free {free}, swap in use {swap}"
+
+
+def launch_problem(mem: dict):
+    """A sentence if memory is too short to start, else None."""
+    free = mem.get("free_percent")
+    if free is not None and free < MEMORY_FLOOR_PERCENT:
+        return f"free memory is {free}% at launch, under the floor of {MEMORY_FLOOR_PERCENT}%; free memory first"
+    return None
+
+
+def stop_reason(*, n_tokens, last, last_token_id, special_ids, memory=None, swap_start_mb=None,
+                elapsed_first50=None, estimate_first50=None, slow_factor=SLOW_FACTOR):
     """The first stop rule that applies to this message, as a sentence, or None. See PROTOCOL.md, task 1.10."""
     last = np.asarray(last)
     if np.isnan(last).any():
@@ -137,11 +161,17 @@ def stop_reason(*, n_tokens, last, last_token_id, special_ids, swap_fraction, el
         return f"the message needs {n_tokens} tokens, over the limit of {MAX_LENGTH}"
     if last_token_id in special_ids:
         return f"the last token (id {last_token_id}) is a special token, so it is not the last token of the text"
-    if swap_fraction is not None and swap_fraction > SWAP_LIMIT:
-        return f"swap in use is {swap_fraction:.0%} of the total, over the limit of {SWAP_LIMIT:.0%}"
-    if elapsed_first50 is not None and estimate_first50 is not None and elapsed_first50 > 2 * estimate_first50:
-        return (f"the first {FIRST_N} messages took {elapsed_first50:.1f} s, more than twice the estimate of "
-                f"{estimate_first50:.1f} s")
+    memory = memory or {}
+    free = memory.get("free_percent")
+    if free is not None and free < MEMORY_FLOOR_PERCENT:
+        return f"free memory is {free}%, under the floor of {MEMORY_FLOOR_PERCENT}%"
+    used = memory.get("swap_used_mb")
+    if used is not None and swap_start_mb is not None and used - swap_start_mb > SWAP_GROWTH_LIMIT_MB:
+        return (f"swap in use grew by {used - swap_start_mb:.0f} MB since the start of the extraction, over the "
+                f"limit of {SWAP_GROWTH_LIMIT_MB} MB")
+    if elapsed_first50 is not None and estimate_first50 is not None and elapsed_first50 > slow_factor * estimate_first50:
+        return (f"the first {FIRST_N} messages took {elapsed_first50:.1f} s, more than {slow_factor:g} times the "
+                f"estimate of {estimate_first50:.1f} s")
     return None
 
 
@@ -226,7 +256,7 @@ def time_probe(backbone, texts: list[str], warmup: int = 1) -> float:
 
 
 def extract_all(backbone, rows: list[dict], *, estimate_per_message: float, every: int = 100, log=None,
-                read_swap=read_swap, swap_every: int = 10):
+                read_memory=read_memory, check_every: int = 10, slow_factor: float = SLOW_FACTOR):
     """All rows in order. One flushed line per `every` messages. Returns (ids, last, info).
 
     Raises RuntimeError at the first message that trips a stop rule, naming its id."""
@@ -234,16 +264,19 @@ def extract_all(backbone, rows: list[dict], *, estimate_per_message: float, ever
         raise ValueError("no messages to extract")
     estimate_first = ef.estimate_seconds(estimate_per_message, FIRST_N)
     log = log or (lambda s: print(s, flush=True))
-    ids, lasts, longest, swap = [], [], 0, None
+    ids, lasts, longest, mem, swap_start = [], [], 0, {}, None
     t0 = time.perf_counter()
     for i, row in enumerate(rows, 1):
         last, n, last_id = backbone.embed_one(row["text"])
         elapsed = time.perf_counter() - t0
-        if i % swap_every == 0 or i == 1:
-            swap = read_swap()
+        if i == 1 or i % check_every == 0:
+            mem = read_memory()
+            if i == 1:
+                swap_start = mem.get("swap_used_mb")
         why = stop_reason(n_tokens=n, last=last, last_token_id=last_id, special_ids=backbone.special_token_ids,
-                          swap_fraction=swap, elapsed_first50=elapsed if i == FIRST_N else None,
-                          estimate_first50=estimate_first if i == FIRST_N else None)
+                          memory=mem, swap_start_mb=swap_start,
+                          elapsed_first50=elapsed if i == FIRST_N else None,
+                          estimate_first50=estimate_first if i == FIRST_N else None, slow_factor=slow_factor)
         if why is not None:
             raise RuntimeError(f"stop at {row['id']} (message {i}): {why}")
         ids.append(row["id"])
@@ -251,8 +284,7 @@ def extract_all(backbone, rows: list[dict], *, estimate_per_message: float, ever
         longest = max(longest, n)
         if i % every == 0 or i == len(rows):
             log(f"extracted {i:5d}/{len(rows)}  {elapsed:7.1f} s  {elapsed / i:.3f} s per message  "
-                f"mean norm {float(np.linalg.norm(np.stack(lasts), axis=1).mean()):8.2f}  "
-                f"swap {'unknown' if swap is None else f'{swap:.0%}'}")
+                f"mean norm {float(np.linalg.norm(np.stack(lasts), axis=1).mean()):8.2f}  {describe_memory(mem)}")
     return ids, np.stack(lasts).astype(np.float32), {"longest_message_tokens": longest}
 
 
@@ -388,7 +420,7 @@ def _meta(sha: str, features_path: Path | None) -> dict:
     load = os.getloadavg()[0] if hasattr(os, "getloadavg") else None
     meta = {"data": {"file": DATA_FILE, "sha256": sha}, "machine": m.hardware(),
             "threads": int(torch.get_num_threads()), "versions": tr._versions(),
-            "load": {"load_average_1m": load, "swap_used_fraction": read_swap()},
+            "load": {"load_average_1m": load, **read_memory()},
             "date": datetime.now(timezone.utc).replace(microsecond=0).isoformat()}
     if features_path is not None and Path(features_path).is_file():
         meta["features_file"] = {"file": _relative(features_path),
@@ -410,7 +442,8 @@ def _fail(message: str) -> int:
     return 1
 
 
-def main(argv=None, load_backbone=load_backbone, make_reference=make_reference, read_swap=read_swap) -> int:
+def main(argv=None, load_backbone=load_backbone, make_reference=make_reference, read_memory=read_memory,
+         slow_factor: float = SLOW_FACTOR) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--models", default=",".join(MODELS), help="comma-separated row keys (default: all four)")
     ap.add_argument("--probe", action="store_true", help="load, check tokens and time 10 messages; write nothing")
@@ -436,17 +469,17 @@ def main(argv=None, load_backbone=load_backbone, make_reference=make_reference, 
         sha = hashlib.sha256(Path(a.rows).read_bytes()).hexdigest()
         if results.get("data", {}).get("sha256") != sha:
             raise ValueError(f"{a.results} was written for different data (its sha256 differs from {a.rows})")
-        swap = read_swap()
-        if swap is not None and swap > SWAP_LIMIT:
-            raise RuntimeError(f"swap in use is {swap:.0%} of the total at launch, over the limit of {SWAP_LIMIT:.0%}; "
-                               "free memory first")
+        launch_mem = read_memory()
+        problem = launch_problem(launch_mem)
+        if problem:
+            raise RuntimeError(problem)
     except (RuntimeError, ValueError, OSError) as e:
         return _fail(str(e))
 
     texts = [r["text"] for r in rows]
     test_texts = [r["text"] for r in rows if r["split"] == "test"]
-    say(f"data ok: {len(rows)} rows; swap {'unknown' if swap is None else f'{swap:.0%}'}; "
-        f"load average {os.getloadavg()[0]:.2f}; models {', '.join(keys)}")
+    say(f"data ok: {len(rows)} rows; {describe_memory(launch_mem)}; load average {os.getloadavg()[0]:.2f}; "
+        f"models {', '.join(keys)}")
     saved = {}
     if not a.reextract and not a.probe:
         for key in keys:                         # a stale or damaged features file stops the run before any model loads
@@ -487,7 +520,8 @@ def main(argv=None, load_backbone=load_backbone, make_reference=make_reference, 
                     backbone = None
                     gc.collect()
                     continue
-                _, X, info = extract_all(backbone, rows, estimate_per_message=per_message, log=say, read_swap=read_swap)
+                _, X, info = extract_all(backbone, rows, estimate_per_message=per_message, log=say, read_memory=read_memory,
+                                      slow_factor=slow_factor)
                 save_features(feats, rows, X, spec["revision"], sha)
                 say(f"{key}: saved features to {feats}")
             if reference is None:
