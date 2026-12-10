@@ -1,0 +1,3 @@
+# Workplan: private local LLM workshop
+
+- 10 December 2026: the two Meridian routers and their data are on Hugging Face in the org `chelseaai`, all private until Ben says `go`: https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b (Qwen3.5-0.8B-Base with an 8-way head, 181 of 200 test messages right), https://huggingface.co/chelseaai/meridian-router-bge-small (bge-small with a logistic head, 194 of 200) and https://huggingface.co/datasets/chelseaai/meridian-triage (the 1,200 synthetic messages). A round trip from the private repositories gives the stored predictions on all 200 test messages for both models. The record is `docs/hf_release_summary.md`; the plan is `docs/hf_release_plan.md`.
