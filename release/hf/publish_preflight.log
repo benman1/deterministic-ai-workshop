@@ -1,0 +1,6 @@
+user: benji1a
+org: chelseaai (role: admin)
+token: fine-grained "chelseaai", from the env file
+write: yes
+read: yes
+preflight: ok. Dry run: nothing was created or uploaded.
