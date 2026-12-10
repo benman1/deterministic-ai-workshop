@@ -1,0 +1,62 @@
+{
+  "task": "3.2 of docs/hf_release_plan.md",
+  "date": "2026-12-10T03:53:43+00:00",
+  "dry_run": false,
+  "endpoint": "https://huggingface.co",
+  "token_source": "env file",
+  "user": "benji1a",
+  "org": "chelseaai",
+  "org_role": "admin",
+  "targets": [
+    "dataset"
+  ],
+  "repos": [
+    {
+      "target": "dataset",
+      "repo_id": "chelseaai/meridian-triage",
+      "repo_type": "dataset",
+      "url": "https://huggingface.co/datasets/chelseaai/meridian-triage",
+      "private": true,
+      "sha": "5d1f6910af31c292f4147b4590392f873a1b05ef",
+      "seconds": 61.6,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3563,
+          "sha256": "83d4346fd417aec6508a5bc160855ebaa4b02b8f4062555d2f4f18e283d8ac2f",
+          "hub_size": 3563,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "calibration.jsonl",
+          "bytes": 59772,
+          "sha256": "6c37606f4e36d90f32afdf31963566551266f60893b7dc3ac5afb2ed1dad0e77",
+          "hub_size": 59772,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "test.jsonl",
+          "bytes": 58453,
+          "sha256": "04b0113b9f560963434bdb3f3a93ae117e2d8cb199a0473897cadd5f00ae13c3",
+          "hub_size": 58453,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "train.jsonl",
+          "bytes": 234380,
+          "sha256": "17c2b1692db47b015dc582bb9c87289aadbd02e59b3b63596e75d64ed9082e6e",
+          "hub_size": 234380,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        }
+      ],
+      "problems": [],
+      "ok": true
+    }
+  ],
+  "error": null,
+  "ok": true
+}
