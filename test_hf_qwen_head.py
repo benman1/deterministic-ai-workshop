@@ -570,7 +570,7 @@ def test_real_results_carry_the_extraction_cost_from_the_log():
     assert c["dtype"] == "float32" and c["threads"] == 4 and c["source"] == "release/hf/qwen/extract.log"
 
 
-ADDED_LATER = ("baselines", "quantization", "latency_ms")   # written by baselines.py (task 1.7), score_quantized.py (task 1.8) and latency.py merge (task 2.7)
+ADDED_LATER = ("baselines", "quantization", "latency_ms", "mean_pooled_head")   # written by baselines.py (task 1.7), score_quantized.py (task 1.8), latency.py merge (task 2.7) and fit_mean_head.py (task 1.1 of docs/hf_meanpool_plan.md)
 # decoder_comparison.py (task 1.10) adds keys inside comparison_rows; the comparison below keeps only the two of fit_head.py
 
 
