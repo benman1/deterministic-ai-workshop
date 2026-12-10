@@ -1,0 +1,19 @@
+fetch: chelseaai/meridian-router-qwen3.5-0.8b (model); token from the env file; huggingface_hub 0.36.2, Intel(R) Core(TM) i7-7567U CPU @ 3.50GHz, 4 logical cores, Darwin 22.6.0
+fetch: head 38f452e25cc074425de64ba2dee2eb9fb31ec4ea, private; 13 files, 3432747748 bytes listed; free disk 40.7 GB; downloading that commit into the empty folder model-qwen
+  ... download: 30 s so far
+  ... download: 60 s so far
+fetch: downloaded in 68.2 s (50.3 MB/s); checking every file against the list
+file  1/13  LICENSE  11343 bytes  sha256 50cbab8a892c  match
+file  2/13  NOTICE  1158 bytes  sha256 bb80863c27b3  match
+file  3/13  README.md  12925 bytes  sha256 0b24dcbcf972  match
+file  4/13  chat_template.jinja  7755 bytes  sha256 273d8e0e683b  match
+file  5/13  config.json  3158 bytes  sha256 fbf4995567df  match
+file  6/13  head_mean_pooled.safetensors  139904 bytes  sha256 3c78ea8a3bd6  match
+file  7/13  mean_pooled_example.py  907 bytes  sha256 2d1db7793e55  match
+file  8/13  model.safetensors  3412035064 bytes  sha256 268acbe9d89c  match
+file  9/13  results.json  122544 bytes  sha256 8630ccc7b988  match
+file 10/13  results_intervals.png  266680 bytes  sha256 e3b77ca31059  match
+file 11/13  results_quantization.png  155502 bytes  sha256 4ef3c5a7af07  match
+file 12/13  tokenizer.json  19989339 bytes  sha256 a5cd9732badc  match
+file 13/13  tokenizer_config.json  1469 bytes  sha256 20b487e1f89a  match
+fetch: ok. 13 of 13 files match the list (size and SHA-256), head 38f452e25cc074425de64ba2dee2eb9fb31ec4ea, private.
