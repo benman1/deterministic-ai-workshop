@@ -145,13 +145,44 @@ def test_a_probe_of_5_checks_5_and_does_not_claim_the_acceptance_count(tmp_path,
     assert r["differing_from_recomputed"] == 0 and r["expected_right"] is None
 
 
-def test_seconds_per_message_and_the_first_line_are_measured_from_the_output_times(tmp_path, folder):
+def scripted_clock(values):
+    """A stand-in for time.perf_counter that returns `values` in order and raises StopIteration when the check asks
+    for one more, so a change in the number of clock calls fails loudly."""
+    it = iter(values)
+    return lambda: next(it)
+
+
+def test_gaps_are_the_differences_between_the_times_the_lines_were_read_and_a_late_read_moves_time_to_the_next_gap(
+        tmp_path, folder, monkeypatch):
+    """A gap is the time between two reads, not between two prints. The parent can be descheduled between the print
+    and the read, so a read 30 ms late makes its gap 30 ms longer and the next gap 30 ms shorter. A per-gap bound
+    such as 0.04 <= gap < 0.5 on a 50 ms stub therefore fails on a busy machine (it failed in the full run of
+    wiggum, 10 December 2026, with a mean of 0.058 s). The sum of the gaps is exact."""
+    # clock calls in order: t0 of main, t0 of run_example, one per output line (6), the stop check, the end of main
+    times = [0.0, 0.0, 1.00, 1.05, 1.13, 1.15, 1.20, 1.25, 1.30, 1.30]
+    monkeypatch.setattr(mpc, "_clock", scripted_clock(times))
+    code, out = run(tmp_path, folder, "good", "--limit", "6")
+    r = record(out)
+    gaps = [m["seconds"] for m in r["messages"]]
+    assert code == 0
+    assert gaps == [None, 0.05, 0.08, 0.02, 0.05, 0.05]
+    assert r["seconds_to_first_line"] == 1.0 and r["total_seconds"] == 1.3
+    assert r["seconds_per_message"] == 0.05 and r["seconds_per_message_median"] == 0.05
+    assert sum(gaps[1:]) == pytest.approx(1.25 - 1.00)
+    assert min(gaps[1:]) < 0.04      # the late read gives a gap that the old per-gap bound rejected
+
+
+def test_the_first_line_and_the_total_are_measured_from_the_real_output_times(tmp_path, folder):
+    """The stub sleeps 50 ms before each of 6 lines, one after the other. A read can come late and never early, so
+    these are lower bounds that no scheduling delay breaks. There is no upper bound and no per-gap lower bound."""
     code, out = run(tmp_path, folder, "slow", "--limit", "6")
     r = record(out)
     assert code == 0
-    assert 0.04 <= r["seconds_per_message"] < 0.5 and 0.04 <= r["seconds_per_message_median"] < 0.5
-    assert r["seconds_to_first_line"] >= 0.05 and r["messages"][0]["seconds"] is None
-    assert all(0.04 <= m["seconds"] < 0.5 for m in r["messages"][1:])
+    assert r["seconds_to_first_line"] >= 0.049 and r["total_seconds"] >= 0.29
+    assert r["messages"][0]["seconds"] is None
+    gaps = [m["seconds"] for m in r["messages"][1:]]
+    assert len(gaps) == 5 and all(g >= 0 for g in gaps) and sum(gaps) <= r["total_seconds"]
+    assert r["seconds_per_message"] == pytest.approx(sum(gaps) / 5, abs=1e-3)
 
 
 def test_the_record_holds_no_path_of_the_machine(tmp_path, folder):

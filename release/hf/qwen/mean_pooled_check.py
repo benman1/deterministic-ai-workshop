@@ -41,6 +41,7 @@ HEAD_NAME = "head_mean_pooled.safetensors"
 EXAMPLE_NAME = "mean_pooled_example.py"
 SEPARATOR = " | "
 EVERY = 20                  # one progress line per 20 messages
+_clock = time.perf_counter  # every timing below reads this name, so a test can script the times
 TASK = "1.2 of docs/hf_meanpool_plan.md"
 VERSIONS = ("torch", "transformers", "numpy", "safetensors")
 
@@ -121,7 +122,7 @@ def run_example(example: Path, folder: Path, texts: list[str], on_line, timeout:
     env = {**os.environ, "HF_HUB_OFFLINE": "1"}
     problems: list[str] = []
     with tempfile.TemporaryFile("w+") as err:
-        t0 = time.perf_counter()
+        t0 = _clock()
         proc = subprocess.Popen([sys.executable, "-u", str(example), str(folder), *texts], stdout=subprocess.PIPE,
                                 stderr=err, text=True, env=env)
         timer = threading.Timer(timeout, proc.kill)
@@ -129,7 +130,7 @@ def run_example(example: Path, folder: Path, texts: list[str], on_line, timeout:
         first, last, count = None, t0, 0
         try:
             for raw in proc.stdout:
-                now = time.perf_counter()
+                now = _clock()
                 try:
                     route, text = parse_line(raw.rstrip("\n"))
                 except ValueError as e:
@@ -145,7 +146,7 @@ def run_example(example: Path, folder: Path, texts: list[str], on_line, timeout:
             timer.cancel()
         _, status, usage = os.wait4(proc.pid, 0)   # the child's own peak memory, not the maximum over all children
         proc.returncode = os.waitstatus_to_exitcode(status)
-        killed = time.perf_counter() - t0 >= timeout
+        killed = _clock() - t0 >= timeout
         err.seek(0)
         tail = " / ".join(l.strip() for l in err.read().splitlines()[-5:] if l.strip())
     divisor = 1024 if platform.system() == "Linux" else 1024 * 1024    # ru_maxrss is KB on Linux, bytes on macOS
@@ -276,9 +277,9 @@ def main(argv=None) -> int:
                 f"{s['differing_from_recomputed']} differing from the recomputed head, {per}")
 
     say(f"check: running {p['example'].name} on {n} test messages ({'probe, ' if probe else ''}offline, one process)")
-    t0 = time.perf_counter()
+    t0 = _clock()
     code, tail, peak, first, run_problems = run_example(p["example"], p["folder"], p["texts"], on_line, a.timeout)
-    total = time.perf_counter() - t0
+    total = _clock() - t0
     problems.extend(run_problems)
     if code != 0:
         problems.append(f"the example ended with exit code {code}" + (f": {tail}" if tail else ""))
