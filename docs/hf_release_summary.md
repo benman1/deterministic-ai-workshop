@@ -1,20 +1,20 @@
 # Release summary: two Meridian routers and their data on Hugging Face
 
-Date: 10 December 2026. Plan: `docs/hf_release_plan.md`. Tasks 1.1 to 3.3 (20 tasks) are done; this record is task 4.1.
+Date: 10 December 2026. Plan: `docs/hf_release_plan.md`. Tasks 1.1 to 3.3 (20 tasks) are done; this record is task 4.1. Model A was changed afterwards by `docs/hf_meanpool_plan.md`. That plan adds a second head fitted on mean-pooled features (post hoc). Task 3.1 of that plan brought this record up to date, and the sections below give the state after that change.
 
-We want a technical buyer to load our two small routers and check their numbers before booking a call. Both models, the 1,200-message dataset and a record of every check are now on the Hub in the org `chelseaai`, all three repositories **private**. Nothing is public until Ben says `go`. A round trip from the private repositories reproduces the stored predictions on all 200 test messages for both models.
+We want a technical buyer to load our two small routers and check their numbers before booking a call. Both models, the 1,200-message dataset and a record of every check are now on the Hub in the org `chelseaai`, all three repositories **private**. Nothing is public until Ben says `go`. A round trip from the private repositories reproduces the stored predictions on all 200 test messages for both models. Model A also carries a second head on mean-pooled features: 192 of 200 test messages right, found after the first result and labelled post hoc. The same round trip reproduces it.
 
 ## What went up
 
-Read from the Hub on 10 December 2026 with the org token (`repo_info`, after task 3.3): all three report `private: True` and the heads below. An anonymous request to each URL answers 401.
+Read from the Hub on 10 December 2026 at 10:39 UTC with the org token (`release/hf/hub_read.py`, record `release/hf/hub_read_after_meanpool.json`, after the mean-pooled head went up): all three report `private: True`, the heads below and every listed file with its listed size and hash. An anonymous request to each repository's API page and to its `README.md` answers 401 (6 of 6).
 
 | Repository | URL | Head commit on the Hub | Files | Bytes |
 |---|---|---|---|---|
-| Model A, `Qwen/Qwen3.5-0.8B-Base` plus an 8-way head | https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b | `1b154c226234295fd1d31870dab7d8ec15961043` | 11 | 3,432,594,965 |
+| Model A, `Qwen/Qwen3.5-0.8B-Base` plus an 8-way head | https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b | `38f452e25cc074425de64ba2dee2eb9fb31ec4ea` | 13 | 3,432,747,748 |
 | Model B, `BAAI/bge-small-en-v1.5` plus a logistic head | https://huggingface.co/chelseaai/meridian-router-bge-small | `816af7efdbbbbb2a54b973f39a78692e416044e6` | 16 | 134,479,085 |
 | Dataset, 1,200 synthetic messages | https://huggingface.co/datasets/chelseaai/meridian-triage | `5d1f6910af31c292f4147b4590392f873a1b05ef` | 4 | 356,168 |
 
-The Hub adds a `.gitattributes` file of its own to each repository (1,689, 1,519 and 2,504 bytes), so it lists 12, 17 and 5 files. Each file below was compared on the Hub: a large or binary file by the SHA-256 the Hub keeps, any other file by its git blob id. The hashes are those of `release/hf/publish_upload.json`. The two weights hashes are also in `release/hf/sources/MANIFEST.md`.
+The Hub adds a `.gitattributes` file of its own to each repository (1,689, 1,519 and 2,504 bytes), so it lists 14, 17 and 5 files. Model A's head before the mean-pooled head was `1b154c226234295fd1d31870dab7d8ec15961043` (11 files, 3,432,594,965 bytes, the first upload of task 3.2). The new commit changed `README.md` and `results.json` and added `head_mean_pooled.safetensors` and `mean_pooled_example.py`. `model.safetensors` was not uploaded again. Each file below was compared on the Hub: a large or binary file by the SHA-256 the Hub keeps, any other file by its git blob id. The hashes are those of `release/hf/publish_upload.json`: its `repos` block for model B, the dataset and the first upload of model A, and its `updates` list for the four files of model A that the mean-pooled head changed or added. The two weights hashes are also in `release/hf/sources/MANIFEST.md`.
 
 Weights of model A (`model.safetensors`, 3,412,035,064 bytes): `268acbe9d89c90fc7ed9688e857efe9a5e94ae6b564c8c9e94b111125f13cd4f`.
 Weights of model B (`model.safetensors`, 133,462,128 bytes): `ea1d11a3f23d14fe09fc1826fc7944e89c09a634d2217d57a21dd136805ee3e8`.
@@ -25,11 +25,13 @@ Weights of model B (`model.safetensors`, 133,462,128 bytes): `ea1d11a3f23d14fe09
 |---|---|---|
 | `LICENSE` | 11,343 | `50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32` |
 | `NOTICE` | 1,158 | `bb80863c27b35dea6c1b620d1ed47cf9cca83df0f5c4a762403a8ca2be4a0192` |
-| `README.md` | 11,303 | `37d56f883e2d7f8182027d186f3ebac1c58077f39804e233c154662f48020134` |
+| `README.md` | 12,925 | `0b24dcbcf97234af718f469fa11599dc0f781ddab053ec476d6f55e5bb0e408d` |
 | `chat_template.jinja` | 7,755 | `273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80` |
 | `config.json` | 3,158 | `fbf4995567df8acab53c2ac77adb8f59aa561257a510421ef392ccbf821ef53f` |
+| `head_mean_pooled.safetensors` | 139,904 | `3c78ea8a3bd68e5ff689f7beec9a0c72dfb2a566f12fd12e2cd8d7c2bdf391ba` |
+| `mean_pooled_example.py` | 907 | `2d1db7793e55cad08fb4dc308f78db06c8f52cd72c4c58b592dcb7f7eaddaf1c` |
 | `model.safetensors` | 3,412,035,064 | `268acbe9d89c90fc7ed9688e857efe9a5e94ae6b564c8c9e94b111125f13cd4f` |
-| `results.json` | 112,194 | `2cde77e7342192eb8195210426ca2d20cf42deac110984fa875008cd2923383d` |
+| `results.json` | 122,544 | `8630ccc7b9882549e769b0d168dde69b2940aaf0b1fd0e99784ecc5c6babe9ce` |
 | `results_intervals.png` | 266,680 | `e3b77ca310595758093009771edddb6feff6405679b948ba2a1602fc5ab43166` |
 | `results_quantization.png` | 155,502 | `4ef3c5a7af0763ecc642659ce1b41be81f75ff4702a703d5eeecbe119ccc1d69` |
 | `tokenizer.json` | 19,989,339 | `a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f` |
@@ -85,16 +87,18 @@ Model A ranks below model B on the point estimate. The cluster intervals overlap
 
 `release/hf/qwen/PROTOCOL.md` was committed in `25391cc` at 21:58 on 9 December, before the features were extracted in `6c0b75a` at 22:31. It predicted 182 of 200 (91.0%), range 170 to 192 (85.0% to 96.0%). The head measured **181 of 200**, 1 below the point prediction and inside the range, so the prediction held (`prediction_held: true` in `results.json`).
 
-Four more results sit beside it, each labelled in the results files and none packaged:
+Four more results sit beside it, each labelled in the results files. The first has been packaged since 10 December 2026 (see "The second head of model A" below). The other three have not:
 
 | Row | Result | Decision |
 |---|---|---|
-| Mean-pooled features, same head procedure | 192 of 200 (0.960, cluster 0.930 to 0.985); post hoc CV 1,125 of 1,200 against the primary head's 1,080, ahead in all five folds | Model A stays last-token, because `Qwen3_5ForSequenceClassification` loads in one call. Ben decides whether a mean-pooled variant follows (table below) |
+| Mean-pooled features, same head procedure | 192 of 200 (0.960, cluster 0.930 to 0.985); post hoc CV 1,125 of 1,200 against the primary head's 1,080, ahead in all five folds | Model A keeps the last-token head as its one-call model. On 10 December 2026 Ben decided to ship the mean-pooled head as a second file in the same repository, labelled post hoc |
 | int8 dynamic quantisation of model A (task 1.8) | The unchanged head on int8 features: 165 of 200 (0.825); 2.2 times faster (0.305 s against 0.660 s per message in one process) | No variant passed the floor pre-registered in `470b848`, so none is published |
-| Small decoders, same frozen last-token procedure (task 1.10) | Qwen3-0.6B-Base 188 (cluster 0.900 to 0.975), granite-4.0-350m 185 (0.890 to 0.955), SmolLM2-360M 173 (0.800 to 0.920); LFM2.5-350M-Base skipped, its tokenizer class did not load | Intervals overlap model A's, so the data show no difference. Ben decides (table below) |
+| Small decoders, same frozen last-token procedure (task 1.10) | Qwen3-0.6B-Base 188 (cluster 0.900 to 0.975), granite-4.0-350m 185 (0.890 to 0.955), SmolLM2-360M 173 (0.800 to 0.920); LFM2.5-350M-Base skipped, its tokenizer class did not load | Intervals overlap model A's, so the data show no difference. Ben decided on 10 December 2026: comparison rows only, not published |
 | Qwen3-Embedding-0.6B plus a logistic head (task 1.9) | 187 of 200 (0.935, cluster 0.885 to 0.975) against bge-small's 194 | Decided before the run that it is not published |
 
 ## Round trip from the private repositories (task 3.3)
+
+These are the results of task 3.3, taken before the mean-pooled head went up, so model A has 11 files here. The repeat for the 13-file repository is in the section after this one.
 
 Each model was loaded from a fresh folder with the call a user makes, no token, offline, and the 200 test messages were run one at a time. Records: `release/hf/roundtrip_model-bge_{fetch,predict}.json` and `release/hf/roundtrip_model-qwen_{fetch,predict}.json`, each with its `.log`.
 
@@ -111,17 +115,55 @@ Each model was loaded from a fresh folder with the call a user makes, no token, 
 
 Model A took the `copy` route: the table "Waiting for Ben" in the plan leaves the choice between sending a token to Hetzner and copying, and copying sends no credential. A download made on Hetzner with a token of its own was therefore not tested.
 
+## The second head of model A: mean-pooled features (post hoc)
+
+We want a buyer to run the 192 of 200 result and see it for themselves. Two files in the model A repository make that possible: `head_mean_pooled.safetensors` (139,904 bytes, SHA-256 `3c78ea8a3bd68e5ff689f7beec9a0c72dfb2a566f12fd12e2cd8d7c2bdf391ba`) and `mean_pooled_example.py` (907 bytes, SHA-256 `2d1db7793e55cad08fb4dc308f78db06c8f52cd72c4c58b592dcb7f7eaddaf1c`, 15 lines). The example loads the repository with `AutoModel` and `AutoTokenizer`, averages the final-norm hidden state over the attention mask, multiplies by the head and prints the route. Both heads read the same weights. Source of the figures: `release/hf/qwen/results.json` (`head`, `test`, `cv` for the last-token head; `comparison_rows.mean_pooled` and `mean_pooled_head` for the mean-pooled head).
+
+The protocol fixed the last-token head as primary before any test message was scored. The mean-pooled head was chosen after that count was known, so every place that shows its number says post hoc. The card for model A says so, and so does the `mean_pooled_head` block of `results.json`.
+
+| | Last-token head (primary) | Mean-pooled head (post hoc) |
+|---|---|---|
+| Training, right of 800 | 800 (1.000) | 800 (1.000) |
+| Calibration, right of 200 | 176 (0.880) | 181 (0.905) |
+| C chosen on calibration | 1.0 | 0.1 |
+| Test, right of 200 | 181 (0.905) | 192 (0.960) |
+| Test Wilson 95% | 0.856 to 0.938 | 0.923 to 0.980 |
+| Test cluster 95% (40 scenarios) | 0.860 to 0.945 | 0.930 to 0.985 |
+| Test macro precision, recall, F1 | 0.905, 0.905, 0.904 | 0.961, 0.960, 0.960 |
+| Weakest route on the test split | `refund_claim`, recall 0.76, F1 0.792 | `refund_claim`, recall 0.84, F1 0.894 |
+| Grouped 5-fold CV, right of 1,200 | 1,080 (0.900), cluster 0.881 to 0.919 | 1,125 (0.938), cluster 0.917 to 0.955 |
+| CV Wilson 95% | 0.882 to 0.916 | 0.922 to 0.950 |
+| CV macro F1 | 0.900 | 0.937 |
+| Right per fold of 240 (folds 1 to 5) | 207, 217, 220, 221, 215 | 224, 222, 225, 229, 225 |
+
+Both heads fit the 800 training messages perfectly (1,024 features, 800 rows), so only the held-out rows say anything about quality. The mean-pooled head is 11 messages ahead on the test split and 45 ahead in cross-validation, and ahead in all five folds. The cluster intervals of the two heads overlap on both measures (0.860 to 0.945 against 0.930 to 0.985 on the test split; 0.881 to 0.919 against 0.917 to 0.955 in cross-validation), so 40 scenarios cannot separate them with confidence. The Wilson intervals of the cross-validation treat the 1,200 messages as independent and do not overlap, and the cluster reading is the one the cards give.
+
+### Round trip after the upload of the mean-pooled head (task 2.2 of `docs/hf_meanpool_plan.md`)
+
+Records: `release/hf/roundtrip_model-qwen_mean_pooled.json` (the combined record) with its parts `..._fetch`, `..._predict` and `..._check` (each `.json` and `.log`), `release/hf/publish_upload_meanpool.json` and `.log` (the upload; `..._rerun` is the same upload a second time, which made no commit), and `..._disk.log`.
+
+| | Last-token head | Mean-pooled head |
+|---|---|---|
+| Downloaded | this Mac, 68.2 s, head `38f452e25cc0`, then copied to Hetzner with rsync (271 s) | the same folder |
+| Files matching the list (size and SHA-256) | 13 of 13, again on Hetzner | the same 13 |
+| Run on Hetzner | `AutoModelForSequenceClassification.from_pretrained(<dir>)`, no token, 130.3 s (0.651 s each) | `mean_pooled_example.py` in one child process, offline, fp32, 140.9 s (0.655 s each), peak 2,548.5 MB |
+| Right of 200 | 181 | 192 |
+| Labels that differ from the stored predictions | 0 | 0 (also 0 from the head file and `qwen_features.npz` alone) |
+| Largest logit difference (limit 1e-3) | 5.53e-06 | not applicable: the script prints a route |
+
+An anonymous request to the repository API, to `README.md` and to `head_mean_pooled.safetensors` answered 401 each. Hetzner free space was 7,569,984 KB before and 7,569,900 KB after the scratch copy was removed.
+
 ## What was left alone, and what waits for Ben
 
 - **All three repositories stay private.** Flipping one is Ben's `go`.
 - **A public Space `chelseaai/README` already exists.** The Hub shows it created at 21:07 UTC on 9 December by `benji1a` (commits "initial commit", "first draft", "tweak"; 1,610-byte `README.md`, static, public, answers 200). No script in this repository creates a Space, so I do not know who made it, and I did not change it. Its text differs from the bundled card `release/hf/cards/space.md` (1,544 bytes, hash `7b6621f2afea`): it lists one model, `chelseaai/meridian-router`, and no repository of that name exists (the org holds two models, one dataset and this Space), and its dataset link points at a private repository. Both links answer 401 to an anonymous visitor. It also carries the phrase "our sister brand" and a workshop link to `/en/training`. Task 2.6 found that page does not list the workshop. When Ben says `go`, the step is to update this Space with the bundled card, not to create it.
-- **Not touched:** the Kev adapter, the LFM2.5 and ModernBERT heads (comparison rows only), the Qwen3-0.6B-Base and mean-pooled variants, `chelseaai.co.uk`.
-- **Disk, read on 10 December 2026.** Hetzner root: 7,700,976 KB free, 80% used, after task 3.3 removed model A's 3.43 GB scratch copy; 11 MB of scripts and logs remain in `/root/hf-release-scratch`. This Mac: 34 GiB free; `.hf-upload/` (3.3 GB, git-ignored) stays because it holds the 11-file list for model A.
-- **Open decisions for Ben** are in the plan's table "Waiting for Ben": go public, the Sovrana wording, licences, the mean-pooled variant, model A against smaller decoders, the token on Hetzner, the reciprocal link, the workshop link, and the existing Space above.
+- **Not touched:** the Kev adapter, the LFM2.5 and ModernBERT heads (comparison rows only), the Qwen3-0.6B-Base variant, `chelseaai.co.uk`.
+- **Disk, read on 10 December 2026.** Hetzner root: 7,700,976 KB free (80% used) after task 3.3, 7,569,900 KB free after task 2.2 of the mean-pooled plan, and 2,973,980 KB free (93% used, 31% of inodes) at 10:42 UTC. The drop of 4.6 GB is not from this release: `/root/hf-release-scratch` holds 11 MB of scripts and logs. The large new items were not created by this release: `/root/miniforge3` (3.3 GB, with an environment named `ux-research` and the installer `/root/mf.sh`), `/root/ux-research` (1.7 GB) and a `python` process (PID 2650817, 2 minutes old, 2.9 GB resident). Nothing was deleted or stopped. Memory available on Hetzner was 3,051 MB with the screen `whismi-chain6` live, so a test suite there waits for it. This Mac: 38 GiB free; `.hf-upload/` (3.3 GB, git-ignored) stays because it holds the 13-file list for model A.
+- **Go public is the one open decision.** Ben answered the others on 10 December 2026 (`docs/hf_release_plan.md`, "Decisions by Ben"): model A ships the mean-pooled head as a second file, the smaller decoders stay comparison rows, the Space text is replaced with the bundled card together with go public, and the Sovrana line, the licences, the workshop link, the reciprocal link and the Hetzner token have their answers there.
 
 ## Commits
 
-`git log -- release/hf` lists them, oldest first. The main ones per task:
+`git log -- release/hf` lists them, oldest first. The main ones per task; the rows labelled "Mean-pooled" are tasks of `docs/hf_meanpool_plan.md`, and the commits of its task 3.1 (the Hub read and this update) come after `d9fc790` in that log:
 
 | Task | What | Commits |
 |---|---|---|
@@ -143,6 +185,10 @@ Model A took the `copy` route: the table "Waiting for Ben" in the plan leaves th
 | 3.1 | Preflight, write access to `chelseaai` | `4d9f09e`, `9aac2ed`, `207b82e` |
 | 3.2 | Private upload and its verification | `059737d`, `fad3424`, `79099ec`, `55ebed6`, `bb51b46` |
 | 3.3 | Round trip from the Hub | `eaee085`, `1913b53`, `7dbe50f`, `6256f6d`, `aab1965`, `7b1b97b`, `35a19b4` |
+| Mean-pooled 1.1 | Head fitted and saved, example loader | `239b241`, `0c095ff`, `5738961`, `99bc8d7`, `7d3d335`, `8c7bf1b`, `d32f2b2`, `32c852b` |
+| Mean-pooled 1.2 | Loader run on the real model | `c80481d`, `38d4454`, `4b9053f`, `d52d7d7`, `6227e36`, `a4ccaae`, `e148b16`, `1ca7522`, `1465168`, `64d8024`, `f4aa89b` |
+| Mean-pooled 2.1 | Card section and bundle | `9afe060`, `f6396c4`, `8630553`, `f51a3c6`, `cc8d58b`, `3525413` |
+| Mean-pooled 2.2 | Upload and round trip | `a9e93e5`, `7284eb8`, `22a1815`, `f4b70fa`, `0992479`, `311b578`, `0b9c362`, `8f8cac6`, `b64da7f`, `6809149`, `5f21f3d`, `d9fc790` |
 
 ## Checks run for this record
 
