@@ -1,0 +1,13 @@
+meridian-router-qwen3.5-0.8b
+
+This repository is released under the Apache License, Version 2.0. The full text is in the file LICENSE.
+
+Material from other works
+
+model.safetensors holds the weights of Qwen/Qwen3.5-0.8B-Base at revision {{ qwen/model/revision }}, released by Alibaba Cloud under the Apache License, Version 2.0 (copyright 2026 Alibaba Cloud). The {{ qwen_pkg/weights_vs_hub_checkpoint/model.language_model./tensors }} language-model tensors and the {{ qwen_pkg/weights_vs_hub_checkpoint/model.visual./tensors }} vision-tower tensors equal Qwen's, value for value. Qwen stores them in bfloat16. This repository stores the same values in float32.
+
+Changes made to Qwen's files
+
+- model.safetensors: adds the tensor score.weight, the classification head with {{ qwen_pkg/config/num_labels }} rows and {{ qwen/model/n_features }} columns, trained by Chelsea AI Ventures on the training split of the Meridian triage dataset. The mtp.* tensors of Qwen's checkpoint are not included.
+- config.json: the architecture is Qwen3_5ForSequenceClassification. The file adds id2label, label2id and the pad token id of the text model, and transformers {{ qwen_pkg/versions/transformers }} rewrote it when the model was saved.
+- tokenizer.json, tokenizer_config.json and chat_template.jinja were written by transformers {{ qwen_pkg/versions/transformers }} when the model was saved.
