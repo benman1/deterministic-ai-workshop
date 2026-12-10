@@ -15,3 +15,6 @@ docs/*.log
 
 # Built Hugging Face upload folders (task 2.3 of docs/hf_release_plan.md); rebuilt by release/hf scripts, never committed
 .hf-bundle/
+
+# Model A weights pulled from Hetzner for the upload of task 3.2 of docs/hf_release_plan.md; never committed
+.hf-upload/
