@@ -109,7 +109,7 @@ Limits that go into the cards as plain statements: English only; synthetic messa
 - **Workshop link:** left out of the org card until a page on chelseaai.co.uk lists the workshop.
 - **Reciprocal link on chelseaai.co.uk:** yes, as a separate change after the Hub pages are public.
 - **Token on Hetzner:** skipped; the same download test runs token-free after the repos are public.
-- **Go public:** open.
+- **Go public:** done 10 December 2026 on Ben's go. The three repositories were set to public (model A head `38f452e25cc0`, model B `816af7efdbbb`, dataset `5d1f6910af31`) and `chelseaai/README` was replaced with the bundled card (Space commit `2b90fbca5924`), which gained the tagged Sovrana line first. Anonymous requests: org page, Space and the three repositories answer 200; the old `chelseaai/meridian-router` link is gone from the card; `check_links.py --include-own-repos` 6 of 6 answered 200.
 
 ## Launch notes
 
