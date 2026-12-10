@@ -1,0 +1,27 @@
+predict: chelseaai/meridian-router-qwen3.5-0.8b from the folder model-qwen, no token; Intel Xeon Processor (Skylake, IBRS, no TSX), 4 logical cores, Linux 6.8.0-87-generic; free disk 4.5 GB
+file  1/11  LICENSE  11343 bytes  sha256 50cbab8a892c  match
+file  2/11  NOTICE  1158 bytes  sha256 bb80863c27b3  match
+file  3/11  README.md  11303 bytes  sha256 37d56f883e2d  match
+file  4/11  chat_template.jinja  7755 bytes  sha256 273d8e0e683b  match
+file  5/11  config.json  3158 bytes  sha256 fbf4995567df  match
+file  6/11  model.safetensors  3412035064 bytes  sha256 268acbe9d89c  match
+file  7/11  results.json  112194 bytes  sha256 2cde77e73421  match
+file  8/11  results_intervals.png  266680 bytes  sha256 e3b77ca31059  match
+file  9/11  results_quantization.png  155502 bytes  sha256 4ef3c5a7af07  match
+file 10/11  tokenizer.json  19989339 bytes  sha256 a5cd9732badc  match
+file 11/11  tokenizer_config.json  1469 bytes  sha256 20b487e1f89a  match
+predict: the folder matches the list: 11 of 11 files (size and SHA-256)
+predict: reference = the fitting script's stored predictions on 200 test messages; it gets 181 right
+predict: loaded with AutoModelForSequenceClassification.from_pretrained(<dir>) in 4.6 s; dtype torch.float32, architectures ['Qwen3_5ForSequenceClassification'], pad_token_id 248044, missing_keys [], unexpected_keys [], mismatched_keys [], parameters 852994112
+single   20/200     13.3 s  max|logit diff| 4.86e-06  disagreements 0  avail 5241 MB
+single   40/200     26.4 s  max|logit diff| 4.86e-06  disagreements 0  avail 5242 MB
+single   60/200     39.1 s  max|logit diff| 5.40e-06  disagreements 0  avail 5238 MB
+single   80/200     52.1 s  max|logit diff| 5.53e-06  disagreements 0  avail 5238 MB
+single  100/200     65.0 s  max|logit diff| 5.53e-06  disagreements 0  avail 5238 MB
+single  120/200     78.1 s  max|logit diff| 5.53e-06  disagreements 0  avail 5240 MB
+single  140/200     92.6 s  max|logit diff| 5.53e-06  disagreements 0  avail 5240 MB
+single  160/200    106.5 s  max|logit diff| 5.53e-06  disagreements 0  avail 5252 MB
+single  180/200    120.0 s  max|logit diff| 5.53e-06  disagreements 0  avail 5284 MB
+single  200/200    132.8 s  max|logit diff| 5.53e-06  disagreements 0  avail 5284 MB
+predict: 200 messages, 0 label disagreements with the fitting script, largest logit difference 5.53e-06 (limit 0.001), 0.664 s per message
+predict: ok. The model loaded from the folder predicts like the fitting script on all 200.
