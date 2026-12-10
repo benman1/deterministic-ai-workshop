@@ -14,8 +14,12 @@ it. A rule that nothing can trip would pass the first group for the wrong reason
     (e) the dataset card says "synthetic" and that no person checked the labels; each model card has the limits list
     (f) no secret-shaped string in any bundle file
     (g) neither model card claims a result for a dataset other than Meridian
+    (h) the section on the mean-pooled head (docs/hf_meanpool_plan.md task 2.1): every figure of its table equals the
+        one in qwen/results.json, the files it names are the ones the repository ships, the head is labelled post hoc,
+        and the interval claim holds
 """
 import copy
+import hashlib
 import json
 import re
 import sys
@@ -263,6 +267,77 @@ def rule_g_meridian_only(card: str) -> list[str]:
     return problems
 
 
+SECOND_HEAD = "A second head on mean-pooled features"
+HEAD_FILE, EXAMPLE_FILE = "head_mean_pooled.safetensors", "mean_pooled_example.py"
+
+
+def _p(x) -> str:
+    """A proportion as the card prints it: a percentage with one decimal, rounded half up on the printed value."""
+    d = Decimal(repr(x)) * 100
+    return f"{d.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)}%"
+
+
+def _range(pair) -> str:
+    return f"{_p(pair[0])} to {_p(pair[1])}"
+
+
+def _overlap(a, b) -> bool:
+    return a[0] <= b[1] and b[0] <= a[1]
+
+
+def second_head_rows(qwen: dict) -> dict[str, list[str]]:
+    """The cells of the two table rows, worked out here from results.json and not through the template engine."""
+    def cells(test, cv):
+        return [f"{test['k']} of {test['n']}", _range(test["wilson"]), _range(test["cluster_ci"]),
+                f"{cv['k']} of {cv['n']}", _range(cv["wilson"]), _range(cv["cluster_ci"])]
+    mean = qwen["comparison_rows"]["mean_pooled"]
+    return {"last": cells(qwen["test"], qwen["cv"]["pooled"]), "mean": cells(mean["test"], mean["cv"]["pooled"])}
+
+
+def rule_h_second_head(card: str, sources: dict, folder: Path = HF / "qwen") -> list[str]:
+    body = split(card)[1]
+    headings = re.findall(r"(?m)^## (.+)$", body)
+    section = _section(body, SECOND_HEAD)
+    if not section:
+        return [f"no '{SECOND_HEAD}' section"]
+    problems = []
+    before, after = "Results on the Meridian triage data", "Other models on the same test messages"
+    if not (before in headings and after in headings and headings.index(before) < headings.index(SECOND_HEAD) < headings.index(after)):
+        problems.append(f"the section sits outside the span between '{before}' and '{after}'")
+    qwen = sources["qwen"]
+    rows = {}
+    for line in section.splitlines():
+        cols = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if len(cols) == 7 and "`score` layer" in cols[0]:
+            rows["last"] = cols[1:]
+        elif len(cols) == 7 and HEAD_FILE in cols[0]:
+            rows["mean"] = cols[1:]
+            if "post hoc" not in cols[0]:
+                problems.append("the mean-pooled row is not labelled post hoc")
+    want = second_head_rows(qwen)
+    for key in ("last", "mean"):
+        if key not in rows:
+            problems.append(f"the table has no {key} row")
+        elif rows[key] != want[key]:
+            problems.append(f"the {key} row reads {rows[key]} but results.json gives {want[key]}")
+    for name in (HEAD_FILE, EXAMPLE_FILE):
+        if f"`{name}`" not in section:
+            problems.append(f"the section does not name `{name}`")
+        if not (folder / name).is_file():
+            problems.append(f"{name} is not in {folder.name}/")
+    if "chelseaai/meridian-router-qwen3.5-0.8b" not in section or f"{EXAMPLE_FILE} meridian-router" not in section:
+        problems.append("the snippet lacks the repository id or the call of the example")
+    if (len(re.findall(r"post hoc", section)) < 2 or "after the test count of the last-token head was known" not in section
+            or "before any test message was scored" not in section):
+        problems.append("the section does not say that the head was found after the test count and the protocol fixed the other")
+    if "overlap" in section:
+        mean = qwen["comparison_rows"]["mean_pooled"]
+        if not (_overlap(qwen["test"]["cluster_ci"], mean["test"]["cluster_ci"])
+                and _overlap(qwen["cv"]["pooled"]["cluster_ci"], mean["cv"]["pooled"]["cluster_ci"])):
+            problems.append("the section says the cluster intervals overlap and they do not")
+    return problems
+
+
 # ------------------------------------------------------------------------------------- the real cards pass each rule
 
 @pytest.mark.parametrize("target", list(CARDS))
@@ -472,3 +547,98 @@ def test_the_two_model_cards_use_the_same_section_names_in_the_same_order(cards)
 def test_each_model_card_gives_its_own_repository_id_in_the_loading_snippet(cards):
     assert 'from_pretrained("chelseaai/meridian-router-qwen3.5-0.8b")' in cards["model-qwen"]
     assert 'SentenceTransformer("chelseaai/meridian-router-bge-small")' in cards["model-bge"]
+
+
+# ------------------------------------------------------------ (h) the section on the mean-pooled head (plan task 2.1)
+
+def test_h_the_section_on_the_mean_pooled_head_matches_results_json(cards, sources):
+    assert rule_h_second_head(cards["model-qwen"], sources) == []
+
+
+def test_h_the_figures_the_plan_names_are_the_ones_in_results_json(sources):
+    """The plan states 181 and 192 of 200 and 1,080 and 1,125 of 1,200; a results file that moved would fail here."""
+    q = sources["qwen"]
+    mean = q["comparison_rows"]["mean_pooled"]
+    assert (q["test"]["k"], q["test"]["n"], q["cv"]["pooled"]["k"], q["cv"]["pooled"]["n"]) == (181, 200, 1080, 1200)
+    assert (mean["test"]["k"], mean["test"]["n"], mean["cv"]["pooled"]["k"], mean["cv"]["pooled"]["n"]) == (192, 200, 1125, 1200)
+    assert second_head_rows(q)["mean"][0] == "192 of 200" and second_head_rows(q)["last"][3] == "1080 of 1200"
+
+
+def test_h_the_head_file_the_card_names_is_the_one_whose_hash_results_json_holds(sources):
+    block = sources["qwen"]["mean_pooled_head"]
+    data = (HF / "qwen" / HEAD_FILE).read_bytes()
+    assert block["post_hoc"] is True and block["file"] == HEAD_FILE
+    assert hashlib.sha256(data).hexdigest() == block["sha256"] and len(data) == block["bytes"]
+    assert block["test"] == {"k": 192, "n": 200}
+
+
+def test_h_the_example_script_is_at_most_15_lines_and_reads_the_file_the_card_names():
+    lines = (HF / "qwen" / EXAMPLE_FILE).read_text().splitlines()
+    assert len(lines) <= 15
+    assert HEAD_FILE in "\n".join(lines)
+
+
+def test_h_the_built_model_a_bundle_lists_both_new_files(cards):
+    listing = BUNDLE / "model-qwen.files.json"
+    if not listing.is_file():
+        pytest.skip(".hf-bundle is gitignored and absent on this checkout")
+    paths = [f["path"] for f in json.loads(listing.read_text())]
+    assert HEAD_FILE in paths and EXAMPLE_FILE in paths and "README.md" in paths and "results.json" in paths
+
+
+def _qwen_card(cards):
+    return cards["model-qwen"]
+
+
+def _in_section(old: str, new: str, count: int = 1):
+    """An edit that touches the second-head section only: the same numbers and names appear in other sections."""
+    def edit(card: str) -> str:
+        head, sep, rest = card.partition(f"## {SECOND_HEAD}\n")
+        assert sep and old in rest.split("\n## ", 1)[0], old
+        section, tail = (rest.split("\n## ", 1) + [""])[:2]
+        return head + sep + section.replace(old, new, count) + ("\n## " + tail if tail else "")
+    return edit
+
+
+@pytest.mark.parametrize("edit,word", [
+    (_in_section("| 192 of 200 |", "| 193 of 200 |"), "mean row reads"),
+    (_in_section("| 181 of 200 |", "| 182 of 200 |"), "last row reads"),
+    (_in_section("| 1125 of 1200 |", "| 1124 of 1200 |"), "mean row reads"),
+    (_in_section("| 1080 of 1200 |", "| 1081 of 1200 |"), "last row reads"),
+    (_in_section("92.3% to 98.0%", "92.4% to 98.0%"), "mean row reads"),
+    (_in_section("93.0% to 98.5%", "93.0% to 98.6%"), "mean row reads"),
+    (_in_section("88.1% to 91.9%", "88.1% to 92.0%"), "last row reads"),
+    (_in_section("(`head_mean_pooled.safetensors`, post hoc)", "(`head_mean_pooled.safetensors`)"), "not labelled post hoc"),
+    (_in_section("was found after the test count", "was chosen early"), "does not say that the head was found after"),
+    (_in_section("`mean_pooled_example.py` that sits", "the script that sits"), "does not name `mean_pooled_example.py`"),
+    (_in_section("`head_mean_pooled.safetensors`", "the head file", count=9), "does not name `head_mean_pooled.safetensors`"),
+    (_in_section("python meridian-router/mean_pooled_example.py meridian-router", "python example.py"), "snippet lacks"),
+    (lambda c: c.replace("## A second head on mean-pooled features", "## Second head", 1), "no 'A second head"),
+])
+def test_h_fails_when_the_section_departs_from_results_json(cards, sources, edit, word):
+    problems = rule_h_second_head(edit(_qwen_card(cards)), sources)
+    assert any(word in p for p in problems), (word, problems)
+
+
+def test_h_fails_when_the_section_moves_behind_the_other_models(cards, sources):
+    card = _qwen_card(cards)
+    section = re.search(r"(?ms)^## %s\n.*?(?=^## )" % re.escape(SECOND_HEAD), card).group(0)
+    moved = card.replace(section, "", 1).replace("## Limits\n", section + "## Limits\n", 1)
+    assert any("outside the span" in p for p in rule_h_second_head(moved, sources))
+
+
+def test_h_fails_when_a_file_it_names_is_not_in_the_repository_folder(cards, sources, tmp_path):
+    problems = rule_h_second_head(_qwen_card(cards), sources, folder=tmp_path)
+    assert any(f"{HEAD_FILE} is not in" in p for p in problems) and any(f"{EXAMPLE_FILE} is not in" in p for p in problems)
+
+
+def test_h_fails_when_the_overlap_claim_is_false_for_the_stored_intervals(cards, sources):
+    moved = copy.deepcopy(sources)
+    moved["qwen"]["comparison_rows"]["mean_pooled"]["test"]["cluster_ci"] = [0.95, 0.99]
+    problems = rule_h_second_head(_qwen_card(cards), moved)
+    assert any("overlap and they do not" in p for p in problems)
+
+
+def test_h_fails_on_a_card_with_a_table_row_missing(cards, sources):
+    card = "\n".join(l for l in _qwen_card(cards).splitlines() if not l.startswith("| Mean-pooled"))
+    assert any("no mean row" in p for p in rule_h_second_head(card, sources))
