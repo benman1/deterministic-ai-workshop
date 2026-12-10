@@ -373,7 +373,8 @@ def _loader(rows, fail=(), fault=None, calls=None):
 
 def _run(work, rows, *args, fail=(), fault=None, calls=None, memory=GOOD):
     return dc.main(_argv(work, *args), load_backbone=_loader(rows, fail, fault, calls),
-                   make_reference=FakeReference, read_memory=memory, slow_factor=1e9)
+                   make_reference=FakeReference, read_memory=memory, slow_factor=1e9,
+                   throughput_factor=1e9)
 
 
 def test_main_extracts_scores_times_and_writes_one_row_per_model_without_touching_other_keys(tmp_path, capsys):

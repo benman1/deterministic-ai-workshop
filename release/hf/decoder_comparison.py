@@ -450,7 +450,7 @@ def _fail(message: str) -> int:
 
 
 def main(argv=None, load_backbone=load_backbone, make_reference=make_reference, read_memory=read_memory,
-         slow_factor: float = SLOW_FACTOR) -> int:
+         slow_factor: float = SLOW_FACTOR, throughput_factor: float = THROUGHPUT_FACTOR) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--models", default=",".join(MODELS), help="comma-separated row keys (default: all four)")
     ap.add_argument("--probe", action="store_true", help="load, check tokens and time 10 messages; write nothing")
@@ -528,7 +528,7 @@ def main(argv=None, load_backbone=load_backbone, make_reference=make_reference, 
                     gc.collect()
                     continue
                 _, X, info = extract_all(backbone, rows, estimate_per_message=per_message, log=say, read_memory=read_memory,
-                                      slow_factor=slow_factor)
+                                      slow_factor=slow_factor, throughput_factor=throughput_factor)
                 save_features(feats, rows, X, spec["revision"], sha)
                 say(f"{key}: saved features to {feats}")
             if reference is None:
