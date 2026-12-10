@@ -48,6 +48,7 @@ LM_PREFIX = "model.language_model."
 CHECKPOINT_FILE = "model.safetensors-00001-of-00001.safetensors"
 WEIGHT_ROWS = 256
 WEIGHT_TOL = 1e-6
+WEIGHT_CHUNK_ROWS = 16384
 FIRST_N = 50
 RSS_LIMIT_MB = 5200.0          # PROTOCOL.md: stop if resident memory passes 5.2 GB. Applied to anonymous memory
 #                                (VmRSS also counts the memory-mapped checkpoint, 1.7 GB the kernel can drop; see Outcome)
@@ -173,21 +174,23 @@ def extract_one(model, tok, text: str, max_length: int = MAX_LENGTH):
     return last, mean, n
 
 
-def check_weights(model, checkpoint_path, rows: int = WEIGHT_ROWS, tol: float = WEIGHT_TOL):
-    """Every `model.language_model.*` tensor of the loaded model equals the one in the checkpoint file.
+def check_weights(model, checkpoint_path, rows: int = WEIGHT_ROWS, tol: float = WEIGHT_TOL, prefix: str = LM_PREFIX):
+    """Every `<prefix>*` tensor of the loaded model equals the one in the checkpoint file (default prefix: the
+    language model, `model.language_model.`).
 
     A name mismatch on loading leaves a backbone at its random start, and every shape check still passes,
-    so this compares values: the whole tensor for vectors, the first `rows` rows for matrices. The vision
-    tower and the `mtp.*` head are left out because the features never touch them.
+    so this compares values: the whole tensor for vectors, the first `rows` rows for matrices. With the default
+    prefix the vision tower and the `mtp.*` head are left out because the features never touch them; task 2.1 calls
+    it again with the vision prefix and a `rows` large enough to read every row.
     Returns (tensors compared, largest absolute difference). Raises RuntimeError on any difference or any
     tensor that only one side has."""
     from safetensors import safe_open
 
-    state = {k: v for k, v in model.state_dict().items() if k.startswith(LM_PREFIX)}
+    state = {k: v for k, v in model.state_dict().items() if k.startswith(prefix)}
     with safe_open(str(checkpoint_path), framework="pt") as f:
-        ckpt = {k for k in f.keys() if k.startswith(LM_PREFIX)}
+        ckpt = {k for k in f.keys() if k.startswith(prefix)}
         if not ckpt:
-            raise RuntimeError(f"no {LM_PREFIX}* tensors in {checkpoint_path}")
+            raise RuntimeError(f"no {prefix}* tensors in {checkpoint_path}")
         only_model = sorted(set(state) - ckpt)
         if only_model:
             raise RuntimeError(f"model tensors not in the checkpoint: {', '.join(only_model[:5])}")
@@ -197,15 +200,24 @@ def check_weights(model, checkpoint_path, rows: int = WEIGHT_ROWS, tol: float = 
         worst = 0.0
         for name in sorted(state):
             piece = f.get_slice(name)
-            n = piece.get_shape()[0]
-            if len(piece.get_shape()) >= 2:
+            shape = list(piece.get_shape())
+            n = shape[0]
+            if len(shape) >= 2:
                 n = min(n, rows)
             have = state[name][:n].detach().cpu()
-            want = piece[0:n].to(have.dtype).float()  # a float32 tensor in the file is rounded when loaded as bfloat16
-            have = have.float()
-            if have.shape != want.shape:
-                raise RuntimeError(f"{name} has shape {tuple(have.shape)} in the model and {tuple(want.shape)} in the file")
-            diff = float((have - want).abs().max()) if want.numel() else 0.0
+            want_shape = (n, *shape[1:])
+            if tuple(have.shape) != want_shape:
+                raise RuntimeError(f"{name} has shape {tuple(have.shape)} in the model and {want_shape} in the file")
+            diff = 0.0
+            # in chunks of rows: one pass over a 248,320 x 1,024 embedding must not hold four copies of it
+            for start in range(0, n, WEIGHT_CHUNK_ROWS):
+                stop = min(n, start + WEIGHT_CHUNK_ROWS)
+                want = piece[start:stop].to(have.dtype).float()  # a float32 tensor in the file is rounded when loaded as bfloat16
+                chunk = float((have[start:stop].float() - want).abs().max())
+                if math.isnan(chunk):
+                    diff = chunk
+                    break
+                diff = max(diff, chunk)
             if not diff <= tol:
                 raise RuntimeError(f"{name} differs from the checkpoint by {diff:.3g}")
             worst = max(worst, diff)
