@@ -4042,5 +4042,44 @@
       "fp32_peak_rss_mb_task_1_6": 5573,
       "note": "vm_hwm_mb is the peak resident size of the process and includes the memory-mapped checkpoint and the float32 load that precedes quantization. The anonymous figures leave the mapped file out. anon_after_trim_mb is the anonymous memory after malloc_trim(0) handed the freed float32 weights back, so it is the size of the int8 model itself. avail_min_mb is the lowest available memory during the 1,200-message extraction; the float32 load before it left about 2.0 GB available."
     }
+  },
+  "latency_ms": {
+    "hetzner": {
+      "machine": "Intel Xeon Processor (Skylake, IBRS, no TSX), 4 logical cores, Linux 6.8.0-87-generic",
+      "threads": 4,
+      "dtype": "float32",
+      "batch_size": 1,
+      "messages": 100,
+      "warmup": 3,
+      "selection": "every second test message (positions 0, 2, ..., 198 of the 200 in file order)",
+      "scope": "text in, logits out: tokenisation, the forward pass and the head; no model load, no argmax",
+      "percentile": "numpy.percentile, linear interpolation",
+      "median": 649.1020321846008,
+      "p95": 707.0623381063342,
+      "mean": 637.390458509326,
+      "min": 351.7533279955387,
+      "max": 751.8502362072468,
+      "disagreements": 0,
+      "load_average": {
+        "start": [
+          0.61,
+          0.16,
+          0.05
+        ],
+        "end": [
+          2.86,
+          0.91,
+          0.32
+        ]
+      },
+      "versions": {
+        "python": "3.12.3",
+        "numpy": "2.5.5",
+        "torch": "2.15.0+cpu",
+        "transformers": "5.27.0"
+      },
+      "date": "2026-12-10T02:45:33+00:00",
+      "source": "release/hf/qwen/latency_hetzner.json"
+    }
   }
 }
