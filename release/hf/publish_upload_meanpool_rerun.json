@@ -1,0 +1,148 @@
+{
+  "task": "3.2 of docs/hf_release_plan.md",
+  "date": "2026-12-10T10:22:01+00:00",
+  "dry_run": false,
+  "endpoint": "https://huggingface.co",
+  "token_source": "env file",
+  "user": "benauffarth",
+  "org": "chelseaai",
+  "org_role": "admin",
+  "targets": [
+    "model-qwen"
+  ],
+  "repos": [
+    {
+      "target": "model-qwen",
+      "repo_id": "chelseaai/meridian-router-qwen3.5-0.8b",
+      "repo_type": "model",
+      "url": "https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b",
+      "private": true,
+      "sha": "38f452e25cc074425de64ba2dee2eb9fb31ec4ea",
+      "seconds": 31.0,
+      "commits": [
+        {
+          "label": "12 files",
+          "bytes": 20712684,
+          "seconds": 2.2,
+          "new": false
+        },
+        {
+          "label": "model.safetensors",
+          "bytes": 3412035064,
+          "seconds": 28.4,
+          "new": false
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 11343,
+          "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "hub_size": 11343,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 1158,
+          "sha256": "bb80863c27b35dea6c1b620d1ed47cf9cca83df0f5c4a762403a8ca2be4a0192",
+          "hub_size": 1158,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "README.md",
+          "bytes": 12925,
+          "sha256": "0b24dcbcf97234af718f469fa11599dc0f781ddab053ec476d6f55e5bb0e408d",
+          "hub_size": 12925,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "chat_template.jinja",
+          "bytes": 7755,
+          "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+          "hub_size": 7755,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "config.json",
+          "bytes": 3158,
+          "sha256": "fbf4995567df8acab53c2ac77adb8f59aa561257a510421ef392ccbf821ef53f",
+          "hub_size": 3158,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "head_mean_pooled.safetensors",
+          "bytes": 139904,
+          "sha256": "3c78ea8a3bd68e5ff689f7beec9a0c72dfb2a566f12fd12e2cd8d7c2bdf391ba",
+          "hub_size": 139904,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "mean_pooled_example.py",
+          "bytes": 907,
+          "sha256": "2d1db7793e55cad08fb4dc308f78db06c8f52cd72c4c58b592dcb7f7eaddaf1c",
+          "hub_size": 907,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 3412035064,
+          "sha256": "268acbe9d89c90fc7ed9688e857efe9a5e94ae6b564c8c9e94b111125f13cd4f",
+          "hub_size": 3412035064,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "results.json",
+          "bytes": 122544,
+          "sha256": "8630ccc7b9882549e769b0d168dde69b2940aaf0b1fd0e99784ecc5c6babe9ce",
+          "hub_size": 122544,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "results_intervals.png",
+          "bytes": 266680,
+          "sha256": "e3b77ca310595758093009771edddb6feff6405679b948ba2a1602fc5ab43166",
+          "hub_size": 266680,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "results_quantization.png",
+          "bytes": 155502,
+          "sha256": "4ef3c5a7af0763ecc642659ce1b41be81f75ff4702a703d5eeecbe119ccc1d69",
+          "hub_size": 155502,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 19989339,
+          "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+          "hub_size": 19989339,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 1469,
+          "sha256": "20b487e1f89ac8b41e43b9d765cff6b7dea5e5ea871accdf1a1aba9357b8f393",
+          "hub_size": 1469,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        }
+      ],
+      "problems": [],
+      "ok": true
+    }
+  ],
+  "error": null,
+  "ok": true
+}
