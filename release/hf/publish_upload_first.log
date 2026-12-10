@@ -1,0 +1,29 @@
+check model-qwen: 11 files, 3432594965 bytes against the list
+check model-bge: 16 files, 134479085 bytes against the list
+check dataset: 4 files, 356168 bytes against the list
+user: benji1a
+org: chelseaai (role: admin)
+token: fine-grained "chelseaai", from the env file
+write: yes
+read: yes
+create chelseaai/meridian-router-qwen3.5-0.8b (model, private)
+  uploading 10 files (20559901 bytes)
+  committed 10 files (20559901 bytes) in 3.5 s (5.9 MB/s)
+  uploading model.safetensors (3412035064 bytes)
+  ... model.safetensors: 30 s so far
+  committed model.safetensors (3412035064 bytes) in 51.4 s (66.3 MB/s)
+verify chelseaai/meridian-router-qwen3.5-0.8b: 11 of 11 files match (size and hash), private: yes
+create chelseaai/meridian-router-bge-small (model, private)
+  uploading 15 files (1016957 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  committed 15 files (1016957 bytes) in 1.2 s (0.9 MB/s)
+  uploading model.safetensors (133462128 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  committed model.safetensors (133462128 bytes) in 2.1 s (64.7 MB/s)
+verify chelseaai/meridian-router-bge-small: 16 of 16 files match (size and hash), private: yes
+create chelseaai/meridian-triage (dataset, private)
+  uploading 4 files (356168 bytes)
+No files have been modified since last commit. Skipping to prevent empty commit.
+  committed 4 files (356168 bytes) in 0.6 s (0.6 MB/s)
+verify chelseaai/meridian-triage: 4 of 4 files match (size and hash), private: yes
+upload: ok. 3 private repositories, every listed file matches on the Hub.
