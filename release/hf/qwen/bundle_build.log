@@ -1,2 +1,2 @@
-model-qwen: 9 files, 3432162835 bytes, weights verified; wrote LICENSE, NOTICE, README.md, results.json
-two builds identical: yes (4 files compared)
+model-qwen: 11 files, 3432594965 bytes, weights verified; wrote LICENSE, NOTICE, README.md, results.json, results_intervals.png, results_quantization.png
+two builds identical: yes (6 files compared)
