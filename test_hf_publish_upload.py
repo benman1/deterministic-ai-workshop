@@ -539,8 +539,14 @@ def test_model_a_on_the_hub_has_the_weights_that_task_2_1_hashed():
 
 
 def test_the_real_records_list_the_same_files_as_the_bundle_lists():
+    # Task 2.2 of docs/hf_meanpool_plan.md changed four files of model A after this upload and rewrote its list in
+    # `.hf-upload` to the 13 files of the repository now. `updates` of publish_upload.json names those four files, so
+    # the records of this task, with the updates laid over them, must equal the list.
+    updates = json.loads(REAL.read_text()).get("updates") or []
     for path in (FIRST, REAL):
         by_repo = {r["repo_id"]: {f["path"]: (f["bytes"], f["sha256"]) for f in r["files"]} for r in json.loads(path.read_text())["repos"]}
+        for u in updates:
+            by_repo[u["repo_id"]].update({f["path"]: (f["bytes"], f["sha256"]) for f in u["changed_files"]})
         for target, repo_id in REPO_IDS.items():
             listing = HF.parent.parent / ".hf-upload" / f"{target}.files.json"
             if not listing.exists():
