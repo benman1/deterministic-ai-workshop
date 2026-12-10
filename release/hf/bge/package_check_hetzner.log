@@ -1,0 +1,20 @@
+# Task 2.2 cross-version load, 10 December 2026, hetzner-server (CPU, 4 threads, idle).
+# The directory built here by release/hf/package_bge.py with sentence-transformers 3.4.1 and transformers 4.57.6
+# was copied to /dev/shm (RAM; the root disk was not touched) and loaded with `SentenceTransformer("model-bge")`
+# under /root/p38-scratch/.venv: sentence-transformers 6.3.0, transformers 5.27.0, torch 2.15.0+cpu.
+# Reference: release/hf/bge/test_predictions.json. The copy was removed afterwards.
+meridian_triage.jsonl
+model-bge
+test_predictions.json
+sentence-transformers 6.3.0, 4 threads; loaded in 0.8 s; modules ['Transformer', 'Pooling', 'Normalize', 'Dense']; device cpu; dim 8
+single   20/200     0.8 s  disagreements 0
+single   40/200     1.6 s  disagreements 0
+single   60/200     2.3 s  disagreements 0
+single   80/200     3.0 s  disagreements 0
+single  100/200     3.7 s  disagreements 0
+single  120/200     4.5 s  disagreements 0
+single  140/200     5.3 s  disagreements 0
+single  160/200     6.0 s  disagreements 0
+single  180/200     6.8 s  disagreements 0
+single  200/200     7.6 s  disagreements 0
+batch of 32: disagreements 0 ; max |single - batch| 2.86102294921875e-06
