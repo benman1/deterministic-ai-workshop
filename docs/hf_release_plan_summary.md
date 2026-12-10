@@ -42,7 +42,7 @@ Run on 10 December 2026 at the end of the run, with load average 12 and swap 6.6
 - `pytest -q test_hf_release_summary.py test_hf_sources.py test_hf_cards.py test_hf_publish.py test_hf_publish_upload.py test_hf_roundtrip.py test_hf_links.py`: 334 passed, 2 skipped in 10.5 s.
 - `pytest -q test_hf_*.py` (all 21 files): 1,025 passed, 2 skipped in 244.3 s, exit 0 (the same 1,011 plus the 14 `test_hf_release_summary.py` tests; the 2 skips are the same as before task 3.3).
 - Plan boxes: 21 `[x]`, 0 `[ ]`, 0 `[~]`. `git status` was clean before this summary was written.
-- Hub state as read by task 4.1: all three repositories `private: True`, heads `1b154c226234`, `816af7efdbbb` and `5d1f6910af31`, anonymous requests answer 401. Hub state was not re-read for this summary.
+- Hub state as read by task 4.1: all three repositories `private: True`, heads `1b154c226234`, `816af7efdbbb` and `5d1f6910af31`, anonymous requests answer 401. Hub state was not re-read for this summary. Update, 10 December 2026: model A's head is now `38f452e25cc0` with 13 files, after the mean-pooled head went up (`docs/hf_meanpool_plan.md`); the other two heads are as listed. All three were read again at 10:39 UTC: private, every listed file matching, anonymous requests 401 (`release/hf/hub_read_after_meanpool.json`).
 - Not verified: public access to any repository (they are private), and the Hetzner token-download route.
 
 ## Issue ledger
