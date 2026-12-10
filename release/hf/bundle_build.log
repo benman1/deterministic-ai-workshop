@@ -1,5 +1,5 @@
-model-qwen: 4 files, 126050 bytes, weights skipped (cards only); wrote LICENSE, NOTICE, README.md, results.json
-model-bge: 16 files, 134472201 bytes, weights verified; wrote LICENSE, NOTICE, README.md, results.json
-dataset: 4 files, 353411 bytes, weights skipped (cards only); wrote README.md, calibration.jsonl, test.jsonl, train.jsonl
-space: 1 files, 1433 bytes, weights skipped (cards only); wrote README.md
-two builds identical: yes (13 files compared)
+model-qwen: 6 files, 558180 bytes, weights skipped (cards only); wrote LICENSE, NOTICE, README.md, results.json, results_intervals.png, results_quantization.png
+model-bge: 16 files, 134479085 bytes, weights verified; wrote LICENSE, NOTICE, README.md, results.json
+dataset: 4 files, 356168 bytes, weights skipped (cards only); wrote README.md, calibration.jsonl, test.jsonl, train.jsonl
+space: 1 files, 1544 bytes, weights skipped (cards only); wrote README.md
+two builds identical: yes (15 files compared)
