@@ -41,6 +41,8 @@ ROOT_FILES = [
     "release/hf/qwen/package_check.json",
     "release/hf/qwen/results_intervals.png",
     "release/hf/qwen/results_quantization.png",
+    "release/hf/qwen/head_mean_pooled.safetensors",
+    "release/hf/qwen/mean_pooled_example.py",
     "release/hf/sources/MANIFEST.md",
     "release/hf/sources/meridian_triage.jsonl",
     "release/hf/sources/qwen3.5-0.8b-base_LICENSE.txt",
@@ -413,7 +415,8 @@ def test_find_leaks_passes_ordinary_text(text):
 # ------------------------------------------------------------------------------------------------------- the build
 
 BUILT = {
-    "model-qwen": ["LICENSE", "NOTICE", "README.md", "results.json", "results_intervals.png", "results_quantization.png"],
+    "model-qwen": ["LICENSE", "NOTICE", "README.md", "head_mean_pooled.safetensors", "mean_pooled_example.py", "results.json",
+                   "results_intervals.png", "results_quantization.png"],
     "model-bge": ["LICENSE", "NOTICE", "README.md", "results.json"],
     "dataset": ["README.md", "calibration.jsonl", "test.jsonl", "train.jsonl"],
     "space": ["README.md"],
@@ -505,6 +508,56 @@ def test_a_full_build_checks_the_weights_against_package_check_and_keeps_them(tm
     assert out["targets"]["model-bge"]["weights"] == "verified"
     assert names_in(folder) == sorted(list(FILES) + BUILT["model-bge"])
     assert (folder / "model.safetensors").read_bytes() == FILES["model.safetensors"]
+
+
+def test_a_full_build_of_model_a_keeps_the_weights_and_accepts_the_two_head_files(tmp_path):
+    """docs/hf_meanpool_plan.md task 2.1: the folder of model A holds the packaged files and the builder's eight."""
+    root = make_root(tmp_path)
+    folder = fake_weights(root, "model-qwen", FILES)
+    out = bb.build(root, root / ".hf-bundle", ["model-qwen"], say=lambda s: None)
+    assert out["targets"]["model-qwen"]["weights"] == "verified"
+    assert names_in(folder) == sorted(list(FILES) + BUILT["model-qwen"])
+    listed = [f["path"] for f in read_json(root / ".hf-bundle" / "model-qwen.files.json")]
+    assert listed == sorted(list(FILES) + BUILT["model-qwen"])
+
+
+def test_the_two_head_files_are_copies_of_the_files_in_release_hf_qwen(tmp_path):
+    root = make_root(tmp_path)
+    out = bb.build(root, root / ".hf-bundle", ["model-qwen"], cards_only=["model-qwen"], say=lambda s: None)
+    for name in ("head_mean_pooled.safetensors", "mean_pooled_example.py"):
+        assert (root / ".hf-bundle" / "model-qwen" / name).read_bytes() == (HF / "qwen" / name).read_bytes()
+        assert name in [f["path"] for f in out["targets"]["model-qwen"]["files"]]
+    assert bb.HEAD_FILES["model-qwen"] == ("head_mean_pooled.safetensors", "mean_pooled_example.py")
+
+
+def test_the_build_refuses_a_head_file_whose_hash_is_not_the_one_in_results_json(tmp_path):
+    root = make_root(tmp_path)
+    head = root / "release" / "hf" / "qwen" / "head_mean_pooled.safetensors"
+    head.write_bytes(head.read_bytes() + b"x")
+    with pytest.raises(bb.BundleError) as err:
+        bb.build(root, root / ".hf-bundle", ["model-qwen"], cards_only=["model-qwen"], say=lambda s: None)
+    assert "head_mean_pooled.safetensors" in str(err.value) and "mean_pooled_head" in str(err.value)
+    assert not (root / ".hf-bundle" / "model-qwen").exists()
+
+
+@pytest.mark.parametrize("name", ["head_mean_pooled.safetensors", "mean_pooled_example.py"])
+def test_the_build_names_a_missing_head_file_and_writes_nothing(tmp_path, name):
+    root = make_root(tmp_path)
+    (root / "release" / "hf" / "qwen" / name).unlink()
+    with pytest.raises(bb.BundleError) as err:
+        bb.build(root, root / ".hf-bundle", ["model-qwen"], cards_only=["model-qwen"], say=lambda s: None)
+    assert name in str(err.value) and "does not exist" in str(err.value)
+    assert ("fit_mean_head.py" in str(err.value)) == name.endswith(".safetensors")
+    assert not (root / ".hf-bundle" / "model-qwen").exists()
+
+
+def test_a_local_path_in_the_example_script_stops_the_build(tmp_path):
+    root = make_root(tmp_path)
+    ex = root / "release" / "hf" / "qwen" / "mean_pooled_example.py"
+    ex.write_text(ex.read_text() + "# /Users/ben/model\n")
+    with pytest.raises(bb.BundleError) as err:
+        bb.build(root, root / ".hf-bundle", ["model-qwen"], cards_only=["model-qwen"], say=lambda s: None)
+    assert "/Users/" in str(err.value) and "mean_pooled_example.py" in str(err.value)
 
 
 def test_a_full_build_stops_on_a_changed_weight_file_and_writes_no_card(tmp_path):
@@ -717,17 +770,29 @@ def test_model_a_was_built_on_hetzner_with_its_weights_checked_and_the_cards_equ
     here = bb.build(HERE, tmp_path, ["model-qwen"], cards_only=["model-qwen"], say=lambda x: None)
     mine = {f["path"]: f["sha256"] for f in here["targets"]["model-qwen"]["files"]}
     for name in BUILT["model-qwen"]:
-        if name == "results.json" and got[name]["sha256"] != mine[name]:
-            # docs/hf_meanpool_plan.md task 1.1 adds the `mean_pooled_head` block after this Hetzner build; task 2.1
-            # rebuilds the bundle there and refreshes bundle_build.json. Until then the two files may differ by that
-            # one key and nothing else. Task 2.1 deletes this branch.
-            data = read_json(HF / "qwen" / "results.json")
-            assert "mean_pooled_head" in data, "results.json differs between Hetzner and this Mac"
-            del data["mean_pooled_head"]
-            assert got[name]["sha256"] == sha((json.dumps(data, indent=2) + "\n").encode()), \
-                "model-qwen/results.json differs between Hetzner and this Mac by more than the mean_pooled_head block"
-            continue
         assert got[name]["sha256"] == mine[name], f"model-qwen/{name} differs between Hetzner and this Mac"
+
+
+def test_the_hetzner_rebuild_lists_the_two_head_files_and_the_weights_of_the_upload(tmp_path):
+    """docs/hf_meanpool_plan.md task 2.1: 13 files, the head and its loader included, and the 3.4 GB weights unchanged."""
+    q = need(QWEN_SUMMARY)
+    got = {f["path"]: f for f in q["targets"]["model-qwen"]["files"]}
+    assert len(got) == 13 and q["targets"]["model-qwen"]["weights"] == "verified"
+    results = read_json(HF / "qwen" / "results.json")
+    head = HF / "qwen" / "head_mean_pooled.safetensors"
+    assert got["head_mean_pooled.safetensors"] == {"path": "head_mean_pooled.safetensors", "bytes": head.stat().st_size,
+                                                  "sha256": results["mean_pooled_head"]["sha256"]}
+    example = (HF / "qwen" / "mean_pooled_example.py").read_bytes()
+    assert got["mean_pooled_example.py"]["sha256"] == sha(example) and got["mean_pooled_example.py"]["bytes"] == len(example)
+    uploaded = {f["path"]: f for f in read_json(HF / "publish_upload.json")["repos"][0]["files"]}
+    assert got["model.safetensors"]["sha256"] == uploaded["model.safetensors"]["sha256"] == \
+        "268acbe9d89c90fc7ed9688e857efe9a5e94ae6b564c8c9e94b111125f13cd4f"
+    for name in ("chat_template.jinja", "config.json", "tokenizer.json", "tokenizer_config.json", "LICENSE", "NOTICE",
+                 "results_intervals.png", "results_quantization.png"):
+        assert got[name]["sha256"] == uploaded[name]["sha256"], name
+    changed = sorted(n for n in uploaded if got[n]["sha256"] != uploaded[n]["sha256"])
+    assert changed == ["README.md", "results.json"]
+    assert sorted(set(got) - set(uploaded)) == ["head_mean_pooled.safetensors", "mean_pooled_example.py"]
 
 
 @pytest.mark.parametrize("log", [LOG, QWEN_LOG])

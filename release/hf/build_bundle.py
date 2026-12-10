@@ -5,8 +5,9 @@
 
 Targets and what the builder writes into each folder under `.hf-bundle/` (the folder is gitignored):
 
-    model-qwen   README.md  NOTICE  LICENSE  results.json  and the two PNG figures of FIGURES, beside the packaged model
-                 of task 2.1 (5 files, Hetzner)
+    model-qwen   README.md  NOTICE  LICENSE  results.json  the two PNG figures of FIGURES  and the two files of
+                 HEAD_FILES (the mean-pooled head and its loader, docs/hf_meanpool_plan.md task 2.1), beside the
+                 packaged model of task 2.1 (5 files, Hetzner)
     model-bge    README.md  NOTICE  LICENSE  results.json   beside the packaged model of task 2.2 (12 files)
     dataset      README.md  train.jsonl  calibration.jsonl  test.jsonl
     space        README.md                                   the org card, a static Space named `README`
@@ -15,6 +16,10 @@ Every card is a template in `release/hf/cards/`. A figure in a template is a pla
 resolved from one of five sources: `qwen` and `bge` are the two `results.json` files, `qwen_pkg` and `bge_pkg` are the
 two `package_check.json` files, and `facts` holds counts read from the data file (see `data_facts`). A path that resolves to nothing, a float with no format and an unknown format stop the
 build. No figure is typed into a template.
+
+The two files of HEAD_FILES are copied byte for byte from `release/hf/qwen/`. The build refuses the head file when its
+size or SHA-256 differs from the `mean_pooled_head` block of `qwen/results.json`, so the file on the Hub is the one
+whose test result the card quotes.
 
 A full build first checks the packaged model in the folder against the file list, sizes and SHA-256 values of its
 `package_check.json` and refuses any extra file. `--cards-only` skips that check, so the cards can be built where the
@@ -48,6 +53,9 @@ BUILT_NAMES = ("README.md", "LICENSE", "NOTICE", "results.json")
 SPLITS = ("train", "calibration", "test")
 # figures that a card shows, copied byte for byte from release/hf/qwen/ (made by plot_results.py and plot_quantization.py)
 FIGURES = {"model-qwen": ("results_intervals.png", "results_quantization.png")}
+# the mean-pooled head of model A and the script that loads it, copied byte for byte from release/hf/qwen/ (made by
+# fit_mean_head.py and written by hand; docs/hf_meanpool_plan.md tasks 1.1 and 2.1)
+HEAD_FILES = {"model-qwen": ("head_mean_pooled.safetensors", "mean_pooled_example.py")}
 
 QWEN_LICENSE = "qwen3.5-0.8b-base_LICENSE.txt"
 BGE_LICENSE = "flagembedding_LICENSE.txt"
@@ -374,6 +382,25 @@ def _figure(root: Path, name: str) -> bytes:
     return data
 
 
+def _head_file(root: Path, sources: dict, name: str) -> bytes:
+    """One file of HEAD_FILES. The head must be the file that `results.json` describes in its `mean_pooled_head` block."""
+    path = Path(root) / "release" / "hf" / "qwen" / name
+    if not path.is_file():
+        how = ("run release/hf/qwen/fit_mean_head.py" if name.endswith(".safetensors")
+               else "restore it from git, it is written by hand")
+        raise BundleError(f"{path} does not exist: {how} (task 1.1 of docs/hf_meanpool_plan.md)")
+    data = path.read_bytes()
+    if name.endswith(".safetensors"):
+        block = sources["qwen"].get("mean_pooled_head")
+        if not isinstance(block, dict) or "sha256" not in block or "bytes" not in block:
+            raise BundleError("qwen/results.json has no mean_pooled_head block with a sha256 and a size")
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != block["sha256"] or len(data) != block["bytes"]:
+            raise BundleError(f"{name}: size {len(data)} and hash {digest[:12]} differ from the {block['bytes']} bytes and "
+                              f"hash {str(block['sha256'])[:12]} of the mean_pooled_head block in qwen/results.json")
+    return data
+
+
 def prepare(target: str, root: Path, sources: dict) -> dict[str, bytes]:
     """Return the bytes of every file the builder writes into `target`, after every check that needs no weights."""
     if target == "model-qwen":
@@ -383,6 +410,8 @@ def prepare(target: str, root: Path, sources: dict) -> dict[str, bytes]:
                  "results.json": (Path(root) / "release" / "hf" / "qwen" / "results.json").read_bytes()}
         for name in FIGURES["model-qwen"]:
             files[name] = _figure(root, name)
+        for name in HEAD_FILES["model-qwen"]:
+            files[name] = _head_file(root, sources, name)
         return files
     if target == "model-bge":
         return {"README.md": _card(root, sources, "model_bge.md"),
@@ -407,7 +436,7 @@ def prepare(target: str, root: Path, sources: dict) -> dict[str, bytes]:
 def _scan(target: str, files: dict[str, bytes]) -> None:
     problems = []
     for name, data in files.items():
-        if name == "LICENSE" or name in FIGURES.get(target, ()):
+        if name == "LICENSE" or name in FIGURES.get(target, ()) or name.endswith(".safetensors"):
             continue
         problems += find_leaks(f"{target}/{name}", data.decode("utf-8"))
     if problems:
@@ -463,7 +492,7 @@ def build(root, bundle, targets, cards_only=None, twice: bool = False, say=print
                     raise BundleError(f"{folder} does not exist: build the packaged model first with "
                                       f"{PACKAGE_COMMAND[t]}")
                 verified[t] = verify_weights(folder, _expected_files(root, t),
-                                             extra_ok=BUILT_NAMES + FIGURES.get(t, ()))
+                                             extra_ok=BUILT_NAMES + FIGURES.get(t, ()) + HEAD_FILES.get(t, ()))
         out = {}
         for t in targets:
             is_model = t.startswith("model-")
