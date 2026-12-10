@@ -1700,5 +1700,83 @@
       },
       "date": "2026-12-09T23:53:02+00:00"
     }
+  },
+  "latency_ms": {
+    "mac": {
+      "machine": "Intel(R) Core(TM) i7-7567U CPU @ 3.50GHz, 4 logical cores, Darwin 22.6.0",
+      "threads": 4,
+      "dtype": "float32",
+      "batch_size": 1,
+      "messages": 100,
+      "warmup": 3,
+      "selection": "every second test message (positions 0, 2, ..., 198 of the 200 in file order)",
+      "scope": "text in, logits out: tokenisation, the forward pass and the head; no model load, no argmax",
+      "percentile": "numpy.percentile, linear interpolation",
+      "median": 38.96280098706484,
+      "p95": 50.32402277865913,
+      "mean": 39.34276966901962,
+      "min": 28.47014897270128,
+      "max": 60.88048900710419,
+      "disagreements": 0,
+      "load_average": {
+        "start": [
+          2.54,
+          2.99,
+          3.92
+        ],
+        "end": [
+          2.73,
+          3.02,
+          3.92
+        ]
+      },
+      "versions": {
+        "python": "3.11.9",
+        "numpy": "1.26.4",
+        "torch": "2.2.2",
+        "transformers": "4.57.6",
+        "sentence-transformers": "3.4.1"
+      },
+      "date": "2026-12-10T02:45:28+00:00",
+      "source": "release/hf/bge/latency_mac.json"
+    },
+    "hetzner": {
+      "machine": "Intel Xeon Processor (Skylake, IBRS, no TSX), 4 logical cores, Linux 6.8.0-87-generic",
+      "threads": 4,
+      "dtype": "float32",
+      "batch_size": 1,
+      "messages": 100,
+      "warmup": 3,
+      "selection": "every second test message (positions 0, 2, ..., 198 of the 200 in file order)",
+      "scope": "text in, logits out: tokenisation, the forward pass and the head; no model load, no argmax",
+      "percentile": "numpy.percentile, linear interpolation",
+      "median": 35.13791039586067,
+      "p95": 44.431356713175774,
+      "mean": 35.5279004573822,
+      "min": 27.223922312259674,
+      "max": 46.368151903152466,
+      "disagreements": 0,
+      "load_average": {
+        "start": [
+          2.26,
+          0.9,
+          0.33
+        ],
+        "end": [
+          2.26,
+          0.9,
+          0.33
+        ]
+      },
+      "versions": {
+        "python": "3.12.3",
+        "numpy": "2.5.5",
+        "torch": "2.15.0+cpu",
+        "transformers": "5.27.0",
+        "sentence-transformers": "6.3.0"
+      },
+      "date": "2026-12-10T02:45:53+00:00",
+      "source": "release/hf/bge/latency_hetzner.json"
+    }
   }
 }
