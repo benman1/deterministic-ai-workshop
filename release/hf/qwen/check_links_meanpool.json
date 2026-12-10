@@ -1,0 +1,103 @@
+{
+  "task": "2.6 of docs/hf_release_plan.md",
+  "date": "2026-12-10T09:05:56+00:00",
+  "cards": [
+    "dataset",
+    "model-bge",
+    "model-qwen",
+    "space"
+  ],
+  "include_own_repos": false,
+  "checked": [
+    {
+      "url": "https://www.chelseaai.co.uk/en/case-studies/decision-engine",
+      "forms": [
+        "https://www.chelseaai.co.uk/en/case-studies/decision-engine?utm_source=huggingface&utm_medium=model-card&utm_campaign=meridian-router",
+        "https://www.chelseaai.co.uk/en/case-studies/decision-engine?utm_source=huggingface&utm_medium=dataset-card&utm_campaign=meridian-router"
+      ],
+      "cards": [
+        "model-qwen",
+        "model-bge",
+        "dataset"
+      ],
+      "status": 200,
+      "final_url": "https://www.chelseaai.co.uk/en/case-studies/decision-engine",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "url": "https://www.sovrana.ai/",
+      "forms": [
+        "https://www.sovrana.ai/?utm_source=huggingface&utm_medium=model-card&utm_campaign=meridian-router",
+        "https://www.sovrana.ai/?utm_source=huggingface&utm_medium=dataset-card&utm_campaign=meridian-router"
+      ],
+      "cards": [
+        "model-qwen",
+        "model-bge",
+        "dataset"
+      ],
+      "status": 200,
+      "final_url": "https://www.sovrana.ai/",
+      "ok": true,
+      "problem": null
+    },
+    {
+      "url": "https://www.chelseaai.co.uk/",
+      "forms": [
+        "https://www.chelseaai.co.uk/?utm_source=huggingface&utm_medium=org-card&utm_campaign=org-profile"
+      ],
+      "cards": [
+        "space"
+      ],
+      "status": 200,
+      "final_url": "https://www.chelseaai.co.uk/",
+      "ok": true,
+      "problem": null
+    }
+  ],
+  "deferred": [
+    {
+      "url": "https://huggingface.co/datasets/chelseaai/meridian-triage",
+      "forms": [
+        "https://huggingface.co/datasets/chelseaai/meridian-triage"
+      ],
+      "cards": [
+        "model-qwen",
+        "model-bge",
+        "space"
+      ],
+      "reason": "this release's own repository: created by task 3.2, public after go-live"
+    },
+    {
+      "url": "https://huggingface.co/chelseaai/meridian-router-bge-small",
+      "forms": [
+        "https://huggingface.co/chelseaai/meridian-router-bge-small"
+      ],
+      "cards": [
+        "dataset",
+        "space"
+      ],
+      "reason": "this release's own repository: created by task 3.2, public after go-live"
+    },
+    {
+      "url": "https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b",
+      "forms": [
+        "https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b"
+      ],
+      "cards": [
+        "dataset",
+        "space"
+      ],
+      "reason": "this release's own repository: created by task 3.2, public after go-live"
+    }
+  ],
+  "workshop": {
+    "page": "https://www.chelseaai.co.uk/en/training",
+    "titles": [
+      "private local llm"
+    ],
+    "status": 200,
+    "listed": false
+  },
+  "all_ok": true
+}
