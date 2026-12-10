@@ -12,3 +12,6 @@ checkpoints/
 docs/*.pid
 docs/*.out
 docs/*.log
+
+# Built Hugging Face upload folders (task 2.3 of docs/hf_release_plan.md); rebuilt by release/hf scripts, never committed
+.hf-bundle/
