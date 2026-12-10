@@ -1,0 +1,32 @@
+predict: chelseaai/meridian-router-bge-small from the folder model-bge, no token; Intel(R) Core(TM) i7-7567U CPU @ 3.50GHz, 4 logical cores, Darwin 22.6.0; free disk 43.0 GB
+file  1/16  1_Pooling/config.json  296 bytes  sha256 83eeb6d0c128  match
+file  2/16  3_Dense/config.json  112 bytes  sha256 c1cb192fc60a  match
+file  3/16  3_Dense/model.safetensors  12472 bytes  sha256 22aa3e3f38e4  match
+file  4/16  LICENSE  1065 bytes  sha256 587a67393342  match
+file  5/16  NOTICE  841 bytes  sha256 a2e424f00bfa  match
+file  6/16  README.md  8310 bytes  sha256 42f353fc435b  match
+file  7/16  config.json  655 bytes  sha256 98fad585a266  match
+file  8/16  config_sentence_transformers.json  199 bytes  sha256 e52bef736d5a  match
+file  9/16  model.safetensors  133462128 bytes  sha256 ea1d11a3f23d  match
+file 10/16  modules.json  461 bytes  sha256 8e1de0bf7ad1  match
+file 11/16  results.json  47622 bytes  sha256 ba0c86c12fd9  match
+file 12/16  sentence_bert_config.json  53 bytes  sha256 fc1993fde0a9  match
+file 13/16  special_tokens_map.json  695 bytes  sha256 5d5b662e421e  match
+file 14/16  tokenizer.json  711396 bytes  sha256 d241a60d5e8f  match
+file 15/16  tokenizer_config.json  1272 bytes  sha256 01e2fc65801a  match
+file 16/16  vocab.txt  231508 bytes  sha256 07eced375cec  match
+predict: the folder matches the list: 16 of 16 files (size and SHA-256)
+predict: reference = the fitting script's stored predictions on 200 test messages; it gets 194 right
+predict: loaded with SentenceTransformer(<dir>) in 0.2 s; modules ['Transformer', 'Pooling', 'Normalize', 'Dense'], dtype torch.float32, output_dimension 8, pooling cls, max_seq_length 256
+single   20/200      1.0 s  max|logit diff| 8.73e-07  disagreements 0
+single   40/200      1.7 s  max|logit diff| 9.31e-07  disagreements 0
+single   60/200      2.4 s  max|logit diff| 1.08e-06  disagreements 0
+single   80/200      3.1 s  max|logit diff| 1.08e-06  disagreements 0
+single  100/200      3.7 s  max|logit diff| 1.08e-06  disagreements 0
+single  120/200      4.4 s  max|logit diff| 1.08e-06  disagreements 0
+single  140/200      5.2 s  max|logit diff| 1.31e-06  disagreements 0
+single  160/200      5.9 s  max|logit diff| 1.31e-06  disagreements 0
+single  180/200      6.7 s  max|logit diff| 1.31e-06  disagreements 0
+single  200/200      7.4 s  max|logit diff| 1.31e-06  disagreements 0
+predict: 200 messages, 0 label disagreements with the fitting script, largest logit difference 1.31e-06 (limit 0.001), 0.037 s per message
+predict: ok. The model loaded from the folder predicts like the fitting script on all 200.
