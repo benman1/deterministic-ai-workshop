@@ -1,0 +1,8 @@
+deferred  https://huggingface.co/datasets/chelseaai/meridian-triage  (model-qwen, model-bge, space)
+ok        200  https://www.chelseaai.co.uk/en/case-studies/decision-engine
+ok        200  https://www.sovrana.ai/
+deferred  https://huggingface.co/chelseaai/meridian-router-bge-small  (dataset, space)
+deferred  https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b  (dataset, space)
+ok        200  https://www.chelseaai.co.uk/
+workshop  not listed on https://www.chelseaai.co.uk/en/training (status 200, titles ['private local llm'])
+links: 3 of 3 checked URLs answered 200, 3 deferred, 0 failed
