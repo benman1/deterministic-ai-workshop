@@ -1,0 +1,14 @@
+# df on hetzner-server before and after task 2.2 of docs/hf_meanpool_plan.md (10 December 2026)
+# The scratch folder /root/hf-release-scratch/meanpool2 (3.4 GB: the model A download from the Hub, the head, the scripts and their inputs) is removed between the two readings.
+
+BEFORE 2026-12-10T10:06:46Z
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        38G   29G  7.3G  80% /
+/dev/sda1       39037036 29822332   7569984  80% /
+ 10:07:42 up 387 days, 20:09, 8192 users,  load average: 0.00, 0.00, 0.00
+
+AFTER 2026-12-10T10:20:32Z (rm -rf /root/hf-release-scratch/meanpool2, the one folder this task made; /root/hf-release-scratch holds build.log, check.raw, out and repo as before)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        38G   29G  7.3G  80% /
+/dev/sda1       39037036 29822416   7569900  80% /
+ 10:21:27 up 387 days, 20:22, 8192 users,  load average: 2.60, 2.27, 1.07
