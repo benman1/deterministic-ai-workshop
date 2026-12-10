@@ -1,0 +1,178 @@
+{
+  "task": "2.3 of docs/hf_release_plan.md",
+  "date": "2026-12-10T02:20:37+00:00",
+  "machine": "Darwin 22.6.0, 4 logical cores, python 3.11.9",
+  "targets": {
+    "model-qwen": {
+      "weights": "skipped (cards only)",
+      "built": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "results.json"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 11343,
+          "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 1158,
+          "sha256": "bb80863c27b35dea6c1b620d1ed47cf9cca83df0f5c4a762403a8ca2be4a0192"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1355,
+          "sha256": "b5c05375b9140a15787aa6e374e84ea10ceb968c50d0fb7711804a33cbdd43d3"
+        },
+        {
+          "path": "results.json",
+          "bytes": 111042,
+          "sha256": "f45b489cba8a85144f024b085c0d11f262cca08b985fcc33c93b4fbebcba34b4"
+        }
+      ]
+    },
+    "model-bge": {
+      "weights": "verified",
+      "built": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "results.json"
+      ],
+      "files": [
+        {
+          "path": "1_Pooling/config.json",
+          "bytes": 296,
+          "sha256": "83eeb6d0c128b377a452f121f8c5a19bbbf9322092a87b856ef782f4ad2326b9"
+        },
+        {
+          "path": "3_Dense/config.json",
+          "bytes": 112,
+          "sha256": "c1cb192fc60a5ef2333650e7770d2f3c6e0267e3cddce903503ed5e9ae7fa174"
+        },
+        {
+          "path": "3_Dense/model.safetensors",
+          "bytes": 12472,
+          "sha256": "22aa3e3f38e4187ff3634e02efc8c50800ff72a80aed0c5ea98a32075982c8d1"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1065,
+          "sha256": "587a673933425dbc36ec61268d3b954051b2d3ef3c9b322ede357976055ffdd5"
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 841,
+          "sha256": "a2e424f00bfa974f4634ee3cdf21f14b86c857731828b31506044013d52893d3"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1426,
+          "sha256": "3aadf9442fc06b22056976c2728594400cb691aa2c0fd7ec5cbfbd99ff028b62"
+        },
+        {
+          "path": "config.json",
+          "bytes": 655,
+          "sha256": "98fad585a266cd31954a97923401d745e971044cceb8edafde041057526980a4"
+        },
+        {
+          "path": "config_sentence_transformers.json",
+          "bytes": 199,
+          "sha256": "e52bef736d5a67aa1f6fa6d990f4e0079bb386198625b50c0fe9e9fc209ef1ef"
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 133462128,
+          "sha256": "ea1d11a3f23d14fe09fc1826fc7944e89c09a634d2217d57a21dd136805ee3e8"
+        },
+        {
+          "path": "modules.json",
+          "bytes": 461,
+          "sha256": "8e1de0bf7ad142792eb47f1ea1da9e3379b441dcc3deb9d44c022355701bcab6"
+        },
+        {
+          "path": "results.json",
+          "bytes": 45281,
+          "sha256": "b8ba60a7970bcf018da5cb04f7f1def1ef031680f01241768e2741db62b301b0"
+        },
+        {
+          "path": "sentence_bert_config.json",
+          "bytes": 53,
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 695,
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 1272,
+          "sha256": "01e2fc65801ab61a1bd8ce768d2fb1a95fb6fba9e24c6ee7592b47edbcdab3d5"
+        },
+        {
+          "path": "vocab.txt",
+          "bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      ]
+    },
+    "dataset": {
+      "weights": "skipped (cards only)",
+      "built": [
+        "README.md",
+        "calibration.jsonl",
+        "test.jsonl",
+        "train.jsonl"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 806,
+          "sha256": "0522cfe0b4e38d5fed10640aaa4a1ae477fbde27360e8c03f5b8f5a0a5d86225"
+        },
+        {
+          "path": "calibration.jsonl",
+          "bytes": 59772,
+          "sha256": "6c37606f4e36d90f32afdf31963566551266f60893b7dc3ac5afb2ed1dad0e77"
+        },
+        {
+          "path": "test.jsonl",
+          "bytes": 58453,
+          "sha256": "04b0113b9f560963434bdb3f3a93ae117e2d8cb199a0473897cadd5f00ae13c3"
+        },
+        {
+          "path": "train.jsonl",
+          "bytes": 234380,
+          "sha256": "17c2b1692db47b015dc582bb9c87289aadbd02e59b3b63596e75d64ed9082e6e"
+        }
+      ]
+    },
+    "space": {
+      "weights": "skipped (cards only)",
+      "built": [
+        "README.md"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 1433,
+          "sha256": "43e7630bbc67160aa440a10bc9965e3b36adee4ee4dc4185509e300d3832c645"
+        }
+      ]
+    }
+  },
+  "two_builds": {
+    "identical": true,
+    "files_compared": 13,
+    "method": "built, deleted the files the builder wrote, built again, compared SHA-256 of each of those files"
+  }
+}
