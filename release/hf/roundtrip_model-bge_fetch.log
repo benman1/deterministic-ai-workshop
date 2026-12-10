@@ -1,0 +1,20 @@
+fetch: chelseaai/meridian-router-bge-small (model); token from the env file; huggingface_hub 0.36.2, Intel(R) Core(TM) i7-7567U CPU @ 3.50GHz, 4 logical cores, Darwin 22.6.0
+fetch: head 816af7efdbbbbb2a54b973f39a78692e416044e6, private; 16 files, 134479085 bytes listed; free disk 43.1 GB; downloading that commit into the empty folder model-bge
+fetch: downloaded in 5.6 s (24.0 MB/s); checking every file against the list
+file  1/16  1_Pooling/config.json  296 bytes  sha256 83eeb6d0c128  match
+file  2/16  3_Dense/config.json  112 bytes  sha256 c1cb192fc60a  match
+file  3/16  3_Dense/model.safetensors  12472 bytes  sha256 22aa3e3f38e4  match
+file  4/16  LICENSE  1065 bytes  sha256 587a67393342  match
+file  5/16  NOTICE  841 bytes  sha256 a2e424f00bfa  match
+file  6/16  README.md  8310 bytes  sha256 42f353fc435b  match
+file  7/16  config.json  655 bytes  sha256 98fad585a266  match
+file  8/16  config_sentence_transformers.json  199 bytes  sha256 e52bef736d5a  match
+file  9/16  model.safetensors  133462128 bytes  sha256 ea1d11a3f23d  match
+file 10/16  modules.json  461 bytes  sha256 8e1de0bf7ad1  match
+file 11/16  results.json  47622 bytes  sha256 ba0c86c12fd9  match
+file 12/16  sentence_bert_config.json  53 bytes  sha256 fc1993fde0a9  match
+file 13/16  special_tokens_map.json  695 bytes  sha256 5d5b662e421e  match
+file 14/16  tokenizer.json  711396 bytes  sha256 d241a60d5e8f  match
+file 15/16  tokenizer_config.json  1272 bytes  sha256 01e2fc65801a  match
+file 16/16  vocab.txt  231508 bytes  sha256 07eced375cec  match
+fetch: ok. 16 of 16 files match the list (size and SHA-256), head 816af7efdbbbbb2a54b973f39a78692e416044e6, private.
