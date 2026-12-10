@@ -39,6 +39,8 @@ ROOT_FILES = [
     "release/hf/bge/package_check.json",
     "release/hf/qwen/results.json",
     "release/hf/qwen/package_check.json",
+    "release/hf/qwen/results_intervals.png",
+    "release/hf/qwen/results_quantization.png",
     "release/hf/sources/MANIFEST.md",
     "release/hf/sources/meridian_triage.jsonl",
     "release/hf/sources/qwen3.5-0.8b-base_LICENSE.txt",
@@ -90,6 +92,26 @@ def test_rounding_goes_half_up_on_the_printed_value_not_on_the_binary_one(value,
     src = {"s": {"v": value}}
     assert bb.render("{{ s/v | pct }}", src) == pct
     assert bb.render("{{ s/v | dec3 }}", src) == dec
+
+
+@pytest.mark.parametrize("value,dec1,dec2,whole", [(649.1020321846008, "649.1", "649.10", "649"), (0.05, "0.1", "0.05", "0"),
+                                                   (2.675, "2.7", "2.68", "3"), (-8.0, "-8.0", "-8.00", "-8"),
+                                                   (2275.5, "2275.5", "2275.50", "2,276"), (3723.515625, "3723.5", "3723.52", "3,724"),
+                                                   (1, "1.0", "1.00", "1"), (0, "0.0", "0.00", "0"), (1234567.4, "1234567.4", "1234567.40", "1,234,567")])
+def test_dec1_dec2_and_whole_round_half_up_on_the_printed_value(value, dec1, dec2, whole):
+    """Task 2.4 added these three for the latency, speed and memory figures of the cards."""
+    src = {"s": {"v": value}}
+    assert bb.render("{{ s/v | dec1 }}", src) == dec1
+    assert bb.render("{{ s/v | dec2 }}", src) == dec2
+    assert bb.render("{{ s/v | whole }}", src) == whole
+
+
+@pytest.mark.parametrize("fmt", ["dec1", "dec2", "whole"])
+@pytest.mark.parametrize("value", ["text", True, None, [1.0]])
+def test_the_new_number_formats_refuse_a_value_that_is_not_a_number_and_name_it(fmt, value):
+    with pytest.raises(bb.BundleError) as e:
+        bb.render("{{ s/v | %s }}" % fmt, {"s": {"v": value}}, name="card.md")
+    assert "card.md" in str(e.value) and fmt in str(e.value) and "s/v" in str(e.value)
 
 
 def test_text_without_placeholders_is_unchanged_and_single_braces_are_left_alone():
@@ -155,12 +177,19 @@ def test_every_template_exists_and_renders_against_the_real_results(name, source
     assert "{{" not in out and "}}" not in out and out.endswith("\n")
 
 
+# Provenance constants of the dataset card. They come from data/README.md, which is copied into sources/ and checked below.
+PROVENANCE = {"dataset.md": ["17 October 2026", "seed 20261030"]}
+
+
 @pytest.mark.parametrize("name", CARD_TEMPLATES)
 def test_templates_hold_no_hand_typed_figures(name):
     """A figure is a placeholder. Names such as Qwen3.5-0.8B stay, and so do the 95% level of an interval (a constant
-    of the method, not a result) and the copyright year that the licence text gives. Counts, percentages and long
-    numbers do not."""
+    of the method, not a result), the copyright year that the licence text gives and the two provenance constants of
+    the dataset card. Counts, percentages and long numbers do not."""
     text = re.sub(r"\{\{.*?\}\}", "", template(name), flags=re.S)
+    for constant in PROVENANCE.get(name, []):
+        assert constant in text, constant
+        text = text.replace(constant, "")
     text = re.sub(r"https?://\S+", "", text)
     text = re.sub(r"\b95%", "", text)
     text = re.sub(r"(?i)copyright \d{4}", "", text)
@@ -224,6 +253,8 @@ def test_every_figure_of_a_model_card_follows_the_results_file(name, key, marker
     changed = copy.deepcopy(sources)
     changed[key]["test"]["k"] = 777
     changed[key]["test"]["accuracy"] = 0.777
+    if key == "qwen":   # the int8 section quotes the float32 count as a second measurement of the same number
+        changed[key]["quantization"]["fp32_reference"]["k"] = 777
     out = bb.render(template(name), changed, name=name)
     assert "777" in out and "77.7%" in out
     assert marker not in re.sub(r"[0-9a-f]{40}", "", out)
@@ -382,7 +413,7 @@ def test_find_leaks_passes_ordinary_text(text):
 # ------------------------------------------------------------------------------------------------------- the build
 
 BUILT = {
-    "model-qwen": ["LICENSE", "NOTICE", "README.md", "results.json"],
+    "model-qwen": ["LICENSE", "NOTICE", "README.md", "results.json", "results_intervals.png", "results_quantization.png"],
     "model-bge": ["LICENSE", "NOTICE", "README.md", "results.json"],
     "dataset": ["README.md", "calibration.jsonl", "test.jsonl", "train.jsonl"],
     "space": ["README.md"],
@@ -694,3 +725,110 @@ def test_the_logs_exist_and_hold_one_line_per_target_and_the_identity_verdict(lo
     text = log.read_text() if log.is_file() else pytest.fail(f"{log} missing")
     assert "two builds identical: yes" in text
     assert re.search(r"^(model-bge|model-qwen): ", text, re.M)
+
+
+# ------------------------------------------------------------------------------------- task 2.4: the card sections
+
+def test_the_provenance_constants_of_the_dataset_card_are_the_ones_in_the_copied_data_readme():
+    readme = (SOURCES / "data_README.md").read_text()
+    assert "17 October 2026" in readme and "eight claude-haiku subagents" in readme and "(seed 20261030)" in readme
+    assert "Eight Claude Haiku subagents" in template("dataset.md")
+    assert "data_README.md" in (SOURCES / "MANIFEST.md").read_text()
+
+
+def test_the_data_facts_equal_what_the_data_readme_states(sources):
+    f, readme = sources["facts"], (SOURCES / "data_README.md").read_text()
+    assert f["messages"] == 1200 and f["routes"] == 8
+    assert f"{f['messages_per_route']['max']} per route" in readme and f["messages_per_route"]["min"] == f["messages_per_route"]["max"]
+    assert f"{f['scenarios_per_route']['max']} scenarios per route, {f['variants_per_scenario']['max']} variants per scenario" in readme
+    assert f"{f['words']['min']} to {f['words']['max']} words" in readme
+    assert "scenarios 26 to 30 are boundary cases" in readme and f["boundary_messages"] == 5 * 5 * 8
+
+
+def test_data_facts_counts_a_small_table_by_hand():
+    rows = [{"label": l, "scenario": s, "variant": v, "boundary": s == "s2", "text": "a b c " * w}
+            for l in ("x", "y") for s in ("s1", "s2") for v in (1, 2) for w in (1,)]
+    rows[0]["text"] = "one"
+    f = bb.data_facts(rows)
+    assert f == {"messages": 8, "routes": 2, "messages_per_route": {"min": 4, "max": 4},
+                 "scenarios_per_route": {"min": 2, "max": 2}, "variants_per_scenario": {"min": 2, "max": 2},
+                 "boundary_messages": 4, "words": {"min": 1, "max": 3}}
+
+
+def test_data_facts_reports_an_uneven_table_as_a_range_and_refuses_an_empty_one():
+    rows = [{"label": "x", "scenario": "s1", "variant": 1, "text": "a"}, {"label": "x", "scenario": "s1", "variant": 2, "text": "a b"},
+            {"label": "y", "scenario": "s1", "variant": 1, "text": "a"}]
+    f = bb.data_facts(rows)
+    assert f["messages_per_route"] == {"min": 1, "max": 2} and f["variants_per_scenario"] == {"min": 1, "max": 2}
+    with pytest.raises(ValueError):
+        bb.data_facts([])
+
+
+def test_a_changed_data_file_stops_loading_the_sources_and_names_the_file(tmp_path):
+    root = make_root(tmp_path)
+    data = root / "release" / "hf" / "sources" / "meridian_triage.jsonl"
+    data.write_bytes(data.read_bytes() + b"\n")
+    with pytest.raises(bb.BundleError) as e:
+        bb.load_sources(root)
+    assert "meridian_triage.jsonl" in str(e.value) and "MANIFEST.md" in str(e.value)
+
+
+# the baseline rows a card reads by position: the test fails if a row moves, so a card never quotes the wrong model
+BASELINE_ROWS = {6: "bge_int8_test", 8: "bge_int8_latency", 9: "bge_attack_flip", 10: "bge_64_labels", 11: "modernbert_lr_test",
+                 12: "lfm25_enc_lr_test", 18: "qwen3_1.7b_q4_k_m_test", 19: "qwen3_0.6b_f16_test", 22: "kev_0.8b_test",
+                 24: "most_common_route_test"}
+
+
+@pytest.mark.parametrize("key", ["qwen", "bge"])
+def test_the_baseline_rows_that_the_cards_read_by_position_are_the_rows_they_name(sources, key):
+    for position, row_id in BASELINE_ROWS.items():
+        assert sources[key]["baselines"][position]["id"] == row_id, position
+
+
+def _overlap(a, b):
+    return a[0] <= b[1] and b[0] <= a[1]
+
+
+def test_the_overlap_claims_of_both_cards_hold_for_the_stored_intervals(sources):
+    q, b = sources["qwen"], sources["bge"]
+    for mine, other in ((b, q), (q, b)):
+        me = mine["test"]["cluster_ci"]
+        rows = [mine["baselines"][i]["cluster_95"] for i in (11, 12, 22)] + [b["comparison_rows"]["qwen3_embedding_0.6b"]["test"]["cluster_ci"]]
+        rows.append(other["test"]["cluster_ci"])
+        rows += [q["comparison_rows"][k]["test"]["cluster_ci"] for k in ("qwen3_0.6b_base", "granite_4.0_350m", "smollm2_360m")] if mine is q else []
+        assert all(_overlap(me, r) for r in rows), mine["test"]["cluster_ci"]
+    for generative in (b["baselines"][18]["wilson_95"], b["baselines"][19]["wilson_95"]):
+        assert generative[1] < b["test"]["wilson"][0] and generative[1] < q["test"]["wilson"][0]
+
+
+def test_the_rank_claims_of_the_qwen_card_hold(sources):
+    q, b = sources["qwen"], sources["bge"]
+    assert b["test"]["k"] > q["test"]["k"] and q["baselines"][22]["k"] > q["test"]["k"]
+    higher = {k for k in ("qwen3_0.6b_base", "granite_4.0_350m", "smollm2_360m") if q["comparison_rows"][k]["test"]["k"] > q["test"]["k"]}
+    assert higher == {"qwen3_0.6b_base", "granite_4.0_350m"}
+    assert q["prediction"]["held"] is True and q["prediction"]["low"] <= q["test"]["k"] <= q["prediction"]["high"]
+    assert all(v["gate"]["publishable"] is False for v in q["quantization"]["variants"].values()) and q["quantization"]["gate"]["publish_variant"] is None
+
+
+def test_the_figures_that_the_qwen_card_shows_are_listed_in_the_card_and_built_from_the_plot_scripts(tmp_path):
+    out = bb.render(template("model_qwen.md"), bb.load_sources(HERE), name="model_qwen.md")
+    for name in bb.FIGURES["model-qwen"]:
+        assert f"]({name})" in out
+        assert (HF / "qwen" / name).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    assert "](results_" not in bb.render(template("model_bge.md"), bb.load_sources(HERE), name="model_bge.md")
+
+
+def test_the_builder_copies_the_figures_byte_for_byte_and_refuses_a_missing_or_non_png_one(tmp_path):
+    root = make_root(tmp_path)
+    for name in bb.FIGURES["model-qwen"]:
+        shutil.copy(HF / "qwen" / name, root / "release" / "hf" / "qwen" / name)
+    out = bb.build(root, root / ".hf-bundle", ["model-qwen"], cards_only=["model-qwen"], say=lambda s: None)
+    for name in bb.FIGURES["model-qwen"]:
+        assert (root / ".hf-bundle" / "model-qwen" / name).read_bytes() == (HF / "qwen" / name).read_bytes()
+        assert name in [f["path"] for f in out["targets"]["model-qwen"]["files"]]
+    (root / "release" / "hf" / "qwen" / "results_intervals.png").write_bytes(b"not a picture")
+    with pytest.raises(bb.BundleError, match="results_intervals.png is not a PNG"):
+        bb.build(root, root / "b2", ["model-qwen"], cards_only=["model-qwen"], say=lambda s: None)
+    (root / "release" / "hf" / "qwen" / "results_intervals.png").unlink()
+    with pytest.raises(bb.BundleError, match="results_intervals.png does not exist"):
+        bb.build(root, root / "b3", ["model-qwen"], cards_only=["model-qwen"], say=lambda s: None)
