@@ -1,0 +1,113 @@
+{
+  "task": "3.3 of docs/hf_release_plan.md",
+  "command": "predict",
+  "date": "2026-12-10T04:29:54+00:00",
+  "machine": "Intel Xeon Processor (Skylake, IBRS, no TSX), 4 logical cores, Linux 6.8.0-87-generic",
+  "target": "model-qwen",
+  "repo_id": "chelseaai/meridian-router-qwen3.5-0.8b",
+  "folder": "model-qwen",
+  "token_used": false,
+  "call": "AutoModelForSequenceClassification.from_pretrained(<dir>)",
+  "files_listed": 11,
+  "files_matched": 11,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 11343,
+      "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+      "match": true
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 1158,
+      "sha256": "bb80863c27b35dea6c1b620d1ed47cf9cca83df0f5c4a762403a8ca2be4a0192",
+      "match": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 11303,
+      "sha256": "37d56f883e2d7f8182027d186f3ebac1c58077f39804e233c154662f48020134",
+      "match": true
+    },
+    {
+      "path": "chat_template.jinja",
+      "bytes": 7755,
+      "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "match": true
+    },
+    {
+      "path": "config.json",
+      "bytes": 3158,
+      "sha256": "fbf4995567df8acab53c2ac77adb8f59aa561257a510421ef392ccbf821ef53f",
+      "match": true
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 3412035064,
+      "sha256": "268acbe9d89c90fc7ed9688e857efe9a5e94ae6b564c8c9e94b111125f13cd4f",
+      "match": true
+    },
+    {
+      "path": "results.json",
+      "bytes": 112194,
+      "sha256": "2cde77e7342192eb8195210426ca2d20cf42deac110984fa875008cd2923383d",
+      "match": true
+    },
+    {
+      "path": "results_intervals.png",
+      "bytes": 266680,
+      "sha256": "e3b77ca310595758093009771edddb6feff6405679b948ba2a1602fc5ab43166",
+      "match": true
+    },
+    {
+      "path": "results_quantization.png",
+      "bytes": 155502,
+      "sha256": "4ef3c5a7af0763ecc642659ce1b41be81f75ff4702a703d5eeecbe119ccc1d69",
+      "match": true
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 19989339,
+      "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+      "match": true
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 1469,
+      "sha256": "20b487e1f89ac8b41e43b9d765cff6b7dea5e5ea871accdf1a1aba9357b8f393",
+      "match": true
+    }
+  ],
+  "problems": [],
+  "ok": true,
+  "disk_free_bytes": 4453232640,
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0",
+    "threads": 4
+  },
+  "load": {
+    "seconds": 4.648440860211849,
+    "dtype": "torch.float32",
+    "architectures": [
+      "Qwen3_5ForSequenceClassification"
+    ],
+    "pad_token_id": 248044,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "mismatched_keys": [],
+    "parameters": 852994112
+  },
+  "n": 200,
+  "disagreements": 0,
+  "disagree_at": [],
+  "max_abs_diff": 5.528289749534565e-06,
+  "tolerance": 0.001,
+  "seconds": 132.75566643103957,
+  "seconds_per_message": 0.6637783321551979,
+  "mode": "one message per forward pass",
+  "reference_correct": 181,
+  "disk_free_bytes_after": 4453220352
+}
