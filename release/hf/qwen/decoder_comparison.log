@@ -1,0 +1,79 @@
+data ok: 1200 rows; memory free 73%, swap in use 9579 MB; load average 7.81; models granite_4.0_350m, qwen3_0.6b_base, lfm2.5_350m_base
+granite_4.0_350m: loaded ibm-granite/granite-4.0-350m at bd8a1497, 352,379,904 parameters (Hub 352,379,904), float32
+granite_4.0_350m: tokens ok, longest message 63, none ends in a special token
+granite_4.0_350m: probe 0.402 s per message; estimate for 1200 messages 483 s
+extracted   100/1200     35.3 s  0.353 s per message  mean norm   377.39  memory free 72%, swap in use 8902 MB
+extracted   200/1200     70.2 s  0.351 s per message  mean norm   375.24  memory free 72%, swap in use 8806 MB
+extracted   300/1200    102.2 s  0.341 s per message  mean norm   374.45  memory free 71%, swap in use 8774 MB
+extracted   400/1200    123.3 s  0.308 s per message  mean norm   374.91  memory free 71%, swap in use 8742 MB
+extracted   500/1200    151.3 s  0.303 s per message  mean norm   374.39  memory free 71%, swap in use 8678 MB
+extracted   600/1200    180.0 s  0.300 s per message  mean norm   373.14  memory free 71%, swap in use 8582 MB
+extracted   700/1200    204.9 s  0.293 s per message  mean norm   372.83  memory free 70%, swap in use 8550 MB
+extracted   800/1200    238.8 s  0.299 s per message  mean norm   373.11  memory free 70%, swap in use 8550 MB
+extracted   900/1200    270.6 s  0.301 s per message  mean norm   373.68  memory free 70%, swap in use 8332 MB
+extracted  1000/1200    308.8 s  0.309 s per message  mean norm   374.59  memory free 69%, swap in use 8268 MB
+extracted  1100/1200    339.9 s  0.309 s per message  mean norm   374.22  memory free 79%, swap in use 9831 MB
+extracted  1200/1200    376.7 s  0.314 s per message  mean norm   373.25  memory free 76%, swap in use 9383 MB
+granite_4.0_350m: saved features to /Users/ben/deterministic-ai-workshop/release/hf/sources/decoder_features_granite_4.0_350m.npz
+latency granite_4.0_350m  10/100  last   351.1 ms  median so far   345.7 ms
+latency granite_4.0_350m  20/100  last   376.4 ms  median so far   335.1 ms
+latency granite_4.0_350m  30/100  last   316.2 ms  median so far   329.3 ms
+latency granite_4.0_350m  40/100  last   322.8 ms  median so far   322.4 ms
+latency granite_4.0_350m  50/100  last   358.5 ms  median so far   321.8 ms
+latency granite_4.0_350m  60/100  last   318.9 ms  median so far   320.3 ms
+latency granite_4.0_350m  70/100  last   285.1 ms  median so far   315.7 ms
+latency granite_4.0_350m  80/100  last   342.1 ms  median so far   313.6 ms
+latency granite_4.0_350m  90/100  last   320.4 ms  median so far   309.7 ms
+latency granite_4.0_350m 100/100  last   332.0 ms  median so far   313.6 ms
+latency bge-small  10/100  last    36.6 ms  median so far    35.9 ms
+latency bge-small  20/100  last    50.8 ms  median so far    36.3 ms
+latency bge-small  30/100  last    32.6 ms  median so far    35.8 ms
+latency bge-small  40/100  last    32.9 ms  median so far    35.1 ms
+latency bge-small  50/100  last    37.1 ms  median so far    34.4 ms
+latency bge-small  60/100  last    40.5 ms  median so far    35.3 ms
+latency bge-small  70/100  last    24.5 ms  median so far    34.3 ms
+latency bge-small  80/100  last    33.5 ms  median so far    34.0 ms
+latency bge-small  90/100  last    38.6 ms  median so far    34.0 ms
+latency bge-small 100/100  last    32.6 ms  median so far    33.7 ms
+granite_4.0_350m: test 185/200 = 0.925  Wilson 0.880 to 0.954  cluster 0.890 to 0.955  macro-F1 0.926  C=0.1  T=0.931  cv pooled 1087/1200
+granite_4.0_350m: latency median 313.6 ms (p95 362.0) against bge-small 33.7 ms (p95 41.3), batch of 1, 2 threads; model done in 441 s
+qwen3_0.6b_base: loaded Qwen/Qwen3-0.6B-Base at da87bfb6, 596,049,920 parameters (Hub 596,049,920), float32
+qwen3_0.6b_base: tokens ok, longest message 66, none ends in a special token
+qwen3_0.6b_base: probe 0.594 s per message; estimate for 1200 messages 713 s
+extracted   100/1200     61.2 s  0.612 s per message  mean norm   120.80  memory free 63%, swap in use 9162 MB
+extracted   200/1200    120.3 s  0.602 s per message  mean norm   119.85  memory free 62%, swap in use 9002 MB
+extracted   300/1200    177.1 s  0.590 s per message  mean norm   119.44  memory free 61%, swap in use 8938 MB
+extracted   400/1200    228.3 s  0.571 s per message  mean norm   118.95  memory free 62%, swap in use 8655 MB
+extracted   500/1200    275.6 s  0.551 s per message  mean norm   119.05  memory free 61%, swap in use 8559 MB
+extracted   600/1200    325.7 s  0.543 s per message  mean norm   119.75  memory free 60%, swap in use 8446 MB
+extracted   700/1200    382.1 s  0.546 s per message  mean norm   119.45  memory free 60%, swap in use 8319 MB
+extracted   800/1200    432.8 s  0.541 s per message  mean norm   119.13  memory free 68%, swap in use 9582 MB
+extracted   900/1200    489.5 s  0.544 s per message  mean norm   119.14  memory free 67%, swap in use 9326 MB
+extracted  1000/1200    542.3 s  0.542 s per message  mean norm   119.24  memory free 66%, swap in use 9262 MB
+extracted  1100/1200    592.0 s  0.538 s per message  mean norm   119.56  memory free 65%, swap in use 9038 MB
+extracted  1200/1200    646.9 s  0.539 s per message  mean norm   120.12  memory free 64%, swap in use 8910 MB
+qwen3_0.6b_base: saved features to /Users/ben/deterministic-ai-workshop/release/hf/sources/decoder_features_qwen3_0.6b_base.npz
+latency qwen3_0.6b_base  10/100  last   634.2 ms  median so far   639.4 ms
+latency qwen3_0.6b_base  20/100  last   408.0 ms  median so far   442.2 ms
+latency qwen3_0.6b_base  30/100  last   409.5 ms  median so far   436.9 ms
+latency qwen3_0.6b_base  40/100  last   396.6 ms  median so far   411.0 ms
+latency qwen3_0.6b_base  50/100  last   414.9 ms  median so far   409.3 ms
+latency qwen3_0.6b_base  60/100  last   386.7 ms  median so far   405.8 ms
+latency qwen3_0.6b_base  70/100  last   336.5 ms  median so far   397.8 ms
+latency qwen3_0.6b_base  80/100  last   450.8 ms  median so far   389.8 ms
+latency qwen3_0.6b_base  90/100  last   405.6 ms  median so far   396.7 ms
+latency qwen3_0.6b_base 100/100  last   434.3 ms  median so far   397.3 ms
+latency bge-small  10/100  last    23.5 ms  median so far    23.5 ms
+latency bge-small  20/100  last    22.4 ms  median so far    22.8 ms
+latency bge-small  30/100  last    31.7 ms  median so far    23.7 ms
+latency bge-small  40/100  last    31.6 ms  median so far    25.8 ms
+latency bge-small  50/100  last    37.5 ms  median so far    26.1 ms
+latency bge-small  60/100  last    29.5 ms  median so far    27.8 ms
+latency bge-small  70/100  last    26.6 ms  median so far    26.7 ms
+latency bge-small  80/100  last    34.4 ms  median so far    27.0 ms
+latency bge-small  90/100  last    37.2 ms  median so far    27.8 ms
+latency bge-small 100/100  last    37.7 ms  median so far    29.2 ms
+qwen3_0.6b_base: test 188/200 = 0.940  Wilson 0.898 to 0.965  cluster 0.900 to 0.975  macro-F1 0.940  C=0.1  T=0.865  cv pooled 1088/1200
+qwen3_0.6b_base: latency median 397.3 ms (p95 644.9) against bge-small 29.2 ms (p95 38.8), batch of 1, 2 threads; model done in 720 s
+skipped lfm2.5_350m_base: ValueError: Tokenizer class TokenizersBackend does not exist or is not currently imported.
+exit 0
