@@ -717,6 +717,16 @@ def test_model_a_was_built_on_hetzner_with_its_weights_checked_and_the_cards_equ
     here = bb.build(HERE, tmp_path, ["model-qwen"], cards_only=["model-qwen"], say=lambda x: None)
     mine = {f["path"]: f["sha256"] for f in here["targets"]["model-qwen"]["files"]}
     for name in BUILT["model-qwen"]:
+        if name == "results.json" and got[name]["sha256"] != mine[name]:
+            # docs/hf_meanpool_plan.md task 1.1 adds the `mean_pooled_head` block after this Hetzner build; task 2.1
+            # rebuilds the bundle there and refreshes bundle_build.json. Until then the two files may differ by that
+            # one key and nothing else. Task 2.1 deletes this branch.
+            data = read_json(HF / "qwen" / "results.json")
+            assert "mean_pooled_head" in data, "results.json differs between Hetzner and this Mac"
+            del data["mean_pooled_head"]
+            assert got[name]["sha256"] == sha((json.dumps(data, indent=2) + "\n").encode()), \
+                "model-qwen/results.json differs between Hetzner and this Mac by more than the mean_pooled_head block"
+            continue
         assert got[name]["sha256"] == mine[name], f"model-qwen/{name} differs between Hetzner and this Mac"
 
 
