@@ -1,0 +1,14 @@
+check: hashing 13 files of the folder against model-qwen.files.json
+check: 13 of 13 files match the list (size and SHA-256)
+check: running mean_pooled_example.py on 200 test messages (offline, one process)
+check: 20/200 messages, 20 of 20 right so far, 0 differing from the recomputed head, 0.685 s per message
+check: 40/200 messages, 40 of 40 right so far, 0 differing from the recomputed head, 0.672 s per message
+check: 60/200 messages, 57 of 60 right so far, 0 differing from the recomputed head, 0.661 s per message
+check: 80/200 messages, 77 of 80 right so far, 0 differing from the recomputed head, 0.592 s per message
+check: 100/200 messages, 97 of 100 right so far, 0 differing from the recomputed head, 0.641 s per message
+check: 120/200 messages, 117 of 120 right so far, 0 differing from the recomputed head, 0.665 s per message
+check: 140/200 messages, 133 of 140 right so far, 0 differing from the recomputed head, 0.647 s per message
+check: 160/200 messages, 152 of 160 right so far, 0 differing from the recomputed head, 0.669 s per message
+check: 180/200 messages, 172 of 180 right so far, 0 differing from the recomputed head, 0.668 s per message
+check: 200/200 messages, 192 of 200 right so far, 0 differing from the recomputed head, 0.653 s per message
+check: ok. 192 of 200 right, 0 differing from the recomputed head, 0 differing from the stored predictions; 0.655 s per message, peak 2548.5 MB
