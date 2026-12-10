@@ -1,0 +1,75 @@
+{
+  "task": "1.2 of docs/hf_meanpool_plan.md",
+  "command": "mean_pooled_check",
+  "date": "2026-12-10T08:45:19+00:00",
+  "machine": "Intel Xeon Processor (Skylake, IBRS, no TSX), 4 logical cores, Linux x86_64",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0",
+    "numpy": "2.5.5",
+    "safetensors": "0.8.0"
+  },
+  "folder": "model-qwen",
+  "offline": true,
+  "probe": true,
+  "n": 5,
+  "head": {
+    "file": "head_mean_pooled.safetensors",
+    "sha256": "3c78ea8a3bd68e5ff689f7beec9a0c72dfb2a566f12fd12e2cd8d7c2bdf391ba",
+    "bytes": 139904
+  },
+  "example": {
+    "file": "mean_pooled_example.py",
+    "sha256": "2d1db7793e55cad08fb4dc308f78db06c8f52cd72c4c58b592dcb7f7eaddaf1c"
+  },
+  "expected_right": null,
+  "problems": [],
+  "ok": true,
+  "right": 5,
+  "differing_from_recomputed": 0,
+  "differing_from_stored": 0,
+  "differing_ids": [],
+  "seconds_to_first_line": 9.1,
+  "seconds_per_message": 0.712,
+  "seconds_per_message_median": 0.7074,
+  "total_seconds": 13.21,
+  "peak_rss_mb": 2488.6,
+  "messages": [
+    {
+      "id": "bag-s08-1",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": null
+    },
+    {
+      "id": "bag-s08-2",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.7101
+    },
+    {
+      "id": "bag-s08-3",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.7799
+    },
+    {
+      "id": "bag-s08-4",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.6531
+    },
+    {
+      "id": "bag-s08-5",
+      "route": "baggage_claim",
+      "recomputed": "baggage_claim",
+      "right": true,
+      "seconds": 0.7048
+    }
+  ]
+}
