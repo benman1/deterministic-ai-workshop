@@ -99,6 +99,18 @@ Limits that go into the cards as plain statements: English only; synthetic messa
 | Reciprocal link on chelseaai.co.uk | Needs that repo's build | Separate change after go-live; say if wanted |
 | Workshop link in the org card | Task 2.6 found that `chelseaai.co.uk/en/training` does not list the private local LLM workshop, so the card does not link it | Give the page that lists it (or add the workshop to the training page), then the card line and a rerun of `check_links.py` follow |
 
+## Decisions by Ben, 10 December 2026 (answers to the "Waiting for Ben" table)
+
+- **Model A:** keep the last-token head as built, and add the mean-pooled head as a second file in the same repo with a small pooling snippet (192 of 200 test, CV 1,125 of 1,200, labelled post hoc). Needs a new packaging task, a re-upload of a few small files and a repeat round trip. Not yet planned.
+- **Smaller decoders (Qwen3-0.6B-Base, Granite-4.0-350M):** comparison rows only, not published.
+- **Space `chelseaai/README`:** replace the public text with the bundled card now. The card's model links answer 401 until the repos are public, so this is paired with go-public.
+- **Sovrana wording:** keep the default line "For the Kingdom of Saudi Arabia, see Sovrana" with the tagged link; the org card gets no relationship claim.
+- **Licences:** defaults kept (Apache-2.0 model A, MIT with NOTICE model B, CC BY 4.0 dataset).
+- **Workshop link:** left out of the org card until a page on chelseaai.co.uk lists the workshop.
+- **Reciprocal link on chelseaai.co.uk:** yes, as a separate change after the Hub pages are public.
+- **Token on Hetzner:** skipped; the same download test runs token-free after the repos are public.
+- **Go public:** open.
+
 ## Launch notes
 
 - Run from `~/deterministic-ai-workshop` (pytest verify, data here). Concurrency is per directory; the earlier run in this directory was killed by wiggum's own `kill` command at 1 of 14 tasks and left the tree clean. No other run here.
