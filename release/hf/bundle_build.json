@@ -176,8 +176,8 @@
       "files": [
         {
           "path": "README.md",
-          "bytes": 1544,
-          "sha256": "7b6621f2afea95be295fbe2c63fbe1b33ebc6b177befd41c01ad3f25164f1505"
+          "bytes": 1683,
+          "sha256": "44835b28c2a1d4a7d47ec66681a87e46ede55f2dc19d02c54b86f64bb827c6eb"
         }
       ]
     }
@@ -186,5 +186,6 @@
     "identical": true,
     "files_compared": 15,
     "method": "built, deleted the files the builder wrote, built again, compared SHA-256 of each of those files"
-  }
+  },
+  "note_space_card": "10 December 2026: the space card gained the Sovrana line before go-public; only the space entry was rebuilt (cards only)."
 }
