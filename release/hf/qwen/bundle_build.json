@@ -1,6 +1,6 @@
 {
   "task": "2.3 of docs/hf_release_plan.md",
-  "date": "2026-12-10T02:21:28+00:00",
+  "date": "2026-12-10T02:48:04+00:00",
   "machine": "Linux 6.8.0-87-generic, 4 logical cores, python 3.12.3",
   "targets": {
     "model-qwen": {
@@ -44,8 +44,8 @@
         },
         {
           "path": "results.json",
-          "bytes": 111042,
-          "sha256": "f45b489cba8a85144f024b085c0d11f262cca08b985fcc33c93b4fbebcba34b4"
+          "bytes": 112194,
+          "sha256": "2cde77e7342192eb8195210426ca2d20cf42deac110984fa875008cd2923383d"
         },
         {
           "path": "tokenizer.json",
