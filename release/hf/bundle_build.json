@@ -1,6 +1,6 @@
 {
   "task": "2.3 of docs/hf_release_plan.md",
-  "date": "2026-12-10T02:46:52+00:00",
+  "date": "2026-12-10T03:16:21+00:00",
   "machine": "Darwin 22.6.0, 4 logical cores, python 3.11.9",
   "targets": {
     "model-qwen": {
@@ -9,7 +9,9 @@
         "LICENSE",
         "NOTICE",
         "README.md",
-        "results.json"
+        "results.json",
+        "results_intervals.png",
+        "results_quantization.png"
       ],
       "files": [
         {
@@ -24,13 +26,23 @@
         },
         {
           "path": "README.md",
-          "bytes": 1355,
-          "sha256": "b5c05375b9140a15787aa6e374e84ea10ceb968c50d0fb7711804a33cbdd43d3"
+          "bytes": 11303,
+          "sha256": "37d56f883e2d7f8182027d186f3ebac1c58077f39804e233c154662f48020134"
         },
         {
           "path": "results.json",
           "bytes": 112194,
           "sha256": "2cde77e7342192eb8195210426ca2d20cf42deac110984fa875008cd2923383d"
+        },
+        {
+          "path": "results_intervals.png",
+          "bytes": 266680,
+          "sha256": "e3b77ca310595758093009771edddb6feff6405679b948ba2a1602fc5ab43166"
+        },
+        {
+          "path": "results_quantization.png",
+          "bytes": 155502,
+          "sha256": "4ef3c5a7af0763ecc642659ce1b41be81f75ff4702a703d5eeecbe119ccc1d69"
         }
       ]
     },
@@ -70,8 +82,8 @@
         },
         {
           "path": "README.md",
-          "bytes": 1426,
-          "sha256": "3aadf9442fc06b22056976c2728594400cb691aa2c0fd7ec5cbfbd99ff028b62"
+          "bytes": 8310,
+          "sha256": "42f353fc435b39736e9ff0252fe126e16cbace7d08c0960595267760462e9105"
         },
         {
           "path": "config.json",
@@ -136,8 +148,8 @@
       "files": [
         {
           "path": "README.md",
-          "bytes": 806,
-          "sha256": "0522cfe0b4e38d5fed10640aaa4a1ae477fbde27360e8c03f5b8f5a0a5d86225"
+          "bytes": 3563,
+          "sha256": "83d4346fd417aec6508a5bc160855ebaa4b02b8f4062555d2f4f18e283d8ac2f"
         },
         {
           "path": "calibration.jsonl",
@@ -164,15 +176,15 @@
       "files": [
         {
           "path": "README.md",
-          "bytes": 1433,
-          "sha256": "43e7630bbc67160aa440a10bc9965e3b36adee4ee4dc4185509e300d3832c645"
+          "bytes": 1544,
+          "sha256": "7b6621f2afea95be295fbe2c63fbe1b33ebc6b177befd41c01ad3f25164f1505"
         }
       ]
     }
   },
   "two_builds": {
     "identical": true,
-    "files_compared": 13,
+    "files_compared": 15,
     "method": "built, deleted the files the builder wrote, built again, compared SHA-256 of each of those files"
   }
 }
