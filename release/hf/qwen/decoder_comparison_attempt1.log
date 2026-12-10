@@ -1,0 +1,6 @@
+data ok: 1200 rows; swap 88%; load average 4.63; models smollm2_360m, granite_4.0_350m, qwen3_0.6b_base, lfm2.5_350m_base
+smollm2_360m: loaded HuggingFaceTB/SmolLM2-360M at f8027fd0, 361,821,120 parameters (Hub 361,821,120), float32
+smollm2_360m: tokens ok, longest message 68, none ends in a special token
+smollm2_360m: probe 0.398 s per message; estimate for 1200 messages 477 s
+decoder_comparison: smollm2_360m: stop at bag-s04-5 (message 20): swap in use is 95% of the total, over the limit of 90%
+exit 1
