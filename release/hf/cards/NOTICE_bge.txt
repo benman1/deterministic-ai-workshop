@@ -1,0 +1,13 @@
+meridian-router-bge-small
+
+This repository is released under the MIT License. The full text is in the file LICENSE.
+
+Material from other works
+
+The encoder is BAAI/bge-small-en-v1.5 at revision {{ bge/model/revision }}, released under the MIT License (copyright 2022 staoxiao, FlagEmbedding). The {{ bge_pkg/encoder_vs_hub_checkpoint/tensors }} encoder tensors in model.safetensors equal BAAI's, value for value.
+
+Changes made to BAAI's files
+
+- 3_Dense: the classification head with {{ bge_pkg/config/dense/in_features }} inputs and {{ bge_pkg/config/dense/out_features }} outputs and a bias, trained by Chelsea AI Ventures on the training split of the Meridian triage dataset.
+- modules.json: adds the Dense module after Transformer, Pooling and Normalize.
+- model.safetensors, config.json, the tokenizer files and the other files of the encoder were written by sentence-transformers {{ bge_pkg/versions/sentence-transformers }} and transformers {{ bge_pkg/versions/transformers }} when the model was saved.
