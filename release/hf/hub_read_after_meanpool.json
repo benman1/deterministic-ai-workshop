@@ -1,0 +1,92 @@
+{
+  "task": "3.1 of docs/hf_meanpool_plan.md",
+  "date": "2026-12-10T10:39:56+00:00",
+  "endpoint": "https://huggingface.co",
+  "token_source": "env file",
+  "org": "chelseaai",
+  "repos": [
+    {
+      "target": "model-qwen",
+      "repo_id": "chelseaai/meridian-router-qwen3.5-0.8b",
+      "repo_type": "model",
+      "url": "https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b",
+      "private": true,
+      "sha": "38f452e25cc074425de64ba2dee2eb9fb31ec4ea",
+      "files_listed": 13,
+      "files_matched": 13,
+      "hub_files": 14,
+      "hub_own_files": {
+        ".gitattributes": 1689
+      },
+      "bytes_listed": 3432747748,
+      "anonymous": [
+        {
+          "url": "https://huggingface.co/api/models/chelseaai/meridian-router-qwen3.5-0.8b",
+          "status": 401
+        },
+        {
+          "url": "https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b/resolve/main/README.md",
+          "status": 401
+        }
+      ],
+      "problems": [],
+      "ok": true
+    },
+    {
+      "target": "model-bge",
+      "repo_id": "chelseaai/meridian-router-bge-small",
+      "repo_type": "model",
+      "url": "https://huggingface.co/chelseaai/meridian-router-bge-small",
+      "private": true,
+      "sha": "816af7efdbbbbb2a54b973f39a78692e416044e6",
+      "files_listed": 16,
+      "files_matched": 16,
+      "hub_files": 17,
+      "hub_own_files": {
+        ".gitattributes": 1519
+      },
+      "bytes_listed": 134479085,
+      "anonymous": [
+        {
+          "url": "https://huggingface.co/api/models/chelseaai/meridian-router-bge-small",
+          "status": 401
+        },
+        {
+          "url": "https://huggingface.co/chelseaai/meridian-router-bge-small/resolve/main/README.md",
+          "status": 401
+        }
+      ],
+      "problems": [],
+      "ok": true
+    },
+    {
+      "target": "dataset",
+      "repo_id": "chelseaai/meridian-triage",
+      "repo_type": "dataset",
+      "url": "https://huggingface.co/datasets/chelseaai/meridian-triage",
+      "private": true,
+      "sha": "5d1f6910af31c292f4147b4590392f873a1b05ef",
+      "files_listed": 4,
+      "files_matched": 4,
+      "hub_files": 5,
+      "hub_own_files": {
+        ".gitattributes": 2504
+      },
+      "bytes_listed": 356168,
+      "anonymous": [
+        {
+          "url": "https://huggingface.co/api/datasets/chelseaai/meridian-triage",
+          "status": 401
+        },
+        {
+          "url": "https://huggingface.co/datasets/chelseaai/meridian-triage/resolve/main/README.md",
+          "status": 401
+        }
+      ],
+      "problems": [],
+      "ok": true
+    }
+  ],
+  "problems": [],
+  "ok": true
+}
