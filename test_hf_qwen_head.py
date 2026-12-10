@@ -537,9 +537,12 @@ def test_real_cv_uses_the_same_folds_as_the_bge_cv_and_pools_all_1200():
     assert cv["headline"]["figure"] in ("cv", "single_split")
 
 
+FROM_FIT_HEAD = ("mean_pooled", "last_centred_intercept")   # task 1.10 adds more keys to comparison_rows later
+
+
 def test_real_comparison_rows_are_labelled_and_cannot_change_the_headline():
-    rows = _results()["comparison_rows"]
-    assert set(rows) == {"mean_pooled", "last_centred_intercept"}
+    rows = {k: v for k, v in _results()["comparison_rows"].items() if k in FROM_FIT_HEAD}
+    assert set(rows) == set(FROM_FIT_HEAD)
     for row in rows.values():
         assert row["packaged"] is False and row["can_change_headline"] is False
         assert row["test"]["n"] == 200 and row["head"]["C"] in {r["C"] for r in row["head"]["c_search"]}
@@ -568,6 +571,7 @@ def test_real_results_carry_the_extraction_cost_from_the_log():
 
 
 ADDED_LATER = ("baselines", "quantization")   # written by baselines.py (task 1.7) and score_quantized.py (task 1.8)
+# decoder_comparison.py (task 1.10) adds keys inside comparison_rows; the comparison below keeps only the two of fit_head.py
 
 
 def test_real_results_match_a_fresh_run_byte_for_byte_apart_from_the_keys_added_afterwards(tmp_path):
@@ -577,6 +581,7 @@ def test_real_results_match_a_fresh_run_byte_for_byte_apart_from_the_keys_added_
     assert code == 0
     fresh = json.loads((out / "results.json").read_text())
     kept = {k: v for k, v in _results().items() if k not in ADDED_LATER}
+    kept["comparison_rows"] = {k: v for k, v in kept["comparison_rows"].items() if k in FROM_FIT_HEAD}
     assert json.dumps(fresh, sort_keys=True) == json.dumps(kept, sort_keys=True)
 
 
