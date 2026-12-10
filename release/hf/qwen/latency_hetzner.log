@@ -1,0 +1,13 @@
+latency: model qwen, tag hetzner, Intel Xeon Processor (Skylake, IBRS, no TSX), 4 logical cores, Linux 6.8.0-87-generic, 4 threads, python 3.12.3, load average 0.58
+latency: loaded in 6.2 s, dtype float32; 3 warm-up calls, then 100 timed calls, batch of 1, one line per 10
+latency   10/100  median 654.5 ms  p95 678.7 ms  last 568.5 ms  disagreements 0
+latency   20/100  median 650.9 ms  p95 690.9 ms  last 572.6 ms  disagreements 0
+latency   30/100  median 636.5 ms  p95 695.0 ms  last 609.2 ms  disagreements 0
+latency   40/100  median 616.8 ms  p95 690.5 ms  last 604.3 ms  disagreements 0
+latency   50/100  median 642.0 ms  p95 699.9 ms  last 685.2 ms  disagreements 0
+latency   60/100  median 646.5 ms  p95 702.9 ms  last 560.4 ms  disagreements 0
+latency   70/100  median 646.2 ms  p95 701.8 ms  last 619.9 ms  disagreements 0
+latency   80/100  median 647.8 ms  p95 702.9 ms  last 544.5 ms  disagreements 0
+latency   90/100  median 653.8 ms  p95 705.7 ms  last 548.9 ms  disagreements 0
+latency  100/100  median 649.1 ms  p95 707.1 ms  last 539.3 ms  disagreements 0
+latency: median 649.1 ms, p95 707.1 ms over 100 messages (qwen, hetzner, 4 threads, float32); load average 0.61 to 2.86; wrote latency_hetzner.json
