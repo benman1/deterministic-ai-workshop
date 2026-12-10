@@ -1,0 +1,63 @@
+{
+  "task": "2.2 of docs/hf_meanpool_plan.md",
+  "command": "roundtrip_mean_pooled",
+  "date": "2026-12-10T10:20:42+00:00",
+  "repo_id": "chelseaai/meridian-router-qwen3.5-0.8b",
+  "private": true,
+  "head": "38f452e25cc074425de64ba2dee2eb9fb31ec4ea",
+  "previous_head": "1b154c226234295fd1d31870dab7d8ec15961043",
+  "upload": {
+    "sha": "38f452e25cc074425de64ba2dee2eb9fb31ec4ea",
+    "previous_sha": "1b154c226234295fd1d31870dab7d8ec15961043",
+    "record": "publish_upload_meanpool.json"
+  },
+  "downloaded": {
+    "files_listed": 13,
+    "files_matched": 13,
+    "seconds": 68.23094178299652,
+    "on_hetzner": {
+      "files_listed": 13,
+      "files_matched": 13
+    }
+  },
+  "last_token": {
+    "call": "AutoModelForSequenceClassification.from_pretrained(<dir>)",
+    "n": 200,
+    "right": 181,
+    "differing_from_stored": 0,
+    "max_abs_diff": 5.528289749534565e-06,
+    "seconds_per_message": 0.6513768083788455,
+    "token_used": false
+  },
+  "mean_pooled": {
+    "example": "mean_pooled_example.py",
+    "n": 200,
+    "right": 192,
+    "differing_from_recomputed": 0,
+    "differing_from_stored": 0,
+    "seconds_per_message": 0.655,
+    "peak_rss_mb": 2548.5,
+    "post_hoc": true
+  },
+  "anonymous": [
+    {
+      "url": "https://huggingface.co/api/models/chelseaai/meridian-router-qwen3.5-0.8b",
+      "status": 401
+    },
+    {
+      "url": "https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b/resolve/main/README.md",
+      "status": 401
+    },
+    {
+      "url": "https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b/resolve/main/head_mean_pooled.safetensors",
+      "status": 401
+    }
+  ],
+  "hetzner_disk_kb": {
+    "before": 7569984,
+    "after": 7569900,
+    "log": "roundtrip_model-qwen_mean_pooled_disk.log"
+  },
+  "problems": [],
+  "ok": true
+}
