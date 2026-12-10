@@ -1,2 +1,2 @@
-model-qwen: 11 files, 3432594965 bytes, weights verified; wrote LICENSE, NOTICE, README.md, results.json, results_intervals.png, results_quantization.png
-two builds identical: yes (6 files compared)
+model-qwen: 13 files, 3432747748 bytes, weights verified; wrote LICENSE, NOTICE, README.md, head_mean_pooled.safetensors, mean_pooled_example.py, results.json, results_intervals.png, results_quantization.png
+two builds identical: yes (8 files compared)
