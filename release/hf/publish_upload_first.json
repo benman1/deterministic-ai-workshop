@@ -1,0 +1,306 @@
+{
+  "task": "3.2 of docs/hf_release_plan.md",
+  "date": "2026-12-10T03:55:38+00:00",
+  "dry_run": false,
+  "endpoint": "https://huggingface.co",
+  "token_source": "env file",
+  "user": "benji1a",
+  "org": "chelseaai",
+  "org_role": "admin",
+  "targets": [
+    "model-qwen",
+    "model-bge",
+    "dataset"
+  ],
+  "repos": [
+    {
+      "target": "model-qwen",
+      "repo_id": "chelseaai/meridian-router-qwen3.5-0.8b",
+      "repo_type": "model",
+      "url": "https://huggingface.co/chelseaai/meridian-router-qwen3.5-0.8b",
+      "private": true,
+      "sha": "1b154c226234295fd1d31870dab7d8ec15961043",
+      "seconds": 55.6,
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 11343,
+          "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "hub_size": 11343,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 1158,
+          "sha256": "bb80863c27b35dea6c1b620d1ed47cf9cca83df0f5c4a762403a8ca2be4a0192",
+          "hub_size": 1158,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "README.md",
+          "bytes": 11303,
+          "sha256": "37d56f883e2d7f8182027d186f3ebac1c58077f39804e233c154662f48020134",
+          "hub_size": 11303,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "chat_template.jinja",
+          "bytes": 7755,
+          "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+          "hub_size": 7755,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "config.json",
+          "bytes": 3158,
+          "sha256": "fbf4995567df8acab53c2ac77adb8f59aa561257a510421ef392ccbf821ef53f",
+          "hub_size": 3158,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 3412035064,
+          "sha256": "268acbe9d89c90fc7ed9688e857efe9a5e94ae6b564c8c9e94b111125f13cd4f",
+          "hub_size": 3412035064,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "results.json",
+          "bytes": 112194,
+          "sha256": "2cde77e7342192eb8195210426ca2d20cf42deac110984fa875008cd2923383d",
+          "hub_size": 112194,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "results_intervals.png",
+          "bytes": 266680,
+          "sha256": "e3b77ca310595758093009771edddb6feff6405679b948ba2a1602fc5ab43166",
+          "hub_size": 266680,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "results_quantization.png",
+          "bytes": 155502,
+          "sha256": "4ef3c5a7af0763ecc642659ce1b41be81f75ff4702a703d5eeecbe119ccc1d69",
+          "hub_size": 155502,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 19989339,
+          "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+          "hub_size": 19989339,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 1469,
+          "sha256": "20b487e1f89ac8b41e43b9d765cff6b7dea5e5ea871accdf1a1aba9357b8f393",
+          "hub_size": 1469,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        }
+      ],
+      "problems": [],
+      "ok": true
+    },
+    {
+      "target": "model-bge",
+      "repo_id": "chelseaai/meridian-router-bge-small",
+      "repo_type": "model",
+      "url": "https://huggingface.co/chelseaai/meridian-router-bge-small",
+      "private": true,
+      "sha": "816af7efdbbbbb2a54b973f39a78692e416044e6",
+      "seconds": 3.7,
+      "files": [
+        {
+          "path": "1_Pooling/config.json",
+          "bytes": 296,
+          "sha256": "83eeb6d0c128b377a452f121f8c5a19bbbf9322092a87b856ef782f4ad2326b9",
+          "hub_size": 296,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "3_Dense/config.json",
+          "bytes": 112,
+          "sha256": "c1cb192fc60a5ef2333650e7770d2f3c6e0267e3cddce903503ed5e9ae7fa174",
+          "hub_size": 112,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "3_Dense/model.safetensors",
+          "bytes": 12472,
+          "sha256": "22aa3e3f38e4187ff3634e02efc8c50800ff72a80aed0c5ea98a32075982c8d1",
+          "hub_size": 12472,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1065,
+          "sha256": "587a673933425dbc36ec61268d3b954051b2d3ef3c9b322ede357976055ffdd5",
+          "hub_size": 1065,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "NOTICE",
+          "bytes": 841,
+          "sha256": "a2e424f00bfa974f4634ee3cdf21f14b86c857731828b31506044013d52893d3",
+          "hub_size": 841,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "README.md",
+          "bytes": 8310,
+          "sha256": "42f353fc435b39736e9ff0252fe126e16cbace7d08c0960595267760462e9105",
+          "hub_size": 8310,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "config.json",
+          "bytes": 655,
+          "sha256": "98fad585a266cd31954a97923401d745e971044cceb8edafde041057526980a4",
+          "hub_size": 655,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "config_sentence_transformers.json",
+          "bytes": 199,
+          "sha256": "e52bef736d5a67aa1f6fa6d990f4e0079bb386198625b50c0fe9e9fc209ef1ef",
+          "hub_size": 199,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 133462128,
+          "sha256": "ea1d11a3f23d14fe09fc1826fc7944e89c09a634d2217d57a21dd136805ee3e8",
+          "hub_size": 133462128,
+          "hub_check": "lfs-sha256",
+          "match": true
+        },
+        {
+          "path": "modules.json",
+          "bytes": 461,
+          "sha256": "8e1de0bf7ad142792eb47f1ea1da9e3379b441dcc3deb9d44c022355701bcab6",
+          "hub_size": 461,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "results.json",
+          "bytes": 47622,
+          "sha256": "ba0c86c12fd958893ae20fee485955e0c71d4413cd2c8549bbf9fb5df239526e",
+          "hub_size": 47622,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "sentence_bert_config.json",
+          "bytes": 53,
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+          "hub_size": 53,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 695,
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+          "hub_size": 695,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "hub_size": 711396,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 1272,
+          "sha256": "01e2fc65801ab61a1bd8ce768d2fb1a95fb6fba9e24c6ee7592b47edbcdab3d5",
+          "hub_size": 1272,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "vocab.txt",
+          "bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "hub_size": 231508,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        }
+      ],
+      "problems": [],
+      "ok": true
+    },
+    {
+      "target": "dataset",
+      "repo_id": "chelseaai/meridian-triage",
+      "repo_type": "dataset",
+      "url": "https://huggingface.co/datasets/chelseaai/meridian-triage",
+      "private": true,
+      "sha": "5d1f6910af31c292f4147b4590392f873a1b05ef",
+      "seconds": 0.9,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3563,
+          "sha256": "83d4346fd417aec6508a5bc160855ebaa4b02b8f4062555d2f4f18e283d8ac2f",
+          "hub_size": 3563,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "calibration.jsonl",
+          "bytes": 59772,
+          "sha256": "6c37606f4e36d90f32afdf31963566551266f60893b7dc3ac5afb2ed1dad0e77",
+          "hub_size": 59772,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "test.jsonl",
+          "bytes": 58453,
+          "sha256": "04b0113b9f560963434bdb3f3a93ae117e2d8cb199a0473897cadd5f00ae13c3",
+          "hub_size": 58453,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        },
+        {
+          "path": "train.jsonl",
+          "bytes": 234380,
+          "sha256": "17c2b1692db47b015dc582bb9c87289aadbd02e59b3b63596e75d64ed9082e6e",
+          "hub_size": 234380,
+          "hub_check": "git-blob-sha1",
+          "match": true
+        }
+      ],
+      "problems": [],
+      "ok": true
+    }
+  ],
+  "error": null,
+  "ok": true
+}
