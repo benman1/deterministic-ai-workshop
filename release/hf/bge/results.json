@@ -1402,5 +1402,303 @@
       },
       "note": "Computed from the data, not read from a file. The floor every router must beat."
     }
-  ]
+  ],
+  "comparison_rows": {
+    "qwen3_embedding_0.6b": {
+      "id": "qwen3_embedding_0.6b_head",
+      "task": "1.9 of docs/hf_release_plan.md",
+      "what": "Qwen3-Embedding-0.6B, frozen, with a logistic head fitted by the procedure of task 1.2 on the same splits as the bge-small head",
+      "published": false,
+      "decision": "Comparison row only. Decided before the run (plan task 1.9) that it is not published, so the result cannot select the release.",
+      "source_script": "release/hf/embedding_comparison.py",
+      "model": {
+        "repo": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "licence": "Apache-2.0 (`license: apache-2.0` in the model's README frontmatter and the `license:apache-2.0` Hub tag, read 2026-12-09)",
+        "parameters": 595776512,
+        "dtype": "float32",
+        "dtype_note": "the bf16 checkpoint upcast on load; bf16 matrix multiplication is slow on this CPU",
+        "pooling": "last token",
+        "pooling_detail": "the `<|endoftext|>` token the tokenizer appends to every message",
+        "normalized": true,
+        "max_length": 256,
+        "dimensions": 1024,
+        "longest_message_tokens": 67,
+        "query_instruction": "None. The message is embedded as it is, with no instruction prefix, as for the bge-small head. The model card suggests an instruction for retrieval queries; none was tried, so no variant was chosen on the test messages."
+      },
+      "data": {
+        "file": "release/hf/sources/meridian_triage.jsonl",
+        "sha256": "42c840012a8307c22d68acf1859865dfb2e4da9d12c29ecd37c138f1b822066b",
+        "split_sizes": {
+          "train": 800,
+          "calibration": 200,
+          "test": 200
+        }
+      },
+      "head": {
+        "type": "LogisticRegression",
+        "max_iter": 2000,
+        "C": 10,
+        "c_search": [
+          {
+            "C": 0.1,
+            "calibration_correct": 177,
+            "calibration_n": 200
+          },
+          {
+            "C": 1,
+            "calibration_correct": 180,
+            "calibration_n": 200
+          },
+          {
+            "C": 10,
+            "calibration_correct": 183,
+            "calibration_n": 200
+          },
+          {
+            "C": 100,
+            "calibration_correct": 183,
+            "calibration_n": 200
+          }
+        ],
+        "c_rule": "most calibration messages right; the smaller C on a tie",
+        "temperature": 0.5408731497407174,
+        "temperature_rule": "minimise log loss on the calibration messages",
+        "n_features": 1024,
+        "train": {
+          "k": 800,
+          "n": 800,
+          "accuracy": 1.0
+        },
+        "calibration": {
+          "k": 183,
+          "n": 200,
+          "accuracy": 0.915
+        }
+      },
+      "test": {
+        "n": 200,
+        "k": 187,
+        "accuracy": 0.935,
+        "wilson": [
+          0.8919799625008207,
+          0.9616240123502404
+        ],
+        "cluster_ci": [
+          0.885,
+          0.975
+        ],
+        "macro_precision": 0.936058941058941,
+        "macro_recall": 0.935,
+        "macro_f1": 0.9341357908076919,
+        "route_order": [
+          "baggage_claim",
+          "cancellation_request",
+          "out_of_scope",
+          "payment_dispute",
+          "rebooking_request",
+          "refund_claim",
+          "service_complaint",
+          "visa_entry_question"
+        ],
+        "per_route": {
+          "baggage_claim": {
+            "precision": 0.9615384615384616,
+            "recall": 1.0,
+            "f1": 0.9803921568627451,
+            "support": 25
+          },
+          "cancellation_request": {
+            "precision": 0.8846153846153846,
+            "recall": 0.92,
+            "f1": 0.9019607843137255,
+            "support": 25
+          },
+          "out_of_scope": {
+            "precision": 0.9615384615384616,
+            "recall": 1.0,
+            "f1": 0.9803921568627451,
+            "support": 25
+          },
+          "payment_dispute": {
+            "precision": 0.8571428571428571,
+            "recall": 0.96,
+            "f1": 0.9056603773584906,
+            "support": 25
+          },
+          "rebooking_request": {
+            "precision": 0.9090909090909091,
+            "recall": 0.8,
+            "f1": 0.851063829787234,
+            "support": 25
+          },
+          "refund_claim": {
+            "precision": 0.9545454545454546,
+            "recall": 0.84,
+            "f1": 0.8936170212765957,
+            "support": 25
+          },
+          "service_complaint": {
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1": 0.96,
+            "support": 25
+          },
+          "visa_entry_question": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 25
+          }
+        },
+        "weakest_route": {
+          "route": "rebooking_request",
+          "precision": 0.9090909090909091,
+          "recall": 0.8,
+          "f1": 0.851063829787234,
+          "support": 25,
+          "rule": "lowest F1"
+        },
+        "confusion_matrix": [
+          [
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            23,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            24,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            1,
+            20,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            21,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25
+          ]
+        ]
+      },
+      "calibration_quality": {
+        "before": {
+          "nll": 0.24754327241281182,
+          "ece_10": 0.11411904648187077,
+          "ece_15": 0.1141190464818706,
+          "ece_30": 0.1203883445049754,
+          "mean_confidence": 0.8267481225989092
+        },
+        "after": {
+          "nll": 0.12894152530701056,
+          "ece_10": 0.04025802532248701,
+          "ece_15": 0.0354792954046313,
+          "ece_30": 0.05440811584864969,
+          "mean_confidence": 0.9370686468557176
+        },
+        "measured_on": "test messages; T fitted on calibration messages"
+      },
+      "bootstrap": {
+        "seed": 0,
+        "n_boot": 5000,
+        "unit": "route:scenario",
+        "n_clusters": 40
+      },
+      "latency": {
+        "n": 100,
+        "median_ms": 587.9635869932827,
+        "p95_ms": 764.8566527757793,
+        "batch_size": 1,
+        "warmup": 3,
+        "unit": "milliseconds per message, one message per call",
+        "messages": "first 100 test messages"
+      },
+      "reference_model": "BAAI/bge-small-en-v1.5 at 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a, timed in the same process by the same method",
+      "reference_latency": {
+        "n": 100,
+        "median_ms": 32.16115551185794,
+        "p95_ms": 38.019696407718584,
+        "batch_size": 1,
+        "warmup": 3,
+        "unit": "milliseconds per message, one message per call",
+        "messages": "first 100 test messages"
+      },
+      "features": {
+        "file": "release/hf/sources/qwen3_embedding_features.npz",
+        "sha256": "6aa9f83df3b3ce6bb18628f121e55d0a8b311c4581606a4705165d32ce3ee60d"
+      },
+      "machine": "Intel(R) Core(TM) i7-7567U CPU @ 3.50GHz, 4 logical cores, Darwin 22.6.0",
+      "threads": 2,
+      "versions": {
+        "python": "3.11.9",
+        "numpy": "1.26.4",
+        "scikit-learn": "1.8.0",
+        "torch": "2.2.2",
+        "transformers": "4.57.6",
+        "sentence-transformers": "3.4.1"
+      },
+      "date": "2026-12-09T23:53:02+00:00"
+    }
+  }
 }
