@@ -1,0 +1,13 @@
+latency: model bge, tag mac, Intel(R) Core(TM) i7-7567U CPU @ 3.50GHz, 4 logical cores, Darwin 22.6.0, 4 threads, python 3.11.9, load average 2.58
+latency: loaded in 4.9 s, dtype float32; 3 warm-up calls, then 100 timed calls, batch of 1, one line per 10
+latency   10/100  median 39.3 ms  p95 56.5 ms  last 31.1 ms  disagreements 0
+latency   20/100  median 39.6 ms  p95 52.1 ms  last 30.5 ms  disagreements 0
+latency   30/100  median 39.5 ms  p95 56.5 ms  last 60.9 ms  disagreements 0
+latency   40/100  median 39.0 ms  p95 52.1 ms  last 31.9 ms  disagreements 0
+latency   50/100  median 38.6 ms  p95 49.3 ms  last 33.3 ms  disagreements 0
+latency   60/100  median 38.7 ms  p95 46.8 ms  last 31.4 ms  disagreements 0
+latency   70/100  median 38.8 ms  p95 46.5 ms  last 35.3 ms  disagreements 0
+latency   80/100  median 38.7 ms  p95 46.5 ms  last 32.5 ms  disagreements 0
+latency   90/100  median 38.8 ms  p95 46.7 ms  last 28.5 ms  disagreements 0
+latency  100/100  median 39.0 ms  p95 50.3 ms  last 30.3 ms  disagreements 0
+latency: median 39.0 ms, p95 50.3 ms over 100 messages (bge, mac, 4 threads, float32); load average 2.54 to 2.73; wrote latency_mac.json
