@@ -5,14 +5,15 @@
 
 Targets and what the builder writes into each folder under `.hf-bundle/` (the folder is gitignored):
 
-    model-qwen   README.md  NOTICE  LICENSE  results.json   beside the packaged model of task 2.1 (5 files, Hetzner)
+    model-qwen   README.md  NOTICE  LICENSE  results.json  and the two PNG figures of FIGURES, beside the packaged model
+                 of task 2.1 (5 files, Hetzner)
     model-bge    README.md  NOTICE  LICENSE  results.json   beside the packaged model of task 2.2 (12 files)
     dataset      README.md  train.jsonl  calibration.jsonl  test.jsonl
     space        README.md                                   the org card, a static Space named `README`
 
 Every card is a template in `release/hf/cards/`. A figure in a template is a placeholder `{{ source/path | format }}`
-resolved from one of four files: `qwen` and `bge` are the two `results.json` files, `qwen_pkg` and `bge_pkg` are the
-two `package_check.json` files. A path that resolves to nothing, a float with no format and an unknown format stop the
+resolved from one of five sources: `qwen` and `bge` are the two `results.json` files, `qwen_pkg` and `bge_pkg` are the
+two `package_check.json` files, and `facts` holds counts read from the data file (see `data_facts`). A path that resolves to nothing, a float with no format and an unknown format stop the
 build. No figure is typed into a template.
 
 A full build first checks the packaged model in the folder against the file list, sizes and SHA-256 values of its
@@ -45,6 +46,8 @@ TASK = "2.3 of docs/hf_release_plan.md"
 TARGETS = ("model-qwen", "model-bge", "dataset", "space")
 BUILT_NAMES = ("README.md", "LICENSE", "NOTICE", "results.json")
 SPLITS = ("train", "calibration", "test")
+# figures that a card shows, copied byte for byte from release/hf/qwen/ (made by plot_results.py and plot_quantization.py)
+FIGURES = {"model-qwen": ("results_intervals.png", "results_quantization.png")}
 
 QWEN_LICENSE = "qwen3.5-0.8b-base_LICENSE.txt"
 BGE_LICENSE = "flagembedding_LICENSE.txt"
@@ -66,6 +69,8 @@ class BundleError(Exception):
 _PLACEHOLDER = re.compile(r"\{\{(.*?)\}\}", re.S)
 _Q = Decimal("0.1")
 _Q3 = Decimal("0.001")
+_Q2 = Decimal("0.01")
+_Q0 = Decimal("1")
 
 
 def _number(value, path: str, fmt: str, name: str) -> Decimal:
@@ -82,6 +87,19 @@ def _dec3(value, path, fmt, name) -> str:
     return str(_number(value, path, fmt, name).quantize(_Q3, rounding=ROUND_HALF_UP))
 
 
+def _dec1(value, path, fmt, name) -> str:
+    return str(_number(value, path, fmt, name).quantize(_Q, rounding=ROUND_HALF_UP))
+
+
+def _dec2(value, path, fmt, name) -> str:
+    return str(_number(value, path, fmt, name).quantize(_Q2, rounding=ROUND_HALF_UP))
+
+
+def _whole(value, path, fmt, name) -> str:
+    """A float rounded half up to a whole number, with a comma every three digits (2276.27 gives 2,276)."""
+    return f"{int(_number(value, path, fmt, name).quantize(_Q0, rounding=ROUND_HALF_UP)):,}"
+
+
 def _int(value, path, fmt, name) -> str:
     if isinstance(value, bool) or not isinstance(value, int):
         raise BundleError(f"{name}: format 'int' needs an integer but {path} is {value!r}")
@@ -94,7 +112,7 @@ def _rng(value, path, fmt, name) -> str:
     return f"{_pct(value[0], path, fmt, name)} to {_pct(value[1], path, fmt, name)}"
 
 
-FORMATS = {"int": _int, "pct": _pct, "dec3": _dec3, "rng": _rng}
+FORMATS = {"int": _int, "pct": _pct, "dec1": _dec1, "dec2": _dec2, "dec3": _dec3, "whole": _whole, "rng": _rng}
 
 
 def lookup(sources: dict, path: str, name: str = "template"):
@@ -127,7 +145,7 @@ def format_value(value, fmt: str | None, path: str, name: str = "template") -> s
     if isinstance(value, int) and not isinstance(value, bool):
         return str(value)
     if isinstance(value, float):
-        raise BundleError(f"{name}: {path} is a float and needs a formatter (| pct, | dec3 or | rng)")
+        raise BundleError(f"{name}: {path} is a float and needs a formatter (| pct, | dec1, | dec2, | dec3, | whole or | rng)")
     raise BundleError(f"{name}: {path} is {type(value).__name__} and cannot be printed without a formatter")
 
 
@@ -265,13 +283,47 @@ def _read_json(path: Path):
     return json.loads(Path(path).read_text())
 
 
+def data_facts(rows: list[dict]) -> dict:
+    """Counts a dataset card states, read from the rows themselves: messages, routes, scenarios and variants per route,
+    boundary messages and the shortest and longest message in words (split on white space)."""
+    per_route: dict[str, set] = {}
+    count_by_route: dict[str, int] = {}
+    variants: dict[tuple, int] = {}
+    words = []
+    for r in rows:
+        per_route.setdefault(r["label"], set()).add(r["scenario"])
+        count_by_route[r["label"]] = count_by_route.get(r["label"], 0) + 1
+        variants[(r["label"], r["scenario"])] = variants.get((r["label"], r["scenario"]), 0) + 1
+        words.append(len(r["text"].split()))
+    scenarios = [len(v) for v in per_route.values()]
+    return {
+        "messages": len(rows),
+        "routes": len(per_route),
+        "messages_per_route": {"min": min(count_by_route.values()), "max": max(count_by_route.values())},
+        "scenarios_per_route": {"min": min(scenarios), "max": max(scenarios)},
+        "variants_per_scenario": {"min": min(variants.values()), "max": max(variants.values())},
+        "boundary_messages": sum(1 for r in rows if r.get("boundary")),
+        "words": {"min": min(words), "max": max(words)},
+    }
+
+
 def load_sources(root: Path) -> dict:
+    """The five sources a card placeholder can name. `facts` is computed from the data file after its size and hash
+    are compared with MANIFEST.md, so a changed data file stops every build."""
     hf = Path(root) / "release" / "hf"
+    rows = []
+    for n, line in enumerate(check_source(root, DATA_FILE).split(b"\n"), 1):
+        if line.strip():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                raise BundleError(f"{DATA_FILE}: line {n} is not valid JSON") from None
     return {
         "qwen": _read_json(hf / "qwen" / "results.json"),
         "bge": _read_json(hf / "bge" / "results.json"),
         "qwen_pkg": _read_json(hf / "qwen" / "package_check.json"),
         "bge_pkg": _read_json(hf / "bge" / "package_check.json"),
+        "facts": data_facts(rows),
     }
 
 
@@ -312,13 +364,26 @@ def _card(root, sources, template_name) -> bytes:
     return text.encode("utf-8")
 
 
+def _figure(root: Path, name: str) -> bytes:
+    path = Path(root) / "release" / "hf" / "qwen" / name
+    if not path.is_file():
+        raise BundleError(f"{path} does not exist: run the plot script of task 1.7 or 1.8")
+    data = path.read_bytes()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise BundleError(f"{path} is not a PNG file")
+    return data
+
+
 def prepare(target: str, root: Path, sources: dict) -> dict[str, bytes]:
     """Return the bytes of every file the builder writes into `target`, after every check that needs no weights."""
     if target == "model-qwen":
-        return {"README.md": _card(root, sources, "model_qwen.md"),
-                "NOTICE": _card(root, sources, "NOTICE_qwen.txt"),
-                "LICENSE": check_source(root, QWEN_LICENSE),
-                "results.json": (Path(root) / "release" / "hf" / "qwen" / "results.json").read_bytes()}
+        files = {"README.md": _card(root, sources, "model_qwen.md"),
+                 "NOTICE": _card(root, sources, "NOTICE_qwen.txt"),
+                 "LICENSE": check_source(root, QWEN_LICENSE),
+                 "results.json": (Path(root) / "release" / "hf" / "qwen" / "results.json").read_bytes()}
+        for name in FIGURES["model-qwen"]:
+            files[name] = _figure(root, name)
+        return files
     if target == "model-bge":
         return {"README.md": _card(root, sources, "model_bge.md"),
                 "NOTICE": _card(root, sources, "NOTICE_bge.txt"),
@@ -342,7 +407,7 @@ def prepare(target: str, root: Path, sources: dict) -> dict[str, bytes]:
 def _scan(target: str, files: dict[str, bytes]) -> None:
     problems = []
     for name, data in files.items():
-        if name == "LICENSE":
+        if name == "LICENSE" or name in FIGURES.get(target, ()):
             continue
         problems += find_leaks(f"{target}/{name}", data.decode("utf-8"))
     if problems:
@@ -397,7 +462,8 @@ def build(root, bundle, targets, cards_only=None, twice: bool = False, say=print
                 if not folder.is_dir():
                     raise BundleError(f"{folder} does not exist: build the packaged model first with "
                                       f"{PACKAGE_COMMAND[t]}")
-                verified[t] = verify_weights(folder, _expected_files(root, t))
+                verified[t] = verify_weights(folder, _expected_files(root, t),
+                                             extra_ok=BUILT_NAMES + FIGURES.get(t, ()))
         out = {}
         for t in targets:
             is_model = t.startswith("model-")
