@@ -1,0 +1,48 @@
+data ok: 1200 rows; memory free 71%, swap in use 7932 MB; load average 7.71; models smollm2_360m, granite_4.0_350m, qwen3_0.6b_base, lfm2.5_350m_base
+smollm2_360m: loaded HuggingFaceTB/SmolLM2-360M at f8027fd0, 361,821,120 parameters (Hub 361,821,120), float32
+smollm2_360m: tokens ok, longest message 68, none ends in a special token
+smollm2_360m: probe 0.490 s per message; estimate for 1200 messages 588 s
+extracted   100/1200     44.4 s  0.444 s per message  mean norm    71.28  memory free 70%, swap in use 7868 MB
+extracted   200/1200     91.5 s  0.458 s per message  mean norm    70.72  memory free 73%, swap in use 8100 MB
+extracted   300/1200    137.1 s  0.457 s per message  mean norm    70.21  memory free 73%, swap in use 8108 MB
+extracted   400/1200    170.7 s  0.427 s per message  mean norm    70.15  memory free 72%, swap in use 8012 MB
+extracted   500/1200    210.9 s  0.422 s per message  mean norm    70.06  memory free 71%, swap in use 7916 MB
+extracted   600/1200    256.2 s  0.427 s per message  mean norm    70.03  memory free 71%, swap in use 7852 MB
+extracted   700/1200    297.9 s  0.426 s per message  mean norm    70.10  memory free 71%, swap in use 7852 MB
+extracted   800/1200    343.6 s  0.430 s per message  mean norm    70.18  memory free 71%, swap in use 7820 MB
+extracted   900/1200    386.2 s  0.429 s per message  mean norm    70.29  memory free 70%, swap in use 7756 MB
+extracted  1000/1200    434.1 s  0.434 s per message  mean norm    70.47  memory free 70%, swap in use 7692 MB
+extracted  1100/1200    477.3 s  0.434 s per message  mean norm    70.48  memory free 70%, swap in use 7692 MB
+extracted  1200/1200    519.8 s  0.433 s per message  mean norm    70.44  memory free 69%, swap in use 7628 MB
+smollm2_360m: saved features to /Users/ben/deterministic-ai-workshop/release/hf/sources/decoder_features_smollm2_360m.npz
+latency smollm2_360m  10/100  last   503.5 ms  median so far   460.8 ms
+latency smollm2_360m  20/100  last   486.5 ms  median so far   474.2 ms
+latency smollm2_360m  30/100  last   521.2 ms  median so far   474.2 ms
+latency smollm2_360m  40/100  last   607.3 ms  median so far   468.7 ms
+latency smollm2_360m  50/100  last   387.5 ms  median so far   448.9 ms
+latency smollm2_360m  60/100  last   344.0 ms  median so far   434.9 ms
+latency smollm2_360m  70/100  last   274.6 ms  median so far   423.5 ms
+latency smollm2_360m  80/100  last   417.9 ms  median so far   400.7 ms
+latency smollm2_360m  90/100  last   381.4 ms  median so far   383.9 ms
+latency smollm2_360m 100/100  last   398.4 ms  median so far   383.7 ms
+latency bge-small  10/100  last    59.0 ms  median so far    50.6 ms
+latency bge-small  20/100  last    58.0 ms  median so far    51.3 ms
+latency bge-small  30/100  last    39.7 ms  median so far    42.9 ms
+latency bge-small  40/100  last    33.2 ms  median so far    42.5 ms
+latency bge-small  50/100  last    47.7 ms  median so far    43.1 ms
+latency bge-small  60/100  last    45.9 ms  median so far    42.8 ms
+latency bge-small  70/100  last    36.7 ms  median so far    39.9 ms
+latency bge-small  80/100  last    37.2 ms  median so far    39.3 ms
+latency bge-small  90/100  last    36.3 ms  median so far    38.4 ms
+latency bge-small 100/100  last    35.3 ms  median so far    37.8 ms
+smollm2_360m: test 173/200 = 0.865  Wilson 0.811 to 0.906  cluster 0.800 to 0.920  macro-F1 0.864  C=0.01  T=0.729  cv pooled 1065/1200
+smollm2_360m: latency median 383.8 ms (p95 588.8) against bge-small 37.8 ms (p95 72.7), batch of 1, 2 threads; model done in 595 s
+granite_4.0_350m: loaded ibm-granite/granite-4.0-350m at bd8a1497, 352,379,904 parameters (Hub 352,379,904), float32
+granite_4.0_350m: tokens ok, longest message 63, none ends in a special token
+granite_4.0_350m: probe 0.472 s per message; estimate for 1200 messages 566 s
+extracted   100/1200     50.6 s  0.506 s per message  mean norm   377.39  memory free 65%, swap in use 8825 MB
+extracted   200/1200     91.3 s  0.457 s per message  mean norm   375.24  memory free 65%, swap in use 8697 MB
+extracted   300/1200    128.9 s  0.430 s per message  mean norm   374.45  memory free 64%, swap in use 8601 MB
+extracted   400/1200    162.5 s  0.406 s per message  mean norm   374.91  memory free 64%, swap in use 8601 MB
+decoder_comparison: granite_4.0_350m: stop at pay-s02-5 (message 460): swap in use grew by 2831 MB since the start of the extraction, over the limit of 2048 MB
+exit 1
