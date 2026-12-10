@@ -152,3 +152,41 @@ The head refit chose C = 1 (calibration messages right 163, 168, 171, 174 and 16
 **How far int8 moved the features.** The cosine between each int8 `last` vector and its float32 vector has median 0.942 and minimum 0.764 over the 1,200 messages (relative L2 error median 0.339, maximum 0.684). Notebook 06 measured median 0.974 and minimum 0.939 for bge-small int8, which lost 2.0 points.
 
 **What this leaves open.** Per-channel or weight-only int8, and keeping the most damaged layers in float32, are listed under Not tested above and were not tried. Whether either would pass is unknown. The plan has no task for them. A saved int8 model has no `save_pretrained` path in this model class, so even a passing variant would need its own packaging decision.
+
+### 10 December 2026: task 1.10 pre-registration, written before any small-decoder feature is extracted
+
+**Question.** Where does the frozen Qwen3.5-0.8B-Base head sit among other small decoders under the same recipe? A reader who sees 181 of 200 will ask whether another model of 350 to 600 million parameters does better. Four rows answer it. Nothing in this section has been run, and no feature of these models exists anywhere. The rows are comparison rows. They are not packaged and they cannot change the headline of the card or which model is model A. That is decided here, so no row can select the release.
+
+**Models** (all read on the Hub on 10 December 2026; revisions are the commits the Hub reported that day; parameters are the Hub's `safetensors.total`).
+
+| Row key | Repo | Revision | Architecture | Parameters | Licence line read |
+|---|---|---|---|---|---|
+| `qwen3_0.6b_base` | `Qwen/Qwen3-0.6B-Base` | `da87bfb608c14b7cf20ba1ce41287e8de496c0cd` | `Qwen3ForCausalLM` | 596,049,920 | `license: apache-2.0` (README frontmatter and the Hub tag) |
+| `smollm2_360m` | `HuggingFaceTB/SmolLM2-360M` | `f8027fd0eaeea54caa13c31d31b9fdc459c38b49` | `LlamaForCausalLM` | 361,821,120 | `license: apache-2.0` (README frontmatter and the Hub tag) |
+| `granite_4.0_350m` | `ibm-granite/granite-4.0-350m` | `bd8a1497065c0d6ba1ef19af6b0d2b14bacf71c2` | `GraniteMoeHybridForCausalLM` | 352,379,904 | `license: apache-2.0` (README frontmatter and the Hub tag) |
+| `lfm2.5_350m_base` | `LiquidAI/LFM2.5-350M-Base` | `9960764e30892e01f29a6dc23df2533fcd8bd5ae` | `Lfm2ForCausalLM` | 354,483,968 | `license: other`, `license_name: lfm1.0`, `license_link: LICENSE`; the file begins "LFM Open License v1.0" |
+
+The plan names `ibm-granite/granite-4.0-350m`. Its README says it is "a lightweight instruct model finetuned from *Granite-4.0-350M-Base*". The other three repositories are base models. The plan's repository id is kept, so the granite row measures an instruction-tuned model, and the row says so. The base sibling `ibm-granite/granite-4.0-350m-base` exists (the Hub API answered 200) and is not run, because the plan lists the four repositories by id and adding a fifth after the fact is a new decision for Ben. The Qwen3.5 model of model A is a base model, so the granite row is the one comparison that mixes training stages.
+
+**Facts read first.**
+- This Mac's `.venv` has transformers 4.57.6, torch 2.2.2, scikit-learn 1.8.0 and numpy 1.26.4. All four model classes (`Qwen3Model`, `LlamaModel`, `GraniteMoeHybridModel`, `Lfm2Model`) import from transformers 4.57.6.
+- `AutoTokenizer.from_pretrained` for `LiquidAI/LFM2.5-350M-Base` raises `ValueError: Tokenizer class TokenizersBackend does not exist or is not currently imported.` The repository's `tokenizer_config.json` names `tokenizer_class: TokenizersBackend`, a class of transformers 5. The other three tokenizers load.
+- On the first test message, the three tokenizers that load add no BOS and no EOS token, so the last token of the encoding is the last token of the text (`Ġtomorrow`). The extraction checks this for all 1,200 messages and stops if the last token of any message is a special token.
+- Granite's tokenizer pads on the left. The extraction uses a batch of one and no padding, so this changes nothing.
+- The 1,200 messages tokenise to at most 67 tokens with the Qwen3-Embedding tokenizer, and the limit here stays 256.
+
+**Method, the same for each model** (the script is `release/hf/decoder_comparison.py`; the log is `release/hf/qwen/decoder_comparison.log`).
+1. Check the data against `MANIFEST.md` and against `release/hf/qwen/results.json` (the data hash must match). Check free disk and swap; stop if swap in use is above 90% of the total at launch.
+2. Load the tokenizer and `AutoModel.from_pretrained(repo, revision=..., dtype=float32)` on the CPU. A model that does not load in transformers 4.57.6 on this Mac is skipped, and its row records the exact error. No workaround is tried: no hand-built tokenizer, no newer transformers, no other machine. Count the parameters of the loaded backbone and report them next to the Hub's figure.
+3. Features: the text of the message as it is, with the tokenizer's default special tokens and no instruction, template or added token; one forward pass per message, batch of 1, no padding, truncation never applied (a message over 256 tokens stops the run); the `last_hidden_state` of the backbone, which is after the model's final normalisation, at the last position; float32. One flushed line per 100 messages with the count, the running time, the seconds per message and the mean feature norm. Saved as `release/hf/sources/decoder_features_<row key>.npz` (arrays `ids`, `last`, `revision`, `data_sha256`). The mean-pooled vector is not extracted: it was a labelled comparison for model A only.
+4. Time before the full run: 10 messages (one warm-up), then the estimate for 1,200 messages is written to the log. Stop by PID if the first 50 messages take more than twice the estimate for 50.
+5. The head is `fit_head.run_split` of task 1.7, unchanged: each feature divided by its standard deviation over the 800 training rows with no mean subtracted, `LogisticRegression(fit_intercept=False, max_iter=5000)`, C from {0.001, 0.01, 0.1, 1, 10} by the most calibration messages right (the smaller C on a tie, the grid grows by a decade at a winning end, up to twice), one temperature fitted on calibration, the 200 test messages scored once. Grouped 5-fold cross-validation on the folds of task 1.3 (`fit_head.cross_validate`) is part of the pre-registered row, so it is not labelled post hoc.
+6. Latency: one message per call (tokenisation, forward pass and reading the last position) over the first 100 test messages after 3 warm-up calls, float32, with torch's default thread count on this Mac, median and 95th percentile. bge-small is timed in the same process straight after each model, by the same method, as the reference. Latency on this laptop moves by about a quarter with load, so the load average and the swap in use at that moment are recorded in the row, and the ratio to bge-small is the figure to quote.
+
+**Stop rules for the run.** Stop if any feature is NaN or infinite, if any message needs more than 256 tokens, if a message's last token is a special token, if the first 50 messages take more than twice the timed estimate, or if swap in use passes 90% of the total. Report the stop and the model it hit, and do not restart with a changed recipe.
+
+**No prediction.** None is written, as in task 1.9. The plan decides only that the rows are not published.
+
+**Reported either way.** Every model that loads gets a row with the count, Wilson and cluster intervals, macro precision, recall and F1, the weakest route, the temperature, the cross-validation, the parameters and the latency, whatever it scores. A skipped model gets a row that says why. No second recipe is tried after the test counts are seen: no other pooling, layer, prompt, C grid or head. Anything run later is a post hoc addendum and is labelled so.
+
+**Not tested.** Instruction-prefixed or prompted features, intermediate layers, mean pooling, bf16, int8, the base release of granite, LFM2.5 on a stack that can load its tokenizer, models above 1 billion parameters, other languages.
