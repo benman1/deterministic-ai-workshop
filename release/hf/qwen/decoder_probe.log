@@ -1,0 +1,16 @@
+data ok: 1200 rows; swap 84%; load average 4.80; models qwen3_0.6b_base, smollm2_360m, granite_4.0_350m, lfm2.5_350m_base
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:00<00:00, 11.97it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:20<00:02,  2.86s/it]Fetching 8 files: 100%|██████████| 8/8 [00:40<00:00,  5.02s/it]Fetching 8 files: 100%|██████████| 8/8 [00:40<00:00,  5.02s/it]
+qwen3_0.6b_base: loaded Qwen/Qwen3-0.6B-Base at da87bfb6, 596,049,920 parameters (Hub 596,049,920), float32
+qwen3_0.6b_base: tokens ok, longest message 66, none ends in a special token
+qwen3_0.6b_base: probe 0.482 s per message; estimate for 1200 messages 578 s
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  75%|███████▌  | 6/8 [00:00<00:00, 21.88it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:10<00:01,  1.52s/it]Fetching 8 files: 100%|██████████| 8/8 [00:26<00:00,  3.34s/it]Fetching 8 files: 100%|██████████| 8/8 [00:26<00:00,  3.34s/it]
+smollm2_360m: loaded HuggingFaceTB/SmolLM2-360M at f8027fd0, 361,821,120 parameters (Hub 361,821,120), float32
+smollm2_360m: tokens ok, longest message 68, none ends in a special token
+smollm2_360m: probe 0.254 s per message; estimate for 1200 messages 305 s
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:00<00:00, 19.04it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:18<00:02,  2.32s/it]Fetching 9 files: 100%|██████████| 9/9 [00:23<00:00,  2.61s/it]Fetching 9 files: 100%|██████████| 9/9 [00:23<00:00,  2.61s/it]
+granite_4.0_350m: loaded ibm-granite/granite-4.0-350m at bd8a1497, 352,379,904 parameters (Hub 352,379,904), float32
+granite_4.0_350m: tokens ok, longest message 63, none ends in a special token
+granite_4.0_350m: probe 0.333 s per message; estimate for 1200 messages 400 s
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 15.73it/s]Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00, 10.95it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:17<00:02,  2.95s/it]Fetching 7 files: 100%|██████████| 7/7 [00:23<00:00,  3.33s/it]Fetching 7 files: 100%|██████████| 7/7 [00:23<00:00,  3.33s/it]
+would skip lfm2.5_350m_base: ValueError: Tokenizer class TokenizersBackend does not exist or is not currently imported.
+exit 0
