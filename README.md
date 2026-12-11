@@ -1,8 +1,9 @@
-# Deterministic AI on CPUs: workshop notebooks
+# Workshop notebooks: Deterministic AI on CPUs, and a Private, Local LLM System
 
-Companion code for the Packt live workshop *Deterministic AI on CPUs: Build low-latency LLM workflows* (30 October 2026) and for the book *Deterministic by Design*.
-You build one claims-and-triage router for **Meridian**, a fictional travel company, on a laptop CPU: a small encoder decides, a conformal gate checks, a LangGraph state machine
-acts, and an LLM sees only the messages the gate refuses.
+Companion code for two Packt live workshops and for the book *Deterministic by Design*:
+
+- *Deterministic AI on CPUs: Build low-latency LLM workflows* (30 October 2026): notebooks 00 to 19 (several also produce numbers the second workshop quotes). You build one claims-and-triage router for **Meridian**, a fictional travel company, on a laptop CPU: a small encoder decides, a conformal gate checks, a LangGraph state machine acts, and an LLM sees only the messages the gate refuses.
+- *Build and Run a Private, Local LLM System: Quantized, Offline and Auditable* (12 December 2026): notebooks 29 and 30, the `private_local_llm` package, `cost_sheet.py` and the airlock check. You quantize a model, gate it for release, run the same router with the network off and keep a hash-chained record of every decision. Jump to [the section below](#private-local-llm-workshop-12-december-2026).
 
 ## Setup
 
@@ -45,8 +46,20 @@ Companion material for the Packt live workshop *Build and Run a Private, Local L
 | Quantization levels on the 200-message routing task: scripts, saved predictions, summary table | `gguf_levels/`, `data/results/28_gguf_levels/`, `RESULTS_gguf_levels.md` |
 | Two non-Chinese 3B models on the same routing task | `data/results/39_alt_models_gate/` |
 | Release gate, cost sheet | `gate.py`, `cost_sheet.py` |
+| Workshop notebooks 29 and 30: quantize and gate a local model; run the cascade offline with records. Records module with 12 tests | `29_quantize_and_gate_a_local_llm.ipynb`, `30_offline_and_auditable_run.ipynb`, `private_local_llm/audit.py`, `private_local_llm/test_audit.py` |
 
-You also need a llama.cpp prebuilt archive for your OS (build b12318) and a Qwen3-1.7B 4-bit GGUF file. The workshop hands out the file on a shared drive. Check a file before it enters your machine:
+Notebooks 29 and 30 start a local `llama-server`. They look for the llama.cpp build b12318 in `local_llm_bin/llama-b12318` (set `LLAMA_DIR` to use another folder) and for `local_llm_bin/Qwen3-0.6B-Q8_0.gguf` (set `GGUF`). The folder is git-ignored. For macOS on Intel:
+
+```bash
+mkdir -p local_llm_bin && cd local_llm_bin
+gh release download b12318 -R ggml-org/llama.cpp -p "llama-b12318-bin-macos-x64.tar.gz" && tar xzf llama-b12318-bin-macos-x64.tar.gz
+curl -L -o Qwen3-0.6B-Q8_0.gguf https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf
+shasum -a 256 Qwen3-0.6B-Q8_0.gguf   # 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031, the value the Hub lists
+```
+
+For other systems pick the matching archive name from the release page. To rebuild a notebook from the repo root: `.venv/bin/python build_notebook29.py` or `build_notebook30.py` (about 4 minutes each on a 4-core Intel laptop).
+
+You also need a Qwen3-1.7B 4-bit GGUF file for the slide examples. The workshop hands out the file on a shared drive. Check a file before it enters your machine:
 
 ```bash
 python private_local_llm/airlock_check.py MODEL.gguf --sha256 <hash from the model page>
@@ -77,6 +90,8 @@ python -m pytest -q private_local_llm/test_airlock_check.py
 | `17_grounding_checkers` | Whether a small checker can tell stale from current evidence: a relevance cross-encoder, an NLI model, HHEM and MiniCheck scored on 300 VitaminC flip pairs (Wilson intervals), a split-conformal gate that lets the checker decide alone or pass the example on, and six Meridian policy pairs with a date-rule baseline | `15`; re-analyzes the recorded scores and scores 50 fresh pairs on CPU (runtime not yet timed on a quiet machine) |
 | `18_distillation_and_self_training` | How far a small model gets when it trains on an LLM's labels instead of human labels (Banking77, 77 intents, 100, 500 and 2,000 examples, Wilson intervals and an exact McNemar test), how label errors hurt depending on where they fall, whether a larger labeling model closes the gap, whether a confidence threshold set on the teacher's labels is honest (temperature scaling on 400 LLM labels against 200 human labels), and whether self-training on the student's own confident predictions helps (four acceptance rules, three rounds). Part 2 fine-tunes the whole small encoder, adds a larger fine-tuned encoder as teacher with soft labels, prices each route and serves the student in int8 on CPU (its training runs take about two hours on four CPU cores and are read from recorded results) | `01`, `03`; about 12 minutes to embed on a loaded laptop, a few minutes for the rest (self-training reads the recorded run unless `RERUN` is set) |
 | `19_checking_claims_and_escalating` | Six recorded runs from 4 to 7 December 2026, recomputed and checked against each probe's own analysis (sections 1 to 3 below are the first three, sections 4 to 6 the reruns and the MiniCheck test): splitting an answer into claims before checking it (312 answers, whole answer against sentence split against a language-model claim list), four signals that send a small model's decision to a large one (code rules, the classifier's confidence, a separate entailment checker, random), and a refund flow with a fixed plan where small models read three message decisions and a large model answers on a trigger (task success, large-model calls per 1,000 tasks, the pre-set criterion that failed and the rule that fixed it, confirmed on a fresh split), then MiniCheck added to the cross-encoder score (the pre-set criterion fires), claim splitting rerun with a second writer, and the cascade rerun on free wording from a second writer. Summary of all six in `data/results/RESULTS_checking_and_escalation.md` | `17` (the checker), `07` (the policy); about 30 seconds, no model is called (scores and answers are read from `data/results/29_*` to `34_*`) |
+| `29_quantize_and_gate_a_local_llm` | Quantization by hand, the recorded 16, 8 and 4-bit results with intervals, a paired comparison and a release gate per build, and a live constrained-output test | `local_llm_bin/` (see above); `00` for the data |
+| `30_offline_and_auditable_run` | The encoder-first cascade with a local llama-server, outbound connections blocked, a manifest, an insert-only hash-chained decision log, replay, an evidence pack, a checklist and an escalation-rate alarm | `local_llm_bin/`; `00`, `01` |
 
 Each notebook writes its numbers to `data/results/<notebook>.json`. The workshop slides quote those files.
 
