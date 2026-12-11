@@ -1,0 +1,6302 @@
+[
+ {
+  "id": 0,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-07",
+   "departure_date": "2026-05-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.18,
+  "s_direct": 6.7
+ },
+ {
+  "id": 1,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-27",
+   "departure_date": "2026-07-02"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 14.91,
+  "s_direct": 12.61
+ },
+ {
+  "id": 2,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-20",
+   "departure_date": "2026-10-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 17.67,
+  "s_direct": 6.92
+ },
+ {
+  "id": 3,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-03",
+   "departure_date": "2026-11-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 10.45,
+  "s_direct": 4.93
+ },
+ {
+  "id": 4,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-21",
+   "departure_date": "2026-07-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 11.16,
+  "s_direct": 5.59
+ },
+ {
+  "id": 5,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-27",
+   "departure_date": "2026-07-31"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.74,
+  "s_direct": 5.46
+ },
+ {
+  "id": 6,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-03",
+   "departure_date": "2026-04-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 11.75,
+  "s_direct": 7.06
+ },
+ {
+  "id": 7,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-22",
+   "departure_date": "2026-05-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 17.7,
+  "s_direct": 3.71
+ },
+ {
+  "id": 8,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-08",
+   "departure_date": "2026-06-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 6.04,
+  "s_direct": 5.67
+ },
+ {
+  "id": 9,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-14",
+   "departure_date": "2026-03-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 9.45,
+  "s_direct": 3.95
+ },
+ {
+  "id": 10,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-09-05",
+   "departure_date": "2026-10-07"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.27,
+  "s_direct": 2.64
+ },
+ {
+  "id": 11,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-30",
+   "departure_date": "2026-07-06"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.86,
+  "s_direct": 2.86
+ },
+ {
+  "id": 12,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-17",
+   "departure_date": "2026-11-21"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.59,
+  "s_direct": 6.87
+ },
+ {
+  "id": 13,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-11",
+   "departure_date": "2026-05-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 13.65,
+  "s_direct": 6.71
+ },
+ {
+  "id": 14,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-22",
+   "departure_date": "2026-07-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 18.01,
+  "s_direct": 11.4
+ },
+ {
+  "id": 15,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-22",
+   "departure_date": "2026-09-25"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 17.92,
+  "s_direct": 5.27
+ },
+ {
+  "id": 16,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-02",
+   "departure_date": "2026-03-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 17.67,
+  "s_direct": 3.59
+ },
+ {
+  "id": 17,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-27",
+   "departure_date": "2026-04-22"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.68,
+  "s_direct": 4.0
+ },
+ {
+  "id": 18,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-07-06",
+   "departure_date": "2026-08-20"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.53,
+  "s_direct": 4.27
+ },
+ {
+  "id": 19,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-29",
+   "departure_date": "2026-08-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 6.46,
+  "s_direct": 6.07
+ },
+ {
+  "id": 20,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-30",
+   "departure_date": "2026-07-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 29.21,
+  "s_direct": 5.45
+ },
+ {
+  "id": 21,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-06",
+   "departure_date": "2026-08-04"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 8.17,
+  "s_direct": 4.52
+ },
+ {
+  "id": 22,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-16",
+   "departure_date": "2026-10-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 7.46,
+  "s_direct": 2.97
+ },
+ {
+  "id": 23,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-09",
+   "departure_date": "2026-04-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.1,
+  "s_direct": 2.67
+ },
+ {
+  "id": 24,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-05",
+   "departure_date": "2026-07-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.03,
+  "s_direct": 2.97
+ },
+ {
+  "id": 25,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-09-24",
+   "departure_date": "2026-10-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 6.65,
+  "s_direct": 2.57
+ },
+ {
+  "id": 26,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-11",
+   "departure_date": "2026-10-29"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.78,
+  "s_direct": 2.82
+ },
+ {
+  "id": 27,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-08",
+   "departure_date": "2026-09-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.54,
+  "s_direct": 2.68
+ },
+ {
+  "id": 28,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-14",
+   "departure_date": "2026-03-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 3.94,
+  "s_direct": 3.33
+ },
+ {
+  "id": 29,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-10",
+   "departure_date": "2026-07-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.32,
+  "s_direct": 3.2
+ },
+ {
+  "id": 30,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-08",
+   "departure_date": "2026-06-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.85,
+  "s_direct": 3.93
+ },
+ {
+  "id": 31,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-26",
+   "departure_date": "2026-05-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 10.48,
+  "s_direct": 5.7
+ },
+ {
+  "id": 32,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-06",
+   "departure_date": "2026-04-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 6.5,
+  "s_direct": 3.2
+ },
+ {
+  "id": 33,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-05",
+   "departure_date": "2026-10-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.97,
+  "s_direct": 3.94
+ },
+ {
+  "id": 34,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-21",
+   "departure_date": "2026-07-21"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 6.86,
+  "s_direct": 3.93
+ },
+ {
+  "id": 35,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-19",
+   "departure_date": "2026-03-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 6.32,
+  "s_direct": 3.51
+ },
+ {
+  "id": 36,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-14",
+   "departure_date": "2026-06-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 7.45,
+  "s_direct": 10.12
+ },
+ {
+  "id": 37,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-07",
+   "departure_date": "2026-05-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 16.01,
+  "s_direct": 7.78
+ },
+ {
+  "id": 38,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-06",
+   "departure_date": "2026-06-21"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 12.5,
+  "s_direct": 5.22
+ },
+ {
+  "id": 39,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-24",
+   "departure_date": "2026-08-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 12.59,
+  "s_direct": 6.3
+ },
+ {
+  "id": 40,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-03",
+   "departure_date": "2026-10-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.49,
+  "s_direct": 2.63
+ },
+ {
+  "id": 41,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-30",
+   "departure_date": "2026-05-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.29,
+  "s_direct": 2.54
+ },
+ {
+  "id": 42,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-05",
+   "departure_date": "2026-03-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.88,
+  "s_direct": 3.08
+ },
+ {
+  "id": 43,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-18",
+   "departure_date": "2026-06-20"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 6.27,
+  "s_direct": 3.4
+ },
+ {
+  "id": 44,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-06",
+   "departure_date": "2026-05-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.7,
+  "s_direct": 8.18
+ },
+ {
+  "id": 45,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-02",
+   "departure_date": "2026-03-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 12.23,
+  "s_direct": 3.3
+ },
+ {
+  "id": 46,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-23",
+   "departure_date": "2026-09-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 8.7,
+  "s_direct": 2.73
+ },
+ {
+  "id": 47,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-25",
+   "departure_date": "2026-09-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.11,
+  "s_direct": 3.58
+ },
+ {
+  "id": 48,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-01",
+   "departure_date": "2026-06-04"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 18.9,
+  "s_direct": 5.44
+ },
+ {
+  "id": 49,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-15",
+   "departure_date": "2026-04-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 52.21,
+  "s_direct": 3.68
+ },
+ {
+  "id": 50,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-21",
+   "departure_date": "2026-08-31"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 24.09,
+  "s_direct": 12.57
+ },
+ {
+  "id": 51,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-03",
+   "departure_date": "2026-07-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 15.7,
+  "s_direct": 4.01
+ },
+ {
+  "id": 52,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-19",
+   "departure_date": "2026-07-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 12.18,
+  "s_direct": 7.36
+ },
+ {
+  "id": 53,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-08",
+   "departure_date": "2026-08-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 28.45,
+  "s_direct": 11.65
+ },
+ {
+  "id": 54,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-06-09",
+   "departure_date": "2026-07-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 31.75,
+  "s_direct": 7.43
+ },
+ {
+  "id": 55,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-12",
+   "departure_date": "2026-10-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 14.16,
+  "s_direct": 6.44
+ },
+ {
+  "id": 56,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-11",
+   "departure_date": "2026-06-19"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 13.6,
+  "s_direct": 5.19
+ },
+ {
+  "id": 57,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-07",
+   "departure_date": "2026-06-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 13.57,
+  "s_direct": 5.74
+ },
+ {
+  "id": 58,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-05",
+   "departure_date": "2026-03-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 12.52,
+  "s_direct": 6.04
+ },
+ {
+  "id": 59,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-30",
+   "departure_date": "2026-04-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 12.94,
+  "s_direct": 5.84
+ },
+ {
+  "id": 60,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-08",
+   "departure_date": "2026-06-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 32.02,
+  "s_direct": 11.14
+ },
+ {
+  "id": 61,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-08",
+   "departure_date": "2026-04-12"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 13.63,
+  "s_direct": 5.9
+ },
+ {
+  "id": 62,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-04-23",
+   "departure_date": "2026-05-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 10.61,
+  "s_direct": 6.12
+ },
+ {
+  "id": 63,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-11",
+   "departure_date": "2026-07-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 10.75,
+  "s_direct": 3.14
+ },
+ {
+  "id": 64,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-06-29",
+   "departure_date": "2026-08-20"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.47,
+  "s_direct": 3.7
+ },
+ {
+  "id": 65,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-24",
+   "departure_date": "2026-05-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 6.91,
+  "s_direct": 2.98
+ },
+ {
+  "id": 66,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-03",
+   "departure_date": "2026-06-07"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 16.96,
+  "s_direct": 5.75
+ },
+ {
+  "id": 67,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-28",
+   "departure_date": "2026-10-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 14.27,
+  "s_direct": 2.99
+ },
+ {
+  "id": 68,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-09",
+   "departure_date": "2026-11-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.72,
+  "s_direct": 3.35
+ },
+ {
+  "id": 69,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-03",
+   "departure_date": "2026-07-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.79,
+  "s_direct": 2.95
+ },
+ {
+  "id": 70,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-29",
+   "departure_date": "2026-09-02"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "deny",
+  "s_extract": 4.71,
+  "s_direct": 3.18
+ },
+ {
+  "id": 71,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-26",
+   "departure_date": "2026-08-31"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.23,
+  "s_direct": 2.92
+ },
+ {
+  "id": 72,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-03",
+   "departure_date": "2026-10-01"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "deny",
+  "s_extract": 5.44,
+  "s_direct": 7.81
+ },
+ {
+  "id": 73,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-10",
+   "departure_date": "2026-10-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 13.94,
+  "s_direct": 3.06
+ },
+ {
+  "id": 74,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-21",
+   "departure_date": "2026-07-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.05,
+  "s_direct": 2.57
+ },
+ {
+  "id": 75,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-21",
+   "departure_date": "2026-10-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.77,
+  "s_direct": 2.73
+ },
+ {
+  "id": 76,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-18",
+   "departure_date": "2026-09-22"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.1,
+  "s_direct": 3.04
+ },
+ {
+  "id": 77,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-14",
+   "departure_date": "2026-05-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.04,
+  "s_direct": 2.62
+ },
+ {
+  "id": 78,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-07",
+   "departure_date": "2026-07-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.26,
+  "s_direct": 6.97
+ },
+ {
+  "id": 79,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-14",
+   "departure_date": "2026-03-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 19.62,
+  "s_direct": 17.92
+ },
+ {
+  "id": 80,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-13",
+   "departure_date": "2026-07-21"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 6.06,
+  "s_direct": 3.02
+ },
+ {
+  "id": 81,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-14",
+   "departure_date": "2026-11-25"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.01,
+  "s_direct": 3.59
+ },
+ {
+  "id": 82,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-18",
+   "departure_date": "2026-06-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 27.33,
+  "s_direct": 11.25
+ },
+ {
+  "id": 83,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-12",
+   "departure_date": "2026-11-01"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 13.61,
+  "s_direct": 6.21
+ },
+ {
+  "id": 84,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-02",
+   "departure_date": "2026-06-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 13.87,
+  "s_direct": 6.99
+ },
+ {
+  "id": 85,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-10",
+   "departure_date": "2026-06-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.83,
+  "s_direct": 3.15
+ },
+ {
+  "id": 86,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-27",
+   "departure_date": "2026-08-29"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.64,
+  "s_direct": 3.36
+ },
+ {
+  "id": 87,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-25",
+   "departure_date": "2026-08-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.78,
+  "s_direct": 7.05
+ },
+ {
+  "id": 88,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-30",
+   "departure_date": "2026-06-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 13.84,
+  "s_direct": 5.62
+ },
+ {
+  "id": 89,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-15",
+   "departure_date": "2026-10-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 13.4,
+  "s_direct": 6.3
+ },
+ {
+  "id": 90,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-05",
+   "departure_date": "2026-06-16"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 14.77,
+  "s_direct": 7.57
+ },
+ {
+  "id": 91,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-13",
+   "departure_date": "2026-06-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 16.44,
+  "s_direct": 6.47
+ },
+ {
+  "id": 92,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-13",
+   "departure_date": "2026-09-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 27.85,
+  "s_direct": 13.92
+ },
+ {
+  "id": 93,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-13",
+   "departure_date": "2026-10-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 20.08,
+  "s_direct": 6.76
+ },
+ {
+  "id": 94,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-25",
+   "departure_date": "2026-08-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 10.6,
+  "s_direct": 2.89
+ },
+ {
+  "id": 95,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-11",
+   "departure_date": "2026-03-23"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.04,
+  "s_direct": 2.58
+ },
+ {
+  "id": 96,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-20",
+   "departure_date": "2026-04-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.12,
+  "s_direct": 2.77
+ },
+ {
+  "id": 97,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-11-27",
+   "departure_date": "2026-11-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 12.71,
+  "s_direct": 4.88
+ },
+ {
+  "id": 98,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-08",
+   "departure_date": "2026-08-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 15.15,
+  "s_direct": 6.14
+ },
+ {
+  "id": 99,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-21",
+   "departure_date": "2026-05-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 13.23,
+  "s_direct": 5.67
+ },
+ {
+  "id": 100,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-27",
+   "departure_date": "2026-05-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.96,
+  "s_direct": 6.32
+ },
+ {
+  "id": 101,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-03",
+   "departure_date": "2026-04-02"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 12.96,
+  "s_direct": 6.3
+ },
+ {
+  "id": 102,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-15",
+   "departure_date": "2026-10-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 12.94,
+  "s_direct": 6.09
+ },
+ {
+  "id": 103,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-22",
+   "departure_date": "2026-10-22"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 12.44,
+  "s_direct": 5.21
+ },
+ {
+  "id": 104,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-08",
+   "departure_date": "2026-11-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 14.91,
+  "s_direct": 6.34
+ },
+ {
+  "id": 105,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-12",
+   "departure_date": "2026-09-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 12.29,
+  "s_direct": 11.99
+ },
+ {
+  "id": 106,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-09-27",
+   "departure_date": "2026-11-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 42.85,
+  "s_direct": 7.52
+ },
+ {
+  "id": 107,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-07-02",
+   "departure_date": "2026-07-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.13,
+  "s_direct": 5.23
+ },
+ {
+  "id": 108,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-05",
+   "departure_date": "2026-06-02"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.78,
+  "s_direct": 4.83
+ },
+ {
+  "id": 109,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-26",
+   "departure_date": "2026-05-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 8.3,
+  "s_direct": 5.26
+ },
+ {
+  "id": 110,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-09-17",
+   "departure_date": "2026-11-17"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.63,
+  "s_direct": 4.67
+ },
+ {
+  "id": 111,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-15",
+   "departure_date": "2026-08-31"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 8.54,
+  "s_direct": 6.01
+ },
+ {
+  "id": 112,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-28",
+   "departure_date": "2026-09-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 14.8,
+  "s_direct": 6.31
+ },
+ {
+  "id": 113,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-19",
+   "departure_date": "2026-08-20"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 14.73,
+  "s_direct": 3.03
+ },
+ {
+  "id": 114,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-06-22",
+   "departure_date": "2026-08-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.47,
+  "s_direct": 3.07
+ },
+ {
+  "id": 115,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-30",
+   "departure_date": "2026-08-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.72,
+  "s_direct": 3.8
+ },
+ {
+  "id": 116,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-31",
+   "departure_date": "2026-09-29"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.39,
+  "s_direct": 4.33
+ },
+ {
+  "id": 117,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-06",
+   "departure_date": "2026-07-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 6.58,
+  "s_direct": 4.96
+ },
+ {
+  "id": 118,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-01",
+   "departure_date": "2026-06-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 5.37,
+  "s_direct": 3.15
+ },
+ {
+  "id": 119,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-01",
+   "departure_date": "2026-04-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 7.19,
+  "s_direct": 3.93
+ },
+ {
+  "id": 120,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-19",
+   "departure_date": "2026-05-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.9,
+  "s_direct": 6.06
+ },
+ {
+  "id": 121,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-30",
+   "departure_date": "2026-06-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.07,
+  "s_direct": 2.97
+ },
+ {
+  "id": 122,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-10",
+   "departure_date": "2026-10-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.18,
+  "s_direct": 2.51
+ },
+ {
+  "id": 123,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-04",
+   "departure_date": "2026-05-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.16,
+  "s_direct": 3.34
+ },
+ {
+  "id": 124,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-29",
+   "departure_date": "2026-08-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.76,
+  "s_direct": 2.75
+ },
+ {
+  "id": 125,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-08",
+   "departure_date": "2026-09-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.24,
+  "s_direct": 2.88
+ },
+ {
+  "id": 126,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-12",
+   "departure_date": "2026-05-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 20.83,
+  "s_direct": 14.28
+ },
+ {
+  "id": 127,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-08",
+   "departure_date": "2026-08-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 8.69,
+  "s_direct": 2.8
+ },
+ {
+  "id": 128,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-27",
+   "departure_date": "2026-07-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.62,
+  "s_direct": 2.61
+ },
+ {
+  "id": 129,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-07",
+   "departure_date": "2026-09-20"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 3.94,
+  "s_direct": 2.62
+ },
+ {
+  "id": 130,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-21",
+   "departure_date": "2026-04-29"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 3.95,
+  "s_direct": 3.08
+ },
+ {
+  "id": 131,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-21",
+   "departure_date": "2026-09-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 5.3,
+  "s_direct": 2.66
+ },
+ {
+  "id": 132,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-13",
+   "departure_date": "2026-08-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.66,
+  "s_direct": 3.1
+ },
+ {
+  "id": 133,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-25",
+   "departure_date": "2026-09-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.53,
+  "s_direct": 2.64
+ },
+ {
+  "id": 134,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-14",
+   "departure_date": "2026-05-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.25,
+  "s_direct": 3.14
+ },
+ {
+  "id": 135,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-12",
+   "departure_date": "2026-05-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.75,
+  "s_direct": 2.56
+ },
+ {
+  "id": 136,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-13",
+   "departure_date": "2026-06-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.3,
+  "s_direct": 2.73
+ },
+ {
+  "id": 137,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-17",
+   "departure_date": "2026-05-20"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.51,
+  "s_direct": 2.62
+ },
+ {
+  "id": 138,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-11",
+   "departure_date": "2026-03-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.17,
+  "s_direct": 2.43
+ },
+ {
+  "id": 139,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-28",
+   "departure_date": "2026-05-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 3.95,
+  "s_direct": 2.71
+ },
+ {
+  "id": 140,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-08",
+   "departure_date": "2026-05-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.01,
+  "s_direct": 2.42
+ },
+ {
+  "id": 141,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-17",
+   "departure_date": "2026-03-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 3.95,
+  "s_direct": 2.57
+ },
+ {
+  "id": 142,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-27",
+   "departure_date": "2026-04-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 6.73,
+  "s_direct": 2.44
+ },
+ {
+  "id": 143,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-27",
+   "departure_date": "2026-08-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.63,
+  "s_direct": 2.75
+ },
+ {
+  "id": 144,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-18",
+   "departure_date": "2026-07-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.58,
+  "s_direct": 2.87
+ },
+ {
+  "id": 145,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-02",
+   "departure_date": "2026-03-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.99,
+  "s_direct": 3.11
+ },
+ {
+  "id": 146,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-03",
+   "departure_date": "2026-05-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.83,
+  "s_direct": 2.87
+ },
+ {
+  "id": 147,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-26",
+   "departure_date": "2026-08-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.43,
+  "s_direct": 2.66
+ },
+ {
+  "id": 148,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-19",
+   "departure_date": "2026-05-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.42,
+  "s_direct": 3.28
+ },
+ {
+  "id": 149,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-10-08",
+   "departure_date": "2026-12-07"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.4,
+  "s_direct": 5.65
+ },
+ {
+  "id": 150,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-01",
+   "departure_date": "2026-03-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 12.71,
+  "s_direct": 6.65
+ },
+ {
+  "id": 151,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-15",
+   "departure_date": "2026-08-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 7.24,
+  "s_direct": 2.93
+ },
+ {
+  "id": 152,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-14",
+   "departure_date": "2026-08-22"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.49,
+  "s_direct": 2.86
+ },
+ {
+  "id": 153,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-31",
+   "departure_date": "2026-06-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.09,
+  "s_direct": 3.1
+ },
+ {
+  "id": 154,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-15",
+   "departure_date": "2026-04-23"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.56,
+  "s_direct": 2.92
+ },
+ {
+  "id": 155,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-12",
+   "departure_date": "2026-04-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.51,
+  "s_direct": 2.92
+ },
+ {
+  "id": 156,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-17",
+   "departure_date": "2026-08-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.96,
+  "s_direct": 3.46
+ },
+ {
+  "id": 157,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-06",
+   "departure_date": "2026-08-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.47,
+  "s_direct": 3.66
+ },
+ {
+  "id": 158,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-03-04",
+   "departure_date": "2026-03-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.87,
+  "s_direct": 8.46
+ },
+ {
+  "id": 159,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-17",
+   "departure_date": "2026-06-27"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 6.46,
+  "s_direct": 8.72
+ },
+ {
+  "id": 160,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-05",
+   "departure_date": "2026-05-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 49.31,
+  "s_direct": 10.61
+ },
+ {
+  "id": 161,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-21",
+   "departure_date": "2026-07-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 10.15,
+  "s_direct": 2.49
+ },
+ {
+  "id": 162,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-04-04",
+   "departure_date": "2026-04-04"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.46,
+  "s_direct": 2.7
+ },
+ {
+  "id": 163,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-06-12",
+   "departure_date": "2026-06-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 16.1,
+  "s_direct": 5.65
+ },
+ {
+  "id": 164,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-28",
+   "departure_date": "2026-11-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 16.02,
+  "s_direct": 6.92
+ },
+ {
+  "id": 165,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-02",
+   "departure_date": "2026-04-02"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 18.54,
+  "s_direct": 7.4
+ },
+ {
+  "id": 166,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-01",
+   "departure_date": "2026-09-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 7.37,
+  "s_direct": 3.37
+ },
+ {
+  "id": 167,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-10",
+   "departure_date": "2026-09-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 5.83,
+  "s_direct": 10.3
+ },
+ {
+  "id": 168,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-17",
+   "departure_date": "2026-05-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 48.43,
+  "s_direct": 14.11
+ },
+ {
+  "id": 169,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-05",
+   "departure_date": "2026-09-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 18.02,
+  "s_direct": 10.0
+ },
+ {
+  "id": 170,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-29",
+   "departure_date": "2026-05-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 8.18,
+  "s_direct": 3.5
+ },
+ {
+  "id": 171,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-20",
+   "departure_date": "2026-08-25"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.74,
+  "s_direct": 3.57
+ },
+ {
+  "id": 172,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-09",
+   "departure_date": "2026-10-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.5,
+  "s_direct": 4.56
+ },
+ {
+  "id": 173,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-08",
+   "departure_date": "2026-05-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 18.78,
+  "s_direct": 6.39
+ },
+ {
+  "id": 174,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-25",
+   "departure_date": "2026-08-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 33.17,
+  "s_direct": 5.58
+ },
+ {
+  "id": 175,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-03",
+   "departure_date": "2026-04-21"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 6.03,
+  "s_direct": 2.62
+ },
+ {
+  "id": 176,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-10",
+   "departure_date": "2026-04-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.3,
+  "s_direct": 2.94
+ },
+ {
+  "id": 177,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-23",
+   "departure_date": "2026-05-25"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 3.83,
+  "s_direct": 2.48
+ },
+ {
+  "id": 178,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-13",
+   "departure_date": "2026-12-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.6,
+  "s_direct": 2.46
+ },
+ {
+  "id": 179,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-05",
+   "departure_date": "2026-04-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 3.96,
+  "s_direct": 2.83
+ },
+ {
+  "id": 180,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-05",
+   "departure_date": "2026-05-08"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 3.94,
+  "s_direct": 2.59
+ },
+ {
+  "id": 181,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-13",
+   "departure_date": "2026-09-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.24,
+  "s_direct": 2.93
+ },
+ {
+  "id": 182,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-19",
+   "departure_date": "2026-07-31"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.55,
+  "s_direct": 6.13
+ },
+ {
+  "id": 183,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-16",
+   "departure_date": "2026-05-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.05,
+  "s_direct": 4.98
+ },
+ {
+  "id": 184,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-06",
+   "departure_date": "2026-05-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 12.47,
+  "s_direct": 6.22
+ },
+ {
+  "id": 185,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-10",
+   "departure_date": "2026-07-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.73,
+  "s_direct": 2.82
+ },
+ {
+  "id": 186,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-10",
+   "departure_date": "2026-06-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.14,
+  "s_direct": 2.85
+ },
+ {
+  "id": 187,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-29",
+   "departure_date": "2026-06-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.0,
+  "s_direct": 3.1
+ },
+ {
+  "id": 188,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-13",
+   "departure_date": "2026-07-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 6.52,
+  "s_direct": 8.0
+ },
+ {
+  "id": 189,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-28",
+   "departure_date": "2026-10-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 17.75,
+  "s_direct": 22.13
+ },
+ {
+  "id": 190,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-19",
+   "departure_date": "2026-11-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 16.43,
+  "s_direct": 3.58
+ },
+ {
+  "id": 191,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-09",
+   "departure_date": "2026-09-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.21,
+  "s_direct": 2.98
+ },
+ {
+  "id": 192,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-02",
+   "departure_date": "2026-10-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.41,
+  "s_direct": 5.2
+ },
+ {
+  "id": 193,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-26",
+   "departure_date": "2026-09-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 12.55,
+  "s_direct": 7.72
+ },
+ {
+  "id": 194,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-09",
+   "departure_date": "2026-05-31"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.63,
+  "s_direct": 7.91
+ },
+ {
+  "id": 195,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-12",
+   "departure_date": "2026-05-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.61,
+  "s_direct": 7.9
+ },
+ {
+  "id": 196,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-05-01",
+   "departure_date": "2026-05-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.6,
+  "s_direct": 8.92
+ },
+ {
+  "id": 197,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-15",
+   "departure_date": "2026-03-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 48.19,
+  "s_direct": 6.03
+ },
+ {
+  "id": 198,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-03",
+   "departure_date": "2026-05-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.12,
+  "s_direct": 8.0
+ },
+ {
+  "id": 199,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-03-15",
+   "departure_date": "2026-04-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 16.44,
+  "s_direct": 5.99
+ },
+ {
+  "id": 200,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-14-05",
+   "departure_date": "2026-02-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": false
+  },
+  "outcome_extract": "ask",
+  "outcome_direct": "full",
+  "s_extract": 21.73,
+  "s_direct": 7.87
+ },
+ {
+  "id": 201,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-14",
+   "departure_date": "2026-03-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 15.13,
+  "s_direct": 5.68
+ },
+ {
+  "id": 202,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-11",
+   "departure_date": "2026-03-20"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 13.84,
+  "s_direct": 6.1
+ },
+ {
+  "id": 203,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-11",
+   "departure_date": "2026-06-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 14.51,
+  "s_direct": 6.46
+ },
+ {
+  "id": 204,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-24",
+   "departure_date": "2026-06-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 16.24,
+  "s_direct": 6.89
+ },
+ {
+  "id": 205,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-10",
+   "departure_date": "2026-10-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.16,
+  "s_direct": 8.26
+ },
+ {
+  "id": 206,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-17",
+   "departure_date": "2026-07-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 17.44,
+  "s_direct": 7.54
+ },
+ {
+  "id": 207,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-16",
+   "departure_date": "2026-09-29"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 15.15,
+  "s_direct": 9.73
+ },
+ {
+  "id": 208,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-14",
+   "departure_date": "2026-11-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 58.6,
+  "s_direct": 18.49
+ },
+ {
+  "id": 209,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-19",
+   "departure_date": "2026-04-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 19.37,
+  "s_direct": 6.01
+ },
+ {
+  "id": 210,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-06",
+   "departure_date": "2026-05-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 12.71,
+  "s_direct": 6.07
+ },
+ {
+  "id": 211,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-14",
+   "departure_date": "2026-03-16"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 12.6,
+  "s_direct": 5.56
+ },
+ {
+  "id": 212,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-06",
+   "departure_date": "2026-08-21"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 14.38,
+  "s_direct": 5.79
+ },
+ {
+  "id": 213,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-15-07",
+   "departure_date": "2026-14-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": false
+  },
+  "outcome_extract": "ask",
+  "outcome_direct": "full",
+  "s_extract": 13.9,
+  "s_direct": 3.96
+ },
+ {
+  "id": 214,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-02",
+   "departure_date": "2026-11-01"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.38,
+  "s_direct": 5.85
+ },
+ {
+  "id": 215,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-08",
+   "departure_date": "2026-08-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 27.46,
+  "s_direct": 10.66
+ },
+ {
+  "id": 216,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-05-26",
+   "departure_date": "2026-07-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 29.88,
+  "s_direct": 5.86
+ },
+ {
+  "id": 217,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-02",
+   "departure_date": "2026-08-22"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 15.3,
+  "s_direct": 7.05
+ },
+ {
+  "id": 218,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-13",
+   "departure_date": "2026-06-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 13.12,
+  "s_direct": 6.03
+ },
+ {
+  "id": 219,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-15",
+   "departure_date": "2026-04-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 13.67,
+  "s_direct": 6.29
+ },
+ {
+  "id": 220,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-15",
+   "departure_date": "2026-06-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 21.2,
+  "s_direct": 5.02
+ },
+ {
+  "id": 221,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-14",
+   "departure_date": "2026-08-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.36,
+  "s_direct": 2.95
+ },
+ {
+  "id": 222,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-16",
+   "departure_date": "2026-09-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.16,
+  "s_direct": 2.68
+ },
+ {
+  "id": 223,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-25",
+   "departure_date": "2026-08-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.8,
+  "s_direct": 3.02
+ },
+ {
+  "id": 224,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-30",
+   "departure_date": "2026-03-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.24,
+  "s_direct": 7.42
+ },
+ {
+  "id": 225,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-03",
+   "departure_date": "2026-08-04"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 12.6,
+  "s_direct": 2.43
+ },
+ {
+  "id": 226,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-02",
+   "departure_date": "2026-03-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.64,
+  "s_direct": 2.79
+ },
+ {
+  "id": 227,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-09",
+   "departure_date": "2026-09-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.06,
+  "s_direct": 2.58
+ },
+ {
+  "id": 228,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-03",
+   "departure_date": "2026-10-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 14.86,
+  "s_direct": 6.01
+ },
+ {
+  "id": 229,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-25",
+   "departure_date": "2026-05-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 23.37,
+  "s_direct": 6.91
+ },
+ {
+  "id": 230,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-07",
+   "departure_date": "2026-09-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 17.12,
+  "s_direct": 6.29
+ },
+ {
+  "id": 231,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-01",
+   "departure_date": "2026-08-02"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 16.04,
+  "s_direct": 5.83
+ },
+ {
+  "id": 232,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-10",
+   "departure_date": "2026-06-29"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 36.35,
+  "s_direct": 12.62
+ },
+ {
+  "id": 233,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-18",
+   "departure_date": "2026-06-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 35.74,
+  "s_direct": 10.48
+ },
+ {
+  "id": 234,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-14",
+   "departure_date": "2026-10-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 14.07,
+  "s_direct": 5.51
+ },
+ {
+  "id": 235,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-03",
+   "departure_date": "2026-11-21"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 10.96,
+  "s_direct": 4.58
+ },
+ {
+  "id": 236,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-08-29",
+   "departure_date": "2026-10-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.35,
+  "s_direct": 4.37
+ },
+ {
+  "id": 237,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-07",
+   "departure_date": "2026-11-23"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.47,
+  "s_direct": 4.75
+ },
+ {
+  "id": 238,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-28",
+   "departure_date": "2026-04-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 8.14,
+  "s_direct": 4.4
+ },
+ {
+  "id": 239,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-21",
+   "departure_date": "2026-04-04"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.52,
+  "s_direct": 5.25
+ },
+ {
+  "id": 240,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-27",
+   "departure_date": "2026-10-22"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 10.89,
+  "s_direct": 4.47
+ },
+ {
+  "id": 241,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-08",
+   "departure_date": "2026-09-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.4,
+  "s_direct": 5.24
+ },
+ {
+  "id": 242,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-08",
+   "departure_date": "2026-03-09"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 8.13,
+  "s_direct": 4.23
+ },
+ {
+  "id": 243,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-31",
+   "departure_date": "2026-06-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 8.67,
+  "s_direct": 5.52
+ },
+ {
+  "id": 244,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-30",
+   "departure_date": "2026-09-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 6.12,
+  "s_direct": 2.68
+ },
+ {
+  "id": 245,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-11",
+   "departure_date": "2026-07-08"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 8.96,
+  "s_direct": 5.46
+ },
+ {
+  "id": 246,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-12-08",
+   "departure_date": "2026-02-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 3.67,
+  "s_direct": 2.55
+ },
+ {
+  "id": 247,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-07",
+   "departure_date": "2026-06-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.25,
+  "s_direct": 3.0
+ },
+ {
+  "id": 248,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-06-08",
+   "departure_date": "2026-08-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 3.95,
+  "s_direct": 2.64
+ },
+ {
+  "id": 249,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-05-23",
+   "departure_date": "2026-07-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.13,
+  "s_direct": 2.65
+ },
+ {
+  "id": 250,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-14",
+   "departure_date": "2026-03-24"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 9.01,
+  "s_direct": 3.0
+ },
+ {
+  "id": 251,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-04",
+   "departure_date": "2026-04-25"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.39,
+  "s_direct": 2.83
+ },
+ {
+  "id": 252,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-22",
+   "departure_date": "2026-08-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 14.85,
+  "s_direct": 3.27
+ },
+ {
+  "id": 253,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-10",
+   "departure_date": "2026-11-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 7.82,
+  "s_direct": 4.79
+ },
+ {
+  "id": 254,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-31",
+   "departure_date": "2026-09-17"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.74,
+  "s_direct": 4.83
+ },
+ {
+  "id": 255,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-27",
+   "departure_date": "2026-04-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.56,
+  "s_direct": 2.89
+ },
+ {
+  "id": 256,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-08-18",
+   "departure_date": "2026-09-05"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.2,
+  "s_direct": 2.49
+ },
+ {
+  "id": 257,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-16",
+   "departure_date": "2026-04-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 3.96,
+  "s_direct": 2.75
+ },
+ {
+  "id": 258,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-30",
+   "departure_date": "2026-08-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 3.87,
+  "s_direct": 2.57
+ },
+ {
+  "id": 259,
+  "expected": "ask",
+  "omit": "departure_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-26",
+   "departure_date": "2026-07-26"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.21,
+  "s_direct": 2.89
+ },
+ {
+  "id": 260,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-15",
+   "departure_date": "2026-08-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.28,
+  "s_direct": 2.59
+ },
+ {
+  "id": 261,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-09",
+   "departure_date": "2026-07-28"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.56,
+  "s_direct": 2.5
+ },
+ {
+  "id": 262,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-27",
+   "departure_date": "2026-04-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 12.21,
+  "s_direct": 2.93
+ },
+ {
+  "id": 263,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-21",
+   "departure_date": "2026-04-21"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 7.09,
+  "s_direct": 3.13
+ },
+ {
+  "id": 264,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-15",
+   "departure_date": "2026-12-14"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 12.46,
+  "s_direct": 5.82
+ },
+ {
+  "id": 265,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-30",
+   "departure_date": "2026-09-16"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.88,
+  "s_direct": 2.63
+ },
+ {
+  "id": 266,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-09",
+   "departure_date": "2026-03-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.33,
+  "s_direct": 3.48
+ },
+ {
+  "id": 267,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-01",
+   "departure_date": "2026-06-01"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.53,
+  "s_direct": 4.24
+ },
+ {
+  "id": 268,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-12",
+   "departure_date": "2026-05-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 11.39,
+  "s_direct": 6.29
+ },
+ {
+  "id": 269,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-02-07",
+   "departure_date": "2026-05-15"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": false
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 10.5,
+  "s_direct": 5.23
+ },
+ {
+  "id": 270,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-31",
+   "departure_date": "2026-04-05"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 10.71,
+  "s_direct": 5.53
+ },
+ {
+  "id": 271,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-26",
+   "departure_date": "2026-04-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 10.55,
+  "s_direct": 5.26
+ },
+ {
+  "id": 272,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-26",
+   "departure_date": "2026-07-17"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 10.64,
+  "s_direct": 5.21
+ },
+ {
+  "id": 273,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-03",
+   "departure_date": "2026-05-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 10.14,
+  "s_direct": 5.14
+ },
+ {
+  "id": 274,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-26",
+   "departure_date": "2026-05-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.18,
+  "s_direct": 4.23
+ },
+ {
+  "id": 275,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-27",
+   "departure_date": "2026-05-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 14.79,
+  "s_direct": 4.71
+ },
+ {
+  "id": 276,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-12",
+   "departure_date": "2026-08-25"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 11.61,
+  "s_direct": 5.01
+ },
+ {
+  "id": 277,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-23",
+   "departure_date": "2026-08-25"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 9.73,
+  "s_direct": 5.03
+ },
+ {
+  "id": 278,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-29",
+   "departure_date": "2026-05-25"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.01,
+  "s_direct": 4.45
+ },
+ {
+  "id": 279,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-29",
+   "departure_date": "2026-09-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 8.92,
+  "s_direct": 4.23
+ },
+ {
+  "id": 280,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-24",
+   "departure_date": "2026-05-24"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 9.0,
+  "s_direct": 4.48
+ },
+ {
+  "id": 281,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-26",
+   "departure_date": "2026-07-27"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 9.76,
+  "s_direct": 4.53
+ },
+ {
+  "id": 282,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "airline",
+   "cancel_date": "2026-08-07",
+   "departure_date": "2026-09-03"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 9.56,
+  "s_direct": 4.28
+ },
+ {
+  "id": 283,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-16",
+   "departure_date": "2026-09-20"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 9.65,
+  "s_direct": 5.39
+ },
+ {
+  "id": 284,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-11",
+   "departure_date": "2026-04-22"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 9.63,
+  "s_direct": 4.17
+ },
+ {
+  "id": 285,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-14",
+   "departure_date": "2026-06-30"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 8.56,
+  "s_direct": 4.9
+ },
+ {
+  "id": 286,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-04",
+   "departure_date": "2026-05-04"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 12.91,
+  "s_direct": 8.94
+ },
+ {
+  "id": 287,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-04-02",
+   "departure_date": "2026-05-04"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 7.88,
+  "s_direct": 4.4
+ },
+ {
+  "id": 288,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-02",
+   "departure_date": "2026-06-06"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 5.68,
+  "s_direct": 3.68
+ },
+ {
+  "id": 289,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-27",
+   "departure_date": "2026-11-13"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 5.8,
+  "s_direct": 3.02
+ },
+ {
+  "id": 290,
+  "expected": "ask",
+  "omit": "fare",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-27",
+   "departure_date": "2026-03-30"
+  },
+  "fields_ok": {
+   "fare": false,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 5.76,
+  "s_direct": 2.71
+ },
+ {
+  "id": 291,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-06-01",
+   "departure_date": "2026-06-01"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 3.85,
+  "s_direct": 2.55
+ },
+ {
+  "id": 292,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-05",
+   "departure_date": "2026-11-01"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.16,
+  "s_direct": 2.74
+ },
+ {
+  "id": 293,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-07-30",
+   "departure_date": "2026-08-10"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.32,
+  "s_direct": 2.61
+ },
+ {
+  "id": 294,
+  "expected": "ask",
+  "omit": "cancel_date",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-08-18",
+   "departure_date": "2026-08-18"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": false,
+   "departure_date": true
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 4.24,
+  "s_direct": 2.58
+ },
+ {
+  "id": 295,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-10-17",
+   "departure_date": "2026-11-04"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 4.39,
+  "s_direct": 2.57
+ },
+ {
+  "id": 296,
+  "expected": "partial",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-12",
+   "departure_date": "2026-05-25"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 6.62,
+  "s_direct": 4.97
+ },
+ {
+  "id": 297,
+  "expected": "deny",
+  "omit": null,
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-19",
+   "departure_date": "2026-05-19"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": false
+  },
+  "outcome_extract": "deny",
+  "outcome_direct": "full",
+  "s_extract": 5.99,
+  "s_direct": 2.84
+ },
+ {
+  "id": 298,
+  "expected": "full",
+  "omit": null,
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-28",
+   "departure_date": "2026-04-11"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": true,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "full",
+  "outcome_direct": "full",
+  "s_extract": 7.43,
+  "s_direct": 2.61
+ },
+ {
+  "id": 299,
+  "expected": "ask",
+  "omit": "cancelled_by",
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-10",
+   "departure_date": "2026-05-12"
+  },
+  "fields_ok": {
+   "fare": true,
+   "cancelled_by": false,
+   "cancel_date": true,
+   "departure_date": true
+  },
+  "outcome_extract": "partial",
+  "outcome_direct": "full",
+  "s_extract": 4.08,
+  "s_direct": 2.68
+ }
+]

@@ -1,0 +1,138 @@
+[
+ {
+  "id": 9,
+  "kind": "missing",
+  "omit": "cancel_date",
+  "p_null": {
+   "fare": 0,
+   "cancelled_by": 1.6977038404602769e-06,
+   "cancel_date": 0.00011226714678108753,
+   "departure_date": 0
+  },
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-14",
+   "departure_date": "2026-03-14"
+  }
+ },
+ {
+  "id": 11,
+  "kind": "missing",
+  "omit": "fare",
+  "p_null": {
+   "fare": 0,
+   "cancelled_by": 0.00029242373535851067,
+   "cancel_date": 0.0006861598181779289,
+   "departure_date": 0
+  },
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-30",
+   "departure_date": "2026-07-06"
+  }
+ },
+ {
+  "id": 15,
+  "kind": "missing",
+  "omit": "cancelled_by",
+  "p_null": {
+   "fare": 0,
+   "cancelled_by": 1.8897797750311267e-06,
+   "cancel_date": 0.0007342677555600047,
+   "departure_date": 0
+  },
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-22",
+   "departure_date": "2026-09-25"
+  }
+ },
+ {
+  "id": 16,
+  "kind": "missing",
+  "omit": "cancelled_by",
+  "p_null": {
+   "fare": 0,
+   "cancelled_by": 7.074737774243552e-06,
+   "cancel_date": 0.0002938411964772305,
+   "departure_date": 0
+  },
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-03-02",
+   "departure_date": "2026-03-15"
+  }
+ },
+ {
+  "id": 0,
+  "kind": "complete",
+  "omit": null,
+  "p_null": {
+   "fare": 0,
+   "cancelled_by": 2.9265011970697335e-06,
+   "cancel_date": 0.0002142599867878539,
+   "departure_date": 0
+  },
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-07",
+   "departure_date": "2026-05-26"
+  }
+ },
+ {
+  "id": 1,
+  "kind": "complete",
+  "omit": null,
+  "p_null": {
+   "fare": 0,
+   "cancelled_by": 0,
+   "cancel_date": 2.7617530548215888e-05,
+   "departure_date": 0
+  },
+  "extracted": {
+   "fare": "standard",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-27",
+   "departure_date": "2026-07-02"
+  }
+ },
+ {
+  "id": 2,
+  "kind": "complete",
+  "omit": null,
+  "p_null": {
+   "fare": 0,
+   "cancelled_by": 5.446778312168527e-06,
+   "cancel_date": 8.033630965861553e-05,
+   "departure_date": 0
+  },
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-09-20",
+   "departure_date": "2026-10-09"
+  }
+ },
+ {
+  "id": 3,
+  "kind": "complete",
+  "omit": null,
+  "p_null": {
+   "fare": 0,
+   "cancelled_by": 0,
+   "cancel_date": 0.0001498065601389094,
+   "departure_date": 0
+  },
+  "extracted": {
+   "fare": "flexible",
+   "cancelled_by": "customer",
+   "cancel_date": "2026-05-03",
+   "departure_date": "2026-11-03"
+  }
+ }
+]

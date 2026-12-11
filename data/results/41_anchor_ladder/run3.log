@@ -1,0 +1,33 @@
+nearest wrong 70 | average wrong 21 | nearest wrong, average right 54 | nearest right, average wrong 5
+
+TEST [out_of_scope]: Please give me price for trip to Peru. Me and my husband, twelve days, maybe in May. We are thinking about Machu Picchu train and hotel in Cusco.
+  nearest anchor is [refund_claim] cos 0.774: Hello. For booking MER-61375, the guided Machu Picchu excursion from Cusco did not take place because no guide arrived. We are sorry to raise this, but could you return the excursion fee?
+  best anchor of the true route cos 0.667
+  averages: true route 0.728, wrong route 0.720
+
+TEST [rebooking_request]: northern lights tour tromso is booked for wed but its cloudy forecast, can we move to thurs? MER-26401
+  nearest anchor is [refund_claim] cos 0.799: Operator cancelled the Tromso northern lights tour. MER-63918. I am also cancelling the rest of my trip, that is my choice, but refund the tour price. You are not getting out of that.
+  best anchor of the true route cos 0.719
+  averages: true route 0.785, wrong route 0.735
+
+TEST [refund_claim]: Train cancelled, strike, I stood on the platform for an hour and got nothing. MER-87350. Refund the ticket in full, I am done with vouchers.
+  nearest anchor is [cancellation_request] cos 0.850: edinburgh london train MER-15390 cancel pls, meeting moved so i dont need it. do i get any refund or lose the whole ticket
+  best anchor of the true route cos 0.787
+  averages: true route 0.834, wrong route 0.833
+
+TEST [payment_dispute]: breakfast at the krakow hotel MER-36291 never arrived lol but also you charged 180 zloty for it, the add on was 90
+  nearest anchor is [refund_claim] cos 0.788: In Krakow, my booking MER-27086 says room is accessible, but there are stairs. Also I see a tax charge I do not know. Main request: please refund part of room price, because it is not as described.
+  best anchor of the true route cos 0.726
+  averages: true route 0.805, wrong route 0.791
+
+TEST [service_complaint]: Morning, our Amsterdam transfer under MER-22951 arrived forty minutes late, and the driver was unhelpful when we raised it. We had booked a private car but received a shared van, and I believe that difference should be reviewed.
+  nearest anchor is [refund_claim] cos 0.779: Good afternoon. For booking MER-31508, the private transfer from Marrakech airport did not arrive, and we waited for over an hour. Would you kindly refund the transfer charge?
+  best anchor of the true route cos 0.721
+  averages: true route 0.806, wrong route 0.784
+
+TEST [payment_dispute]: Hello, booking MER-36291 Krakow hotel. Breakfast pay is 90 zloty. Breakfast not came. But my card take 180 zloty. Please make it right amount.
+  nearest anchor is [refund_claim] cos 0.791: In Krakow, my booking MER-27086 says room is accessible, but there are stairs. Also I see a tax charge I do not know. Main request: please refund part of room price, because it is not as described.
+  best anchor of the true route cos 0.739
+  averages: true route 0.805, wrong route 0.799
+
+nearest-wrong: margin of the wrong anchor over the best right anchor: median 0.02 | share under 0.03: 0.67

@@ -1,0 +1,10 @@
+load average at start: [8.4, 10.4, 14.0]
+rep 1/5: fp32 median 21.5 ms, int8 median 22.3 ms
+rep 2/5: fp32 median 20.9 ms, int8 median 20.7 ms
+rep 3/5: fp32 median 20.9 ms, int8 median 21.3 ms
+rep 4/5: fp32 median 21.7 ms, int8 median 21.3 ms
+rep 5/5: fp32 median 21.7 ms, int8 median 20.8 ms
+fp32: mean 23.6 ms (95% 23.0 to 24.4) | median 21.4 ms (IQR 18.9 to 24.9)
+int8: mean 23.1 ms (95% 22.4 to 23.8) | median 21.2 ms (IQR 19.3 to 24.0)
+int8 minus fp32, paired mean: -0.6 ms (95% -1.3 to +0.2)
+EXIT 0
