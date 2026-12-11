@@ -1,6 +1,6 @@
-"""Cost per million decisions, local cascade against hosted API, from measured inputs.
+"""Cost per million decisions, local cascade against hosted API, from our measured speeds and rates plus stated assumptions.
 
-Measured inputs come from data/results/05_langgraph_cascade.json (tokens per 1,000 decisions, local slow-tier
+The measured speeds and rates come from data/results/05_langgraph_cascade.json (tokens per 1,000 decisions, local slow-tier
 latency, escalation count) and 06_quantization_and_release.json (escalation rate of the fp32 build,
 encoder latency). Prices are vendor list prices read on 12 November 2026 (see PRICES). The hardware and power
 inputs are ASSUMPTIONS, not measurements: change them in ASSUMPTIONS and rerun.
@@ -79,7 +79,7 @@ def rows(m: dict) -> list[dict]:
                     "capacity_per_month": loc["capacity_per_month"], "break_even_per_month": be,
                     "break_even_within_capacity": be <= loc["capacity_per_month"]})
 
-    row("Baseline (measured inputs)", m["escalation"], m["slow_s"], base_h)
+    row("Baseline: our measured speeds and rates", m["escalation"], m["slow_s"], base_h)
     row("Slow tier twice as fast", m["escalation"], m["slow_s"] / 2, base_h)
     row("Encoder settles 70%, not 91.5%", 0.30, m["slow_s"], hosted_per_million(m["tokens_in_per_1000"] * 0.30 / m["escalation"], m["tokens_out_per_1000"] * 0.30 / m["escalation"], nano))
     row("Hosted price halves", m["escalation"], m["slow_s"], base_h / 2)

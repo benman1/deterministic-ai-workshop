@@ -1,0 +1,26 @@
+{
+ "files": {
+  "model": {
+   "name": "Qwen3-0.6B-Q8_0.gguf",
+   "bytes": 639446688,
+   "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+  },
+  "server": {
+   "name": "llama-server",
+   "bytes": 20760,
+   "sha256": "55364f57dea886f675fe240eaf2a3efd1700805447b24fef535f33b74a3d8941"
+  },
+  "head": {
+   "name": "head.npz",
+   "bytes": 25672,
+   "sha256": "dd4befad0df3c269f07b2e4929bf57ebbf741e9f43db2fd5e452ce5bcb5e7dc8"
+  }
+ },
+ "python": "3.11.9",
+ "runtime": "built with AppleClang 17.0.0.17000013 for Darwin x86_64",
+ "command": "-m local_llm_bin/Qwen3-0.6B-Q8_0.gguf --host 127.0.0.1 --port 18092 --offline -np 1 --seed 1 -t 4 -c 1024 --jinja",
+ "seed": 1,
+ "platform": "macOS-10.16-x86_64-i386-64bit",
+ "published_model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+ "manifest_sha256": "2d976b626b2666c9fc39015267e96c0e5b9400011593abe66b8ecb4eb4e7b80b"
+}

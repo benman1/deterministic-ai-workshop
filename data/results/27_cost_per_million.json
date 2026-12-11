@@ -27,7 +27,7 @@
   },
   "rows": [
     {
-      "case": "Baseline (measured inputs)",
+      "case": "Baseline: our measured speeds and rates",
       "local_usd": 13.158640242475796,
       "local_cpu_hours": 279.6631397569501,
       "hosted_usd": 0.57925,

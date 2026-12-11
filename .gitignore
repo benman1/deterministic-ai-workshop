@@ -21,3 +21,7 @@ docs/*.log
 
 # Fresh folders of task 3.3 (a private repository downloaded to check the round trip); never committed
 .hf-roundtrip/
+
+# llama.cpp archive and GGUF files fetched for the workshop (see README)
+local_llm_bin/
+data/results/43_offline_and_auditable_run/subject_key.bin
