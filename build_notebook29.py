@@ -10,7 +10,7 @@ C = nb.cells
 
 C.append(MD("""# 29 Quantize a local model and gate the build
 
-A 4-bit file is a third of the size of an 8-bit one and answers faster. Whether it routes customer messages as well is a measurement. This notebook shows what quantization does to a set of weights, reads the recorded runs of Qwen3 at 16, 8 and 4 bits on the 200 Meridian test messages (`data/results/28_gguf_levels`, run on a 4-core server with llama.cpp build b12318), applies a release gate to each build, and then tests on this machine whether constraining the output to the route list removes invented routes.
+A 4-bit file is about 60% of the size of an 8-bit one (a third of the 16-bit file) and answers faster. Whether it routes customer messages as well is a measurement. This notebook shows what quantization does to a set of weights, reads the recorded runs of Qwen3 at 16, 8 and 4 bits on the 200 Meridian test messages (`data/results/28_gguf_levels`, run on a 4-core server with llama.cpp build b12318), applies a release gate to each build, and then tests on this machine whether constraining the output to the route list removes invented routes.
 
 **What these runs are.** One model family, one task, 200 messages that are 40 scenarios of five variants. The five variants of a scenario resemble each other, so the intervals below resample whole scenarios. The recorded runs were made once, with temperature 0 and a fixed seed."""))
 
