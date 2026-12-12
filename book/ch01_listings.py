@@ -105,4 +105,4 @@ for i in np.argsort(top["test"])[:4]:
     print(r["id"], "|", where, "| true:", r["label"])
     print("  fast:", labels[pred[i]], round(float(top["test"][i]), 2),
           "| hosted:", labels[hosted[i]])
-    print("  ", r["text"][:100])
+    print("  ", r["text"][:60])
