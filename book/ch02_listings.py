@@ -89,7 +89,7 @@ clf = LogisticRegression(C=1, max_iter=1000).fit(embed(train), y_tr)
 # %% Listing 2.7: A cluster bootstrap over scenarios
 y_te = np.array([labels.index(r["label"]) for r in test])
 ok = clf.predict(embed(test)) == y_te
-scen = np.array([r["scenario"] for r in test])
+scen = np.array([r["label"] + r["scenario"] for r in test])
 names = np.unique(scen)
 groups = [ok[scen == s] for s in names]
 rng = np.random.default_rng(3)
