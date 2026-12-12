@@ -97,3 +97,12 @@ systems = {"fast tier alone": (pred, 0),
 for name, (p, n_calls) in systems.items():
     right = int((p == y["test"]).sum())
     print(f"{name:20s} {right:4d} of 200 {n_calls:5d} calls per 1000")
+
+# %% Listing 1.9: Tracing the four least confident messages
+for i in np.argsort(top["test"])[:4]:
+    r = by["test"][i]
+    where = "fast tier" if fast[i] else "escalated"
+    print(r["id"], "|", where, "| true:", r["label"])
+    print("  fast:", labels[pred[i]], round(float(top["test"][i]), 2),
+          "| hosted:", labels[hosted[i]])
+    print("  ", r["text"][:100])
