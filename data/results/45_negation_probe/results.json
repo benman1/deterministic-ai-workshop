@@ -1,0 +1,309 @@
+{
+ "note": "12 hand-written Meridian pairs; paired accuracy as in NevIR (random = 25%)",
+ "results": {
+  "bge-small bi-encoder, one sentence": {
+   "paired": 11,
+   "pairs": 12,
+   "paired_wilson": [
+    0.6461200862787544,
+    0.9851349057603305
+   ],
+   "single": 23,
+   "queries": 24,
+   "single_wilson": [
+    0.7975819334115467,
+    0.9926065439164028
+   ],
+   "rows": [
+    [
+     0,
+     true,
+     true
+    ],
+    [
+     1,
+     true,
+     true
+    ],
+    [
+     2,
+     true,
+     true
+    ],
+    [
+     3,
+     true,
+     true
+    ],
+    [
+     4,
+     true,
+     true
+    ],
+    [
+     5,
+     true,
+     true
+    ],
+    [
+     6,
+     true,
+     true
+    ],
+    [
+     7,
+     true,
+     true
+    ],
+    [
+     8,
+     true,
+     true
+    ],
+    [
+     9,
+     true,
+     true
+    ],
+    [
+     10,
+     true,
+     false
+    ],
+    [
+     11,
+     true,
+     true
+    ]
+   ]
+  },
+  "ms-marco MiniLM cross-encoder, one sentence": {
+   "paired": 10,
+   "pairs": 12,
+   "paired_wilson": [
+    0.5519691353881888,
+    0.9530348582430792
+   ],
+   "single": 22,
+   "queries": 24,
+   "single_wilson": [
+    0.7415119762950233,
+    0.9768411849122034
+   ],
+   "rows": [
+    [
+     0,
+     true,
+     true
+    ],
+    [
+     1,
+     true,
+     true
+    ],
+    [
+     2,
+     true,
+     true
+    ],
+    [
+     3,
+     true,
+     true
+    ],
+    [
+     4,
+     true,
+     true
+    ],
+    [
+     5,
+     true,
+     false
+    ],
+    [
+     6,
+     true,
+     true
+    ],
+    [
+     7,
+     true,
+     true
+    ],
+    [
+     8,
+     true,
+     false
+    ],
+    [
+     9,
+     true,
+     true
+    ],
+    [
+     10,
+     true,
+     true
+    ],
+    [
+     11,
+     true,
+     true
+    ]
+   ]
+  },
+  "bge-small bi-encoder, paragraph": {
+   "paired": 3,
+   "pairs": 12,
+   "paired_wilson": [
+    0.08894166769488562,
+    0.5323053370816633
+   ],
+   "single": 15,
+   "queries": 24,
+   "single_wilson": [
+    0.4270996229526447,
+    0.7884063254095233
+   ],
+   "rows": [
+    [
+     0,
+     false,
+     true
+    ],
+    [
+     1,
+     false,
+     true
+    ],
+    [
+     2,
+     true,
+     true
+    ],
+    [
+     3,
+     true,
+     true
+    ],
+    [
+     4,
+     false,
+     true
+    ],
+    [
+     5,
+     false,
+     true
+    ],
+    [
+     6,
+     false,
+     true
+    ],
+    [
+     7,
+     false,
+     true
+    ],
+    [
+     8,
+     false,
+     true
+    ],
+    [
+     9,
+     false,
+     true
+    ],
+    [
+     10,
+     true,
+     true
+    ],
+    [
+     11,
+     false,
+     true
+    ]
+   ]
+  },
+  "ms-marco MiniLM cross-encoder, paragraph": {
+   "paired": 9,
+   "pairs": 12,
+   "paired_wilson": [
+    0.4676946629183366,
+    0.9110583323051143
+   ],
+   "single": 21,
+   "queries": 24,
+   "single_wilson": [
+    0.6899611855484453,
+    0.9565566595380588
+   ],
+   "rows": [
+    [
+     0,
+     true,
+     true
+    ],
+    [
+     1,
+     true,
+     true
+    ],
+    [
+     2,
+     true,
+     true
+    ],
+    [
+     3,
+     true,
+     true
+    ],
+    [
+     4,
+     true,
+     true
+    ],
+    [
+     5,
+     true,
+     false
+    ],
+    [
+     6,
+     true,
+     true
+    ],
+    [
+     7,
+     true,
+     true
+    ],
+    [
+     8,
+     true,
+     false
+    ],
+    [
+     9,
+     true,
+     true
+    ],
+    [
+     10,
+     true,
+     true
+    ],
+    [
+     11,
+     false,
+     true
+    ]
+   ]
+  }
+ }
+}
