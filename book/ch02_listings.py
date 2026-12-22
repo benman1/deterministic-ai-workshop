@@ -1,5 +1,52 @@
-# %% Listing 2.1: Wald and Wilson intervals for 28 of 30
+# %% Listing 2.1: Loading Meridian and checking its split invariants
+import json
+import urllib.request
+from collections import Counter, defaultdict
+
+URL = ("https://raw.githubusercontent.com/benman1/"
+       "deterministic-ai-workshop/main/data/meridian_triage.jsonl")
+rows = [json.loads(l) for l in urllib.request.urlopen(URL)]
+splits_of = defaultdict(set)
+for r in rows:
+    splits_of[(r["label"], r["scenario"])].add(r["split"])
+assert len({r["id"] for r in rows}) == len(rows)
+assert all(len(s) == 1 for s in splits_of.values())
+print(len(rows), "rows;", len(splits_of), "scenarios")
+print("scenario id alone:", len({r["scenario"] for r in rows}))
+print(dict(Counter(r["split"] for r in rows)))
+
+# %% Listing 2.2: A keyword router on the bottom tier
+KEYWORDS = {
+    "payment_dispute": ["chargeback", "dispute", "unauthorized"],
+    "baggage_claim": ["bag", "luggage", "suitcase"],
+    "visa_entry_question": ["visa", "passport", "immigration"],
+    "rebooking_request": ["rebook", "change flight", "reschedule"],
+    "cancellation_request": ["cancel"],
+    "refund_claim": ["refund", "money back", "reimburse"],
+    "service_complaint": ["complaint", "rude", "unacceptable"],
+}
+
+def route(text):
+    low = text.lower()
+    hits = (k for k, ws in KEYWORDS.items() if any(w in low for w in ws))
+    return next(hits, "out_of_scope")
+
+# %% Listing 2.3: Accuracy, macro-F1 and recall per department
 import numpy as np
+from sklearn.metrics import f1_score
+
+test = [r for r in rows if r["split"] == "test"]
+gold = [r["label"] for r in test]
+pred = [route(r["text"]) for r in test]
+right = sum(g == p for g, p in zip(gold, pred))
+macro = f1_score(gold, pred, average="macro")
+print(f"accuracy {right}/{len(gold)}; macro-F1 {macro:.3f}")
+for name in sorted(set(gold)):
+    tp = sum(g == p == name for g, p in zip(gold, pred))
+    print(f"{name:22s} recall {tp}/{gold.count(name)}"
+          f"  precision {tp}/{pred.count(name)}")
+
+# %% Listing 2.4: Wald and Wilson intervals for 28 of 30
 from scipy.stats import norm
 
 z = norm.ppf(0.975)
@@ -18,7 +65,7 @@ def wilson(k, n):
 
 print(np.round(wald(28, 30), 3), np.round(wilson(28, 30), 3))
 
-# %% Listing 2.2: Exact coverage of an interval method
+# %% Listing 2.5: Exact coverage of an interval method
 from scipy.stats import beta, binom
 
 def clopper(k, n):
@@ -34,7 +81,7 @@ def coverage(method, n, p):
 
 print(round(coverage(wilson, 30, 0.98), 3))
 
-# %% Listing 2.3: Coverage over a grid of true accuracies
+# %% Listing 2.6: Coverage over a grid of true accuracies
 grid = np.round(np.arange(0.50, 0.9801, 0.01), 2)
 methods = {"Wilson": wilson, "Wald": wald, "Clopper-Pearson": clopper}
 for n in (30, 100, 500):
@@ -42,7 +89,7 @@ for n in (30, 100, 500):
         cov = [coverage(method, n, p) for p in grid]
         print(n, name, f"{min(cov):.3f} to {max(cov):.3f}")
 
-# %% Listing 2.4: Coverage of the percentile bootstrap, by simulation
+# %% Listing 2.7: Coverage of the percentile bootstrap, by simulation
 rng = np.random.default_rng(7)
 
 def boot_interval(correct, B=2000):
@@ -60,7 +107,7 @@ def boot_coverage(n, p, sims=2000):
 for n, p in ((30, 0.98), (30, 0.95), (100, 0.98), (30, 0.90), (30, 0.50)):
     print(n, p, round(boot_coverage(n, p), 3))
 
-# %% Listing 2.5: Items needed for a target interval width
+# %% Listing 2.8: Items needed for a target interval width
 def items_needed(p, half_width):
     return int(np.ceil(z**2 * p * (1 - p) / half_width**2))
 
@@ -68,17 +115,11 @@ for p in (0.90, 0.95, 0.99):
     sizes = [items_needed(p, h) for h in (0.05, 0.03, 0.01)]
     print(p, sizes)
 
-# %% Listing 2.6: Rebuilding the Meridian fast tier
-import json
-import urllib.request
+# %% Listing 2.9: Rebuilding the Meridian fast tier
 from sentence_transformers import SentenceTransformer
 from sklearn.linear_model import LogisticRegression
 
-URL = ("https://raw.githubusercontent.com/benman1/"
-       "deterministic-ai-workshop/main/data/meridian_triage.jsonl")
-rows = [json.loads(l) for l in urllib.request.urlopen(URL)]
 train = [r for r in rows if r["split"] == "train"]
-test = [r for r in rows if r["split"] == "test"]
 labels = sorted({r["label"] for r in rows})
 enc = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cpu")
 embed = lambda part: enc.encode([r["text"] for r in part],
@@ -86,7 +127,7 @@ embed = lambda part: enc.encode([r["text"] for r in part],
 y_tr = [labels.index(r["label"]) for r in train]
 clf = LogisticRegression(C=1, max_iter=1000).fit(embed(train), y_tr)
 
-# %% Listing 2.7: A cluster bootstrap over scenarios
+# %% Listing 2.10: A cluster bootstrap over scenarios
 y_te = np.array([labels.index(r["label"]) for r in test])
 ok = clf.predict(embed(test)) == y_te
 scen = np.array([r["label"] + r["scenario"] for r in test])
@@ -101,7 +142,7 @@ print(len(names), "scenarios;", int(ok.sum()), "of", len(ok), "correct")
 print(np.round(np.percentile(accs, [2.5, 97.5]), 3))
 print(np.round(wilson(int(ok.sum()), len(ok)), 3))
 
-# %% Listing 2.8: Exact McNemar test against the hosted model
+# %% Listing 2.11: Exact McNemar test against the hosted model
 from scipy.stats import binomtest
 
 BASE = ("https://raw.githubusercontent.com/benman1/"
@@ -116,7 +157,19 @@ b, c = int((ok & ~ok_h).sum()), int((~ok & ok_h).sum())
 print("fast right, hosted wrong:", b, "| hosted right, fast wrong:", c)
 print("exact p:", round(binomtest(b, b + c, 0.5).pvalue, 3))
 
-# %% Listing 2.9: Recording one result per item
+# %% Listing 2.12: Validating a labeler against the gold labels
+from sklearn.metrics import cohen_kappa_score
+
+print("kappa:", round(cohen_kappa_score(y_te, hosted), 3))
+for i, name in enumerate(labels):
+    tp = int(((hosted == i) & (y_te == i)).sum())
+    called, real = int((hosted == i).sum()), int((y_te == i).sum())
+    p_lo, p_hi = wilson(tp, called)
+    r_lo, r_hi = wilson(tp, real)
+    print(f"{name:21s} P {tp}/{called} ({p_lo:.2f}-{p_hi:.2f})"
+          f"  R {tp}/{real} ({r_lo:.2f}-{r_hi:.2f})")
+
+# %% Listing 2.13: Recording one result per item
 import time
 
 def run(rows_, predict):
@@ -132,7 +185,7 @@ one = lambda t: labels[int(clf.predict(embed([{"text": t}]))[0])]
 base = run(test, one)
 print(len(base), "records; correct:", sum(x["ok"] for x in base))
 
-# %% Listing 2.10: Freezing the baseline to a file
+# %% Listing 2.14: Freezing the baseline to a file
 import tempfile
 from pathlib import Path
 
@@ -141,7 +194,7 @@ path.write_text("\n".join(json.dumps(x) for x in base))
 frozen = [json.loads(l) for l in path.read_text().split("\n")]
 print(path.name, len(frozen), "records frozen")
 
-# %% Listing 2.11: Diffing a new run against the frozen baseline
+# %% Listing 2.15: Diffing a new run against the frozen baseline
 def diff(frozen, new):
     old = {x["id"]: x for x in frozen}
     fixed = [x["id"] for x in new if x["ok"] and not old[x["id"]]["ok"]]
@@ -155,19 +208,7 @@ p95 = np.percentile([x["ms"] for x in frozen], 95)
 print("fixed:", len(fixed), "broke:", len(broke))
 print("baseline p95 ms:", round(p95))
 
-# %% Listing 2.12: Validating a labeler against the gold labels
-from sklearn.metrics import cohen_kappa_score
-
-print("kappa:", round(cohen_kappa_score(y_te, hosted), 3))
-for i, name in enumerate(labels):
-    tp = int(((hosted == i) & (y_te == i)).sum())
-    called, real = int((hosted == i).sum()), int((y_te == i).sum())
-    p_lo, p_hi = wilson(tp, called)
-    r_lo, r_hi = wilson(tp, real)
-    print(f"{name:22s} precision {tp}/{called} ({p_lo:.2f} to {p_hi:.2f})"
-          f" recall {tp}/{real} ({r_lo:.2f} to {r_hi:.2f})")
-
-# %% Listing 2.13: Two rates, a score interval and Fisher's exact test
+# %% Listing 2.16: Two rates, a score interval and Fisher's exact test
 from scipy.stats import fisher_exact
 
 def newcombe(k1, n1, k2, n2):
@@ -182,7 +223,7 @@ def newcombe(k1, n1, k2, n2):
 print(newcombe(18, 40, 9, 40))
 print(round(fisher_exact([[18, 22], [9, 31]])[1], 3))
 
-# %% Listing 2.14: The exact false-positive rate of the z-test
+# %% Listing 2.17: The exact false-positive rate of the z-test
 def z_test_size(n, p):
     x = np.arange(n + 1)
     a, b = np.meshgrid(x, x)
@@ -195,7 +236,7 @@ def z_test_size(n, p):
 for n, p in ((20, 0.05), (40, 0.05), (100, 0.05), (40, 0.5)):
     print(n, p, round(z_test_size(n, p), 4))
 
-# %% Listing 2.15: A permutation test on the difference of p95 latency
+# %% Listing 2.18: A permutation test on the difference of p95 latency
 rng = np.random.default_rng(11)
 a = rng.lognormal(3.0, 0.6, 400)
 b = rng.lognormal(3.1, 0.6, 400)
@@ -209,7 +250,7 @@ for _ in range(5000):
 p_val = np.mean(np.abs(null) >= abs(obs))
 print(round(obs, 1), "ms observed; p =", round(p_val, 3))
 
-# %% Listing 2.16: Checking an A/A test every day
+# %% Listing 2.19: Checking an A/A test every day
 rng = np.random.default_rng(5)
 
 def aa_test(looks=14, per_day=100, rate=0.10):
@@ -224,3 +265,21 @@ def aa_test(looks=14, per_day=100, rate=0.10):
 hits = np.array([aa_test() for _ in range(2000)])
 print("single look at day 14:", hits[:, -1].mean())
 print("any of 14 daily looks:", hits.any(axis=1).mean())
+
+# %% Listing 2.20: Holm and Benjamini-Hochberg on four p-values
+def holm(p, alpha=0.05):
+    order, m, keep = np.argsort(p), len(p), np.zeros(len(p), bool)
+    for rank, i in enumerate(order):
+        if p[i] > alpha / (m - rank):
+            break
+        keep[i] = True
+    return keep
+
+def bh(p, alpha=0.05):
+    order, m, keep = np.argsort(p), len(p), np.zeros(len(p), bool)
+    ok = np.nonzero(np.sort(p) <= alpha * np.arange(1, m + 1) / m)[0]
+    keep[order[: ok.max() + 1 if len(ok) else 0]] = True
+    return keep
+
+p = np.array([0.008, 0.021, 0.042, 0.19])
+print("Holm:", holm(p), "BH:", bh(p))
