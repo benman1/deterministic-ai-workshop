@@ -9,7 +9,7 @@ python book/run_listings.py book/ch02_listings.py book/ch02_listings.ipynb
 
 Run from the repository root. Both read the public data over HTTPS; the first run also downloads `BAAI/bge-small-en-v1.5` (about 130 MB).
 
-Chapter 2 last run: 22 December 2026 (20 listings: 2.1 to 2.3 and 2.20 are new, the rest renumbered), Apple M2, Python 3.11, same package versions as below; the p95 timing in listing 2.15 printed 10 and 16 ms in two runs.
+Chapter 2 last run: 23 December 2026 (22 listings: the hosted model's answers now load in listing 2.11 before the labeler check; McNemar's test moved to 2.16 and adds the mid-p value and an interval on the paired difference; 2.17 is new and computes the paired messages needed to detect a gain and the power of 200 messages; the old 2.16 to 2.20 are now 2.18 to 2.22), Apple M2, Python 3.11, environment installed from `requirements.lock`; the p95 timing in listing 2.15 printed 13 ms.
 
 Chapter 1 last run: 23 December 2026 (listing 1.3 now asserts that no scenario appears in two splits and prints scenarios per split; listing 1.4 pins the encoder to commit 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a), Apple M2, Python 3.11.18, run once from `requirements.txt` and once from `requirements.lock` with identical counts, matching the 12 December run; the median in listing 1.5 printed 11 and 12 ms.
 

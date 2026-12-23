@@ -142,9 +142,7 @@ print(len(names), "scenarios;", int(ok.sum()), "of", len(ok), "correct")
 print(np.round(np.percentile(accs, [2.5, 97.5]), 3))
 print(np.round(wilson(int(ok.sum()), len(ok)), 3))
 
-# %% Listing 2.11: Exact McNemar test against the hosted model
-from scipy.stats import binomtest
-
+# %% Listing 2.11: Loading the hosted model's recorded answers
 BASE = ("https://raw.githubusercontent.com/benman1/"
         "deterministic-ai-workshop/main/data/llm/")
 fetch = lambda name: urllib.request.urlopen(BASE + name)
@@ -153,9 +151,7 @@ said = {idmap[a["id"]]: a["route"]
         for a in map(json.loads, fetch("test_haiku_answers.jsonl"))}
 hosted = np.array([labels.index(said[r["id"]]) for r in test])
 ok_h = hosted == y_te
-b, c = int((ok & ~ok_h).sum()), int((~ok & ok_h).sum())
-print("fast right, hosted wrong:", b, "| hosted right, fast wrong:", c)
-print("exact p:", round(binomtest(b, b + c, 0.5).pvalue, 3))
+print("hosted model correct:", int(ok_h.sum()), "of", len(ok_h))
 
 # %% Listing 2.12: Validating a labeler against the gold labels
 from sklearn.metrics import cohen_kappa_score
@@ -208,7 +204,35 @@ p95 = np.percentile([x["ms"] for x in frozen], 95)
 print("fixed:", len(fixed), "broke:", len(broke))
 print("baseline p95 ms:", round(p95))
 
-# %% Listing 2.16: Two rates, a score interval and Fisher's exact test
+# %% Listing 2.16: McNemar's test and the paired difference
+from scipy.stats import binomtest
+
+b, c = int((ok & ~ok_h).sum()), int((~ok & ok_h).sum())
+n = len(ok)
+exact = binomtest(b, b + c, 0.5).pvalue
+mid = exact - binom.pmf(b, b + c, 0.5)
+d = (b - c) / n
+se = np.sqrt(b + c - (b - c) ** 2 / n) / n
+print("fast right, hosted wrong:", b, "| hosted right, fast wrong:", c)
+print("exact p:", round(exact, 3), "| mid-p:", round(mid, 3))
+print("difference:", round(d, 3), np.round([d - z * se, d + z * se], 3))
+
+# %% Listing 2.17: Paired items needed to detect a gain
+def paired_n(gain, discord, power=0.8):
+    zb = norm.ppf(power)
+    root = z * np.sqrt(discord) + zb * np.sqrt(discord - gain ** 2)
+    return int(np.ceil((root / gain) ** 2))
+
+def paired_power(n, gain, discord):
+    shift = gain * np.sqrt(n) - z * np.sqrt(discord)
+    return float(norm.cdf(shift / np.sqrt(discord - gain ** 2)))
+
+for gain in (0.01, 0.02, 0.05):
+    print(gain, paired_n(gain, 0.08))
+print("power, 200 items, gain 0.02:",
+      round(paired_power(200, 0.02, 0.08), 3))
+
+# %% Listing 2.18: Two rates, a score interval and Fisher's exact test
 from scipy.stats import fisher_exact
 
 def newcombe(k1, n1, k2, n2):
@@ -223,7 +247,7 @@ def newcombe(k1, n1, k2, n2):
 print(newcombe(18, 40, 9, 40))
 print(round(fisher_exact([[18, 22], [9, 31]])[1], 3))
 
-# %% Listing 2.17: The exact false-positive rate of the z-test
+# %% Listing 2.19: The exact false-positive rate of the z-test
 def z_test_size(n, p):
     x = np.arange(n + 1)
     a, b = np.meshgrid(x, x)
@@ -236,7 +260,7 @@ def z_test_size(n, p):
 for n, p in ((20, 0.05), (40, 0.05), (100, 0.05), (40, 0.5)):
     print(n, p, round(z_test_size(n, p), 4))
 
-# %% Listing 2.18: A permutation test on the difference of p95 latency
+# %% Listing 2.20: A permutation test on the difference of p95 latency
 rng = np.random.default_rng(11)
 a = rng.lognormal(3.0, 0.6, 400)
 b = rng.lognormal(3.1, 0.6, 400)
@@ -250,7 +274,7 @@ for _ in range(5000):
 p_val = np.mean(np.abs(null) >= abs(obs))
 print(round(obs, 1), "ms observed; p =", round(p_val, 3))
 
-# %% Listing 2.19: Checking an A/A test every day
+# %% Listing 2.21: Checking an A/A test every day
 rng = np.random.default_rng(5)
 
 def aa_test(looks=14, per_day=100, rate=0.10):
@@ -266,7 +290,7 @@ hits = np.array([aa_test() for _ in range(2000)])
 print("single look at day 14:", hits[:, -1].mean())
 print("any of 14 daily looks:", hits.any(axis=1).mean())
 
-# %% Listing 2.20: Holm and Benjamini-Hochberg on four p-values
+# %% Listing 2.22: Holm and Benjamini-Hochberg on four p-values
 def holm(p, alpha=0.05):
     order, m, keep = np.argsort(p), len(p), np.zeros(len(p), bool)
     for rank, i in enumerate(order):
