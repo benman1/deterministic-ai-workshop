@@ -32,14 +32,20 @@ rows = [json.loads(l) for l in urllib.request.urlopen(URL)]
 splits = ("train", "calibration", "test")
 by = {s: [r for r in rows if r["split"] == s] for s in splits}
 labels = sorted({r["label"] for r in rows})
+grp = {s: {(r["label"], r["scenario"]) for r in v} for s, v in by.items()}
+assert not grp["train"] & grp["test"]
+assert not grp["calibration"] & (grp["train"] | grp["test"])
 print({s: len(v) for s, v in by.items()})
+print({s: len(g) for s, g in grp.items()})
 print(Counter(r["label"] for r in by["test"]))
 
 # %% Listing 1.4: The fast tier, embeddings plus logistic regression
 from sentence_transformers import SentenceTransformer
 from sklearn.linear_model import LogisticRegression
 
-enc = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cpu")
+REV = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+enc = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cpu",
+                          revision=REV)
 
 def embed(part):
     texts = [r["text"] for r in part]

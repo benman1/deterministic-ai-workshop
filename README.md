@@ -9,12 +9,15 @@ Companion code for two Packt live workshops and for the book *Deterministic by D
 
 ```bash
 git clone https://github.com/benman1/deterministic-ai-workshop && cd deterministic-ai-workshop
-uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+uv venv --python 3.11 .venv
+uv pip sync --python .venv/bin/python --index-strategy unsafe-best-match requirements.lock
 .venv/bin/python -m ipykernel install --user --name deterministic-ai
 .venv/bin/python -m pytest -q test_meridian.py        # 4 tests: splits, Wilson, cluster bootstrap
 ```
 
-On Linux, add the PyTorch CPU index, or `uv` installs the CUDA build of torch and about 2.5 GB of NVIDIA packages that a CPU run never uses:
+`requirements.lock` pins every package, including the dependencies of dependencies, for macOS, Linux and Windows, and takes torch from the PyTorch CPU index on Linux and Windows, so no NVIDIA packages are installed. It was generated from `requirements.txt` with the command at its top; regenerate it after changing `requirements.txt`. The flag `--index-strategy unsafe-best-match` lets uv take each package from whichever of the two indexes has the pinned version.
+
+To install from the looser `requirements.txt` instead on Linux, add the PyTorch CPU index, or `uv` installs the CUDA build of torch and about 2.5 GB of NVIDIA packages that a CPU run never uses:
 
 ```bash
 uv pip install --python .venv/bin/python --index-strategy unsafe-best-match \
