@@ -113,3 +113,41 @@ fill = pipeline("fill-mask", model="answerdotai/ModernBERT-base",
                 device=-1)
 for guess in fill("The capital of France is [MASK].")[:3]:
     print(guess["token_str"].strip(), round(guess["score"], 3))
+
+# %% Listing 3.11: A load check that fails loudly
+def check_encoder(fill, expected="Paris", min_score=0.5):
+    top = fill("The capital of France is [MASK].")[0]
+    word, score = top["token_str"].strip(), top["score"]
+    ok = word == expected and score >= min_score
+    assert ok, (word, round(score, 4))
+    return round(score, 3)
+
+print("ModernBERT-base passes:", check_encoder(fill))
+
+# %% Listing 3.12: The same check on an encoder with random weights
+import torch
+from transformers import AutoConfig, AutoModelForMaskedLM
+
+mid = "answerdotai/ModernBERT-base"
+torch.manual_seed(0)
+broken = AutoModelForMaskedLM.from_config(AutoConfig.from_pretrained(mid))
+bad = pipeline("fill-mask", model=broken, tokenizer=fill.tokenizer,
+               device=-1)
+try:
+    check_encoder(bad)
+except AssertionError as err:
+    print("random weights fail:", err)
+
+# %% Listing 3.13: Checking an int8 copy against the original
+import copy
+
+torch.backends.quantized.engine = "qnnpack"
+q = copy.deepcopy(enc)
+q[0].auto_model = torch.quantization.quantize_dynamic(
+    q[0].auto_model, {torch.nn.Linear}, dtype=torch.qint8)
+Xq = q.encode([r["text"] for r in by["test"]], normalize_embeddings=True)
+cos = (Xq * X["test"]).sum(axis=1)
+same = head.predict(Xq) == head.predict(X["test"])
+right = (head.predict(Xq) == y["test"]).sum()
+print(f"cosine min {cos.min():.3f}, median {np.median(cos):.3f}")
+print(f"same route {same.sum()} of 200, int8 correct {right} of 200")
