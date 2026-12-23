@@ -1,0 +1,10 @@
+{
+ "baggage_claim": "A passenger reports luggage that is lost, delayed, damaged or missing from the belt and wants it traced or compensated.",
+ "cancellation_request": "A customer asks to cancel a booking, flight, hotel or trip they have made.",
+ "out_of_scope": "A message that is not about a booking or a travel problem: general chat, other businesses, or nothing a travel agent can act on.",
+ "payment_dispute": "A customer disputes a charge, a double payment, an unrecognized transaction or a wrong amount taken from their card.",
+ "rebooking_request": "A customer wants to change dates, times or flights on an existing booking, or be moved to another flight.",
+ "refund_claim": "A customer asks for money back for something they paid for, such as a cancelled service, a missed flight or a fee.",
+ "service_complaint": "A customer complains about rudeness, poor service, an unhelpful agent or a bad experience, without asking for a specific action.",
+ "visa_entry_question": "A traveler asks about visa, passport, vaccination or entry requirements for a destination."
+}
