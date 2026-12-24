@@ -1,0 +1,13 @@
+metal_original  174/200 = 0.870 (Wilson 0.816-0.910); boundary 28/40; median 1331 ms, p95 1470 ms; tokens median 280.0
+metal_reversed  179/200 = 0.895 (Wilson 0.845-0.930); boundary 31/40; median 1565 ms, p95 1856 ms; tokens median 280.0
+metal_reworded  177/200 = 0.885 (Wilson 0.833-0.922); boundary 28/40; median 1732 ms, p95 2691 ms; tokens median 287.0
+cpu_original    83/89 = 0.933 (Wilson 0.861-0.969); boundary 11/15; median 10153 ms, p95 57884 ms; tokens median 277
+metal_original vs metal_reversed: 8 of 200 top answers changed (4.0%); 1 were right before, 6 right after; median |dp| on the first choice 0.033, max 0.275; flipped margins [0.0, 0.01, 0.02, 0.02, 0.03, 0.07, 0.08, 0.34]
+metal_original vs metal_reworded: 8 of 200 top answers changed (4.0%); 2 were right before, 5 right after; median |dp| on the first choice 0.033, max 0.285; flipped margins [0.03, 0.08, 0.08, 0.11, 0.12, 0.18, 0.25, 0.28]
+metal_original vs cpu_original: 0 of 89 top answers changed (0.0%); 0 were right before, 0 right after; median |dp| on the first choice 0.003, max 0.031; flipped margins []
+top prob >= 0.5: keeps 79/89, 77/79 correct
+top prob >= 0.7: keeps 64/89, 63/64 correct
+top prob >= 0.9: keeps 16/89, 16/16 correct
+CPU latency, 33 of 89 messages at load < 10: median 9596 ms, range 8593 to 10678 ms
+CPU vs Metal: same top answer on 89 of 89, largest probability difference 0.031
+Metal, top prob >= 0.7: 123/126 correct (Wilson 0.932-0.992); 74 escalated
