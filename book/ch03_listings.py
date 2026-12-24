@@ -1,3 +1,5 @@
+
+
 # %% Listing 3.1: Loading the Meridian messages
 import json
 import urllib.request
@@ -86,7 +88,30 @@ for name, o in ok.items():
     p = binomtest(b, b + c, 0.5).pvalue if b + c else 1.0
     print(f"{name:20} {o.sum():4} {wilson(o.sum(), 200)} {p:.3f}")
 
-# %% Listing 3.8: Latency and memory at batch size 1
+# %% Listing 3.8: Measuring calibration error and fitting a temperature
+from scipy.optimize import minimize_scalar
+from scipy.special import log_softmax, softmax
+
+def ece(P, y, bins=10):
+    conf, hit = P.max(1), P.argmax(1) == y
+    b = np.minimum((conf * bins).astype(int), bins - 1)
+    return sum(abs(hit[b == k].mean() - conf[b == k].mean())
+               * (b == k).mean() for k in range(bins) if (b == k).any())
+
+def fit_t(Z, y):
+    nll = lambda t: -log_softmax(Z / t, 1)[np.arange(len(y)), y].mean()
+    return minimize_scalar(nll, bounds=(0.01, 100), method="bounded").x
+
+# %% Listing 3.9: Regularization strength against calibration error
+for C in [1, 10, 100, 1000]:
+    h = LogisticRegression(C=C, max_iter=5000).fit(X["train"], y["train"])
+    Zc, Zt = (h.decision_function(X[s]) for s in ("calibration", "test"))
+    t = fit_t(Zc, y["calibration"])
+    raw, cal = softmax(Zt, 1), softmax(Zt / t, 1)
+    print(f"C={C:<5} {(raw.argmax(1) == y['test']).sum()} of 200, "
+          f"ECE {ece(raw, y['test']):.3f} -> {ece(cal, y['test']):.3f}")
+
+# %% Listing 3.10: Latency and memory at batch size 1
 import os
 import time
 import psutil
@@ -101,12 +126,26 @@ p50, p95 = np.percentile(ms, [50, 95])
 rss = psutil.Process(os.getpid()).memory_info().rss / 2**20
 print(f"p50 {p50:.1f} ms, p95 {p95:.1f} ms, memory {rss:.0f} MB")
 
-# %% Listing 3.9: Pricing a million decisions on one CPU machine
-price_per_hour = 0.10
-hours = 1_000_000 * p50 / 1000 / 3600
-print(f"{hours:.1f} machine-hours, USD {hours * price_per_hour:.2f}")
+# %% Listing 3.11: Time per message in batches of 32
+texts = [r["text"] for r in by["test"]]
 
-# %% Listing 3.10: Checking that a loaded encoder knows its language
+def ms_per_message(model, batch_size):
+    model.encode(texts[:32], batch_size=batch_size)
+    t0 = time.perf_counter()
+    model.encode(texts, batch_size=batch_size)
+    return (time.perf_counter() - t0) * 1000 / len(texts)
+
+batched = ms_per_message(enc, 32)
+print(f"batch 32: {batched:.1f} ms per message")
+
+# %% Listing 3.12: Pricing a million decisions on one CPU machine
+price_per_hour = 0.10
+for name, ms in [("one at a time", p50), ("batches of 32", batched)]:
+    hours = 1_000_000 * ms / 1000 / 3600
+    print(f"{name}: {hours:.1f} machine-hours, "
+          f"USD {hours * price_per_hour:.2f}")
+
+# %% Listing 3.13: Checking that a loaded encoder knows its language
 from transformers import pipeline
 
 fill = pipeline("fill-mask", model="answerdotai/ModernBERT-base",
@@ -114,7 +153,7 @@ fill = pipeline("fill-mask", model="answerdotai/ModernBERT-base",
 for guess in fill("The capital of France is [MASK].")[:3]:
     print(guess["token_str"].strip(), round(guess["score"], 3))
 
-# %% Listing 3.11: A load check that fails loudly
+# %% Listing 3.14: A load check that fails loudly
 def check_encoder(fill, expected="Paris", min_score=0.5):
     top = fill("The capital of France is [MASK].")[0]
     word, score = top["token_str"].strip(), top["score"]
@@ -124,7 +163,7 @@ def check_encoder(fill, expected="Paris", min_score=0.5):
 
 print("ModernBERT-base passes:", check_encoder(fill))
 
-# %% Listing 3.12: The same check on an encoder with random weights
+# %% Listing 3.15: The same check on an encoder with random weights
 import torch
 from transformers import AutoConfig, AutoModelForMaskedLM
 
@@ -138,12 +177,12 @@ try:
 except AssertionError as err:
     print("random weights fail:", err)
 
-# %% Listing 3.13: Checking an int8 copy against the original
+# %% Listing 3.16: Checking an int8 copy against the original
 import copy
 
 torch.backends.quantized.engine = "qnnpack"
 q = copy.deepcopy(enc)
-q[0].auto_model = torch.quantization.quantize_dynamic(
+q[0].auto_model = torch.ao.quantization.quantize_dynamic(
     q[0].auto_model, {torch.nn.Linear}, dtype=torch.qint8)
 Xq = q.encode([r["text"] for r in by["test"]], normalize_embeddings=True)
 cos = (Xq * X["test"]).sum(axis=1)
@@ -151,3 +190,8 @@ same = head.predict(Xq) == head.predict(X["test"])
 right = (head.predict(Xq) == y["test"]).sum()
 print(f"cosine min {cos.min():.3f}, median {np.median(cos):.3f}")
 print(f"same route {same.sum()} of 200, int8 correct {right} of 200")
+
+# %% Listing 3.17: Timing the int8 copy against the original
+for name, model in [("fp32", enc), ("int8", q)]:
+    one, many = ms_per_message(model, 1), ms_per_message(model, 32)
+    print(f"{name}: {one:.1f} ms one at a time, {many:.1f} ms in 32s")
