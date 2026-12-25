@@ -235,7 +235,20 @@ for i, lab in enumerate(labels):
     checks[lab] = wilson_low(k, 25) >= 0.75
 print({k: "pass" if v else "FAIL" for k, v in checks.items()})
 
-# %% Listing 4.20: Versioning the model by its training set
+# %% Listing 4.20: Negative flips against the seed-0 model
+def flips(old, new, data=split["test"]):
+    texts = [r["text"] for r in data]
+    y = torch.tensor([labels.index(r["label"]) for r in data])
+    a = predict(old, texts).argmax(-1) == y
+    b = predict(new, texts).argmax(-1) == y
+    return int((a & ~b).sum()), int((~a & b).sum())
+
+for name, new in (("full fine-tuning, seed 4", full),
+                  ("LoRA, seed 4", lora)):
+    lost, won = flips(m0, new)
+    print(f"seed 0 -> {name}: {lost} newly wrong, {won} newly right")
+
+# %% Listing 4.21: Versioning the model by its training set
 import hashlib
 
 triples = sorted((r["id"], r["label"], r["text"]) for r in split["train"])
@@ -244,7 +257,7 @@ card = {"model": NAME, "revision": REV[:12], "train_sha256": digest[:16],
         "seeds": 5, "contract": "pass" if all(checks.values()) else "fail"}
 print(json.dumps(card, indent=1))
 
-# %% Listing 4.21: Time per message on one CPU thread
+# %% Listing 4.22: Time per message on one CPU thread
 torch.set_num_threads(1)
 ms = []
 for r in split["test"]:
