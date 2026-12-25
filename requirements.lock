@@ -4,7 +4,9 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 
 accelerate==1.15.0
-    # via sentence-transformers
+    # via
+    #   peft
+    #   sentence-transformers
 aiohappyeyeballs==2.7.1
     # via aiohttp
 aiohttp==3.14.5
@@ -137,6 +139,7 @@ huggingface-hub==0.36.2
     #   accelerate
     #   datasets
     #   evaluate
+    #   peft
     #   sentence-transformers
     #   setfit
     #   tokenizers
@@ -319,6 +322,7 @@ numpy==1.26.4
     #   evaluate
     #   matplotlib
     #   pandas
+    #   peft
     #   pyarrow
     #   scikit-learn
     #   scipy
@@ -343,6 +347,7 @@ packaging==26.4
     #   langsmith
     #   matplotlib
     #   nbconvert
+    #   peft
     #   pytest
     #   setfit
     #   transformers
@@ -355,6 +360,8 @@ pandocfilters==1.5.1
     # via nbconvert
 parso==0.8.8
     # via jedi
+peft==0.22.0
+    # via -r requirements.txt
 pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
     # via ipython
 pillow==13.0.0
@@ -377,6 +384,7 @@ psutil==7.2.2
     # via
     #   accelerate
     #   ipython
+    #   peft
 ptyprocess==0.7.0 ; os_name != 'nt' or (sys_platform != 'emscripten' and sys_platform != 'win32')
     # via
     #   pexpect
@@ -429,6 +437,7 @@ pyyaml==6.0.5
     #   jupyter-events
     #   jupytext
     #   langchain-core
+    #   peft
     #   transformers
 pyzmq==27.3.0
     # via
@@ -472,6 +481,7 @@ rpds-py==2026.9.1
 safetensors==0.8.0
     # via
     #   accelerate
+    #   peft
     #   transformers
 scikit-learn==1.8.0
     # via
@@ -519,11 +529,13 @@ torch==2.2.2 ; (python_full_version < '3.13' and platform_machine == 'aarch64' a
     # via
     #   -r requirements.txt
     #   accelerate
+    #   peft
     #   sentence-transformers
 torch==2.2.2+cpu ; (python_full_version >= '3.13' or platform_machine != 'aarch64' or platform_python_implementation != 'CPython') and sys_platform == 'linux' or sys_platform != 'darwin' and sys_platform != 'linux'
     # via
     #   -r requirements.txt
     #   accelerate
+    #   peft
     #   sentence-transformers
 tornado==6.6.2
     # via
@@ -538,6 +550,7 @@ tqdm==4.70.2
     #   evaluate
     #   huggingface-hub
     #   nltk
+    #   peft
     #   sentence-transformers
     #   transformers
 traitlets==5.16.1
@@ -557,6 +570,7 @@ traitlets==5.16.1
 transformers==4.57.6
     # via
     #   -r requirements.txt
+    #   peft
     #   sentence-transformers
     #   setfit
 truststore==0.10.5 ; sys_platform != 'emscripten'
